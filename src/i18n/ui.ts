@@ -248,13 +248,16 @@ export const ui = {
       next: 'Projet suivant',
       // ЧЕРНЕТКА: пояснення до вимкнених стрілок (озвучує читач екрана), на вичитку
       navDisabled: 'Pour l’instant, il n’y a qu’un seul projet.',
+      // Figma «Lindigo design new site», 13.12.2026: усі чотири напрями на вкладках, порожні — «незабаром». ЧЕРНЕТКА, на вичитку
+      directions: { site: 'Site web', shop: 'Boutique en ligne', branding: 'Identité de marque', app: 'Application' },
+      soon: 'bientôt',
+      caseLabel: 'Projet',
       items: [
         {
           slug: 'datatixx',
           // Напрям: site | shop | branding | app. На головній — найновіша робота кожного напряму (перша в списку)
           direction: 'site',
           name: 'DataTixx',
-          tab: 'Site web',
           tags: ['Identité de marque', 'Site web', 'Design de service web'],
           task: 'Expliquer sur le site ce que fait datixxia, la plateforme de DataTixx. Le service utilise les données des appels d’offres publics pour estimer les bénéfices de n’importe quel secteur d’activité, dans n’importe quelle région.',
           found: 'Qui visite le site et ce que chaque public doit comprendre en premier. Une entreprise veut savoir où le marché se développe. Une banque ou un assureur cherche à évaluer la fiabilité d’un secteur. Une chambre de commerce veut connaître la situation des entreprises de sa région.',
@@ -574,13 +577,16 @@ export const ui = {
       prev: 'Previous case',
       next: 'Next case',
       navDisabled: 'There is only one project for now.',
+      // Figma «Lindigo design new site», 13.12.2026: усі чотири напрями на вкладках, порожні — «незабаром». ЧЕРНЕТКА, на вичитку
+      directions: { site: 'Website', shop: 'Online store', branding: 'Branding', app: 'App' },
+      soon: 'coming soon',
+      caseLabel: 'Case',
       items: [
         {
           slug: 'datatixx',
           // Напрям: site | shop | branding | app. На головній — найновіша робота кожного напряму (перша в списку)
           direction: 'site',
           name: 'DataTixx',
-          tab: 'Website',
           tags: ['Branding', 'Website', 'Web service design'],
           task: 'Explain what datixxia, the DataTixx platform, does through its website. The service uses public tender data to estimate profits for any industry in any region.',
           found: 'Who visits the website and what each audience needs to understand first. A company wants to know where the market is growing. A bank or insurer wants to assess how reliable an industry is. A chamber of commerce wants to understand how businesses in its region are performing.',
@@ -893,6 +899,10 @@ export const ui = {
       prev: 'Попередній кейс',
       next: 'Наступний кейс',
       navDisabled: 'Поки що тут одна робота.',
+      // Figma «Lindigo design new site», 13.12.2026: усі чотири напрями на вкладках, порожні — «незабаром»
+      directions: { site: 'Сайт', shop: 'Інтернет-магазин', branding: 'Брендинг', app: 'Застосунок' },
+      soon: 'незабаром',
+      caseLabel: 'Кейс',
       // Кейси Luigi Contessi, «Логотипи» й Frelia є в макеті лише назвами на вкладках — чекаємо на зміст
       items: [
         {
@@ -900,7 +910,6 @@ export const ui = {
           // Напрям: site | shop | branding | app. На головній — найновіша робота кожного напряму (перша в списку)
           direction: 'site',
           name: 'DataTixx',
-          tab: 'Сайт',
           tags: ['Брендинг', 'Сайт', 'Дизайн вебсервісу'],
           task: 'Пояснити на сайті, що робить datixxia. Сервіс бере дані публічних тендерів і за ними рахує прибуток будь-якої галузі в будь-якому регіоні.',
           found: 'Хто приходить на сайт і що кожен має зрозуміти першим. Компанія хоче знати, де ринок росте. Банк чи страхова — наскільки надійна галузь. Торгова палата — як почуваються бізнеси її регіону.',
