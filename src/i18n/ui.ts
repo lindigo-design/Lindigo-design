@@ -340,7 +340,13 @@ export const ui = {
       home: 'Lindigo Design Studio, accueil',
     },
     hero: {
-      title: ['D’abord la stratégie.', 'Ensuite un design', 'qui fonctionne.'],
+      // Перший екран (Figma «Lindigo design new site», 13.12.2026): два рядки великим шрифтом і підзаголовок
+      title: ['D’abord', 'la stratégie.'],
+      tagline: `Ensuite un design qui${NBSP}fonctionne.`,
+      // ЧЕРНЕТКА перекладу нових підписів — на вичитку
+      studio: 'Studio de design',
+      place: 'Normandie · France',
+      services: 'Sites · Interfaces · Marques',
       // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
       lead: `Votre entreprise a son histoire et ses objectifs. Nous les étudions et créons des sites, des interfaces et des marques qui répondent à vos${NBSP}enjeux.`,
       leadWidth: '680px',
@@ -657,7 +663,12 @@ export const ui = {
       home: 'Lindigo Design Studio, home',
     },
     hero: {
-      title: ['Strategy first.', 'Then a design', 'that works.'],
+      title: ['Strategy', 'first.'],
+      tagline: `Then a design that${NBSP}works.`,
+      // ЧЕРНЕТКА перекладу нових підписів — на вичитку
+      studio: 'Design studio',
+      place: 'Normandy · France',
+      services: 'Websites · Interfaces · Brands',
       // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
       lead: `Your business has its own story and goals. We study them and create websites, interfaces and brands that fit your${NBSP}needs.`,
       leadWidth: '665px',
@@ -967,7 +978,11 @@ export const ui = {
       home: 'Lindigo Design Studio, головна',
     },
     hero: {
-      title: ['Спочатку стратегія.', 'Потім дизайн,', 'який працює.'],
+      title: ['Спочатку', 'стратегія.'],
+      tagline: `Потім дизайн, який${NBSP}працює.`,
+      studio: 'Студія дизайну',
+      place: 'Нормандія · Франція',
+      services: 'Сайти · Інтерфейси · Бренди',
       lead: `Ваш бізнес має власну історію та цілі. Ми вивчаємо їх та створюємо сайти, інтерфейси та бренди, які відповідають вашим${NBSP}задачам.`,
       leadWidth: '665px',
       primary: 'Обговорити проєкт',

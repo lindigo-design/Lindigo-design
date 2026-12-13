@@ -1,8 +1,8 @@
 ---
 /**
- * Перемикач теми: прозора капсула з обводкою 1 px (темна тема — бежева, світла — Orchid Deep),
- * кругла лілова ручка з місяцем (темна)
- * або сонцем (світла). Темна тема — ручка справа (Figma, «Шапка: мова і тема, стани»).
+ * Перемикач теми (Figma «Lindigo design new site», компонент «Перемикач теми», 13.12.2026):
+ * капсула 64 × 32 з обводкою 1,5 px і ручкою 24 px кольору --text-accent, значок — колір фону.
+ * Темна тема — ручка справа, місяць; світла — ручка зліва, сонце.
  * Один компонент у трьох місцях: шапка (від 600 px), меню бургера, футер. Стан у всіх однаковий.
  * Тему до першого малювання ставить вбудований скрипт у <head> (layouts/Base.astro).
  */
@@ -38,9 +38,9 @@ const { locale } = Astro.props;
     display: flex;
     align-items: center;
     width: 64px;
-    height: 34px;
+    height: 32px;
     padding: 0 var(--space-4);
-    border: 1px solid var(--switch-border);
+    border: 1.5px solid var(--switch-border);
     border-radius: var(--radius-full);
     background: transparent;
     cursor: pointer;
@@ -48,7 +48,7 @@ const { locale } = Astro.props;
   }
 
   .theme-switch:focus-visible {
-    outline: 2px solid var(--btn-primary-bg);
+    outline: 2px solid var(--border-focus);
     outline-offset: 3px;
   }
 
@@ -62,13 +62,13 @@ const { locale } = Astro.props;
   .theme-switch__knob {
     display: grid;
     place-items: center;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    background: var(--accent-text);
-    color: var(--bg);
-    /* темна тема: ручка справа. 64 − 2 × 1 рамка − 2 × 4 відступ − 26 ручка = 28 (як у Figma) */
-    transform: translateX(28px);
+    background: var(--text-accent);
+    color: var(--bg-page);
+    /* темна тема: ручка справа. 64 − 2 × 1,5 рамка − 2 × 4 відступ − 24 ручка = 29 (як у Figma) */
+    transform: translateX(29px);
     transition:
       transform var(--dur-btn) var(--ease-out-in),
       background-color var(--dur-btn) var(--ease-out-in);
@@ -107,7 +107,7 @@ const { locale } = Astro.props;
 
   function sync(theme: Theme) {
     switches.forEach((btn) => btn.setAttribute('aria-checked', String(theme === 'dark')));
-    themeColor?.setAttribute('content', theme === 'dark' ? '#150b2e' : '#f8eedd');
+    themeColor?.setAttribute('content', theme === 'dark' ? '#12110f' : '#f3ede3');
   }
 
   function apply(theme: Theme) {

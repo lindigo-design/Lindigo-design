@@ -1,12 +1,14 @@
 ---
 /**
- * Шапка: скляна смуга, прилипає вгорі й їде разом зі сторінкою.
- * Логотип зліва; справа мова, перемикач теми, «Записатися на дзвінок» (друга кнопка) і бургер у колі.
+ * Шапка (Figma «Lindigo design new site», «Header dark / light», 13.12.2026).
+ * Рівна смуга з лінією знизу (--border-subtle). Прилипає вгорі (рішення власниці 13.12.2026): над першим екраном
+ * прозора, як у макеті; щойно сторінку прокрутили — фон кольору теми з розмиттям, відступи менші, лінії немає.
+ * Логотип зліва; справа з проміжком 40: мова, перемикач теми, «Записатися на дзвінок» (текстом, UI/Nav)
+ * і «Меню» (підпис Label + дві лінії 28 px).
  *  - від 720 px: усе;
- *  - 600–719 px: без кнопки дзвінка (не влазить; вона є в меню бургера);
- *  - до 599 px: лише логотип і бургер, мова й тема — у меню бургера.
+ *  - 600–719 px: без посилання на дзвінок (воно є в меню);
+ *  - до 599 px: лише логотип і «Меню», мова й тема — у меню.
  */
-import Button from './Button.astro';
 import LangMenu from './LangMenu.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import Logo from './Logo.astro';
@@ -19,28 +21,23 @@ interface Props {
 
 const { locale, path = '/' } = Astro.props;
 const t = ui[locale].header;
+const menuLabel = ui[locale].menu.label;
 ---
 
-<header class="header">
+<header class="header" data-header>
   <div class="header__bar">
     <a class="header__logo" href={localePath(locale)} aria-label={t.home}>
       <Logo />
     </a>
 
     <div class="header__actions">
-      <!-- Мова й тема — одна група, між ними 16 px (Figma, «навігація») -->
-      <div class="header__settings">
-        <div class="header__lang"><LangMenu locale={locale} path={path} /></div>
-        <div class="header__theme"><ThemeSwitch locale={locale} /></div>
-      </div>
+      <div class="header__lang"><LangMenu locale={locale} path={path} /></div>
+      <div class="header__theme"><ThemeSwitch locale={locale} /></div>
 
-      <Button href={localePath(locale, '/contact/')} variant="secondary" size="sm" class="header__call">
-        {t.bookCall}
-      </Button>
+      <a class="header__call" href={localePath(locale, '/contact/')}>{t.bookCall}</a>
 
-      <!-- Наведення як у другої кнопки: спільний клас .ring-hover. data-btn — короткий спалах кільця від дотику -->
       <button
-        class="header__burger ring-hover"
+        class="header__burger"
         type="button"
         aria-label={t.menu}
         aria-expanded="false"
@@ -48,48 +45,71 @@ const t = ui[locale].header;
         data-label-open={t.menu}
         data-label-close={ui[locale].menu.close}
         data-menu-open
-        data-btn
       >
-        <span></span>
-        <span></span>
+        <span class="header__burger-label" aria-hidden="true">{menuLabel}</span>
+        <span class="header__burger-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
       </button>
     </div>
   </div>
 </header>
 
 <style>
+  /* Згори 28, боки — поля блоків (80 на 1512), як у першому екрані з макета */
   .header {
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
-    padding: var(--space-16) var(--space-56);
+    padding: var(--space-28) var(--gutter) 0;
+    transition: padding var(--dur-btn) var(--ease-out-in);
   }
 
-  .header__bar {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-16) var(--space-24);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-full);
-  }
-
-  /* Скло — окремим шаром. Якщо розмиття стоїть на самій смузі, вкладене скло (панель мов)
-     розмиває лише вміст смуги, а не сторінку під нею. */
-  /* inset 0: скло лежить усередині обводки. З -1px воно (z-index -1 малюється поверх рамки самої смуги)
-     накривало обводку, і її не було видно. */
-  .header__bar::before {
+  /* Фон після прокрутки — окремим шаром, щоб плавно проявлявся */
+  .header::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-radius: inherit;
-    background: var(--glass-bg);
+    background: color-mix(in srgb, var(--bg-page) 80%, transparent);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
+    opacity: 0;
+    transition: opacity var(--dur-btn) var(--ease-out-in);
     pointer-events: none;
+  }
+
+  .header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-24);
+    border-bottom: 1px solid var(--border-subtle);
+    transition:
+      padding var(--dur-btn) var(--ease-out-in),
+      border-color var(--dur-btn) var(--ease-out-in);
+  }
+
+  .header.is-scrolled {
+    padding-top: var(--space-16);
+  }
+
+  .header.is-scrolled::before {
+    opacity: 1;
+  }
+
+  .header.is-scrolled .header__bar {
+    padding-bottom: var(--space-16);
+    border-bottom-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header,
+    .header::before,
+    .header__bar {
+      transition: none;
+    }
   }
 
   .header__logo {
@@ -98,102 +118,151 @@ const t = ui[locale].header;
     border-radius: var(--radius-8);
   }
 
-  
-
   .header__actions {
     display: flex;
     align-items: center;
-    gap: var(--space-24);
+    gap: var(--space-40);
   }
 
-  .header__burger {
-    display: grid;
-    place-content: center;
-    gap: var(--space-8);
-    width: 48px;
-    height: 48px;
-    padding: 0;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .header__burger span {
-    width: 20px;
-    height: 2px;
-    border-radius: 1px;
-    background: currentColor;
-    transition: transform var(--dur-btn) var(--ease-out-in);
-  }
-
-  /* Власний маленький рух бургера: лінії трохи роз'їжджаються */
-  @media (hover: hover) {
-    .header__burger:hover span:first-child {
-      transform: translateX(-2px);
-    }
-    .header__burger:hover span:last-child {
-      transform: translateX(2px);
-    }
-  }
-  .header__burger:focus-visible span:first-child {
-    transform: translateX(-2px);
-  }
-  .header__burger:focus-visible span:last-child {
-    transform: translateX(2px);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .header__burger span {
-      transition: none;
-    }
-  }
-
-  /* Меню закривається: бургер з'являється з-під скла вже в стані наведення, без проявлення кільця */
-  :global(html.menu-closing) .header__burger,
-  :global(html.menu-closing) .header__burger::before,
-  :global(html.menu-closing) .header__burger span {
-    transition: none !important;
-  }
-
-  .header__settings,
   .header__lang,
   .header__theme {
     display: flex;
     align-items: center;
   }
 
-  .header__settings {
-    gap: var(--space-16);
+  /* «Записатися на дзвінок» — текстом (UI/Nav). Наведення і фокус: лінія під текстом */
+  .header__call {
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--text-nav--font-weight);
+    font-size: var(--text-nav);
+    line-height: var(--text-nav--line-height);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: var(--space-4);
+    white-space: nowrap;
+    transition: text-decoration-color 0.2s ease;
   }
 
-  /* Кнопка дзвінка (Figma): заливка акцентом 20 %, обводка акцентом — тепер це вигляд усіх другорядних кнопок (Button.astro).
-     Наведення — те саме кільце, що й скрізь. */
+  @media (hover: hover) {
+    .header__call:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  .header__call:focus-visible {
+    text-decoration-color: currentColor;
+  }
 
-  /* Планшет (Figma, 834): зовнішні відступи 24 px */
-  @media (max-width: 1199px) {
-    .header {
-      padding: var(--space-16) var(--space-24);
+  /* «Меню»: підпис Label і дві лінії 28 px з проміжком 8; зона натискання 44 px заввишки */
+  .header__burger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .header__burger-label {
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .header__burger-icon {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .header__burger-icon span {
+    width: 28px;
+    height: 1px;
+    background: var(--icon-primary);
+    transition: transform var(--dur-btn) var(--ease-out-in);
+  }
+
+  /* Наведення і фокус: лінії трохи роз'їжджаються */
+  @media (hover: hover) {
+    .header__burger:hover .header__burger-icon span:first-child {
+      transform: translateX(calc(var(--space-4) * -1));
+    }
+    .header__burger:hover .header__burger-icon span:last-child {
+      transform: translateX(var(--space-4));
+    }
+  }
+  .header__burger:focus-visible .header__burger-icon span:first-child {
+    transform: translateX(calc(var(--space-4) * -1));
+  }
+  .header__burger:focus-visible .header__burger-icon span:last-child {
+    transform: translateX(var(--space-4));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header__burger-icon span {
+      transition: none;
     }
   }
 
-  /* Кнопка дзвінка не влазить: ховаємо, вона є в меню бургера.
-     Межу виміряно для найдовшого підпису («Записатися на дзвінок»), щоб до логотипа лишалось ≥ 24 px.
-  */
+  /* Меню закривається: лінії стоять одразу, без руху */
+  :global(html.menu-closing) .header__burger-icon span {
+    transition: none !important;
+  }
+
+  @media (max-width: 1100px) {
+    .header__actions {
+      gap: var(--space-24);
+    }
+  }
+
+  /* Посилання на дзвінок не влазить: ховаємо, воно є в меню */
   @media (max-width: 719px) {
-    .header__actions :global(.header__call) {
+    .header__call {
       display: none;
     }
   }
 
-  /* Телефон (Figma, 390): лише логотип і бургер */
+  /* Телефон: лише логотип і «Меню» */
   @media (max-width: 599px) {
     .header {
-      padding: var(--space-12);
+      padding-top: var(--space-16);
     }
     .header__bar {
-      padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16);
+      padding-bottom: var(--space-16);
     }
-    .header__settings {
+    .header__lang,
+    .header__theme {
       display: none;
     }
   }
 </style>
+
+<script>
+  // Сторінку прокрутили — шапка отримує фон (клас is-scrolled)
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    let ticking = false;
+    const update = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>

@@ -51,6 +51,10 @@
   --action-secondary-border: #f3ede366;
   --action-secondary-hover: #a33a4e66;
   --icon-primary: var(--milk-100);
+  /* Друга кнопка: заливка (у Figma — колір #EBA6B3 на 21 % без змінної, однаковий в обох темах) */
+  --action-secondary-bg: #eba6b336;
+  /* Наведення на основну кнопку (Figma Button · Primary · Hover) */
+  --action-primary-gradient: linear-gradient(164deg, var(--burgundy-500) 14.286%, var(--burgundy-900) 85.714%);
 
   --font-script: 'Rockidate', cursive;
 }
@@ -342,7 +346,7 @@
 
   /* ---------- Пропорції картинок (ширина / висота з макета) ---------- */
   --aspect-case-cover: 584 / 480; /* обкладинка кейса, «Вибрані роботи» (до 1100 px) */
-  --aspect-work-card: 16 / 9; /* обкладинка картки «Остання робота», перший екран: прямокутна картка — рішення Яни 24.11.2026 (у Figma 326 / 220) */
+  --aspect-work-card: 315 / 197; /* обкладинка картки «Остання робота», перший екран (Figma «Lindigo design new site», 13.12.2026) */
   /* Сторінка «Послуги» (Figma 413:5734; нові — на підтвердження Яни, 25.11.2026) */
   --aspect-direction-photo: 792 / 420; /* фото напряму, блок «Напрями» */
   --aspect-stage-photo: 560 / 360; /* картинка етапу, «Як ми працюємо» */
@@ -362,7 +366,7 @@
   --selected-bg: var(--text-primary);
   --text-muted: var(--text-tertiary);
   --accent-text: var(--text-accent);
-  --switch-border: var(--border-strong);
+  --switch-border: var(--text-accent);
   --section-bg: var(--bg-page);
   --section-bg-alt: var(--bg-page);
   --card-bg: var(--bg-surface);
@@ -405,7 +409,7 @@
   --btn-primary-fg: var(--text-on-action);
   --brand-gradient-from: var(--action-primary);
   --brand-gradient-to: var(--action-primary-hover);
-  --btn-primary-hover: var(--action-primary-hover);
+  --btn-primary-hover: var(--action-primary-gradient);
   --ring-from: var(--burgundy-500);
   --ring-to: var(--burgundy-100);
   --ring-press: var(--action-secondary-hover);

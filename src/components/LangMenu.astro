@@ -1,7 +1,7 @@
 ---
 /**
  * Меню мов у шапці (Figma, «Шапка: мова і тема, стани»).
- * Закрите: «FR ▾». Відкрите: скляна панель із трьома посиланнями на ту саму сторінку іншою мовою.
+ * Закрите: «FR ⌄» (Figma «Lindigo design new site», «Вибір мови», 13.12.2026). Відкрите: скляна панель із трьома посиланнями на ту саму сторінку іншою мовою.
  * Відкривається лише кліком (не наведенням). Закривається: Esc, клік поза меню, втрата фокуса, вибір мови.
  * Без JavaScript посилання доступні: список відкривається, коли кнопка в фокусі.
  * Назви мов завжди їхньою мовою, без прапорів.
@@ -48,18 +48,19 @@ const listId = `lang-list-${Math.random().toString(36).slice(2, 8)}`;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-4);
+    gap: var(--space-8);
     min-width: 44px;
     height: 44px;
     padding: 0 var(--space-4);
     border: 0;
     border-radius: var(--radius-8);
     background: none;
-    color: var(--fg);
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
+    color: var(--text-primary);
+    /* Figma «Вибір мови»: UI/Nav */
+    font-family: var(--font-body);
+    font-weight: var(--text-nav--font-weight);
+    font-size: var(--text-nav);
+    line-height: var(--text-nav--line-height);
     text-transform: uppercase;
     cursor: pointer;
   }
