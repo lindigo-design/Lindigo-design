@@ -11,6 +11,7 @@ import { Image } from 'astro:assets';
 import bouquet from '../assets/principles/bouquet.jpg';
 import rose from '../assets/backgrounds/principles-rose.jpg';
 import { keepLastWords, ui, type Locale } from '../i18n/ui';
+import RevealWords from './RevealWords.astro';
 
 interface Props {
   locale: Locale;
@@ -41,16 +42,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <div class="principles__content">
       <div class="principles__block">
-        <p class="principles__lead">
-          {t.lead} <span class="principles__muted">{t.leadMuted}</span>
-        </p>
+        <!-- Проявляється під час гортання: слова по черзі стають з сірих основного кольору (як у «Про студію») -->
+        <p class="principles__lead" data-reveal-text><RevealWords text={keepLastWords(`${t.lead} ${t.leadMuted}`)} /></p>
         <ul class="principles__concepts">
           {t.concepts.map((c) => <li>{c}</li>)}
         </ul>
       </div>
 
       <div class="principles__block">
-        <p class="principles__lead">{keepLastWords(t.outro)}</p>
+        <p class="principles__lead" data-reveal-text><RevealWords text={keepLastWords(t.outro)} /></p>
         <ol class="principles__list" data-reveal-soft>
           {
             t.items.map((item, i) => (
@@ -193,9 +193,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     letter-spacing: var(--text-body-xl--letter-spacing);
   }
 
-  .principles__muted {
-    color: var(--text-tertiary);
-  }
 
   /* Три поняття під лінією */
   .principles__concepts {
@@ -350,4 +347,5 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <script>
   // Принципи з'являються по черзі, коли ряд піднявся до 60 % висоти екрана
   import '../scripts/reveal-row';
+  import '../scripts/reveal-text';
 </script>
