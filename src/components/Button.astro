@@ -72,7 +72,7 @@ const attrs = href
     padding: var(--space-16) var(--space-28);
     border: 1px solid transparent;
     border-radius: var(--radius-12);
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-weight: var(--text-button-l--font-weight);
     font-size: var(--text-button-l);
     line-height: var(--text-button-l--line-height);
@@ -88,11 +88,9 @@ const attrs = href
       transform 0.2s ease;
   }
 
+  /* Мала кнопка відрізняється тільки відступами: стиль тексту в Figma один (UI/Button) */
   .btn--sm {
     padding-block: var(--space-12);
-    font-weight: var(--text-button-m--font-weight);
-    font-size: var(--text-button-m);
-    line-height: var(--text-button-m--line-height);
   }
 
   /* Зі стрілкою 36 px (Figma, 13.12.2026): основна — зліва 20, справа 24; друга — 24 і 28.

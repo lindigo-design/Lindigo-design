@@ -34,9 +34,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <p class="principles__count">{t.count}</p>
   </header>
 
-  <div class="principles__cols">
+  <div class="principles__cols grid">
     <div class="principles__media">
-      <Image src={bouquet} alt="" widths={[400, 800, 1200]} sizes="(max-width: 900px) 100vw, 384px" loading="lazy" />
+      <Image src={bouquet} alt="" widths={[400, 800, 1200]} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 30vw" loading="lazy" />
       <p class="principles__script" aria-hidden="true">with care</p>
     </div>
 
@@ -139,15 +139,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     white-space: nowrap;
   }
 
-  /* ---------- Колонки: фото 384 | текст 672, розходяться по краях ---------- */
-  .principles__cols {
-    display: grid;
-    grid-template-columns: minmax(0, 384px) minmax(0, 672px);
-    justify-content: space-between;
-    column-gap: var(--space-48);
-  }
-
+  /* ---------- Колонки по сітці макета: фото — колонки 1–4, текст — 7–12 ---------- */
   .principles__media {
+    grid-column: 1 / 5;
     position: relative;
     align-self: end;
     aspect-ratio: var(--aspect-principles-photo);
@@ -183,6 +177,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .principles__content {
+    grid-column: 7 / -1;
     display: flex;
     flex-direction: column;
     gap: var(--space-80);
@@ -292,16 +287,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
   }
 
-  /* Планшет: фото вужче */
+  /* Планшет (8 колонок): фото — 1–3, текст — 4–8 */
   @media (max-width: 1100px) {
     .principles {
       gap: var(--space-64);
     }
-    .principles__cols {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      column-gap: var(--space-40);
+    .principles__media {
+      grid-column: 1 / 4;
     }
     .principles__content {
+      grid-column: 4 / -1;
       gap: var(--space-56);
     }
     .principles__block {
@@ -312,12 +307,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* Один стовпчик: текст, під ним фото */
   @media (max-width: 900px) {
     .principles__cols {
-      grid-template-columns: minmax(0, 1fr);
       row-gap: var(--space-48);
+    }
+    .principles__content {
+      grid-column: 1 / -1;
     }
     .principles__media {
       order: 2;
-      width: min(100%, 384px);
+      grid-column: 1 / 5;
     }
   }
 
@@ -328,6 +325,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       padding: var(--space-56) var(--gutter);
     }
     .principles__head {
+      flex-wrap: wrap;
       padding-bottom: var(--space-24);
     }
     .principles__name {
@@ -349,7 +347,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       gap: var(--space-24);
     }
     .principles__media {
-      width: 100%;
+      grid-column: 1 / -1;
     }
   }
 </style>
