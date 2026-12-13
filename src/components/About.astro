@@ -3,7 +3,7 @@
  * Блок «08 Про студію» (Figma «Lindigo design new site», 12:2613 темна / 12:11275 світла).
  * Верх: ліворуч назва студії в три рядки, праворуч заголовок — сіре речення H2 і акцентне
  * Display L великими літерами у два рядки (другий з відступом). Заголовок трохи заходить на фото.
- * Низ: ліворуч текст 488 (рукописне «our story», номер, вступ Body L, текст Body M, «Про студію»,
+ * Низ: ліворуч текст на все місце до фото (рукописне «our story», номер, вступ Body L, текст Body M, «Про студію»,
  * соцмережі), притиснутий до низу; праворуч портрет 720 × 922 до самого низу блоку.
  */
 import { Image } from 'astro:assets';
@@ -183,8 +183,9 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     gap: var(--space-64);
   }
 
+  /* Текст 568 (як у макеті): рядки закінчуються приблизно на рівні «our» */
   .about__text {
-    flex: 0 1 488px;
+    flex: 0 1 568px;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -193,10 +194,10 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     padding: var(--space-120) 0 var(--space-96);
   }
 
-  /* «our story» — Script M, правим краєм виходить за колонку на 120, над номером */
+  /* «our story» — Script M, «story» виходить за правий край тексту на 56, над номером */
   .about__script {
     align-self: flex-end;
-    margin-right: calc(-1 * var(--space-120));
+    margin-right: calc(-1 * var(--space-56));
     margin-bottom: calc(-1 * var(--space-32));
     color: var(--text-accent);
     font-family: var(--font-script);
