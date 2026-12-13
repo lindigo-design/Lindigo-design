@@ -72,6 +72,8 @@ export const ui = {
       },
       projects: {
         eyebrow: 'Nos réalisations',
+        // великий заголовок блоку (Figma 12:4039: «Проєкти»)
+        heading: 'Projets',
         title: ['Des défis complexes.', 'Des solutions claires.'],
         lead: 'Nous transformons les processus complexes en interfaces intuitives et les idées d’entreprise en produits agréables à utiliser.',
         // назва групи фільтрів для читачів екрана — з назви шару Figma «Фільтр за сферою». ЧЕРНЕТКА
@@ -438,6 +440,7 @@ export const ui = {
       },
       projects: {
         eyebrow: 'Our work',
+        heading: 'Projects',
         title: ['Complex Challenges.', 'Clear Solutions.'],
         lead: 'We turn complex processes into intuitive interfaces and business ideas into products that are a pleasure to use.',
         // назва групи фільтрів для читачів екрана — з назви шару Figma «Фільтр за сферою». ЧЕРНЕТКА
@@ -795,6 +798,7 @@ export const ui = {
       },
       projects: {
         eyebrow: 'Роботи',
+        heading: 'Проєкти',
         title: ['Складні завдання.', 'Зрозумілі рішення.'],
         lead: 'Перетворюємо складні процеси на зручні інтерфейси, а бізнес-ідеї — на продукти, якими приємно користуватися.',
         filterLabel: 'Фільтр за сферою',
