@@ -19,9 +19,11 @@ import lightLindigo from '../assets/logo/light-lindigo.svg';
 interface Props {
   /** Ширина в px (висота пропорційна 161 × 52). У шапці 161, у футері 300 */
   width?: number;
+  /** heading — у світлій темі логотип кольору заголовків (--text-heading, Burgundy 950), як у футері */
+  tone?: 'default' | 'heading';
 }
 
-const { width = 161 } = Astro.props;
+const { width = 161, tone = 'default' } = Astro.props;
 
 /* Форми частин для маски градієнта (колір маски не важливий, важлива форма) */
 const masks = `--mask-icon: url("${darkIcon.src}"); --mask-design: url("${darkDesign.src}"); --mask-lindigo: url("${darkLindigo.src}")`;
@@ -32,7 +34,7 @@ const sets = [
 ] as const;
 ---
 
-<span class="logo" aria-hidden="true" style={`--logo-w: ${width}px`}>
+<span class:list={['logo', tone === 'heading' && 'logo--heading']} aria-hidden="true" style={`--logo-w: ${width}px`}>
   {
     sets.map((s) => (
       <span class="logo__set" data-theme-only={s.theme}>
@@ -42,7 +44,8 @@ const sets = [
       </span>
     ))
   }
-  <span class="logo__fill" style={masks}></span>
+  {tone === 'heading' && <span class="logo__fill logo__solid" style={masks}></span>}
+  <span class="logo__fill logo__flow" style={masks}></span>
 </span>
 
 <style>
@@ -68,9 +71,6 @@ const sets = [
     inset: 0;
     opacity: 0;
     pointer-events: none;
-    background-image: linear-gradient(90deg, var(--brand-gradient-from), var(--brand-gradient-to), var(--brand-gradient-from));
-    background-size: calc(var(--lw) * 2) 100%;
-    background-repeat: repeat-x;
     -webkit-mask-image: var(--mask-icon), var(--mask-design), var(--mask-lindigo);
     mask-image: var(--mask-icon), var(--mask-design), var(--mask-lindigo);
     -webkit-mask-repeat: no-repeat;
@@ -94,24 +94,43 @@ const sets = [
     transition: opacity var(--dur-btn) var(--ease-out-in);
   }
 
+  .logo__flow {
+    background-image: linear-gradient(90deg, var(--brand-gradient-from), var(--brand-gradient-to), var(--brand-gradient-from));
+    background-size: calc(var(--lw) * 2) 100%;
+    background-repeat: repeat-x;
+  }
+
+  /* tone="heading": у світлій темі суцільна заливка --text-heading за формою тих самих SVG */
+  .logo__solid {
+    background: var(--text-heading);
+  }
+  :global(:root[data-theme='light']) .logo--heading .logo__solid {
+    opacity: 1;
+  }
+  :global(:root[data-theme='light']) .logo--heading .logo__set {
+    opacity: 0;
+  }
+
   /* Наведення й фокус з клавіатури: те саме переливання (вимога «Компоненти зі станами») */
   @media (hover: hover) {
-    :global(a:hover) > .logo .logo__fill {
+    :global(a:hover) > .logo .logo__flow {
       opacity: 1;
       animation: logo-flow 3s linear infinite;
     }
-    :global(a:hover) > .logo .logo__set {
-      opacity: 0;
+    :global(a:hover) > .logo .logo__set,
+    :global(a:hover) > .logo .logo__solid {
+      opacity: 0 !important;
     }
   }
 
-  :global(a:focus-visible) > .logo .logo__fill {
+  :global(a:focus-visible) > .logo .logo__flow {
     opacity: 1;
     animation: logo-flow 3s linear infinite;
   }
 
-  :global(a:focus-visible) > .logo .logo__set {
-    opacity: 0;
+  :global(a:focus-visible) > .logo .logo__set,
+  :global(a:focus-visible) > .logo .logo__solid {
+    opacity: 0 !important;
   }
 
   /* Градієнт повторюється з кроком у дві ширини логотипа — зсув на цей крок дає безшовне коло */
@@ -127,8 +146,8 @@ const sets = [
     .logo__set {
       transition: none;
     }
-    :global(a:hover) > .logo .logo__fill,
-    :global(a:focus-visible) > .logo .logo__fill {
+    :global(a:hover) > .logo .logo__flow,
+    :global(a:focus-visible) > .logo .logo__flow {
       animation: none;
     }
   }

@@ -27,6 +27,7 @@
   --burgundy-600: #85213a;
   --burgundy-700: #6d1a2c;
   --burgundy-900: #3e0e19;
+  --burgundy-950: #2f000a;
   --graphite-500: #7a746d;
   --graphite-700: #4a4642;
   --graphite-900: #1c1a19;
@@ -38,6 +39,8 @@
   --bg-surface: var(--graphite-900);
   --bg-overlay: #12110fb8;
   --text-primary: var(--milk-100);
+  /* Заголовки Display і Heading (Figma text/heading): у темній — той самий молочний, що й text/primary */
+  --text-heading: var(--milk-100);
   --text-secondary: #f3ede3cc;
   --text-tertiary: #f3ede3a3;
   --text-accent: var(--burgundy-100);
@@ -67,6 +70,7 @@
   --bg-surface: var(--milk-50);
   --bg-overlay: #12110fb8;
   --text-primary: var(--graphite-900);
+  --text-heading: var(--burgundy-950);
   --text-secondary: #252321cc;
   --text-tertiary: #252321a3;
   --text-accent: var(--burgundy-700);
@@ -367,7 +371,7 @@
      одразу мали нові кольори. Нові блоки беруть ролі з Figma (--bg-page, --text-primary…). */
   --bg: var(--bg-page);
   --fg: var(--text-primary);
-  --heading: var(--text-primary);
+  --heading: var(--text-heading);
   --selected-bg: var(--text-primary);
   --text-muted: var(--text-tertiary);
   --accent-text: var(--text-accent);
