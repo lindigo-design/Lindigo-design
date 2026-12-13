@@ -1,17 +1,23 @@
 ---
 /**
- * Меню бургера: скло на весь екран у кольорах поточної теми (Figma, «ОБРАНО · Меню відкрите · скло»).
- * Комп'ютер і планшет (від 600 px): верхній рядок (логотип; мови, тема, хрестик), унизу навігація
- * і стовпчик 360 px (зв'язок, соцмережі). Телефон: один стовпчик, мова/тема/соцмережі притиснуті до низу.
- * Верхній рядок стоїть точно там, де шапка: логотип і хрестик не стрибають відносно логотипа й бургера.
+ * Меню бургера (Figma «Lindigo design new site», «Меню відкрите · Editorial», 13.12.2026).
+ * Фон — фото ранункулюса під кольором теми: на комп'ютері градієнт зліва направо, на телефоні рівний шар.
+ * Комп'ютер і планшет (від 600 px): верхній рядок як у шапці (логотип; мова, тема, хрестик) з лінією знизу,
+ * унизу великі пункти (Display L) і стовпчик 360 px (зв'язок, соцмережі, місце).
+ * Телефон: пункти рядками з лініями (H1 mobile), кнопки, унизу мови з темою і соцмережі.
+ * Необрані пункти на комп'ютері приглушені (45 %), поточна сторінка — акцент і стрілка в колі.
  */
 import Button from './Button.astro';
+import LangMenu from './LangMenu.astro';
 import LangSwitch from './LangSwitch.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import Logo from './Logo.astro';
-import arrow from '../assets/menu/arrow.svg';
-import glassDark from '../assets/menu/menu-glass-dark.jpg';
-import glassLight from '../assets/menu/menu-glass-light.jpg';
+import arrowGo from '../assets/menu/arrow-go.svg';
+import arrowExt from '../assets/menu/arrow-ext.svg';
+import roseDark from '../assets/menu/menu-rose-dark.jpg';
+import roseLight from '../assets/menu/menu-rose-light.jpg';
+import roseDarkS from '../assets/menu/menu-rose-dark-s.jpg';
+import roseLightS from '../assets/menu/menu-rose-light-s.jpg';
 import { localePath, menuPaths, socialLinks, ui, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -27,6 +33,14 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (p: string) => here === localePath(locale, p);
 // Storybook — демонстрація дизайн-системи (тимчасово, окрема сторінка /storybook/ без мовного префікса)
 const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/storybook/index.html`;
+const vars = [
+  `--arrow-go: url(${arrowGo.src})`,
+  `--arrow-ext: url(${arrowExt.src})`,
+  `--rose-dark: url(${roseDark.src})`,
+  `--rose-light: url(${roseLight.src})`,
+  `--rose-dark-s: url(${roseDarkS.src})`,
+  `--rose-light-s: url(${roseLightS.src})`,
+].join('; ');
 ---
 
 <div
@@ -37,21 +51,23 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
   aria-label={t.menu.label}
   hidden
   data-menu
-  style={`--arrow: url(${arrow.src}); --glass-dark: url(${glassDark.src}); --glass-light: url(${glassLight.src})`}
-  data-glass-dark={glassDark.src}
-  data-glass-light={glassLight.src}
+  style={vars}
+  data-bg-dark={roseDark.src}
+  data-bg-light={roseLight.src}
+  data-bg-dark-s={roseDarkS.src}
+  data-bg-light-s={roseLightS.src}
 >
   <div class="menu__inner">
     <div class="menu__top">
       <a class="menu__logo" href={localePath(locale)} aria-label={t.header.home}>
-      <Logo />
+        <Logo />
       </a>
       <div class="menu__top-right">
         <div class="menu__settings menu__settings--top">
-          <LangSwitch locale={locale} path={path} />
+          <LangMenu locale={locale} path={path} />
           <ThemeSwitch locale={locale} />
         </div>
-        <button class="menu__close ring-hover" type="button" aria-label={t.menu.close} data-menu-close data-btn>
+        <button class="menu__close" type="button" aria-label={t.menu.close} data-menu-close data-btn>
           <span></span>
           <span></span>
         </button>
@@ -97,7 +113,7 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
                 <li>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" data-menu-link>
                     {s.name}
-                    <span class="menu__icon" aria-hidden="true"></span>
+                    <span class="menu__ext" aria-hidden="true"></span>
                   </a>
                 </li>
               ))
@@ -105,11 +121,11 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
           </ul>
         </div>
 
-        <p class="menu__place">France · Working worldwide</p>
+        <p class="menu__place">{t.menu.place}</p>
       </div>
     </div>
 
-    <!-- Телефон: мова й тема, під ними соцмережі; притиснуто до низу -->
+    <!-- Телефон: мови й тема між лініями, під ними соцмережі; притиснуто до низу -->
     <div class="menu__bottom">
       <div class="menu__settings menu__settings--bottom">
         <LangSwitch locale={locale} path={path} />
@@ -131,30 +147,37 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
 </div>
 
 <style>
-  /* ---------- Скло ---------- */
+  /* ---------- Фон: фото під кольором теми ---------- */
   .menu {
-    /* Ті самі відступи, що в шапці: логотип і хрестик стоять точно на місці логотипа й бургера */
-    --top-x: 81px; /* поле шапки + 1 рамка + 24 */
-    --top-y: 33px; /* 16 + 1 + 16 */
-    --side: 80px;
-
     position: fixed;
     inset: 0;
     z-index: 100;
     overflow-y: auto;
     overscroll-behavior: contain;
-    /* Скло — готова розмита картинка рідини (своя для кожної теми) під кольором теми 72 %.
-       Живий backdrop-filter поверх WebGL давав спалах наприкінці закриття на Windows. */
-    --glass-img: var(--glass-dark);
+    /* Темна: шар 67 → 60 → 39 % (Figma: #12110f ab / 99 / 63). Світла: фото 85 % і шар 58 → 52 → 33 %. */
+    --veil-a: 67%;
+    --veil-b: 60%;
+    --veil-c: 39%;
+    --rose: var(--rose-dark);
+    --rose-pos: 11% 50%;
     background:
-      linear-gradient(color-mix(in srgb, var(--bg) 72%, transparent), color-mix(in srgb, var(--bg) 72%, transparent)),
-      var(--glass-img) center / cover no-repeat,
-      var(--bg);
-    color: var(--fg);
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--bg-page) var(--veil-a), transparent),
+        color-mix(in srgb, var(--bg-page) var(--veil-b), transparent) 50%,
+        color-mix(in srgb, var(--bg-page) var(--veil-c), transparent)
+      ),
+      var(--rose) var(--rose-pos) / cover no-repeat,
+      var(--bg-page);
+    color: var(--text-primary);
   }
 
   :global(:root[data-theme='light']) .menu {
-    --glass-img: var(--glass-light);
+    --rose: var(--rose-light);
+    /* фото на 85 %: додаємо 15 % кольору сторінки до кожного шару */
+    --veil-a: 64%;
+    --veil-b: 59%;
+    --veil-c: 43%;
   }
 
   .menu[hidden] {
@@ -163,9 +186,8 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
 
   /* ---------- Анімація ----------
      Відкриття: коло з центру бургера 0,9 с; пункти знизу по черзі (через 0,25 с, крок 0,06 с);
-     стовпчик і верхній рядок — прозорістю 0,4 с через 0,4 с; лінії бургера стають хрестиком за 0,4 с.
-     Закриття: вміст зникає за 0,2 с, коло стискається до бургера за 0,7 с.
-     (У завданні 0,7 і 0,5 с — сповільнено на прохання Яни: так рух спокійніший.) */
+     стовпчик і верхній рядок — прозорістю 0,4 с через 0,4 с; лінії стають хрестиком за 0,4 с.
+     Закриття: вміст зникає за 0,2 с, коло стискається до бургера за 0,7 с. */
   .menu {
     --cx: calc(100% - 81px);
     --cy: 57px;
@@ -187,7 +209,7 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
 
   .menu__nav li {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(var(--space-40));
     transition:
       opacity 0.2s ease,
       transform 0s 0.2s;
@@ -217,19 +239,22 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
     transition: opacity 0.4s var(--ease-out-in) 0.4s;
   }
 
+  /* Поля ті самі, що в шапці: згори 28, боки --gutter, знизу 64 */
   .menu__inner {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     min-height: 100dvh;
+    padding: var(--space-28) var(--gutter) var(--space-64);
   }
 
-  /* ---------- Верхній рядок ---------- */
+  /* ---------- Верхній рядок (як шапка: лінія знизу через 24) ---------- */
   .menu__top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--top-y) var(--top-x);
+    padding-bottom: var(--space-24);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .menu__logo {
@@ -237,25 +262,24 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
     border-radius: var(--radius-8);
   }
 
-  
-
   .menu__top-right {
     display: flex;
     align-items: center;
-    gap: var(--space-32);
+    gap: var(--space-40);
   }
 
   .menu__settings {
     display: flex;
     align-items: center;
-    gap: var(--space-16);
+    gap: var(--space-40);
   }
 
-  /* Коди мов стоять по лінії (у посилань є внутрішній відступ 4 px для зони натискання) */
-  .menu__settings--bottom :global(.langs) {
-    margin-left: calc(var(--space-4) * -1);
+  /* Список мов — одразу під лінією верхнього рядка, як у шапці */
+  .menu__settings--top {
+    --lang-offset: calc(var(--space-28) + 1px);
   }
 
+  /* Хрестик у колі 48 px з обводкою кольору тексту */
   .menu__close {
     position: relative;
     display: grid;
@@ -263,19 +287,37 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
     width: 48px;
     height: 48px;
     padding: 0;
+    border: 1px solid var(--text-primary);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--text-primary);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--dur-btn) var(--ease-out-in),
+      color var(--dur-btn) var(--ease-out-in),
+      border-color var(--dur-btn) var(--ease-out-in);
   }
 
-  /* Хрестик: дві лінії 2 px, як у Figma (14 px по діагоналі поля 20 px, кінці заокруглені).
-     Закрите меню: лінії стоять як у бургера (20 px, 8 px між ними); відкриття повертає їх на ±45°. */
+  @media (hover: hover) {
+    .menu__close:hover {
+      border-color: var(--text-accent);
+      color: var(--text-accent);
+    }
+  }
+  .menu__close:focus-visible {
+    border-color: var(--text-accent);
+    color: var(--text-accent);
+  }
+
+  /* Хрестик: дві лінії 1,5 px, 14 px по діагоналі поля 20 px, кінці заокруглені.
+     Закрите меню: лінії стоять рівно; відкриття повертає їх на ±45°. */
   .menu__close span {
     position: absolute;
     width: 20px;
-    height: 2px;
+    height: 1.5px;
     border-radius: 1px;
     background: currentColor;
-    /* Закриття: спершу поворот назад, потім лінії розходяться */
     transition:
       rotate 0.2s var(--ease-out-in),
       scale 0.2s var(--ease-out-in),
@@ -287,7 +329,6 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
   .menu__close span:last-child {
     translate: 0 5px;
   }
-  /* Відкриття: спершу лінії сходяться до центру, потім повертаються на ±45° (разом 0,4 с) */
   .menu.is-open .menu__close span {
     translate: 0 0;
     scale: 0.7 1;
@@ -303,12 +344,6 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
     rotate: -45deg;
   }
 
-  /* Поки меню відкривається, хрестик стоїть над бургером: кільце від наведення не проявляється вдруге */
-  .menu.is-opening .menu__close,
-  .menu.is-opening .menu__close::before {
-    transition: none;
-  }
-
   /* ---------- Нижня частина: навігація і стовпчик ---------- */
   .menu__body {
     display: flex;
@@ -316,7 +351,7 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
     justify-content: space-between;
     gap: var(--space-48);
     margin-top: auto;
-    padding: var(--space-48) var(--side) var(--space-64);
+    padding-top: var(--space-48);
   }
 
   .menu__nav ul,
@@ -333,95 +368,77 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
     gap: var(--space-8);
   }
 
+  /* Необрані сторінки приглушені (45 %), без стрілки; поточна — акцент зі стрілкою «→» в колі;
+     наведення й фокус — акцент і стрілка «↗», інші пункти не змінюються */
   .menu__nav a {
     display: flex;
     align-items: center;
     gap: var(--space-24);
-    /* Необрані сторінки — Second supplement, без стрілки; поточна — акцент зі стрілкою «→»;
-       наведення й фокус — акцент і стрілка «↗», інші пункти не змінюються (рішення Яни, 25.11.2026) */
-    color: var(--text-supplement);
+    color: color-mix(in srgb, var(--text-primary) 45%, transparent);
     text-decoration: none;
-    transition:
-      color 0.3s var(--ease-out-in),
-      opacity 0.3s var(--ease-out-in);
+    transition: color 0.3s var(--ease-out-in);
   }
 
   .menu__num {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    color: var(--text-muted);
+    min-width: var(--space-16);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    color: var(--text-tertiary);
   }
 
   .menu__word {
     font-family: var(--font-display);
-    font-weight: 600;
-    /* як заголовок hero: 86 px на 1512 */
-    font-size: clamp(2.5rem, 5.69vw, 5.375rem);
-    line-height: 120%;
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
     white-space: nowrap;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.18em;
   }
 
-  /* Поточна сторінка: Orchid у темній, Orchid deep у світлій (--accent-text), стрілка горизонтально */
   .menu__nav a[aria-current='page'] {
-    color: var(--accent-text);
-  }
-  .menu__nav a[aria-current='page'] .menu__go {
-    opacity: 1;
-    transform: rotate(45deg);
+    color: var(--text-accent);
   }
 
-  /* Стрілка в колі 56 px: з'являється при наведенні */
+  /* Стрілка в колі 56 px (boxicons arrow-right-stroke-circle-filled): з'являється в поточного пункту й при наведенні */
   .menu__go {
-    position: relative;
     flex-shrink: 0;
     width: 56px;
     height: 56px;
-    border: 1px solid currentColor;
-    border-radius: 50%;
+    background: currentColor;
+    -webkit-mask: var(--arrow-go) center / contain no-repeat;
+    mask: var(--arrow-go) center / contain no-repeat;
     opacity: 0;
-    transform: translateX(-12px);
+    transform: translateX(calc(var(--space-12) * -1)) rotate(-45deg);
     transition:
       opacity 0.3s var(--ease-out-in),
       transform 0.3s var(--ease-out-in);
   }
 
-  .menu__go::after,
-  .menu__icon {
-    content: '';
-    display: block;
-    width: 20px;
-    height: 20px;
-    background: currentColor;
-    -webkit-mask: var(--arrow) center / contain no-repeat;
-    mask: var(--arrow) center / contain no-repeat;
-  }
-
-  .menu__go::after {
-    position: absolute;
-    inset: 0;
-    margin: auto;
+  .menu__nav a[aria-current='page'] .menu__go {
+    opacity: 1;
+    transform: none;
   }
 
   @media (hover: hover) {
     .menu__nav a:hover {
-      color: var(--accent-text);
+      color: var(--text-accent);
     }
     .menu__nav a:hover .menu__go {
       opacity: 1;
-      transform: none;
+      transform: rotate(-45deg);
     }
   }
 
   .menu__nav a:focus-visible {
-    color: var(--accent-text);
+    color: var(--text-accent);
   }
   .menu__nav a:focus-visible .menu__go {
     opacity: 1;
-    transform: none;
+    transform: rotate(-45deg);
   }
 
   /* Стовпчик 360 px */
@@ -443,66 +460,63 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
   }
 
   .menu__group--social {
-    gap: var(--space-12);
+    gap: var(--space-8);
   }
 
-  .menu__label {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: 0.04em;
+  .menu__label,
+  .menu__place {
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--text-tertiary);
   }
 
   .menu__group :global(.menu__btn) {
     width: 100%;
   }
 
-  .menu__social {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12);
-  }
-
+  /* Соцмережі: рядки 48 px з лінією знизу, стрілка ↗ 16 px */
   .menu__social a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: var(--space-12);
-    border-bottom: 1px solid var(--glass-border);
-    color: var(--fg);
-    font-size: 1.25rem; /* 20px */
-    line-height: 140%; /* 28px */
+    height: 48px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
     text-decoration: none;
     transition: color 0.2s ease;
   }
 
-  .menu__social a:hover {
-    color: var(--accent-text);
+  .menu__ext {
+    width: 16px;
+    height: 16px;
+    background: var(--text-secondary);
+    -webkit-mask: var(--arrow-ext) center / contain no-repeat;
+    mask: var(--arrow-ext) center / contain no-repeat;
+    transition: background-color 0.2s ease;
   }
 
-  .menu__place {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    color: var(--text-muted);
+  .menu__social a:hover,
+  .menu__social a:focus-visible {
+    color: var(--text-accent);
+  }
+  .menu__social a:hover .menu__ext,
+  .menu__social a:focus-visible .menu__ext {
+    background: var(--text-accent);
   }
 
   .menu__bottom {
     display: none;
   }
 
-  /* ---------- Планшет: ті самі відступи, що в шапці (24 + 1 + 24) ---------- */
-  @media (max-width: 1199px) {
-    .menu {
-      --top-x: 49px;
-      --side: 48px;
-    }
-  }
-
+  /* ---------- Планшет: пункти й стовпчик один під одним ---------- */
   @media (max-width: 899px) {
     .menu__body {
       flex-direction: column;
@@ -514,50 +528,68 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
     }
   }
 
-  /* ---------- Телефон (Figma, 390) ---------- */
+  /* ---------- Телефон (Figma, 390): рівний шар 70 %, інший кадр фото ---------- */
   @media (max-width: 599px) {
     .menu {
-      --top-y: 21px; /* 12 + 1 + 8 */
-      --side: 20px;
+      --veil-a: 70%;
+      --veil-b: 70%;
+      --veil-c: 70%;
+      --rose: var(--rose-dark-s);
+      --rose-pos: 63% 50%;
+    }
+    :global(:root[data-theme='light']) .menu {
+      --rose: var(--rose-light-s);
+      --veil-a: 66%;
+      --veil-b: 66%;
+      --veil-c: 66%;
+    }
+    .menu__inner {
+      padding: var(--space-16) var(--gutter) var(--space-24);
     }
     .menu__top {
-      padding: var(--top-y) 21px var(--top-y) 29px; /* як шапка: 12 + 1 + 8 справа, 12 + 1 + 16 зліва */
+      padding-bottom: var(--space-16);
+      border-bottom: 0;
     }
     .menu__settings--top {
       display: none;
     }
-    /* Знизу 16 px (у Figma 32): нижній блок має вміститися без прокрутки на висоті 667 px */
     .menu__body {
       margin-top: 0;
-      padding: var(--space-8) var(--side) var(--space-16);
+      padding-top: var(--space-16);
       gap: var(--space-32);
     }
-    /* П'ять пунктів (з Storybook) мають вміститися на 390 × 667: пункт 48 px заввишки, без проміжків */
     .menu__nav ul {
       gap: 0;
     }
+    /* Пункт 64 px з лінією знизу; на телефоні всі пункти кольору тексту, стрілка ↗ завжди видна */
     .menu__nav a {
-      justify-content: space-between;
       gap: var(--space-16);
-      padding: var(--space-4) 0;
-    }
-    .menu__num {
-      font-size: 0.75rem; /* 12px */
-      line-height: 150%; /* 18px */
-      order: 0;
+      min-height: 64px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
     }
     .menu__word {
       flex: 1;
-      font-size: 2rem; /* 32px */
-      line-height: 125%; /* 40px */
+      font-weight: var(--text-h1--font-weight);
+      font-size: var(--text-h1);
+      line-height: var(--text-h1--line-height);
+      letter-spacing: var(--text-h1--letter-spacing);
     }
-    /* На телефоні стрілка завжди видна, без кола */
-    .menu__go {
-      width: 20px;
-      height: 20px;
-      border: 0;
+    .menu__go,
+    .menu__nav a[aria-current='page'] .menu__go,
+    .menu__nav a:hover .menu__go,
+    .menu__nav a:focus-visible .menu__go {
+      width: 16px;
+      height: 16px;
+      -webkit-mask-image: var(--arrow-ext);
+      mask-image: var(--arrow-ext);
+      background: var(--text-secondary);
       opacity: 1;
       transform: none;
+    }
+    .menu__nav a[aria-current='page'] .menu__go,
+    .menu__nav a:focus-visible .menu__go {
+      background: currentColor;
     }
     .menu__group--contact {
       gap: var(--space-12);
@@ -570,35 +602,63 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
     .menu__aside {
       max-width: none;
     }
-    .menu__group :global(.menu__btn) {
-      height: 50px;
-      font-size: 1rem; /* 16px */
-    }
     .menu__bottom {
       display: flex;
       flex-direction: column;
-      gap: var(--space-16);
+      gap: var(--space-20);
       margin-top: auto;
-      padding: 0 var(--side) var(--space-32);
+      padding-top: var(--space-32);
     }
     .menu__settings--bottom {
       justify-content: space-between;
-      padding: var(--space-16) 0;
-      border-top: 1px solid var(--glass-border);
-      border-bottom: 1px solid var(--glass-border);
+      padding: var(--space-12) 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    /* Мови «FR EN UK»: UI/Nav, проміжок 24, необрані — secondary, поточна — primary з підкресленням */
+    .menu__settings--bottom :global(.langs) {
+      gap: var(--space-16);
+      margin-left: calc(var(--space-4) * -1);
+      font-family: var(--font-display);
+      font-weight: var(--text-nav--font-weight);
+      font-size: var(--text-nav);
+      line-height: var(--text-nav--line-height);
+    }
+    .menu__settings--bottom :global(.langs a) {
+      color: var(--text-secondary);
+    }
+    .menu__settings--bottom :global(.langs a[aria-current='page']) {
+      color: var(--text-primary);
     }
     .menu__social-row {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-20);
+      gap: var(--space-24);
     }
     .menu__social-row a {
       display: inline-block;
-      padding: var(--space-4) 0;
-      color: var(--fg);
+      color: var(--text-primary);
       font-size: var(--text-body-m);
       line-height: var(--text-body-m--line-height);
       text-decoration: none;
+    }
+  }
+
+  /* Невисокий телефон (п'ять пунктів з Storybook мають вміститися на 390 × 667): пункт 48 px */
+  @media (max-width: 599px) and (max-height: 760px) {
+    .menu__nav a {
+      min-height: 48px;
+    }
+    .menu__body {
+      padding-top: var(--space-8);
+      gap: var(--space-20);
+    }
+    .menu__bottom {
+      gap: var(--space-12);
+      padding-top: var(--space-20);
+    }
+    .menu__settings--bottom {
+      padding: 0;
     }
   }
 
@@ -630,12 +690,9 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
       opacity: 1;
       transition: none !important;
     }
-    /* стрілка без руху, але так само лише в поточної сторінки й при наведенні/фокусі */
-    .menu__go {
-      transition: none !important;
-    }
+    .menu__go,
     .menu__nav a {
-      transition: none;
+      transition: none !important;
     }
     .menu .menu__close span {
       translate: 0 0;
@@ -742,9 +799,9 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
     menu.inert = true;
     burger.addEventListener('click', open);
 
-    // Фон меню підвантажуємо заздалегідь, щоб скло було готове вже при першому відкритті
+    // Фон меню підвантажуємо заздалегідь, щоб фото було готове вже при першому відкритті
     const preload = () =>
-      [menu.dataset.glassDark, menu.dataset.glassLight].forEach((src) => {
+      [menu.dataset.bgDark, menu.dataset.bgLight, menu.dataset.bgDarkS, menu.dataset.bgLightS].forEach((src) => {
         if (src) new Image().src = src;
       });
     if ('requestIdleCallback' in window) requestIdleCallback(preload, { timeout: 3000 });
@@ -755,7 +812,8 @@ const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/
     menu.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', close));
 
     menu.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
+      // Esc у списку мов закриває лише список
+      if (e.key === 'Escape' && !e.defaultPrevented) {
         e.preventDefault();
         close();
         return;

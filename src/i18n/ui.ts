@@ -360,6 +360,8 @@ export const ui = {
       call: 'Réserver un appel',
       message: 'Envoyer un message',
       socialTitle: 'Réseaux',
+      // TODO relecture FR
+      place: 'France · Nous travaillons avec des clients du monde entier',
     },
     theme: {
       label: 'Thème sombre',
@@ -720,6 +722,8 @@ export const ui = {
       call: 'Book a call',
       message: 'Send a message',
       socialTitle: 'Social',
+      // TODO proofread EN
+      place: 'France · Working with clients worldwide',
     },
     theme: {
       label: 'Dark theme',
@@ -1071,6 +1075,7 @@ export const ui = {
       call: 'Записатися на дзвінок',
       message: 'Надіслати повідомлення',
       socialTitle: 'Соцмережі',
+      place: 'Франція · Працюємо з клієнтами з усього світу',
     },
     theme: {
       label: 'Темна тема',

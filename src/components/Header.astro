@@ -130,6 +130,15 @@ const menuLabel = ui[locale].menu.label;
     align-items: center;
   }
 
+  /* Список мов — одразу під лінією шапки: (52 − 44) / 2 + 24 + лінія 1 px */
+  .header__lang {
+    --lang-offset: calc(var(--space-28) + 1px);
+  }
+  /* Після прокрутки лінії немає, відступ знизу 16: панель під краєм шапки */
+  .header.is-scrolled .header__lang {
+    --lang-offset: var(--space-20);
+  }
+
   /* «Записатися на дзвінок» — текстом (UI/Nav). Наведення і фокус: лінія під текстом */
   .header__call {
     color: var(--text-heading);
