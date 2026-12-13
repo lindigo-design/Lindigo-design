@@ -59,11 +59,10 @@ const chars = Math.max(leadA.length, leadB.length + 2);
   <div class="about__bottom grid">
     <div class="about__text">
       <p class="about__script" aria-hidden="true">our story</p>
-      <p class="about__num" aria-hidden="true">(07)</p>
       <!-- вступ проявляється під час гортання (рішення Яни 23.11.2026) -->
       <p class="about__intro" data-reveal-text><RevealWords text={keepLastWords(t.intro)} /></p>
       <div class="about__body">
-        {t.text.map((p) => <p>{keepLastWords(p)}</p>)}
+        {t.text.map((p) => <p data-reveal-text><RevealWords text={keepLastWords(p)} /></p>)}
       </div>
       <a class="about__more" href={localePath(locale, '/studio/')}>
         {t.more}
@@ -112,7 +111,6 @@ const chars = Math.max(leadA.length, leadB.length + 2);
   }
 
   .about__studio,
-  .about__num,
   .about__social {
     font-family: var(--font-body);
     font-weight: var(--text-label--font-weight);
@@ -203,8 +201,10 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     white-space: nowrap;
   }
 
-  .about__num {
-    color: var(--text-accent);
+  /* Абзаци під вступом теж проявляються; проявлене слово — їхній колір (вторинний), а не основний,
+     як задає global.css для світлої теми */
+  :global(:root[data-theme='light']) .about__body [data-reveal-text]:global(.is-ready .reveal-word.is-lit) {
+    color: inherit;
   }
 
   .about__intro {

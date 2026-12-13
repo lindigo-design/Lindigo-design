@@ -20,6 +20,7 @@ import photo5 from '../assets/photos/home-5.jpg';
 import photo6 from '../assets/photos/home-6.jpg';
 import ArrowCircle from '../assets/icons/arrow-circle.svg';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
+import RevealWords from './RevealWords.astro';
 
 interface Props {
   locale: Locale;
@@ -39,7 +40,8 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
       <p>{t.eyebrow}</p>
     </div>
     <h2 class="photos__title" id="photos-title">{t.title}</h2>
-    <p class="photos__lead">{keepLastWords(lead)}</p>
+    <!-- Проявляється під час гортання, як у «Принципах» і «Про студію» -->
+    <p class="photos__lead" data-reveal-text><RevealWords text={keepLastWords(lead)} /></p>
   </div>
 
   <div class="photos__gallery">
@@ -370,6 +372,8 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
 </style>
 
 <script>
+  import '../scripts/reveal-text';
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DELAY = 3500; // скільки стоїть кожне фото, мс
   const DURATION = 900; // тривалість кроку, мс (як transition у стилях)
