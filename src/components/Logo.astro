@@ -2,7 +2,8 @@
 /**
  * Логотип Lindigo Design (Figma «Lindigo design new site», компонент «Logo Lindigo design white 1», 161 × 52, 13.12.2026).
  * Три SVG-частини: знак, «design» і «lindigo», розставлені за координатами з Figma.
- * Темна тема — білий (#FFFFFF), світла — Burgundy 950 (--text-heading, Figma «Lindigo design new site», 13.12.2026).
+ * Колір (tone="heading"): темна тема — icon/primary (#F3EDE3, --icon-primary), світла — burgundy/700 (--burgundy-700),
+ * Figma «Lindigo design new site», 13–14.12.2026.
  * Стоїть у шапці й у меню; посилання й підпис задає місце, де логотип використано.
  *
  * Наведення і фокус з клавіатури на посилання з логотипом: заливка переливається фірмовим
@@ -19,8 +20,8 @@ import lightLindigo from '../assets/logo/light-lindigo.svg';
 interface Props {
   /** Ширина в px (висота пропорційна 161 × 52). У шапці 161, у футері 300 */
   width?: number;
-  /** heading (за замовчуванням) — у світлій темі логотип кольору заголовків (--text-heading, Burgundy 950, Figma 13.12.2026);
-      default — графітовий SVG */
+  /** heading (за замовчуванням) — суцільна заливка: у темній темі --icon-primary, у світлій --burgundy-700;
+      default — SVG як є (білий / графітовий) */
   tone?: 'default' | 'heading';
 }
 
@@ -101,14 +102,17 @@ const sets = [
     background-repeat: repeat-x;
   }
 
-  /* tone="heading": у світлій темі суцільна заливка --text-heading за формою тих самих SVG */
+  /* tone="heading": суцільна заливка за формою тих самих SVG — у темній темі icon/primary, у світлій burgundy/700 */
   .logo__solid {
-    background: var(--text-heading);
+    background: var(--icon-primary);
   }
-  :global(:root[data-theme='light']) .logo--heading .logo__solid {
+  :global(:root[data-theme='light']) .logo__solid {
+    background: var(--burgundy-700);
+  }
+  .logo--heading .logo__solid {
     opacity: 1;
   }
-  :global(:root[data-theme='light']) .logo--heading .logo__set {
+  .logo--heading .logo__set {
     opacity: 0;
   }
 
