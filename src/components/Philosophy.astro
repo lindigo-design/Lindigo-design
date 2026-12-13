@@ -226,6 +226,7 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
 
   /* Рукописне слово стоїть поруч із текстом через проміжок 16, по центру висоти рядка */
   .philo__script--xl {
+    color: var(--text-tertiary); /* «meaning» і «human» — text/tertiary (Figma, 13.12.2026) */
     display: inline-block;
     vertical-align: middle;
     font-weight: var(--text-script-xl--font-weight);
@@ -247,6 +248,7 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
     display: block;
     width: var(--photo-width);
     overflow: hidden;
+    border-radius: var(--radius-full); /* Figma: заокруглення 100 % — капсула (13.12.2026) */
   }
 
   .philo__photo :global(img) {

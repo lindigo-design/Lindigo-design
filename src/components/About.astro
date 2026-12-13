@@ -56,7 +56,7 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     </h2>
   </div>
 
-  <div class="about__bottom">
+  <div class="about__bottom grid">
     <div class="about__text">
       <p class="about__script" aria-hidden="true">our story</p>
       <p class="about__num" aria-hidden="true">(07)</p>
@@ -83,7 +83,7 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     </div>
 
     <div class="about__photo">
-      <Image src={portrait} alt="" widths={[480, 720, 1440]} sizes="(max-width: 900px) 100vw, 720px" loading="lazy" />
+      <Image src={portrait} alt="" widths={[480, 720, 1440]} sizes="(max-width: 900px) 100vw, 45vw" loading="lazy" />
     </div>
   </div>
 </section>
@@ -95,7 +95,7 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    padding: var(--space-96) var(--gutter) 0;
+    padding: var(--space-96) var(--gutter);
     background: var(--bg-page);
     overflow: hidden;
   }
@@ -175,15 +175,12 @@ const chars = Math.max(leadA.length, leadB.length + 2);
   .about__bottom {
     position: relative;
     z-index: 1;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-64);
+    align-items: end;
   }
 
-  /* Текст 568 (як у макеті): рядки закінчуються приблизно на рівні «our» */
+  /* По сітці макета: текст — колонки 1–6, портрет — 7–12 */
   .about__text {
-    flex: 0 1 568px;
+    grid-column: 1 / 7;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -192,10 +189,10 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     padding: var(--space-120) 0 var(--space-96);
   }
 
-  /* «our story» — Script M, «story» виходить за правий край тексту на 56, над номером */
+  /* «our story» — Script M, праворуч у колонці тексту, над номером (Figma: не заходить на портрет) */
   .about__script {
     align-self: flex-end;
-    margin-right: calc(-1 * var(--space-56));
+    margin-right: var(--space-16);
     margin-bottom: calc(-1 * var(--space-32));
     color: var(--text-accent);
     font-family: var(--font-script);
@@ -290,8 +287,9 @@ const chars = Math.max(leadA.length, leadB.length + 2);
   }
 
   .about__photo {
-    flex: 0 1 720px;
+    grid-column: 7 / -1;
     min-width: 0;
+    border-radius: var(--radius-8);
     aspect-ratio: var(--aspect-about-photo);
     overflow: hidden;
   }
@@ -304,7 +302,17 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     object-position: 50% 34%;
   }
 
-  /* Планшет: текст над портретом, портрет на всю ширину до низу блоку */
+  /* Планшет (8 колонок): текст — 1–4, портрет — 5–8 */
+  @media (max-width: 1100px) {
+    .about__text {
+      grid-column: 1 / 5;
+    }
+    .about__photo {
+      grid-column: 5 / -1;
+    }
+  }
+
+  /* Вузький планшет: текст над портретом */
   @media (max-width: 900px) {
     .about__top {
       flex-direction: column;
@@ -319,13 +327,8 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     .about__muted {
       text-align: left;
     }
-    .about__bottom {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-    }
     .about__text {
-      flex: none;
+      grid-column: 1 / -1;
       padding: var(--space-40) 0 var(--space-56);
     }
     .about__script {
@@ -333,13 +336,13 @@ const chars = Math.max(leadA.length, leadB.length + 2);
       margin: 0 0 calc(-1 * var(--space-16));
     }
     .about__photo {
-      flex: none;
+      grid-column: 1 / -1;
     }
   }
 
   @media (max-width: 640px) {
     .about {
-      padding-top: var(--space-56);
+      padding-block: var(--space-56);
     }
     .about__muted {
       font-size: var(--text-h2-mobile);
