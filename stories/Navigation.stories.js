@@ -77,7 +77,7 @@ export const SliderNavDisabled = {
 export const LogoLink = {
   name: 'Логотип — посилання на головну',
   argTypes: { width: { control: { type: 'range', min: 120, max: 320, step: 1 }, description: 'Ширина, px (шапка 151, футер 300)' } },
-  args: { width: 151 },
+  args: { width: 161 },
   render: ({ width }) => {
     useStyles('Logo');
     const sets = [

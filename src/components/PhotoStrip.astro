@@ -1,25 +1,26 @@
 ---
 /**
- * Блок «05 Фото-стрічка» (Figma «Головна · Варіант 2», темна й світла тема).
- * Горизонтальна стрічка фото різної висоти (540 / 440 px), вирівняних по центру; стрічка заходить
- * за правий край екрана й гортається вбік (тачпад, палець, клавіатура).
- * Фон: колір теми і м'яка золота пляма 12 % (радіальний градієнт з Figma).
- * Фото 6 і 7 у макеті — заглушки (картинка першого екрана з підписом «ФОТО 6/7»), їх не беремо.
- * Рух (рішення Яни 24.11.2026): перше фото велике (360 × 540), решта менші (300 × 440). Кожні 3,5 с
- * перше зменшується, друге збільшується й стає на його місце, а попереднє переходить у кінець —
- * стрічка йде по колу. Пауза — поки на стрічці курсор чи фокус, поки блок поза екраном або вкладка
- * прихована. Свайп на телефоні й стрілки на клавіатурі гортають вперед і назад.
+ * Блок «06 Фото» (Figma «Lindigo design new site»: «06 Фото · Editorial · Dark / Light», 13.12.2026).
+ * Згори підпис і лічильник кадрів, назва H1 кольору акценту, абзац Body XL (той самий текст, що в «Напрямах»).
+ * Нижче — що знімаємо (три пункти, з відступом на ширину двох фото), ряд із шести фото 280 px заввишки
+ * і низ: посилання «Дивитися фото», підпис посередині й назва студії праворуч.
+ * Фон — колір сторінки.
+ * Фото — не рівний ряд, як у макеті, а стрічка-карусель (власниця попросила повернути, 13.12.2026):
+ * перше фото велике (360 × 540), решта менші (300 × 440); кожні 3,5 с друге збільшується й стає на місце першого,
+ * а попереднє переходить у кінець. Стрічка заходить за правий край екрана. Пауза — поки на стрічці курсор чи фокус,
+ * поки блок поза екраном або вкладка прихована. Свайп і стрілки на клавіатурі гортають вперед і назад.
  * Фото злегка збільшується при наведенні. З «зменшити рух» — звичайна стрічка, яку гортають самі.
  */
 import { Image } from 'astro:assets';
-import photo1 from '../assets/photos/photo-1.jpg';
-import photo2 from '../assets/photos/photo-2.jpg';
-import photo3 from '../assets/photos/photo-3.jpg';
-import photo4 from '../assets/photos/photo-4.jpg';
-import photo5 from '../assets/photos/photo-5.jpg';
-import allDark from '../assets/works/all-dark.svg';
-import allLight from '../assets/works/all-light.svg';
-import { localePath, ui, type Locale } from '../i18n/ui';
+import photo1 from '../assets/photos/home-1.jpg';
+import photo2 from '../assets/photos/home-2.jpg';
+import photo3 from '../assets/photos/home-3.jpg';
+import photo4 from '../assets/photos/home-4.jpg';
+import photo5 from '../assets/photos/home-5.jpg';
+import photo6 from '../assets/photos/home-6.jpg';
+import ArrowCircle from '../assets/icons/arrow-circle.svg';
+import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
+import RevealWords from './RevealWords.astro';
 
 interface Props {
   locale: Locale;
@@ -27,156 +28,179 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale].photos;
-
-/** Порядок і кадрування як у Figma (object-position). Розмір залежить від місця: перше фото велике */
-const photos = [
-  { src: photo1, pos: '50% 50%' },
-  { src: photo3, pos: '39% 50%' },
-  { src: photo2, pos: '0% 50%' },
-  { src: photo4, pos: '50% 50%' },
-  { src: photo5, pos: '50% 50%' },
-];
+// Абзац — опис напряму «Фото й контент» з «Напрямів» (останній пункт), щоб текст був один на весь сайт
+const directions = ui[locale].directions.items;
+const lead = directions[directions.length - 1].text;
+const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
 ---
 
 <section class="photos" aria-labelledby="photos-title">
-  <header class="photos__head">
-    <div class="photos__heading">
-      <p class="photos__eyebrow">{t.eyebrow}</p>
-      <h2 class="photos__title" id="photos-title">{t.title}</h2>
+  <div class="photos__top">
+    <div class="photos__meta">
+      <p>{t.eyebrow}</p>
     </div>
-    <a class="photos__more" href={localePath(locale, '/services/photo/')}>
-      {t.more}
-      <span class="photos__more-icon" aria-hidden="true">
-        <img src={allDark.src} width="36" height="36" alt="" data-theme-only="dark" />
-        <img src={allLight.src} width="36" height="36" alt="" data-theme-only="light" />
-      </span>
-    </a>
-  </header>
+    <h2 class="photos__title" id="photos-title">{t.title}</h2>
+    <!-- Проявляється під час гортання, як у «Принципах» і «Про студію» -->
+    <p class="photos__lead" data-reveal-text><RevealWords text={keepLastWords(lead)} /></p>
+  </div>
 
-  <!-- Стрічка гортається; tabindex — щоб її можна було гортати стрілками з клавіатури -->
-  <ul class="photos__strip" aria-label={t.strip} tabindex="0" data-photo-strip>
-    {
-      photos.map((p) => (
-        <li class="photos__item">
-          <Image src={p.src} alt="" widths={[360, 720]} sizes="360px" loading="lazy" style={`object-position: ${p.pos}`} />
-        </li>
-      ))
-    }
-  </ul>
+  <div class="photos__gallery">
+    <ul class="photos__kinds">
+      {
+        t.kinds.map((kind) => (
+          <li>
+            <span class="photos__kind">{kind.title}</span>
+            <span class="photos__note">({kind.note})</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Стрічка гортається; tabindex — щоб її можна було гортати стрілками з клавіатури -->
+    <ul class="photos__strip" aria-label={t.strip} tabindex="0" data-photo-strip>
+      {
+        photos.map((src) => (
+          <li class="photos__item">
+            <Image src={src} alt="" widths={[360, 720]} sizes="360px" loading="lazy" />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="photos__bottom">
+      <a class="photos__more" href={localePath(locale, '/services/photo/')}>
+        {t.more}
+        <ArrowCircle class="photos__arrow" width="36" height="36" aria-hidden="true" />
+      </a>
+      <p class="photos__note photos__caption">({t.eyebrow})</p>
+      <p class="photos__note">Lindigo Design Studio</p>
+    </div>
+  </div>
 </section>
 
 <style>
   .photos {
-    /* як --gutter, але від ширини вікна: --side використовується й у вкладених елементах */
-    --side: max(clamp(40px, 5.29vw, 80px), calc((100vw - 1800px) / 2));
-
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
-    padding: var(--space-120) 0 var(--space-120) var(--side);
-    /* Світла тема — чистий фон (макет) */
-    background: var(--section-bg-alt);
-    overflow: hidden;
+    gap: var(--space-96);
+    padding: var(--space-96) var(--gutter);
+    background: var(--bg-page);
   }
 
-  /* Темна тема: світіння «Light» з макета — індиго й помаранч праворуч угорі (група 48 %) */
-  :global(:root:not([data-theme='light'])) .photos {
-    background:
-      radial-gradient(40.97vw 26.88vw at 78.41% 33.67%, rgb(82 48 201 / 0.3) 0%, rgb(82 48 201 / 0.25) 20%, rgb(82 48 201 / 0.17) 40%, rgb(82 48 201 / 0.09) 60%, rgb(82 48 201 / 0.03) 80%, rgb(82 48 201 / 0) 100%),
-      radial-gradient(26.52vw 17.56vw at 81.35% 54.73%, rgb(242 99 42 / 0.2) 0%, rgb(242 99 42 / 0.17) 20%, rgb(242 99 42 / 0.12) 40%, rgb(242 99 42 / 0.06) 60%, rgb(242 99 42 / 0.02) 80%, rgb(242 99 42 / 0) 100%),
-      var(--section-bg-alt);
-  }
-
-  .photos__head {
+  /* ---------- Верх: підпис і лічильник, назва, абзац ---------- */
+  .photos__top {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .photos__meta {
+    display: flex;
     justify-content: space-between;
     gap: var(--space-24);
-    padding-right: var(--side);
-  }
-
-  .photos__heading {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-16);
-  }
-
-  .photos__eyebrow {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--accent-text);
   }
 
   .photos__title {
+    color: var(--text-accent);
     font-family: var(--font-display);
-    font-weight: var(--text-h2--font-weight);
-    font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
+    font-weight: var(--text-h1--font-weight);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
   }
 
-  .photos__more {
-    display: inline-flex;
-    align-items: center;
+  .photos__lead {
+    max-width: 1104px;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+  }
+
+  /* ---------- Галерея: що знімаємо, ряд фото, низ ---------- */
+  /* Розміри фото стрічки: звичайне 300 × 440, перше (головне) 360 × 540 */
+  .photos__gallery {
+    --w: 300px;
+    --h: 440px;
+    --w-big: 360px;
+    --h-big: 540px;
+    --strip-gap: var(--space-20);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+
+  /* Пункти починаються над третім фото стрічки: відступ — ширина двох перших фото з проміжками */
+  .photos__kinds {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-12);
-    font-weight: var(--text-title-16--font-weight);
-    font-size: var(--text-title-16);
-    line-height: var(--text-title-16--line-height);
-    text-decoration: none;
-    border-radius: var(--radius-full);
+    margin: 0;
+    padding: 0 0 0 calc(var(--w-big) + var(--w) + 2 * var(--strip-gap));
+    list-style: none;
   }
 
-  .photos__more-icon img {
-    display: block;
-    transition: transform var(--dur-btn) var(--ease-out-in);
+  .photos__kinds li {
+    display: flex;
+    flex-direction: column;
   }
 
-  @media (hover: hover) {
-    .photos__more:hover .photos__more-icon img {
-      transform: rotate(45deg);
-    }
-  }
-  .photos__more:focus-visible .photos__more-icon img {
-    transform: rotate(45deg);
+  /* Пункти: назва 20 / 32, пояснення Body M 16 / 24 (у макеті 16 і 12 — збільшено на прохання власниці, 13.12.2026) */
+  .photos__kind {
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--text-h5--font-weight);
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
   }
 
-  /* Стрічка: 20 px між фото, по центру по вертикалі, гортається вбік */
+  .photos__kinds .photos__note {
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .photos__note {
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-weight: var(--text-caption--font-weight);
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+  }
+
+  /* ---------- Стрічка: 20 між фото, по центру по вертикалі, заходить за правий край екрана ---------- */
   .photos__strip {
     display: flex;
     align-items: center;
-    gap: var(--space-20);
-    height: 540px;
-    margin: 0;
-    padding: 0 var(--side) 0 0;
+    gap: var(--strip-gap);
+    height: var(--h-big);
+    margin: 0 calc(var(--gutter) * -1) 0 0;
+    padding: 0 var(--gutter) 0 0;
     list-style: none;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
-    border-radius: var(--radius-24) 0 0 var(--radius-24);
   }
 
   .photos__strip::-webkit-scrollbar {
     display: none;
   }
 
-  /* Розміри фото: звичайне 300 × 440, перше (головне) 360 × 540 */
-  .photos__strip {
-    --w: 300px;
-    --h: 440px;
-    --w-big: 360px;
-    --h-big: 540px;
-  }
-
   .photos__item {
     flex: 0 0 var(--w);
     height: var(--h);
     overflow: hidden;
-    border-radius: var(--radius-24);
+    border-radius: var(--radius-4); /* Figma, 13.12.2026 */
     scroll-snap-align: start;
   }
 
@@ -233,36 +257,123 @@ const photos = [
     }
   }
 
-  /* Телефон: фото менші, пропорції ті самі */
+  .photos__bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  /* підписи внизу — як мітки вгорі блоку: Label, великі літери */
+  .photos__bottom .photos__note {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .photos__bottom > :last-child {
+    justify-self: end;
+  }
+
+  /* «Дивитися фото» (Figma «Кнопка · Текстова», як «Детальніше» в «Напрямах»):
+     наведення і фокус — лінія під текстом, стрілка зсувається вправо на 4 */
+  .photos__more {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4) 0 var(--space-4) var(--space-4);
+    border-radius: var(--radius-8);
+    color: var(--text-accent);
+    font-family: var(--font-body);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: var(--space-4);
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .photos__more :global(.photos__arrow) {
+    flex-shrink: 0;
+    transition: transform var(--dur-btn) var(--ease-out-in);
+  }
+
+  @media (hover: hover) {
+    .photos__more:hover {
+      text-decoration-color: currentColor;
+    }
+    .photos__more:hover :global(.photos__arrow) {
+      transform: translateX(var(--space-4));
+    }
+  }
+  .photos__more:focus-visible {
+    text-decoration-color: currentColor;
+  }
+  .photos__more:focus-visible :global(.photos__arrow) {
+    transform: translateX(var(--space-4));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photos__more :global(.photos__arrow) {
+      transition: none;
+    }
+  }
+
+  /* Планшет: фото по три в ряд, пункти — від лівого краю */
+  @media (max-width: 1100px) {
+    .photos {
+      gap: var(--space-64);
+    }
+    .photos__kinds {
+      padding-left: 0;
+    }
+  }
+
+  /* Телефон: фото по два, низ стовпчиком */
   @media (max-width: 640px) {
     .photos {
-      --side: 20px;
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
+    }
+    .photos__top {
       gap: var(--space-24);
-      padding-block: var(--space-56);
     }
-    .photos__title {
-      font-size: 2rem; /* 32px */
-      line-height: 125%; /* 40px */
-    }
-    .photos__strip {
-      gap: var(--space-12);
-      height: 360px;
-      scroll-snap-type: x mandatory;
-    }
-    /* ті самі пропорції, 0,66 від комп'ютера */
-    .photos__strip {
+    .photos__gallery {
       --w: 198px;
       --h: 290px;
       --w-big: 238px;
       --h-big: 356px;
+      --strip-gap: var(--space-12);
+      gap: var(--space-24);
     }
-    .photos__item {
-      border-radius: var(--radius-16);
+    /* на телефоні підпис студії — під посиланням, у рядок поруч не вміщається */
+    .photos__bottom {
+      grid-template-columns: 1fr;
+      gap: var(--space-16);
+    }
+    .photos__bottom > :last-child {
+      justify-self: start;
+    }
+    /* стрічка: ті самі пропорції, 0,66 від комп'ютера (розміри — у .photos__gallery) */
+    .photos__strip {
+      scroll-snap-type: x mandatory;
+    }
+    .photos__caption {
+      display: none;
     }
   }
 </style>
 
 <script>
+  import '../scripts/reveal-text';
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DELAY = 3500; // скільки стоїть кожне фото, мс
   const DURATION = 900; // тривалість кроку, мс (як transition у стилях)

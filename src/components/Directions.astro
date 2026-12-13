@@ -1,25 +1,20 @@
 ---
 /**
- * Блок «02 Напрями» (Figma «Головна · Варіант 2», темна й світла тема).
- * П'ять карток на скляній підкладці: номер, назва, мітки, опис, «Детальніше» і зображення робіт напряму.
- * Фон блоку — векторні плями, що «дихають» (Breath.astro); кольори зняті з фону Figma.
+ * Блок «02 Напрями» (Figma «Lindigo design new site»: «02 Напрями · Editorial» світла й «· Dark», 13.12.2026).
+ * Заголовок: підпис, назва Display L кольору акценту, лінія знизу.
+ * П'ять карток (фон --bg-surface, радіус 16, поля 64): номер «01 / 05», рукописне слово (декор, однакове для всіх мов,
+ * колір акценту), назва H3, пунктир, опис, мітки й «Детальніше» зі стрілкою в колі.
+ * Фото праворуч у непарних картках і ліворуч у парних. Фон блоку — колір сторінки, без фактури (13.12.2026).
  *
- * Стопка карток (макет «02 Напрями», фрейм 114:4973; поведінка як у Kota Creative):
+ * Стопка карток (поведінка як у Kota Creative, збережена з попереднього дизайну):
  * блок заввишки з екран стоїть на місці, поки його гортають. Перша картка піднімається під шапку
  * й накриває заголовок блоку (він згасає), далі кожна наступна виїжджає з-під нижнього краю
  * й наїжджає на попередню; накрита трохи меншає (до 95 %) і темнішає, від неї лишається смужка 16 px.
- * Висота карток залежить від екрана: картка займає місце від шапки до низу з відступом,
- * фото тягнеться на всю висоту картки (від потрібної тексту висоти до 800 px).
- * На телефоні так само (як у Kota): картка в стовпчик — текст згори, фото забирає решту висоти.
  * Вмикає скрипт (клас is-stacked), якщо стопка вміщується в екран, і без «зменшити рух»;
- * інакше — звичайний список карток.
- * Телефон (до 640 px): картка з фото вища за екран, тож замість сцени — прилипання (src/scripts/stack-cards.ts,
- * як на «Послугах»): картки накладаються одна на одну, висока прилипає низом до краю екрана.
+ * інакше — звичайний список карток. Телефон (до 640 px): прилипання (src/scripts/stack-cards.ts).
  */
 import { Image } from 'astro:assets';
-import Breath from './Breath.astro';
-import bgLight from '../assets/backgrounds/directions-light.jpg';
-import Button from './Button.astro';
+import ArrowCircle from '../assets/icons/arrow-circle.svg';
 import work1 from '../assets/directions/work-1.jpg';
 import work2 from '../assets/directions/work-2.jpg';
 import work3 from '../assets/directions/work-3.jpg';
@@ -34,58 +29,61 @@ interface Props {
 const { locale } = Astro.props;
 const t = ui[locale].directions;
 
-/**
- * Кадрування як у Figma (рамка фото 605 × 520): яку частину зображення видно (object-position)
- * і наближення (zoom) навколо точки origin — з imageTransform шарів макета.
- */
+/** Фото й кадрування (object-position) з макета; рукописні слова — однакові для всіх мов */
 const media = [
-  { src: work1, position: '48.9% 50%', zoom: 1.062, origin: '50% 47.9%' },
+  { src: work1, position: '50% 50%' },
   { src: work2, position: '50% 50%' },
-  { src: work3, position: '24.4% 50%' },
+  { src: work3, position: '50% 100%' },
   { src: work4, position: '50% 50%' },
   { src: work5, position: '50% 50%' },
 ];
+const scripts = ['Clear', 'Ready', 'Selling', 'Memorable', 'Alive'];
 const pad = (n: number) => String(n).padStart(2, '0');
+const total = t.items.length;
 ---
 
 <section class="directions" aria-labelledby="directions-title" data-directions>
   <div class="directions__stage">
-  <Breath variant="directions" lightImage={bgLight} />
+    <header class="directions__head">
+      <div class="directions__name">
+        <p class="directions__eyebrow">{t.eyebrow}</p>
+        <h2 class="directions__title" id="directions-title">{t.title}</h2>
+      </div>
+    </header>
 
-  <header class="directions__head">
-    <p class="directions__eyebrow">{t.eyebrow}</p>
-    <h2 class="directions__title" id="directions-title">{t.title}</h2>
-  </header>
-
-  <ol class="directions__list">
-    {
-      t.items.map((item, i) => (
-        <li class="direction" style={`--i: ${i}`} data-stack-card>
-          <div class="direction__text">
-            <p class="direction__num" aria-hidden="true">{pad(i + 1)}</p>
-            <h3 class="direction__title">{item.title}</h3>
-            <ul class="direction__tags">
-              {item.tags.map((tag) => <li>{tag}</li>)}
-            </ul>
-            <p class="direction__desc">{keepLastWords(item.text)}</p>
-            <Button href={localePath(locale, directionPaths[i])} variant="secondary" class="direction__more">
-              {t.more}
-              <span class="visually-hidden">: {item.title}</span>
-            </Button>
-          </div>
-          <div class="direction__media">
-            <Image
-              src={media[i].src}
-              alt=""
-              widths={[480, 800, 1200, 1600, 2048, 2560].filter((w) => w <= media[i].src.width)}
-              sizes="(max-width: 1100px) 100vw, 46vw"
-              style={`object-position: ${media[i].position}` + (media[i].zoom ? `; scale: ${media[i].zoom}; transform-origin: ${media[i].origin}` : '')}
-            />
-          </div>
-        </li>
-      ))
-    }
-  </ol>
+    <ol class="directions__list">
+      {
+        t.items.map((item, i) => (
+          <li class:list={['direction', { 'direction--flip': i % 2 === 1 }]} style={`--i: ${i}`} data-stack-card>
+            <div class="direction__text">
+              <p class="direction__num" aria-hidden="true">
+                {pad(i + 1)} / {pad(total)}
+              </p>
+              <p class="direction__script" aria-hidden="true">{scripts[i]}</p>
+              <h3 class="direction__title">{item.title}</h3>
+              <p class="direction__desc">{keepLastWords(item.text)}</p>
+              <div class="direction__meta">
+                <p class="direction__tags">{item.tags.join(' · ')}</p>
+                <a class="direction__more" href={localePath(locale, directionPaths[i])}>
+                  {t.more}
+                  <span class="visually-hidden">: {item.title}</span>
+                  <ArrowCircle class="direction__arrow" width="36" height="36" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+            <div class="direction__media">
+              <Image
+                src={media[i].src}
+                alt=""
+                widths={[480, 800, 1248, 1600].filter((w) => w <= media[i].src.width)}
+                sizes="(max-width: 1100px) 100vw, 42vw"
+                style={`object-position: ${media[i].position}`}
+              />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>
 
@@ -93,134 +91,224 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .directions {
     position: relative;
     isolation: isolate;
-    background: var(--section-bg);
+    background: var(--bg-page);
   }
 
-  /* Темна тема: плями світіння з макета на весь блок; у стопці вони повільно прокручуються за картками,
-     бо сцена стоїть, а блок рухається */
-  :global(:root:not([data-theme='light'])) .directions {
-    background: var(--glow-directions), var(--section-bg);
-  }
-
-  /* Сцена: заголовок, картки й фон. У режимі стопки — заввишки з екран і стоїть на місці */
+  /* Сцена: заголовок, картки й фон. У режимі стопки — заввишки з екран і стоїть на місці.
+     Відступи блоку за макетом: 96 згори й знизу, 96 між заголовком і картками */
   .directions__stage {
     position: relative;
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
-    padding: var(--space-120) var(--gutter);
+    gap: var(--space-96);
+    padding: var(--space-96) var(--gutter);
     overflow: hidden;
   }
 
 
-  /* Заголовок блоку: підпис 14 моно, 16 px, назва 56 */
+  /* ---------- Заголовок блоку ---------- */
   .directions__head {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-16);
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
   }
 
-  .directions__eyebrow,
-  .direction__num {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
-    text-transform: uppercase;
-    color: var(--accent-text);
-  }
-
-  .directions__title {
-    font-family: var(--font-display);
-    font-weight: var(--text-h2--font-weight);
-    font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
-  }
-
-  .directions__list {
+  .directions__name {
     display: flex;
     flex-direction: column;
     gap: var(--space-24);
+  }
+
+  .directions__eyebrow,
+  .direction__num,
+  .direction__tags {
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .directions__title {
+    color: var(--text-accent);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* ---------- Картки ---------- */
+  .directions__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Картка: скло, радіус 32, відступи 32 / 32 / 32 / 48 */
+  /* Картка: фон surface, рамка, радіус 16, поля 64; текст до 560, фото забирає решту ширини
+     (на широкому екрані стає горизонтальнішим), між ними сталий відступ 64 */
   .direction {
+    position: relative;
+    isolation: isolate;
     display: flex;
-    align-items: center;
-    gap: var(--space-48);
-    padding: var(--space-32) var(--space-32) var(--space-32) var(--space-48);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-32);
-    background: var(--card-bg);
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
+    align-items: stretch;
+    gap: var(--space-64);
+    padding: var(--space-64);
+    overflow: clip;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-16);
+    background: var(--bg-surface);
   }
 
+  .direction--flip {
+    flex-direction: row-reverse;
+  }
+
+  /* Текст: номер згори, решта притиснута донизу */
   .direction__text {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-20);
-    flex: 0 1 617px;
+    gap: var(--space-24);
+    flex: 0 1 560px;
     min-width: 0;
   }
 
+  .direction__num {
+    margin-bottom: auto;
+  }
+
+  /* Рукописне слово: у непарних картках праворуч, у парних — ліворуч (Figma) */
+  .direction__script {
+    padding-bottom: var(--space-24);
+    color: var(--text-accent); /* Figma: text/accent-blend прибрано, 13.12.2026 */
+    font-family: var(--font-script);
+    font-weight: var(--text-script-xl--font-weight);
+    font-size: var(--text-script-xl);
+    line-height: var(--text-script-xl--line-height);
+    letter-spacing: var(--text-script-xl--letter-spacing);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .direction--flip .direction__script {
+    text-align: left;
+  }
+
   .direction__title {
+    color: var(--text-heading);
     font-family: var(--font-display);
     font-weight: var(--text-h3--font-weight);
     font-size: var(--text-h3);
     line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
   }
 
-  .direction__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .direction__tags li {
-    padding: var(--space-8) var(--space-16);
-    border: 1px solid var(--tag-border);
-    border-radius: var(--radius-20);
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-  }
-
+  /* Пунктир між назвою й описом */
   .direction__desc {
-    font-weight: 500;
-    font-size: var(--text-body-lead);
-    line-height: var(--text-body-lead--line-height);
-    color: var(--text-soft);
+    padding-top: var(--space-24);
+    border-top: 1px dashed var(--border-strong);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
   }
 
-  /* «Детальніше»: друга кнопка, 28 px з боків (обводка й заливка — як у всіх другорядних кнопок) */
-  .direction__text :global(.direction__more) {
-    height: 54px;
-    padding-inline: var(--space-28);
+  .direction__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    padding-top: var(--space-8);
   }
 
+  /* «Детальніше» (Figma «Кнопка · Текстова»): текст UI/Button M і стрілка в колі кольору акценту.
+     Наведення і фокус: лінія під текстом, стрілка зсувається вправо на 4 */
+  .direction__more {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4) 0 var(--space-4) var(--space-4);
+    border-radius: var(--radius-8);
+    color: var(--text-accent);
+    font-family: var(--font-body);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: var(--space-4);
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .direction__more :global(.direction__arrow) {
+    flex-shrink: 0;
+    transition: transform var(--dur-btn) var(--ease-out-in);
+  }
+
+  @media (hover: hover) {
+    .direction__more:hover {
+      text-decoration-color: currentColor;
+    }
+    .direction__more:hover :global(.direction__arrow) {
+      transform: translateX(var(--space-4));
+    }
+    .direction:hover .direction__media :global(img) {
+      transform: scale(1.03);
+    }
+  }
+  .direction__more:focus-visible {
+    text-decoration-color: currentColor;
+  }
+  .direction__more:focus-visible :global(.direction__arrow) {
+    transform: translateX(var(--space-4));
+  }
+  .direction:focus-within .direction__media :global(img) {
+    transform: scale(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .direction__more :global(.direction__arrow),
+    .direction__media :global(img) {
+      transition: none;
+    }
+  }
+
+  /* Фото від 624 завширшки (росте з екраном) × 560, радіус 8 */
   .direction__media {
     position: relative;
-    flex: 1 1 0;
+    z-index: 1;
+    flex: 1 1 624px;
     min-width: 0;
-    /* картка 586 px у макеті: фото 520 + поля 32 + рамка */
-    height: 520px;
+    height: 560px;
     overflow: hidden;
-    border-radius: var(--radius-20);
+    border-radius: var(--radius-8);
   }
 
   .direction__media :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.8s var(--ease-out-in);
+  }
+
+  /* Вимір висоти тексту для стопки (клас на мить ставить скрипт) */
+  .directions.is-measuring .direction {
+    align-items: flex-start;
   }
 
   /* ---------- Стопка карток (клас ставить скрипт) ---------- */
@@ -239,149 +327,104 @@ const pad = (n: number) => String(n).padStart(2, '0');
     position: absolute;
     inset: 0 0 auto;
     height: var(--card-h);
-    /* скло на майже непрозорій підкладці (90 %): світіння ледь просвічує, а попередня картка — ні */
-    background:
-      linear-gradient(var(--card-bg), var(--card-bg)),
-      color-mix(in srgb, var(--section-bg) 90%, transparent);
     transform-origin: 50% 0;
     will-change: transform;
   }
   /* фото на всю висоту картки */
   .directions.is-stacked .direction__media {
-    align-self: stretch;
     height: auto;
   }
-  /* Затемнення накритої картки (--cover від 0 до 1 задає скрипт); під склом наступної вона ледь видна.
-     Відтінок ледь фіолетовий (15 % кольору акценту), щоб шари стосу розрізнялись (рішення Яни 26.11.2026) */
+  /* Затемнення накритої картки (--cover від 0 до 1 задає скрипт), з відтінком акценту */
   .directions.is-stacked .direction::after,
   .directions__list.is-sticky .direction::after {
     content: '';
     position: absolute;
     inset: -1px;
+    z-index: 3;
     border-radius: inherit;
-    background: color-mix(in srgb, var(--section-bg) 85%, var(--accent-text));
+    background: color-mix(in srgb, var(--bg-page) 85%, var(--text-accent));
     opacity: calc(var(--cover, 0) * 0.8);
     pointer-events: none;
   }
 
-  /* Невеликий ноутбук (до 1366): текст і фото — рівні половини, щоб фото не ставало вузькою вертикальною смужкою.
-     Стовпчик, як на планшеті, тут не підходить: на низькому екрані ноутбука фото в ньому — тонка смужка (24.11.2026) */
+  /* Невеликий ноутбук: текст і фото — рівні половини, фото заввишки з текст */
   @media (max-width: 1366px) {
-    .direction__text {
-      flex: 1 1 0;
-    }
-    /* фото заввишки з текст, а не 520: не витягується вертикально (у стопці висоту картки обмежує скрипт) */
+    .direction__text,
     .direction__media {
-      align-self: stretch;
-      height: auto;
-    }
-  }
-
-  /* Вужчий комп'ютер і планшет: менші заголовки й відступи */
-  @media (max-width: 1100px) {
-    .direction {
-      gap: var(--space-32);
-      padding: var(--space-32);
-    }
-    /* Текст і зображення — рівні половини */
-    .direction__text {
       flex: 1 1 0;
     }
     .direction__media {
-      height: 420px;
-    }
-    .direction__title {
-      font-size: 2rem; /* 32px */
-      line-height: 125%; /* 40px */
-    }
-    .direction__desc {
-      font-size: var(--text-body-l);
-      line-height: var(--text-body-l--line-height);
-    }
-  }
-
-  /* Картка в стовпчик: текст, під ним зображення на всю ширину (і на планшеті, як на телефоні; рішення Яни 23.11.2026) */
-  @media (max-width: 1100px) {
-    .direction {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .direction__text {
-      flex-basis: auto;
-    }
-    .direction__media {
-      flex: none;
       height: auto;
-      aspect-ratio: var(--aspect-photo-wide);
+      min-height: 420px;
+    }
+    .directions.is-stacked .direction__media {
+      min-height: 0;
     }
   }
 
-  /* Телефон: відступи й розміри за правилами верстки (план, розділ 10) */
-  @media (max-width: 640px) {
+  /* Планшет: картка в стовпчик — текст, під ним фото на всю ширину */
+  @media (max-width: 1100px) {
     .directions__stage {
-      gap: var(--space-24);
-      padding: var(--space-56) var(--space-20);
+      gap: var(--space-64);
     }
-    .directions__title {
-      font-size: 2rem; /* 32px */
-      line-height: 125%; /* 40px */
-    }
-    .direction {
-      gap: var(--space-24);
-      padding: var(--space-24);
-      border-radius: var(--radius-24);
+    .direction,
+    .direction--flip {
+      flex-direction: column;
+      gap: var(--space-32);
+      padding: var(--space-40);
     }
     .direction__text {
-      gap: var(--space-16);
+      flex: none;
     }
-    .direction__title {
-      font-size: 1.625rem; /* 26px */
-      line-height: 123.0769%; /* 32px */
-    }
-    .direction__desc {
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
-    }
-    /* кнопка на картці — на ширину картки */
-    .direction__text :global(.direction__more) {
-      align-self: stretch;
-      height: 50px;
+    .direction__num {
+      margin-bottom: 0;
     }
     .direction__media {
-      border-radius: var(--radius-16);
-    }
-  }
-
-  /* Стопка на телефоні й планшеті: висота картки під екран, тож фото забирає лишок висоти
-     замість пропорції 16:10. Розмиття вимкнене, щоб не гальмувало, тому підкладка повністю непрозора:
-     інакше крізь нову картку просвічує попередня */
-  @media (max-width: 1100px) {
-    .directions.is-stacked .direction__text {
       flex: none;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: var(--aspect-photo-wide);
     }
     .directions.is-stacked .direction__media {
       flex: 1 1 0;
       min-height: 0;
       aspect-ratio: auto;
     }
-    .directions.is-stacked .direction {
-      background: linear-gradient(var(--card-bg), var(--card-bg)), var(--section-bg);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
   }
 
-  /* Телефон: прилипання (клас is-sticky на списку і top карток ставить скрипт stack-cards).
-     Сцена обрізає плями через clip, а не hidden — інакше вона стала б прокручуваною і прилипання не працювало б */
+  /* Телефон */
   @media (max-width: 640px) {
     .directions__stage {
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
+      /* clip, а не hidden — інакше прилипання карток не працює */
       overflow: clip;
+    }
+    .directions__head {
+      padding-bottom: var(--space-24);
+    }
+    .directions__name {
+      gap: var(--space-16);
+    }
+    .direction,
+    .direction--flip {
+      gap: var(--space-24);
+      padding: var(--space-24);
+    }
+    .direction__text {
+      gap: var(--space-16);
+    }
+    .direction__script {
+      padding-bottom: var(--space-8);
+    }
+    .direction__desc {
+      padding-top: var(--space-16);
+    }
+    .direction__meta {
+      flex-wrap: wrap;
     }
     .directions__list.is-sticky .direction {
       position: sticky;
-      background: linear-gradient(var(--card-bg), var(--card-bg)), var(--section-bg);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
     }
   }
 </style>
@@ -449,7 +492,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
       T = phone.matches ? T_PHONE : T_WIDE;
       const bottom = phone.matches ? BOTTOM_PHONE : BOTTOM_WIDE;
       // найменша висота картки: текст + поля й рамка; у стовпчик — ще проміжок і фото не нижче MIN_MEDIA
+      // справжня висота тексту: на час виміру текст не розтягується на висоту фото
+      section.classList.add('is-measuring');
       const textH = Math.max(...cards.map((c) => (c.querySelector('.direction__text') as HTMLElement).offsetHeight));
+      section.classList.remove('is-measuring');
       const cs = getComputedStyle(cards[0]);
       const frame = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 2;
       const minH = column.matches ? textH + frame + parseFloat(cs.rowGap || '0') + MIN_MEDIA : textH + frame;

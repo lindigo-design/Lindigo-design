@@ -1,21 +1,19 @@
 ---
 /**
- * Футер (Figma «Головна · Варіант 2», блок «10 Футер»).
- * Верх: логотип 300 px і «France · Working worldwide»; праворуч три колонки посилань (Сайт, Соцмережі, Зв'язок).
- * Низ під лінією: копірайт, мови з перемикачем теми, юридичні посилання.
+ * Футер (Figma «Lindigo design new site», 20:33285 темна / 20:32816 світла).
+ * Верх: ліворуч логотип 240 з «France · Working worldwide» і колонка «Сайт»; праворуч «Соцмережі» і «Зв'язок».
+ * Середина: ліворуч назва студії й регіон, праворуч напрями.
+ * Низ під лінією: копірайт, мови, юридичні посилання.
  * Email і месенджер поки ведуть на сторінку «Контакт»: адреси ще не визначені.
- * Фон (макет): фото диму на всю ширину, поверх — напівпрозорий шар кольору теми
- * (темна: #150b2e 50 %, світла: #f8eedd 55 %). Фото з запасом для ретіни (до 2752 px).
- * Рідина як у першому екрані (план: «Футер із рідиною»): полотно поверх фото диму розтікає його
- * від мишки, дотику й прокрутки; шар кольору теми лежить поверх, тож текст читається.
+ * Фон: фото ранункулюсу на всю ширину (одне для обох тем), поверх — градієнти кольору тла з макета;
+ * у темній темі фото ще й притемнене. Рідина як у першому екрані: полотно поверх фото розтікає його
+ * від мишки, дотику й прокрутки; шари кольору лежать поверх, тож текст читається.
  * Без WebGL чи з «зменшити рух» — просто фото.
  */
 import { Image } from 'astro:assets';
-import smokeDark from '../assets/footer/smoke-dark.jpg';
-import smokeLight from '../assets/footer/smoke-light.jpg';
+import ranunculus from '../assets/footer/ranunculus.jpg';
 import LangSwitch from './LangSwitch.astro';
 import Logo from './Logo.astro';
-import ThemeSwitch from './ThemeSwitch.astro';
 import { localePath, menuPaths, socialLinks, ui, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -38,27 +36,30 @@ const contact = [
 
 <footer class="footer" data-footer-fluid>
   <div class="footer__bg" aria-hidden="true">
-    <Image src={smokeDark} alt="" widths={[800, 1200, 1600, 2048, 2752]} sizes="100vw" loading="lazy" data-theme-only="dark" data-fluid-src="dark" class="footer__bg-img footer__bg-img--dark" />
-    <Image src={smokeLight} alt="" widths={[800, 1200, 1600, 2048, 2752]} sizes="100vw" loading="lazy" data-theme-only="light" data-fluid-src="light" class="footer__bg-img" />
+    <!-- одне фото для обох тем (рідина бере його через data-fluid-src="both") -->
+    <Image src={ranunculus} alt="" widths={[800, 1200, 1530]} sizes="100vw" quality={90} loading="lazy" data-fluid-src="both" class="footer__bg-img" />
     <canvas class="footer__fluid" data-fluid></canvas>
   </div>
-  <div class="footer__top">
-    <div class="footer__brand">
-      <a class="footer__logo" href={localePath(locale)} aria-label={t.header.home}>
-        <Logo width={300} />
-      </a>
-      <p class="footer__place">France · Working worldwide</p>
-    </div>
 
-    <nav class="footer__cols" aria-label={f.site}>
-      <div class="footer__col">
+  <div class="footer__top">
+    <div class="footer__left">
+      <div class="footer__brand">
+        <a class="footer__logo" href={localePath(locale)} aria-label={t.header.home}>
+          <Logo width={240} tone="heading" />
+        </a>
+        <p class="footer__label">France · Working worldwide</p>
+      </div>
+      <nav class="footer__col" aria-label={f.site}>
         <p class="footer__label">{f.site}</p>
         <ul>
           {menuPaths.map((p, i) => <li><a href={localePath(locale, p)}>{t.menu.nav[i]}</a></li>)}
           {/* калькулятора немає в меню, у футері — п'ятий пункт (рішення Яни 24.11.2026) */}
           <li><a href={localePath(locale, '/calculator/')}>{f.calculator}</a></li>
         </ul>
-      </div>
+      </nav>
+    </div>
+
+    <div class="footer__right">
       <div class="footer__col">
         <p class="footer__label">{f.social}</p>
         <ul>
@@ -71,15 +72,23 @@ const contact = [
           {contact.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
         </ul>
       </div>
-    </nav>
+    </div>
+  </div>
+
+  <div class="footer__middle">
+    <p class="footer__meta">
+      <span class="footer__meta-strong">Lindigo Design Studio</span>
+      <span>{f.region}</span>
+    </p>
+    <p class="footer__meta footer__meta--end">
+      <span class="footer__meta-strong">{f.services}</span>
+      <span>{f.photo}</span>
+    </p>
   </div>
 
   <div class="footer__bottom">
     <p class="footer__copy">© {year} Lindigo Design Studio</p>
-    <div class="footer__controls">
-      <LangSwitch locale={locale} path={path} />
-      <ThemeSwitch locale={locale} />
-    </div>
+    <LangSwitch locale={locale} path={path} />
     <p class="footer__legal">
       <a href={localePath(locale, '/mentions-legales/')}>{f.legal}</a>
       <span aria-hidden="true"> · </span>
@@ -89,15 +98,18 @@ const contact = [
 </footer>
 
 <style>
+  /* Висота як у макеті (1512 × 961): три ряди розставлені по висоті */
   .footer {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-80);
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-80);
+    min-height: min(961px, 63.56vw);
     padding: var(--space-96) var(--gutter) var(--space-48);
-    background: var(--section-bg-alt);
+    background: var(--bg-page);
+    overflow: hidden;
   }
 
   .footer__bg {
@@ -107,13 +119,16 @@ const contact = [
     pointer-events: none;
   }
 
+  /* Фото на всю ширину, видно верхню частину з квіткою (Figma: висота 280 %, зсув −74 %) */
   .footer__bg :global(.footer__bg-img) {
     width: 100%;
     height: 100%;
+    max-width: none;
     object-fit: cover;
+    object-position: 50% 41%;
   }
 
-  /* Полотно рідини над фото, під шаром кольору теми (::after). З'являється, коли перший кадр
+  /* Полотно рідини над фото, під шарами кольору (::before, ::after). З'являється, коли перший кадр
      готовий (він збігається з фото) */
   .footer__fluid {
     position: absolute;
@@ -129,35 +144,80 @@ const contact = [
     opacity: 1;
   }
 
-  /* темна: у макеті видно середню смугу фото трохи нижче центру */
-  .footer__bg :global(.footer__bg-img--dark) {
-    object-position: 50% 58.5%;
+  /* Темна: фото притемнене кольором тла */
+  .footer__bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* над полотном рідини, інакше рідина малює фото без затемнення */
+    background: color-mix(in srgb, var(--bg-page) 45%, transparent);
   }
 
-  /* шар кольору теми поверх фото */
+  /* Темна: трохи тепліше, як у темному рендері з Figma (яскравість і контраст підібрано за ним) */
+  :global(:root:not([data-theme='light'])) .footer__bg {
+    filter: saturate(1.15);
+  }
+
+  :global(:root[data-theme='light']) .footer__bg::before {
+    content: none;
+  }
+
+  /* Градієнти з макета: краї темніші (світліші у світлій темі), низ у темній майже кольору тла */
   .footer__bg::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--overlay-dark);
+    background:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 72%,
+        color-mix(in srgb, var(--bg-page) 90%, transparent) 100%
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--bg-page) 37%, transparent) 0%,
+        color-mix(in srgb, var(--bg-page) 28%, transparent) 30%,
+        color-mix(in srgb, var(--bg-page) 6%, transparent) 42%,
+        color-mix(in srgb, var(--bg-page) 6%, transparent) 58%,
+        color-mix(in srgb, var(--bg-page) 28%, transparent) 70%,
+        color-mix(in srgb, var(--bg-page) 37%, transparent) 100%
+      );
   }
 
   :global(:root[data-theme='light']) .footer__bg::after {
-    background: rgba(248, 238, 221, 0.55);
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg-page) 55%, transparent) 0%,
+      color-mix(in srgb, var(--bg-page) 42%, transparent) 30%,
+      color-mix(in srgb, var(--bg-page) 9%, transparent) 42%,
+      color-mix(in srgb, var(--bg-page) 9%, transparent) 58%,
+      color-mix(in srgb, var(--bg-page) 42%, transparent) 70%,
+      color-mix(in srgb, var(--bg-page) 55%, transparent) 100%
+    );
   }
 
+  /* ---------- Верх ---------- */
   .footer__top {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: var(--space-48);
+    gap: var(--space-48) var(--space-64);
+  }
+
+  .footer__left,
+  .footer__right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-40) var(--space-64);
   }
 
   .footer__brand {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
+    gap: var(--space-24);
   }
 
   .footer__logo {
@@ -165,22 +225,19 @@ const contact = [
     border-radius: var(--radius-8);
   }
 
-  .footer__place,
+  .footer__label,
+  .footer__meta {
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
   .footer__label {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    color: var(--label-muted);
-  }
-
-  .footer__place {
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-  }
-
-  .footer__cols {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-40) var(--space-96);
+    color: var(--text-secondary);
   }
 
   .footer__col {
@@ -189,97 +246,171 @@ const contact = [
     gap: var(--space-16);
   }
 
-  .footer__label {
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
-    text-transform: uppercase;
-  }
-
   .footer__col ul {
     display: flex;
     flex-direction: column;
-    gap: var(--space-16);
+    gap: var(--space-12);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .footer__col a,
-  .footer__legal a {
+  /* Посилання: Figma UI/Nav — Unbounded Medium 16 / 24 */
+  .footer__col a {
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-nav--font-weight);
+    font-size: var(--text-nav);
+    line-height: var(--text-nav--line-height);
+    white-space: nowrap;
     text-decoration: none;
-    transition: color 0.2s ease;
+    border-radius: var(--radius-8);
+    transition: color var(--dur-btn) var(--ease-out-in);
   }
 
-  .footer__col a {
-    font-size: 1.125rem; /* 18px */
-    line-height: 144.4444%; /* 26px */
-    white-space: nowrap;
+  .footer__legal a {
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radius-8);
+    transition: color var(--dur-btn) var(--ease-out-in);
   }
 
   @media (hover: hover) {
     .footer__col a:hover,
     .footer__legal a:hover {
-      color: var(--accent-text);
+      color: var(--text-accent);
     }
   }
 
   /* Фокус з клавіатури: той самий колір, що при наведенні, і загальний контур */
   .footer__col a:focus-visible,
   .footer__legal a:focus-visible {
-    color: var(--accent-text);
+    color: var(--text-accent);
   }
 
+  /* ---------- Середина ---------- */
+  .footer__middle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .footer__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    color: var(--text-secondary);
+  }
+
+  .footer__meta--end {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .footer__meta-strong {
+    color: var(--text-primary);
+  }
+
+  /* ---------- Низ ---------- */
   .footer__bottom {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-16) var(--space-24);
-    padding-top: var(--space-32);
-    border-top: 1px solid var(--glass-border);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-subtle);
   }
 
   .footer__copy,
   .footer__legal {
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-    color: var(--text-soft);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
   }
 
-  .footer__controls {
-    display: flex;
-    align-items: center;
-    gap: var(--space-24);
+  /* Мови як у макеті: Label 12, поточна — основним кольором, інші — другорядним, 16 між ними */
+  .footer__bottom :global(.langs) {
+    gap: var(--space-8);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+  }
+
+  .footer__bottom :global(.langs a) {
+    color: var(--text-secondary);
+  }
+
+  .footer__bottom :global(.langs a[aria-current='page']) {
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 1100px) {
+    .footer {
+      min-height: 0;
+    }
   }
 
   @media (max-width: 760px) {
     .footer {
       gap: var(--space-56);
     }
+    .footer__middle {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .footer__meta--end {
+      align-items: flex-start;
+      text-align: left;
+    }
     .footer__bottom {
       flex-direction: column;
       align-items: flex-start;
     }
-    .footer__controls {
+    .footer__bottom :global(.langs) {
       order: -1;
     }
   }
 
   @media (max-width: 640px) {
-    /* Телефон: бічні поля 20 px, як в інших блоках */
     .footer {
-      padding-inline: var(--space-20);
       padding-top: var(--space-56); /* Figma, телефон: 56 зверху, знизу лишається 48 */
     }
     .footer__logo :global(.logo) {
-      --logo-w: 220px !important;
+      --logo-w: 200px !important;
     }
-    /* дві колонки по половині ширини: «Мережі» стоїть посередині, між колонками більше простору */
-    .footer__cols {
+    /* одна сітка на дві колонки: бренд на всю ширину, «Сайт» і «Соцмережі» поруч,
+       «Зв'язок» (довгі посилання) — на всю ширину під ними */
+    .footer__top {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-32) var(--space-24);
+    }
+    .footer__left,
+    .footer__right {
+      display: contents;
+    }
+    .footer__brand,
+    .footer__right > .footer__col:last-child {
+      grid-column: 1 / -1;
+    }
+    /* на телефоні текст іде через темне стебло — у світлій темі легка світла вуаль для контрасту */
+    :global(:root[data-theme='light']) .footer__bg::before {
+      content: '';
+      background: color-mix(in srgb, var(--bg-page) 55%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer__col a,
+    .footer__legal a {
+      transition: none;
     }
   }
 </style>
@@ -292,7 +423,6 @@ const contact = [
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
-        // без маски: дим тече на всю ширину, тихі поштовхи — по всьому футеру
         import('./fluid/fluid').then((m) => m.initFluid(footer, { area: [0.05, 0.95] }));
       },
       { rootMargin: '600px 0px' },

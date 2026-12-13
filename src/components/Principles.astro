@@ -1,16 +1,17 @@
 ---
 /**
- * Блок «02 Принципи» (Figma «02 Принципи new», темна й світла тема).
- * Згори: підпис «Наші принципи» і великий заголовок із двох речень (перше сіре, друге кольором теми).
- * Під ним три колонки 296 | 525 | 435 (між ними 48): ліва — місце під фото (поки порожнє), текст, фото.
- * Знизу чотири принципи з лінією згори. Фон — бежевий у світлій темі, у темній — світіння «Light».
- * Принципи з'являються під час прокрутки по черзі 01 → 04: лінія прокреслюється зліва направо,
- * за нею проявляється текст (тихіший варіант спільного ефекту, [data-reveal-soft]).
+ * Блок «03 Принципи» (Figma «Lindigo design new site»: «03 Принципи · Editorial B · Dark / Light», 13.12.2026).
+ * Заголовок як у «Напрямах»: підпис, назва Display L кольору акценту, лічильник праворуч, лінія знизу.
+ * Дві колонки: ліва — фото букета 384 × 582 (притиснуте донизу) з рукописним «with care» (декор),
+ * права (672) — лід Body XL (друга частина тьмяніша), три поняття під лінією, підсумкова фраза
+ * і чотири принципи сіткою 2 × 2. Фон — та сама троянда, що в першому екрані, на 20 %.
+ * Принципи з'являються під час прокрутки по черзі 01 → 04: лінія прокреслюється, за нею проявляється текст.
  */
 import { Image } from 'astro:assets';
-import laptop from '../assets/principles/laptop.jpg';
-import RevealWords from './RevealWords.astro';
+import bouquet from '../assets/principles/bouquet.jpg';
+import rose from '../assets/backgrounds/principles-rose.jpg';
 import { keepLastWords, ui, type Locale } from '../i18n/ui';
+import RevealWords from './RevealWords.astro';
 
 interface Props {
   locale: Locale;
@@ -21,268 +22,324 @@ const t = ui[locale].principles;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section class="principles glow-studio" aria-labelledby="principles-title">
-  <div class="principles__top">
-    <p class="principles__eyebrow">{t.eyebrow}</p>
-    <h2 class="principles__lead" id="principles-title">
-      <span class="principles__muted">{t.leadMuted}</span>
-      {' '}<span class="principles__strong">{keepLastWords(t.lead)}</span>
-    </h2>
-    <div class="principles__body">
-      {/* перший абзац проявляється під час гортання (рішення Яни 23.11.2026) */}
-      {t.body.map((para, i) => (i === 0 ? <p data-reveal-text><RevealWords text={keepLastWords(para)} /></p> : <p>{keepLastWords(para)}</p>))}
-    </div>
-    <div class="principles__media">
-      <Image src={laptop} alt="" widths={[440, 880, 1200]} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 280px, 435px" />
-    </div>
+<section class="principles" aria-labelledby="principles-title">
+  <div class="principles__bg" aria-hidden="true">
+    <Image src={rose} alt="" widths={[1024, 1600, 1920]} sizes="100vw" loading="lazy" />
   </div>
 
-  <ol class="principles__list" data-reveal-soft>
-    {
-      t.items.map((item, i) => (
-        <li class="principle">
-          <p class="principle__num" aria-hidden="true">{pad(i + 1)}</p>
-          <h3 class="principle__title">{item.title}</h3>
-          <p class="principle__text">{keepLastWords(item.text)}</p>
-        </li>
-      ))
-    }
-  </ol>
+  <header class="principles__head">
+    <div class="principles__name">
+      <p class="principles__eyebrow">{t.eyebrow}</p>
+      <h2 class="principles__title" id="principles-title">{t.title}</h2>
+    </div>
+  </header>
+
+  <div class="principles__cols grid">
+    <div class="principles__media">
+      <Image src={bouquet} alt="" widths={[400, 800, 1200]} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 30vw" loading="lazy" />
+      <p class="principles__script" aria-hidden="true">with care</p>
+    </div>
+
+    <div class="principles__content">
+      <div class="principles__block">
+        <!-- Проявляється під час гортання: слова по черзі стають з сірих основного кольору (як у «Про студію») -->
+        <p class="principles__lead" data-reveal-text data-reveal-end="0.72"><RevealWords text={keepLastWords(`${t.lead} ${t.leadMuted}`)} /></p>
+        <ul class="principles__concepts">
+          {t.concepts.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+
+      <div class="principles__block">
+        <p class="principles__lead" data-reveal-text data-reveal-end="0.72"><RevealWords text={keepLastWords(t.outro)} /></p>
+        <ol class="principles__list" data-reveal-soft>
+          {
+            t.items.map((item, i) => (
+              <li class="principle">
+                <p class="principle__num" aria-hidden="true">{pad(i + 1)}</p>
+                <h3 class="principle__title">{item.title}</h3>
+                <p class="principle__text">{keepLastWords(item.text)}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
 </section>
 
 <style>
   .principles {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
-    padding: var(--space-120) var(--gutter);
-    background: var(--section-bg-alt);
-  }
-
-  :global(:root:not([data-theme='light'])) .principles {
-    background: var(--glow-studio), var(--section-bg-alt);
-  }
-
-  /* Сітка 296 | 525 | 435 на 1512 (разом 1352 з проміжками 48), на вужчих — у тих самих пропорціях */
-  .principles__top {
-    display: grid;
-    grid-template-columns: minmax(0, 296fr) minmax(0, 525fr) minmax(0, 435fr);
-    column-gap: var(--space-48);
-    row-gap: var(--space-40);
-    align-items: start;
-  }
-
-  /* Підпис — у лівій колонці від краю; заголовок стоїть над колонкою тексту */
-  .principles__eyebrow {
-    grid-area: 1 / 1;
-    padding-top: clamp(6px, 0.86vw, 13px);
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
-    text-transform: uppercase;
-    color: var(--accent-text);
-  }
-
-  /* Кожне речення з нового рядка: сіре — завжди одним рядком, друге переноситься лише тоді,
-     коли не влазить до правого краю (на 1512 — 3 рядки, як у макеті; на широких екранах буває 2) */
-  .principles__lead {
-    grid-area: 1 / 2 / 2 / 4;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.5rem, 2.65vw, 2.5rem);
-    line-height: clamp(2rem, 4.1vw, 3.875rem);
-  }
-
-  .principles__lead > span {
-    display: block;
-  }
-
-  .principles__muted {
-    color: var(--text-supplement);
-  }
-
-  @media (min-width: 1101px) {
-    .principles__muted {
-      white-space: nowrap;
-    }
-  }
-
-  .principles__body {
-    grid-area: 2 / 2;
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
-    font-weight: 500;
-    font-size: var(--text-body-lead);
-    line-height: var(--text-body-lead--line-height);
-    color: var(--text-soft);
-  }
-
-  /* 435 × 260 на 1512; на ширших екранах росте разом із колонкою, пропорція та сама */
-  .principles__media {
-    grid-area: 2 / 3;
-    aspect-ratio: var(--aspect-principles-photo);
+    gap: var(--space-96);
+    padding: var(--space-96) var(--gutter);
     overflow: hidden;
-    border-radius: var(--radius-20);
+    background: var(--bg-page);
+  }
+
+  /* Троянда на 20 % в обох темах (Figma); кадр зсунутий, щоб квітка стояла праворуч */
+  .principles__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .principles__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+
+  /* ---------- Заголовок блоку (як у «Напрямах») ---------- */
+  .principles__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .principles__name {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .principles__eyebrow,
+  .principle__num {
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .principles__title {
+    color: var(--text-accent);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
+  }
+
+
+  /* ---------- Колонки по сітці макета: фото — колонки 1–4, текст — 7–12 ---------- */
+  .principles__media {
+    grid-column: 1 / 5;
+    position: relative;
+    align-self: end;
+    aspect-ratio: var(--aspect-principles-photo);
+    border-radius: var(--radius-8);
   }
 
   .principles__media :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: inherit;
   }
 
-  /* Чотири принципи по ширині блоку: на 1512 колонки ≈ 300, між ними 48; лінія згори */
-  .principles__list {
+  /* «with care»: Rockidate Script M, 50 %, біля верхнього краю фото, вирівняне праворуч.
+     Темна тема — колір акценту, світла — молочний (Figma) */
+  .principles__script {
+    position: absolute;
+    top: var(--space-8);
+    right: 0;
+    color: var(--text-accent);
+    opacity: 0.5;
+    font-family: var(--font-script);
+    font-weight: var(--text-script-m--font-weight);
+    font-size: var(--text-script-m);
+    line-height: var(--text-script-m--line-height);
+    letter-spacing: var(--text-script-m--letter-spacing);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  :global(:root[data-theme='light']) .principles__script {
+    color: var(--text-on-action);
+  }
+
+  .principles__content {
+    grid-column: 7 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-80);
+  }
+
+  .principles__block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .principles__lead {
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+  }
+
+
+  /* Три поняття під лінією */
+  .principles__concepts {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-48);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-24);
     margin: 0;
-    padding: 0;
+    padding: var(--space-24) 0 0;
+    list-style: none;
+    border-top: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  /* ---------- Чотири принципи: сітка 2 × 2 під лінією ---------- */
+  .principles__list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-32) var(--space-24);
+    margin: 0;
+    padding: var(--space-24) 0 0;
     list-style: none;
   }
 
-  .principle {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12);
-    padding-top: var(--space-16);
-  }
-
-  /* Лінія згори — окремим елементом, а не рамкою: так її можна прокреслити під час появи */
-  .principle::before {
+  /* Лінія згори — окремим шаром, щоб її можна було прокреслити під час появи */
+  .principles__list::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     height: 1px;
-    background: var(--rule);
+    background: var(--border-strong);
     transform-origin: 0 50%;
   }
 
-  /* Поява під час прокрутки (скрипт src/scripts/reveal-row.ts ставить --n і is-visible): по черзі 01 → 04
-     з кроком 0,15 с лінія прокреслюється за 0,8 с, а текст проявляється зі зсувом 24 px трохи пізніше.
-     Сховано з першого показу (клас js на <html>); без JS і з «зменшити рух» видно одразу. */
+  .principle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  /* Назва 20 / 32, опис Body M 16 / 24 (у макеті 16 і 12 — власниця попросила більший опис, 13.12.2026) */
+  .principle__title {
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--text-h5--font-weight);
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
+  }
+
+  .principle__text {
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  /* Поява під час прокрутки (скрипт reveal-row ставить --n і is-visible): лінія прокреслюється за 0,8 с,
+     принципи проявляються по черзі з кроком 0,15 с. Без JS і з «зменшити рух» видно одразу. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .principles__list .principle::before {
+    :global(html.js) .principles__list::before {
       scale: 0 1;
-      transition: scale 0.8s var(--ease-out-in) calc(var(--n, 0) * 0.15s);
+      transition: scale 0.8s var(--ease-out-in);
     }
-    :global(html.js) .principles__list .principle > * {
+    :global(html.js) .principles__list .principle {
       opacity: 0;
       translate: 0 var(--space-24);
       transition:
         opacity 0.8s var(--ease-out-in) calc(var(--n, 0) * 0.15s + 0.2s),
         translate 0.8s var(--ease-out-in) calc(var(--n, 0) * 0.15s + 0.2s);
     }
-    :global(html.js) .principles__list.is-visible .principle::before {
+    :global(html.js) .principles__list.is-visible::before {
       scale: 1 1;
     }
-    :global(html.js) .principles__list.is-visible .principle > * {
+    :global(html.js) .principles__list.is-visible .principle {
       opacity: 1;
       translate: none;
     }
   }
 
-  .principle__num,
-  .principle__title {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 0.75rem; /* 12px */
-    letter-spacing: 0.08em;
-  }
-
-  .principle__num {
-    line-height: 133.3333%; /* 16px */
-    color: var(--accent-text);
-  }
-
-  .principle__title {
-    line-height: 150%; /* 18px */
-    text-transform: uppercase;
-  }
-
-  .principle__text {
-    font-weight: 500;
-    font-size: 0.875rem; /* 14px */
-    line-height: 150%;
-  }
-
-  /* Вужчий комп'ютер і планшет: підпис над заголовком, порожньої колонки немає, фото поруч із текстом */
+  /* Планшет (8 колонок): фото — 1–3, текст — 4–8 */
   @media (max-width: 1100px) {
-    .principles__top {
-      grid-template-columns: minmax(0, 1fr) 280px;
-      row-gap: var(--space-16);
-    }
-    .principles__eyebrow {
-      grid-area: 1 / 1 / 2 / 3;
-      padding: 0;
-    }
-    .principles__lead {
-      grid-area: 2 / 1 / 3 / 3;
-    }
-    .principles__body {
-      grid-area: 3 / 1;
-      margin-top: var(--space-24);
-      font-size: var(--text-body-l);
-      line-height: var(--text-body-l--line-height);
+    .principles {
+      gap: var(--space-64);
     }
     .principles__media {
-      grid-area: 3 / 2;
-      margin-top: var(--space-24);
-      aspect-ratio: auto;
-      height: 240px;
+      grid-column: 1 / 4;
     }
-    .principles__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-32) var(--space-48);
+    .principles__content {
+      grid-column: 4 / -1;
+      gap: var(--space-56);
+    }
+    .principles__block {
+      gap: var(--space-32);
     }
   }
 
-  /* Один стовпчик: фото під текстом */
-  @media (max-width: 760px) {
-    .principles {
-      gap: var(--space-48);
+  /* Один стовпчик: текст, під ним фото */
+  @media (max-width: 900px) {
+    .principles__cols {
+      row-gap: var(--space-48);
     }
-    .principles__top {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    /* підпис і заголовок — в одній колонці: інакше сітка додає другу (порожню) і текст з фото вужчі за екран */
-    .principles__eyebrow,
-    .principles__lead {
-      grid-column: 1;
+    .principles__content {
+      grid-column: 1 / -1;
     }
     .principles__media {
-      grid-area: 4 / 1;
-      width: 100%;
-      height: auto;
-      aspect-ratio: var(--aspect-photo-wide);
-      margin-top: var(--space-16);
+      order: 2;
+      grid-column: 1 / 5;
     }
   }
 
   /* Телефон */
   @media (max-width: 640px) {
     .principles {
-      padding: var(--space-56) var(--space-20);
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
     }
-    .principles__body {
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
+    .principles__head {
+      flex-wrap: wrap;
+      padding-bottom: var(--space-24);
     }
-    .principles__media {
-      border-radius: var(--radius-16);
+    .principles__name {
+      gap: var(--space-16);
     }
-  }
-
-  @media (max-width: 480px) {
+    .principles__content {
+      gap: var(--space-48);
+    }
+    .principles__block {
+      gap: var(--space-24);
+    }
+    .principles__concepts {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-8);
+      padding-top: var(--space-16);
+    }
     .principles__list {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-24);
+    }
+    .principles__media {
+      grid-column: 1 / -1;
     }
   }
 </style>
@@ -290,6 +347,5 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <script>
   // Принципи з'являються по черзі, коли ряд піднявся до 60 % висоти екрана
   import '../scripts/reveal-row';
-  // перший абзац проявляється під час гортання
   import '../scripts/reveal-text';
 </script>

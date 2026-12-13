@@ -1,21 +1,18 @@
 ---
 /**
- * Блок «03 Вибрані роботи» (Figma «Головна · Варіант 2», темна й світла тема).
- * Слайдер кейсів: картка на склі (обкладинка, назва, мітки, задача й що з'ясували до дизайну, кнопка),
- * під нею вкладки з назвами напрямів і навігація (SliderNav).
+ * Блок «04 Вибрані роботи» (Figma «Lindigo design new site»: «04 Вибрані роботи · Editorial · Dark / Light», 13.12.2026).
+ * Заголовок як у «Напрямах»: підпис, назва Display L кольору акценту, праворуч посилання «Усі роботи», лінія знизу.
+ * Під ним сітка з двох колонок (872 | 368): згори вкладки напрямів і лічильник кейсів,
+ * нижче — обкладинка 872 × 560 зі стрілками й опис кейсу, притиснутий донизу.
  * Правило блоку: по одній найновішій роботі з кожного напряму (Сайт, Інтернет-магазин, Брендинг, Застосунок).
  * Роботи в ui[locale].works.items ідуть від найновішої; для кожного напряму береться перша.
- * Напрям без робіт не показується, лічильник рахує тільки видимі вкладки.
- * Фон блоку — векторні плями, що «дихають» (Breath.astro).
+ * Напрям без роботи показується вимкненою вкладкою з підписом «незабаром»; лічильник рахує тільки наявні кейси.
+ * Фон — колір сторінки з однотонним шумом (замість фактури з макета, рішення власниці 13.12.2026).
  */
 import { Image } from 'astro:assets';
-import Breath from './Breath.astro';
-import bgLight from '../assets/backgrounds/works-light.jpg';
 import Button from './Button.astro';
-import SliderNav from './SliderNav.astro';
-import allDark from '../assets/works/all-dark.svg';
-import allLight from '../assets/works/all-light.svg';
-// фото ноутбука на камені (Figma, 24.11.2026); кадр ширший за макет і ноутбук по центру, щоб у вузькій рамці не обрізався збоку
+import ArrowCircle from '../assets/icons/arrow-circle.svg';
+// ноутбук на камені (Figma «Lindigo design new site», 13.12.2026)
 import datatixx from '../assets/works/datatixx.jpg';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
 
@@ -27,29 +24,59 @@ const { locale } = Astro.props;
 const t = ui[locale].works;
 const covers: Record<string, ImageMetadata> = { datatixx };
 // Порядок вкладок (Figma): Сайт, Інтернет-магазин, Брендинг, Застосунок
-const directionOrder = ['site', 'shop', 'branding', 'app'];
-const items = directionOrder.flatMap((d) => t.items.find((item) => item.direction === d) ?? []);
+const directionOrder = ['site', 'shop', 'branding', 'app'] as const;
+const tabs = directionOrder.map((d) => ({ direction: d, item: t.items.find((item) => item.direction === d) }));
+const items = tabs.flatMap((tab) => tab.item ?? []);
+const pad = (n: number) => String(n).padStart(2, '0');
+const single = items.length < 2;
+const navState = single ? { 'aria-disabled': 'true', 'aria-describedby': 'works-nav-note' } : {};
 ---
 
 <section class="works" aria-labelledby="works-title" data-works>
-  <Breath variant="works" lightImage={bgLight} />
-
   <header class="works__head">
-    <div class="works__heading">
+    <div class="works__name">
       <p class="works__eyebrow">{t.eyebrow}</p>
       <h2 class="works__title" id="works-title">{t.title}</h2>
     </div>
     <a class="works__all" href={localePath(locale, '/realisations/')}>
       {t.all}
-      <span class="works__all-icon" aria-hidden="true">
-        <img src={allDark.src} width="36" height="36" alt="" data-theme-only="dark" />
-        <img src={allLight.src} width="36" height="36" alt="" data-theme-only="light" />
-      </span>
+      <ArrowCircle class="works__arrow" width="36" height="36" aria-hidden="true" />
     </a>
   </header>
 
-  <div class="works__slider">
-  <div class="works__slides">
+  <div class="works__grid">
+    <div class="works__tabs" role="tablist" aria-label={t.title}>
+      {
+        tabs.map(({ direction, item }) =>
+          item ? (
+            <button
+              class="works__tab"
+              type="button"
+              role="tab"
+              id={`case-tab-${item.slug}`}
+              aria-controls={`case-${item.slug}`}
+              aria-selected={item === items[0] ? 'true' : 'false'}
+              tabindex={item === items[0] ? 0 : -1}
+              data-tab
+            >
+              <span class="works__tab-name">{t.directions[direction]}</span>
+              <span class="works__tab-note">({item.name})</span>
+            </button>
+          ) : (
+            <span class="works__tab" role="tab" aria-disabled="true" aria-selected="false">
+              <span class="works__tab-name">{t.directions[direction]}</span>
+              <span class="works__tab-note">({t.soon})</span>
+            </span>
+          ),
+        )
+      }
+    </div>
+
+    <p class="works__count">
+      <span class="works__count-label">{t.caseLabel}</span>
+      <span class="works__tab-note"><span data-slider-current>01</span> / {pad(items.length)}</span>
+    </p>
+
     {
       items.map((item, i) => (
         <article
@@ -61,14 +88,18 @@ const items = directionOrder.flatMap((d) => t.items.find((item) => item.directio
           data-slide
         >
           <div class="case__cover">
-            <Image src={covers[item.slug]} alt="" widths={[600, 900, 1200]} sizes="(max-width: 1100px) 100vw, 584px" loading="lazy" />
+            <Image
+              src={covers[item.slug]}
+              alt=""
+              widths={[600, 900, 1300, 1800, 2400]}
+              sizes="(max-width: 1100px) 100vw, 70vw"
+              loading="lazy"
+            />
           </div>
           <div class="case__about">
             <div class="case__head">
               <h3 class="case__name">{item.name}</h3>
-              <ul class="case__tags">
-                {item.tags.map((tag) => <li>{tag}</li>)}
-              </ul>
+              <p class="case__tags">{item.tags.join(' · ')}</p>
             </div>
             <dl class="case__desc">
               <div>
@@ -88,29 +119,17 @@ const items = directionOrder.flatMap((d) => t.items.find((item) => item.directio
         </article>
       ))
     }
-  </div>
 
-  <div class="works__controls">
-    <div class="works__tabs" role="tablist" aria-label={t.title}>
-      {
-        items.map((item, i) => (
-          <button
-            class="works__tab"
-            type="button"
-            role="tab"
-            id={`case-tab-${item.slug}`}
-            aria-controls={`case-${item.slug}`}
-            aria-selected={i === 0 ? 'true' : 'false'}
-            tabindex={i === 0 ? 0 : -1}
-            data-tab
-          >
-            {item.tab}
-          </button>
-        ))
-      }
+    <!-- Стрілки поверх обкладинки (Figma); з одним кейсом вимкнені через aria-disabled, причину озвучує примітка -->
+    <div class="works__nav">
+      <button class="works__nav-btn works__nav-btn--prev" type="button" aria-label={t.prev} data-slider-prev {...navState}>
+        <ArrowCircle width="36" height="36" aria-hidden="true" />
+      </button>
+      <button class="works__nav-btn" type="button" aria-label={t.next} data-slider-next {...navState}>
+        <ArrowCircle width="36" height="36" aria-hidden="true" />
+      </button>
+      {single && <p class="visually-hidden" id="works-nav-note">{t.navDisabled}</p>}
     </div>
-    <SliderNav id="works" prevLabel={t.prev} nextLabel={t.next} disabledNote={t.navDisabled} total={items.length} />
-  </div>
   </div>
 </section>
 
@@ -120,93 +139,189 @@ const items = directionOrder.flatMap((d) => t.items.find((item) => item.directio
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
-    padding: var(--space-120) var(--gutter);
-    background: var(--section-bg);
+    gap: var(--space-96);
+    padding: var(--space-96) var(--gutter);
     overflow: hidden;
+    background: var(--bg-page);
   }
 
-  /* Темна тема: плями світіння з макета замість фонової картинки (рішення Яни 24.11.2026) */
-  :global(:root:not([data-theme='light'])) .works {
-    background: var(--glow-works), var(--section-bg);
+  /* Фон — рівний колір сторінки (графіт у темній темі) з однотонним шумом: SVG feTurbulence без кольору
+     (feColorMatrix saturate 0), 6 % поверх фону (рішення власниці, 13.12.2026; замість фактури з макета) */
+  .works::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
   }
 
-
-  /* ---------- Заголовок і «Усі роботи» ---------- */
+  /* ---------- Заголовок блоку (як у «Напрямах») ---------- */
   .works__head {
     display: flex;
-    flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
   }
 
-  .works__heading {
+  .works__name {
     display: flex;
     flex-direction: column;
-    gap: var(--space-16);
+    gap: var(--space-24);
+    min-width: 0;
   }
 
-  .works__eyebrow {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
+  .works__eyebrow,
+  .case__tags,
+  .case__desc dt {
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--accent-text);
   }
 
   .works__title {
+    color: var(--text-accent);
     font-family: var(--font-display);
-    font-weight: var(--text-h2--font-weight);
-    font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
   }
 
+  /* «Усі роботи» (Figma «Кнопка · Текстова», як «Детальніше» в «Напрямах»):
+     наведення і фокус — лінія під текстом, стрілка зсувається вправо на 4 */
   .works__all {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: var(--space-12);
-    font-weight: var(--text-title-16--font-weight);
-    font-size: var(--text-title-16);
-    line-height: var(--text-title-16--line-height);
-    text-decoration: none;
-    border-radius: var(--radius-full);
+    gap: var(--space-8);
+    padding: var(--space-4) 0 var(--space-4) var(--space-4);
+    border-radius: var(--radius-8);
+    color: var(--text-accent);
+    font-family: var(--font-body);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: var(--space-4);
+    transition: text-decoration-color 0.2s ease;
   }
 
-  .works__all-icon img {
-    display: block;
+  .works__all :global(.works__arrow) {
+    flex-shrink: 0;
     transition: transform var(--dur-btn) var(--ease-out-in);
   }
 
   @media (hover: hover) {
-    .works__all:hover .works__all-icon img {
-      transform: rotate(45deg);
+    .works__all:hover {
+      text-decoration-color: currentColor;
+    }
+    .works__all:hover :global(.works__arrow) {
+      transform: translateX(var(--space-4));
     }
   }
-  .works__all:focus-visible .works__all-icon img {
-    transform: rotate(45deg);
+  .works__all:focus-visible {
+    text-decoration-color: currentColor;
+  }
+  .works__all:focus-visible :global(.works__arrow) {
+    transform: translateX(var(--space-4));
   }
 
-  /* ---------- Слайдер: картка, під нею вкладки й стрілки ---------- */
-  .works__slider {
+  /* ---------- Сітка: вкладки | лічильник, обкладинка | опис ----------
+     Опис 368, обкладинка забирає решту ширини (на широкому екрані стає горизонтальнішою), між ними 64 */
+  .works__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 368px);
+    column-gap: var(--space-64);
+    row-gap: var(--space-32);
+  }
+
+  .works__tabs {
+    display: flex;
+    gap: var(--space-24);
+    min-width: 0;
+  }
+
+  /* Вкладка: лінія згори, назва UI/Button M, під нею підпис Caption.
+     Активна — лінія й назва кольору акценту; решта — тьмяні */
+  .works__tab {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-12) 0 0;
+    border: 0;
+    border-top: 1px solid var(--border-strong);
+    background: none;
+    color: var(--text-tertiary);
+    text-align: left;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  button.works__tab {
+    cursor: pointer;
+  }
+
+  .works__tab-name,
+  .works__count-label {
+    font-family: var(--font-body);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+  }
+
+  .works__tab-note {
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-weight: var(--text-caption--font-weight);
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+  }
+
+  .works__tab[aria-selected='true'] {
+    border-top-color: var(--border-focus);
+    color: var(--text-accent);
+  }
+
+  @media (hover: hover) {
+    button.works__tab[aria-selected='false']:hover {
+      color: var(--text-primary);
+    }
+  }
+
+  .works__count {
     display: flex;
     flex-direction: column;
-    gap: var(--space-32);
+    gap: var(--space-4);
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    white-space: nowrap;
   }
 
-  /* ---------- Картка кейса ---------- */
+  /* ---------- Кейс: займає другий ряд сітки на обидві колонки ---------- */
   .case {
-    display: flex;
-    align-items: stretch;
-    gap: var(--space-48);
-    padding: var(--space-32) var(--space-48) var(--space-32) var(--space-32);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-32);
-    background: var(--card-bg);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: end;
   }
 
   .case[hidden] {
@@ -223,87 +338,58 @@ const items = directionOrder.flatMap((d) => t.items.find((item) => item.directio
     }
   }
 
+  /* Обкладинка 16 : 10 (на 1512 — макетні ≈ 872 × 560), на ширшому екрані росте разом із шириною */
   .case__cover {
-    /* Обкладинка на всю висоту тексту праворуч, не нижча за макетні 480 */
-    flex: 0 0 584px;
     position: relative;
-    min-height: 480px;
+    aspect-ratio: var(--aspect-photo-wide);
     overflow: hidden;
-    border-radius: var(--radius-24);
+    border-radius: var(--radius-8);
   }
 
   .case__cover :global(img) {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 50%;
     transition: scale 0.8s var(--ease-out-in);
   }
 
-  /* Зум обкладинки при наведенні на картку кейса (рішення Яни 24.11.2026); той самий зум —
-     коли кнопка «Дивитися кейс» у фокусі з клавіатури */
+  /* Зум обкладинки при наведенні на кейс і коли кнопка в фокусі з клавіатури */
   @media (hover: hover) {
     .case:hover .case__cover :global(img) {
-      scale: 1.05;
+      scale: 1.03;
     }
   }
   .case:has(a:focus-visible) .case__cover :global(img) {
-    scale: 1.05;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .case__cover :global(img) {
-      transition: none;
-    }
+    scale: 1.03;
   }
 
   .case__about {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-40);
-    align-self: center;
-    flex: 1 1 0;
+    gap: var(--space-32);
     min-width: 0;
   }
 
   .case__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    gap: var(--space-8);
   }
 
   .case__name {
+    color: var(--text-accent);
     font-family: var(--font-display);
-    font-weight: var(--text-h2--font-weight);
-    font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
-  }
-
-  .case__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .case__tags li {
-    padding: var(--space-8) var(--space-16);
-    border: 1px solid var(--fg);
-    border-radius: var(--radius-20);
-    font-weight: var(--text-body-s--font-weight);
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
   }
 
   .case__desc {
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
+    gap: var(--space-32);
     margin: 0;
   }
 
@@ -313,175 +399,139 @@ const items = directionOrder.flatMap((d) => t.items.find((item) => item.directio
     gap: var(--space-8);
   }
 
-  .case__desc dt {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
-    text-transform: uppercase;
-    color: var(--label-muted);
-  }
-
+  /* Опис Body M 16 / 24 (у макеті Body S 12 — збільшено, як в описах «Принципів», 13.12.2026) */
   .case__desc dd {
     margin: 0;
-    font-weight: var(--text-body-lead--font-weight);
-    font-size: var(--text-body-lead);
-    line-height: var(--text-body-lead--line-height);
-    color: var(--fg);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
   }
 
-  /* ---------- Вкладки й навігація ---------- */
-  .works__controls {
+  /* ---------- Стрілки поверх обкладинки: по центру висоти, 24 від країв ---------- */
+  .works__nav {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-24) var(--space-40);
+    z-index: 1;
+    aspect-ratio: var(--aspect-photo-wide);
+    padding-inline: var(--space-24);
+    pointer-events: none;
   }
 
-  .works__tabs {
-    display: flex;
-    gap: var(--space-40);
-    min-width: 0;
-  }
-
-  /* Вкладка — назва напряму, Heading/H4 (Figma). Активна: Orchid / Indigo 800, решта — Grey supplement / Muted Deep */
-  .works__tab {
-    padding: var(--space-4) 0;
+  .works__nav-btn {
+    display: grid;
+    padding: 0;
     border: 0;
+    border-radius: 50%;
     background: none;
-    color: var(--tab-muted);
-    font-family: var(--font-display);
-    font-weight: var(--text-h4--font-weight);
-    font-size: var(--text-h4);
-    line-height: var(--text-h4--line-height);
-    white-space: nowrap;
+    color: var(--milk-200);
+    opacity: 0.6;
     cursor: pointer;
-    transition: color 0.2s ease;
+    pointer-events: auto;
+    transition:
+      opacity 0.2s ease,
+      transform var(--dur-btn) var(--ease-out-in);
   }
 
-  .works__tab:hover {
-    color: var(--fg);
+  .works__nav-btn--prev {
+    transform: scaleX(-1);
   }
 
-  .works__tab[aria-selected='true'] {
-    color: var(--tab-active);
+  @media (hover: hover) {
+    .works__nav-btn:not([aria-disabled='true']):hover {
+      opacity: 1;
+    }
+  }
+  .works__nav-btn:not([aria-disabled='true']):focus-visible {
+    opacity: 1;
   }
 
-  /* ---------- Невеликий ноутбук (до 1366) ----------
-     Обкладинка 584 px забирала половину картки: текст ставав вузьким і високим, а обкладинка розтягувалась
-     на його висоту й грубо обрізалась. Тут вона вужча (46 %), у своїй пропорції й по центру висоти тексту (24.11.2026) */
-  @media (max-width: 1366px) {
-    .case__cover {
-      flex: 0 0 46%;
-      min-height: 0;
-      aspect-ratio: var(--aspect-case-cover);
-      align-self: center;
+  .works__nav-btn[aria-disabled='true'] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case.is-entering {
+      animation: none;
+    }
+    .case__cover :global(img) {
+      transition: none;
     }
   }
 
-  /* ---------- Вужчий комп'ютер і планшет ---------- */
+  /* ---------- Планшет: одна колонка — вкладки, обкладинка, опис ---------- */
   @media (max-width: 1100px) {
-    .case {
-      gap: var(--space-32);
-      padding: var(--space-32);
+    .works {
+      gap: var(--space-64);
     }
-    .case__cover {
-      flex: 0 0 46%;
-      min-height: 0;
-      aspect-ratio: var(--aspect-case-cover);
-      align-self: center;
+    .works__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .works__count {
+      display: none;
+    }
+    .case {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-40);
+    }
+    .works__nav {
+      align-self: start;
     }
     .case__about {
-      gap: var(--space-32);
+      max-width: 640px;
     }
-    .case__name {
-      font-size: var(--text-h3);
-      line-height: var(--text-h3--line-height);
-    }
-    .case__desc dd {
-      font-size: var(--text-body-l);
-      line-height: var(--text-body-l--line-height);
-    }
-  }
-
-  /* Картка в стовпчик (і на планшеті; рішення Яни 23.11.2026) */
-  @media (max-width: 1100px) {
-    .case {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .case__cover {
-      flex: none;
-      width: 100%;
-    }
-    .case__about {
-      align-self: stretch;
-    }
-  }
-
-  /* Планшет: зверху опис, під ним обкладинка — горизонтальна 16:10, як фото «Напрямів» (рішення Яни 23.11.2026) */
-  @media (min-width: 641px) and (max-width: 1100px) {
-    .case__cover {
-      order: 1;
-      aspect-ratio: var(--aspect-photo-wide);
-    }
-  }
-
-  /* Вкладки гортаються вбік */
-  @media (max-width: 760px) {
-    .works__controls {
-      flex-wrap: wrap;
-    }
+    /* вкладки гортаються вбік */
     .works__tabs {
       overflow-x: auto;
       scrollbar-width: none;
-      flex: 1 1 100%;
+    }
+    .works__tab {
+      flex: 1 0 160px;
     }
   }
 
   /* Телефон */
   @media (max-width: 640px) {
     .works {
-      gap: var(--space-32);
-      padding: var(--space-56) var(--space-20);
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
     }
-    .works__title {
-      font-size: 2rem; /* 32px */
-      line-height: 125%; /* 40px */
+    .works__head {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-bottom: var(--space-24);
+    }
+    .works__name {
+      gap: var(--space-16);
+    }
+    .works__grid {
+      row-gap: var(--space-24);
     }
     .case {
-      gap: var(--space-24);
-      padding: var(--space-16) var(--space-16) var(--space-24);
-      border-radius: var(--radius-24);
-    }
-    .case__cover {
-      border-radius: var(--radius-16);
+      row-gap: var(--space-32);
     }
     .case__about {
       gap: var(--space-24);
-      padding-inline: var(--space-8);
     }
-    .case__name {
-      font-size: 2rem; /* 32px */
-      line-height: 125%; /* 40px */
-    }
-    .case__desc dd {
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
-    }
-    /* кнопка на картці — на ширину картки */
-    .case__about :global(.btn) {
-      align-self: stretch;
-    }
-    .works__tabs {
+    .case__desc {
       gap: var(--space-24);
     }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .case.is-entering {
-      animation: none;
+    .works__tab {
+      flex-basis: 140px;
+    }
+    .works__nav {
+      padding-inline: var(--space-12);
+    }
+    /* кнопка на ширину блоку */
+    .case__about :global(.btn) {
+      align-self: stretch;
     }
   }
 </style>
@@ -516,7 +566,7 @@ const items = directionOrder.flatMap((d) => t.items.find((item) => item.directio
     root.querySelector('[data-slider-prev]')?.addEventListener('click', () => show(index - 1));
     root.querySelector('[data-slider-next]')?.addEventListener('click', () => show(index + 1));
 
-    // Клавіатура у вкладках: стрілки, Home, End
+    // Клавіатура у вкладках: стрілки, Home, End (вимкнені вкладки «незабаром» пропускаються)
     root.querySelector('[role="tablist"]')?.addEventListener('keydown', (event) => {
       const e = event as KeyboardEvent;
       const keys: Record<string, number> = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: slides.length - 1 };

@@ -1,9 +1,10 @@
 ---
 /**
- * Перший екран головної (Figma, сторінка «UI дизайн»: «Accueil · Premier écran», темна й світла теми).
- * Фон: картинка з макета (постер) і поверх неї полотно з рідиною — картинка сама стає рідиною.
- * Шари: постер → полотно → затемнення зліва → зерно → текст. Див. hero-animation-lindigo.md, розділ 1.
- * Постер лишається завжди: швидкий перший показ і запасний варіант без WebGL.
+ * Перший екран головної (Figma «Lindigo design new site»: «Hero · Dark · home page» і «Hero · light · home page», 13.12.2026).
+ * Фон: ранункулюс (своя картинка на тему) і поверх неї полотно з рідиною — картинка сама стає рідиною.
+ * Шари: картинка → полотно → затемнення зліва → текст. Картинка лишається завжди: швидкий перший показ і запас без WebGL.
+ * Заголовок: два рядки Display XL великими літерами, рукописне «always» (декор, однакове для всіх мов),
+ * підзаголовок H2 кольору акценту. Для програм читання з екрана підзаголовок — частина h1.
  */
 import { Image } from 'astro:assets';
 import Button from '../Button.astro';
@@ -22,7 +23,7 @@ const t = ui[locale].hero;
 const bgWidths = [768, 1280, 1920, 2752];
 ---
 
-<section class="hero" style={`--lead-width: ${t.leadWidth}`} data-hero>
+<section class="hero" data-hero>
   <div class="hero__bg" aria-hidden="true">
     <Image
       src={bgDark}
@@ -39,7 +40,7 @@ const bgWidths = [768, 1280, 1920, 2752];
       src={bgLight}
       alt=""
       widths={bgWidths}
-      sizes="126vw"
+      sizes="100vw"
       loading="lazy"
       class="hero__bg-img hero__bg-img--light"
       data-theme-only="light"
@@ -47,17 +48,29 @@ const bgWidths = [768, 1280, 1920, 2752];
     />
     <canvas class="hero__fluid" data-fluid></canvas>
     <div class="hero__shade"></div>
-    <div class="hero__grain"></div>
   </div>
 
-  <div class="hero__content">
-    <div class="hero__text">
-      <h1 class="hero__title">
-        {t.title.map((line, i) => <span class:list={['hero__line', { 'hero__line--accent': i === t.title.length - 1 }]}>{line} </span>)}
-      </h1>
+  <div class="hero__head">
+    <div class="hero__meta">
+      <p>{t.studio}</p>
+      <p>{t.place}</p>
+    </div>
 
+    <h1 class="hero__title">
+      <span class="hero__line">{t.title[0]}</span>
+      <span class="hero__line hero__line--indent">{t.title[1]}<span class="hero__script" data-script aria-hidden="true">always</span></span>
+      <span class="visually-hidden"> {t.tagline}</span>
+    </h1>
+
+    <div class="hero__sub">
+      <p class="hero__services">{t.services}</p>
+      <p class="hero__tagline" aria-hidden="true">{t.tagline}</p>
+    </div>
+  </div>
+
+  <div class="hero__bottom">
+    <div class="hero__intro">
       <p class="hero__lead">{t.lead}</p>
-
       <div class="hero__actions">
         <Button href={localePath(locale, '/contact/')} variant="primary">{t.primary}</Button>
         <Button href={localePath(locale, '/realisations/')} variant="secondary">{t.secondary}</Button>
@@ -69,17 +82,18 @@ const bgWidths = [768, 1280, 1920, 2752];
 </section>
 
 <style>
+  /* Згори — місце під шапку (вона лежить поверх), знизу 56, боки — поля блоків.
+     Заголовок і низ розходяться: вільне місце ділиться порівну над заголовком і над низом (як justify-between у макеті). */
   .hero {
     position: relative;
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
     min-height: 100vh;
     min-height: 100svh;
-    /* місце під шапку: 16 + 82 + 16 */
-    padding-top: 136px;
+    padding: var(--space-128) var(--gutter) var(--space-56);
     overflow: hidden;
+    color: var(--text-primary);
   }
 
   .hero__bg {
@@ -88,53 +102,34 @@ const bgWidths = [768, 1280, 1920, 2752];
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
+    background: var(--bg-page);
   }
 
+  /* Картинка на весь екран, квітка в обох темах на тому самому місці (рішення власниці 13.12.2026).
+     Те саме положення бере рідина (fluid.ts читає object-position). */
   .hero__bg :global(.hero__bg-img) {
     position: absolute;
-    max-width: none;
-    object-fit: cover;
-  }
-
-  .hero__bg :global(.hero__bg-img--dark) {
     inset: 0;
     width: 100%;
     height: 100%;
+    max-width: none;
+    object-fit: cover;
     object-position: 50% 50%;
   }
 
-  /* Планшет і телефон (Figma, 834 і 390): фон зсунутий ліворуч, щоб було видно більше помаранчевого.
-     Планшет: зсув 635 px із 1158 можливих = 54,8 %; телефон: 697 із 1196 = 58,3 %.
-     Те саме положення бере рідина (fluid.ts читає object-position). */
-  @media (max-width: 1100px) {
-    .hero__bg :global(.hero__bg-img--dark) {
-      object-position: 54.8% 50%;
-    }
-  }
-  @media (max-width: 640px) {
-    .hero__bg :global(.hero__bg-img--dark) {
-      object-position: 58.3% 50%;
-    }
-  }
-
-  /* У світлій темі в макеті картинка збільшена й зсунута: 125,8 % × 108,1 %, зсув −7,1 % / −4,1 % */
   .hero__bg :global(.hero__bg-img--light) {
-    left: -7.09%;
-    top: -4.06%;
-    width: 125.8%;
-    height: 108.11%;
+    opacity: 0.85;
   }
 
-  /* Полотно з'являється поверх постера, коли перший кадр готовий (він збігається з постером) */
   .hero__fluid,
-  .hero__shade,
-  .hero__grain {
+  .hero__shade {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
   }
 
+  /* Полотно з'являється поверх картинки, коли перший кадр готовий (він збігається з картинкою) */
   .hero__fluid {
     display: block;
     opacity: 0;
@@ -145,162 +140,224 @@ const bgWidths = [768, 1280, 1920, 2752];
     opacity: 1;
   }
 
-  /* Затемнення зліва: рідина не заважає тексту */
+  /* Затемнення зліва кольором фону (Figma, градієнт поверх картинки) */
   .hero__shade {
     background: linear-gradient(
       90deg,
-      var(--bg) 0%,
-      color-mix(in srgb, var(--bg) 60%, transparent) 35%,
-      transparent 60%
+      color-mix(in srgb, var(--bg-page) 75%, transparent) 0%,
+      color-mix(in srgb, var(--bg-page) 35%, transparent) 45%,
+      transparent 84.24%,
+      color-mix(in srgb, var(--bg-page) 8%, transparent) 96.27%
     );
   }
 
-  /* Зерно: шум SVG feTurbulence, 8 % */
-  .hero__grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: 0.08;
-    mix-blend-mode: overlay;
+  :global(:root[data-theme='light']) .hero__shade {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg-page) 65.8%, transparent) 0%,
+      color-mix(in srgb, var(--bg-page) 49%, transparent) 13.79%,
+      color-mix(in srgb, var(--bg-page) 10.5%, transparent) 62.07%,
+      transparent 85%,
+      color-mix(in srgb, var(--bg-page) 7%, transparent) 100%
+    );
   }
 
-  .hero__content {
+  /* ---------- Заголовок ---------- */
+  .hero__head {
+    margin-block: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__meta,
+  .hero__services {
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .hero__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding-bottom: var(--space-28);
+    margin-bottom: calc(var(--space-12) * -1);
+  }
+
+  .hero__title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-xl--font-weight);
+    font-size: var(--text-display-xl);
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--text-display-xl--letter-spacing);
+    text-transform: uppercase;
+    text-wrap: nowrap;
+  }
+
+  .hero__line {
+    position: relative;
+    display: block;
+    margin-bottom: calc(var(--space-12) * -1);
+  }
+
+  .hero__line--indent {
+    padding-left: var(--space-96);
+  }
+
+  /* «always»: Rockidate, 70 %, стоїть одразу за другим рядком і трохи заходить на нього.
+     Темна тема — колір акценту, світла — молочний (Figma) */
+  .hero__script {
+    position: absolute;
+    left: 100%;
+    bottom: var(--space-32);
+    margin-left: var(--space-12);
+    color: var(--text-accent);
+    opacity: 0.7;
+    font-family: var(--font-script);
+    font-weight: var(--text-script-xl--font-weight);
+    font-size: var(--text-script-xl);
+    line-height: var(--text-script-xl--line-height);
+    letter-spacing: var(--text-script-xl--letter-spacing);
+    text-transform: none;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  :global(:root[data-theme='light']) .hero__script {
+    color: var(--text-on-action);
+  }
+
+  .hero__sub {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding-top: var(--space-40);
+  }
+
+  .hero__services {
+    flex-shrink: 0;
+  }
+
+  .hero__tagline {
+    color: var(--text-accent);
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+    text-align: right;
+  }
+
+  /* Ноутбуки вужчі за 1512: заголовок і «always» зменшуються разом з екраном (128 і 88 — на 1512) */
+  @media (min-width: 1101px) and (max-width: 1511px) {
+    .hero__title {
+      font-size: calc(var(--text-display-xl) * 100vw / 1512px);
+    }
+    .hero__script {
+      font-size: calc(var(--text-script-xl) * 100vw / 1512px);
+    }
+  }
+
+  /* ---------- Низ: опис, кнопки, остання робота ---------- */
+  .hero__bottom {
     display: flex;
     align-items: flex-end;
-    gap: var(--space-24);
-    /* Боки: 80 px на макеті 1512; масштабується разом із заголовком і карткою.
-       Низ: 120 px від кнопок до краю екрана, як на сторінках послуг (рішення Яни 24.11.2026). */
-    padding: 0 var(--gutter) var(--space-120);
+    justify-content: space-between;
+    gap: var(--space-48);
   }
 
-  /* Великі екрани (ширші за ноутбук 1512): текст трохи вище від низу, щоб не «лежав» на краю.
-     Від 1600 px відступ росте разом з екраном і на 1920+ сягає 160 px, але не менший за 120; ноутбук не змінюється. */
-  @media (min-width: 1600px) {
-    .hero__content {
-      padding-bottom: clamp(var(--space-120), calc(64px + (100vw - 1600px) * 0.3), 160px);
-    }
-    /* картка росте разом з екраном (заголовок уже 86 — найбільший розмір) */
-    .hero .hero__content > :global(.work-card) {
-      width: min(460px, 25.93vw);
-    }
-  }
-
-  /* Високе вікно: на головній вміст лишається притиснутим донизу (відступ 160 на 1920+),
-     без поділу вільного місця 4 : 1, як на сторінці послуги, — інакше зависоко (рішення Яни 23.11.2026) */
-
-  .hero__text {
-    flex: 1 1 0;
-    min-width: 0;
+  .hero__intro {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-32);
   }
 
-  .hero__title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    /* 86 px на макеті 1512 */
-    font-size: clamp(1.875rem, 5.69vw, 5.375rem);
-    line-height: 120%;
-    white-space: nowrap;
-  }
-
-  .hero__line {
-    display: block;
-  }
-
-  .hero__line--accent {
-    color: var(--accent-text);
-  }
-
+  /* Пунктир над описом (Figma «Пунктир»); опис не ширший за 465, кнопки можуть бути ширшими */
   .hero__lead {
-    max-width: var(--lead-width);
-    font-size: var(--text-body-lead);
-    line-height: var(--text-body-lead--line-height);
-  }
-
-  /* Великі екрани: заголовок 92 (від 1600) і 100 (від 1920), опис 28 і ширший у тій самій пропорції (28 / 20),
-     як на сторінках послуг (рішення Яни 26.11.2026). Ноутбук, планшет і телефон — без змін */
-  @media (min-width: 1600px) {
-    .hero .hero__title {
-      font-size: var(--text-h1-xl);
-      line-height: var(--text-h1-xl--line-height);
-    }
-    .hero .hero__lead {
-      max-width: calc(var(--lead-width) * 1.4);
-      font-size: var(--text-body-xl);
-      line-height: var(--text-body-xl--line-height);
-    }
-  }
-  @media (min-width: 1920px) {
-    .hero .hero__title {
-      font-size: var(--text-h1-2xl);
-      line-height: var(--text-h1-2xl--line-height);
-    }
+    max-width: 465px;
+    padding-top: var(--space-20);
+    border-top: 1px dashed var(--border-strong);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
   }
 
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-12);
+    gap: var(--space-20);
   }
 
-  .hero__content > :global(.work-card) {
+  .hero__bottom > :global(.work-card) {
     flex-shrink: 0;
-    /* 392 px на макеті 1512 */
-    width: min(392px, 25.93vw);
   }
 
-  /* Ширина менша за макет: заголовок може переноситись, картка стає під текстом.
-     Мобільний макет ще не намальовано — це тимчасова розкладка. */
+  /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
-    .hero__content {
+    .hero__line--indent {
+      padding-left: var(--space-64);
+    }
+    .hero__script {
+      bottom: var(--space-24);
+    }
+    .hero__bottom {
       flex-direction: column;
       align-items: stretch;
       gap: var(--space-48);
-      padding: 0 var(--space-40) var(--space-48);
-    }
-    /* планшет: картка на всю ширину між полями (рішення Яни 23.11.2026) */
-    .hero__content > :global(.work-card) {
-      width: 100%;
-    }
-    .hero__title {
-      white-space: normal;
-      font-size: clamp(1.875rem, 7.2vw, 4.5rem);
-    }
-  }
-
-  /* Телефон: текст лежить поверх рідини, затемнення на весь екран, 45 % */
-  @media (max-width: 640px) {
-    .hero__shade {
-      background: color-mix(in srgb, var(--bg) 45%, transparent);
-    }
-    .hero {
-      padding-top: 112px;
-    }
-    /* Телефон (Figma, 390): поля 20 px; опис і картка на всю ширину між полями */
-    /* знизу 96: на iPhone плаваюча панель браузера лежить поверх низу екрана і ховала вміст першого екрана */
-    .hero__content {
-      gap: var(--space-32);
-      padding: 0 var(--space-20) var(--space-96);
-    }
-    .hero__text {
-      gap: var(--space-24);
+      margin-top: var(--space-48);
     }
     .hero__lead {
       max-width: none;
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
     }
-    .hero__content > :global(.work-card) {
-      width: 100%;
+    .hero__bottom > :global(.work-card) {
+      width: min(100%, 480px);
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: var(--space-120);
+      padding-bottom: var(--space-96); /* плаваюча панель браузера на iPhone лежить поверх низу екрана */
+    }
+    /* текст лежить поверх рідини: затемнення на весь екран */
+    .hero__shade,
+    :global(:root[data-theme='light']) .hero__shade {
+      background: color-mix(in srgb, var(--bg-page) 55%, transparent);
+    }
+    .hero__line--indent {
+      padding-left: var(--space-32);
+    }
+    .hero__script {
+      bottom: var(--space-16);
+      margin-left: 0;
+    }
+    .hero__sub {
+      flex-direction: column;
+      gap: var(--space-16);
+      padding-top: var(--space-32);
+    }
+    .hero__tagline {
+      text-align: left;
     }
     .hero__actions {
       flex-direction: column;
       align-items: stretch;
-      width: 100%;
     }
-    .hero__actions :global(.btn) {
-      height: 50px;
+    .hero__bottom > :global(.work-card) {
+      width: 100%;
     }
   }
 </style>

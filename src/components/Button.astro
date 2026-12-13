@@ -1,22 +1,21 @@
 ---
 /**
- * Кнопка: посилання (є href) або кнопка форми (href немає). Дві форми (Figma, «Кнопки: стани»):
- *  - primary   — залита, зі стрілкою в колі. Наведення: коло від курсора відкриває градієнт
- *                (темна тема Orchid → Orange, світла Indigo 600 → Orchid Deep). Коло зі стрілкою
- *                зсувається вправо на 6 px, стрілка всередині повертається вправо, текст стоїть.
- *                Текст і коло завжди стоять поруч по центру кнопки, між ними 12 px — і у вузькій,
- *                і в кнопці на всю ширину. Відступи до країв однакові: 32 px. Градієнт лежить на всю кнопку, коло лише відкриває його,
- *                тому в кінці наведення кнопка точно така, як у Figma.
- *  - secondary — з обводкою. Наведення: обводка 2 px стає градієнтною, колір біжить по контуру.
- * Розмір md — 56 px (перший екран), sm — 48 px (шапка).
+ * Кнопка: посилання (є href) або кнопка форми (href немає). Дві форми (Figma «Lindigo design new site»,
+ * Design System → Компоненти → Button, 13.12.2026):
+ *  - primary   — бордова заливка (--action-primary), текст і стрілка в колі — --text-on-action.
+ *                Наведення: коло від курсора відкриває градієнт burgundy 500 → 900; стрілка зсувається
+ *                вправо на 4 px (проміжок 12 → 16, як у Figma Hover). Висота 60, стрілка 36 px.
+ *  - secondary — заливка --action-secondary-bg, обводка й текст — акцент. Наведення: заливка
+ *                --action-secondary-hover. Стрілка — тільки якщо передано arrow.
+ * Розмір md — Button L (20/28, на планшеті й телефоні 16/24), sm — Button M (16/24).
+ * Кути — --radius-12 (нова система, рішення власниці 13.12.2026).
  *
  * Вимкнена (disabled): тільки aria-disabled="true", НЕ атрибут disabled — кнопка лишається у фокусі,
  * і читач екрана озвучує пояснення з describedBy (id елемента з текстом причини). Клік нічого не робить,
  * наведення й натискання не працюють, контур фокусу видимий. Вигляду вимкненої кнопки в Figma немає —
  * прозорість --disabled-opacity (пропозиція).
  */
-import arrowOnGold from '../assets/hero/arrow-cta-dark.svg';
-import arrowOnIndigo from '../assets/hero/arrow-cta-light.svg';
+import ArrowCircle from '../assets/icons/arrow-circle.svg';
 
 interface Props {
   /** Є — посилання <a>; немає — <button> */
@@ -29,10 +28,13 @@ interface Props {
   disabled?: boolean;
   /** id елемента, що пояснює, чому кнопка вимкнена (aria-describedby) */
   describedBy?: string;
+  /** Стрілка в колі. У primary є завжди, у secondary — за бажанням */
+  arrow?: boolean;
   class?: string;
 }
 
-const { href, type = 'button', variant = 'primary', size = 'md', disabled = false, describedBy, class: className } = Astro.props;
+const { href, type = 'button', variant = 'primary', size = 'md', disabled = false, describedBy, arrow, class: className } = Astro.props;
+const showArrow = arrow ?? variant === 'primary';
 const Tag = href ? 'a' : 'button';
 // Вимкнене посилання втрачає href (нікуди не веде), але лишається у фокусі завдяки tabindex
 const attrs = href
@@ -44,21 +46,14 @@ const attrs = href
 
 <Tag
   {...attrs}
-  class:list={['btn', `btn--${variant}`, `btn--${size}`, { 'ring-hover': variant === 'secondary' }, className]}
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, className]}
   aria-disabled={disabled ? 'true' : undefined}
   aria-describedby={describedBy}
   data-btn
 >
   {variant === 'primary' && <span class="btn__fill" aria-hidden="true" />}
   <span class="btn__label"><slot /></span>
-  {
-    variant === 'primary' && (
-      <span class="btn__arrow" aria-hidden="true">
-        <img src={arrowOnGold.src} width="18" height="18" alt="" data-theme-only="dark" />
-        <img src={arrowOnIndigo.src} width="18" height="18" alt="" data-theme-only="light" />
-      </span>
-    )
-  }
+  {showArrow && <ArrowCircle class="btn__arrow" width="36" height="36" aria-hidden="true" />}
 </Tag>
 
 <style>
@@ -74,52 +69,65 @@ const attrs = href
     align-items: center;
     justify-content: center;
     gap: var(--space-12);
-    height: 56px;
-    padding-inline: var(--space-32);
-    border-radius: var(--radius-full);
-    font: inherit;
-    font-family: var(--font-body);
-    font-weight: var(--text-title-16--font-weight);
-    font-size: var(--text-title-16);
-    line-height: var(--text-title-16--line-height);
+    padding: var(--space-16) var(--space-28);
+    border: 1px solid transparent;
+    border-radius: var(--radius-12);
+    font-family: var(--font-display);
+    font-weight: var(--text-button-l--font-weight);
+    font-size: var(--text-button-l);
+    line-height: var(--text-button-l--line-height);
+    letter-spacing: var(--text-button-l--letter-spacing);
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.2s ease;
+    transition:
+      gap var(--dur-btn) var(--ease-out-in),
+      padding var(--dur-btn) var(--ease-out-in),
+      background-color 0.2s ease,
+      transform 0.2s ease;
   }
 
-  /* <button> без рамки браузера; обводка другої кнопки — з .ring-hover */
-  button.btn--primary {
-    border: 0;
-  }
-
+  /* Мала кнопка відрізняється тільки відступами: стиль тексту в Figma один (UI/Button) */
   .btn--sm {
-    height: 48px;
-    padding-inline: var(--space-24);
-    font-size: 0.875rem; /* 14px */
-    /* Інтервал .btn у відсотках рахується від розміру, тож для 14 px свій відсоток — щоб лишилось 22 px */
-    line-height: 157.1429%; /* 22px */
+    padding-block: var(--space-12);
+  }
+
+  /* Зі стрілкою 36 px (Figma, 13.12.2026): основна — зліва 20, справа 24; друга — 24 і 28.
+     При наведенні правий відступ дорівнює лівому, проміжок 16 — стрілка їде вправо на 4 */
+  .btn:has(:global(.btn__arrow)) {
+    padding-left: var(--space-20);
+    padding-right: var(--space-24);
+  }
+  .btn--secondary:has(:global(.btn__arrow)) {
+    padding-left: var(--space-24);
+    padding-right: var(--space-28);
   }
 
   .btn__label {
     position: relative;
   }
 
-  /* ---------- Головна ---------- */
-  /* Відступи симетричні (32 px з обох боків): текст, 12 px і коло — один блок по центру.
-     Ширина росте за вмістом; коло ніколи не ближче 24 px до краю, навіть із зсувом 6 px при наведенні. */
+  /* Стрілка 36 вища за рядок тексту (28): від'ємні поля, щоб кнопка лишалась 60 заввишки */
+  .btn :global(.btn__arrow) {
+    position: relative;
+    flex-shrink: 0;
+    margin-block: calc(var(--space-4) * -1);
+    transition: transform var(--dur-btn) var(--ease-out-in);
+  }
+
+  /* ---------- Основна ---------- */
   .btn--primary {
     overflow: hidden;
-    background: var(--btn-primary-bg);
-    color: var(--btn-primary-fg);
+    background: var(--action-primary);
+    color: var(--text-on-action);
   }
 
   .btn__fill {
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: var(--btn-primary-hover);
+    background: var(--action-primary-gradient);
     clip-path: circle(0 at var(--x) var(--y));
     transition:
       clip-path var(--dur-btn) var(--ease-out-in),
@@ -127,55 +135,42 @@ const attrs = href
     pointer-events: none;
   }
 
-  .btn__arrow {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid currentColor;
-    border-radius: 50%;
-  }
-
-  .btn__arrow,
-  .btn__arrow img {
-    transition: transform var(--dur-btn) var(--ease-out-in);
-  }
-
-  /* ---------- Друга: кільце при наведенні — спільний клас .ring-hover (global.css) ---------- */
-  /* Друга кнопка: обводка кольору акценту й заливка 20 % того ж кольору (як «Записатися на дзвінок» у шапці),
-     щоб її не плутали з пігулками-тегами (рішення Яни 26.11.2026) */
+  /* ---------- Друга ---------- */
   .btn--secondary {
-    border-color: var(--accent-text);
-    background-color: color-mix(in srgb, var(--accent-text) 20%, transparent);
-    transition:
-      border-color var(--dur-btn) var(--ease-out-in),
-      background-color 0.2s ease,
-      transform 0.2s ease;
+    border-color: var(--border-focus);
+    background-color: var(--action-secondary-bg);
+    color: var(--text-accent);
   }
 
-  /* ---------- Стани ---------- */
+  /* ---------- Стани: наведення і фокус з клавіатури виглядають однаково ---------- */
   @media (hover: hover) {
     .btn--primary:not([aria-disabled='true']):hover .btn__fill {
       clip-path: circle(var(--r) at var(--x) var(--y));
     }
-    .btn--primary:not([aria-disabled='true']):hover .btn__arrow {
-      transform: translateX(6px);
+    .btn--secondary:not([aria-disabled='true']):hover {
+      background-color: var(--action-secondary-hover);
     }
-    .btn--primary:not([aria-disabled='true']):hover .btn__arrow img {
-      transform: rotate(45deg);
+    .btn:not([aria-disabled='true']):hover:has(:global(.btn__arrow)) {
+      gap: var(--space-16);
+      padding-right: var(--space-20);
+    }
+    .btn--secondary:not([aria-disabled='true']):hover:has(:global(.btn__arrow)) {
+      padding-right: var(--space-24);
     }
   }
 
-  /* Клавіатура: та сама заливка, коло росте з центру */
   .btn--primary:not([aria-disabled='true']):focus-visible .btn__fill {
     clip-path: circle(var(--r) at var(--x) var(--y));
   }
-  .btn--primary:not([aria-disabled='true']):focus-visible .btn__arrow {
-    transform: translateX(6px);
+  .btn--secondary:not([aria-disabled='true']):focus-visible {
+    background-color: var(--action-secondary-hover);
   }
-  .btn--primary:not([aria-disabled='true']):focus-visible .btn__arrow img {
-    transform: rotate(45deg);
+  .btn:not([aria-disabled='true']):focus-visible:has(:global(.btn__arrow)) {
+    gap: var(--space-16);
+    padding-right: var(--space-20);
+  }
+  .btn--secondary:not([aria-disabled='true']):focus-visible:has(:global(.btn__arrow)) {
+    padding-right: var(--space-24);
   }
 
   /* Натискання (і короткий спалах на телефоні, клас ставить скрипт) */
@@ -188,27 +183,24 @@ const attrs = href
     clip-path: circle(var(--r) at var(--x) var(--y));
     filter: brightness(0.9);
   }
+  .btn--secondary:not([aria-disabled='true']):active,
+  .btn--secondary:not([aria-disabled='true']).is-pressed {
+    background-color: var(--action-secondary-hover);
+  }
 
   /* Вимкнена: прозора, без заливки й руху стрілки; контур фокусу — загальний :focus-visible */
-  .btn--primary[aria-disabled='true'] {
+  .btn[aria-disabled='true'] {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
-  /* Вимкнений рух: колір міняється одразу, без кола й без повороту стрілки */
+  /* Вимкнений рух: колір міняється одразу, без кола й без зсуву стрілки */
   @media (prefers-reduced-motion: reduce) {
     .btn,
     .btn__fill,
-    .btn__arrow,
-    .btn__arrow img {
+    .btn :global(.btn__arrow) {
       transition: none !important;
       animation: none !important;
-    }
-    .btn--primary:not([aria-disabled='true']):hover .btn__arrow,
-    .btn--primary:not([aria-disabled='true']):focus-visible .btn__arrow,
-    .btn--primary:not([aria-disabled='true']):hover .btn__arrow img,
-    .btn--primary:not([aria-disabled='true']):focus-visible .btn__arrow img {
-      transform: none;
     }
   }
 </style>

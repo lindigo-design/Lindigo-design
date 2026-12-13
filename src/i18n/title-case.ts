@@ -75,10 +75,14 @@ export function titleCase(text: string, locale: TitleLocale, state = { first: tr
 /** Те саме для HTML усередині елемента: змінює лише текст між тегами (теги й &сутності не чіпає) */
 export function titleCaseHtml(html: string, locale: TitleLocale): string {
   const state = { first: true };
-  return html
+  // Декоративні рукописні написи (<span data-script>always</span>) лишаються як є
+  const kept: string[] = [];
+  const masked = html.replace(/<span\b[^>]*\bdata-script\b[^>]*>[\s\S]*?<\/span>/g, (m) => `<!--script:${kept.push(m) - 1}-->`);
+  return masked
     .split(/(<[^>]+>|&[#\w]+;)/)
     .map((chunk) => (chunk.startsWith('<') || chunk.startsWith('&') ? chunk : titleCase(chunk, locale, state)))
-    .join('');
+    .join('')
+    .replace(/<!--script:(\d+)-->/g, (_, i: string) => kept[Number(i)]);
 }
 
 /** Застосовує Title Case до h1–h3, кнопок (.btn) і списків з data-title-case у готовій HTML-сторінці */

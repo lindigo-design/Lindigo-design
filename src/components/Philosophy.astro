@@ -1,0 +1,304 @@
+---
+/**
+ * Блок «04б Філософія» (Figma «Lindigo design new site»: «04б Філософія · Editorial · Dark / Light», 13.12.2026).
+ * Згори рукописне «our philosophy» і підпис студії, посередині маніфест великими літерами (Display L)
+ * з двома акцентними словами й рукописними «meaning» / «human», поверх нього по центру — фото маків 200 × 320.
+ * Знизу підпис «Form · Sense · Human». Фон — маки на 40 %, своя картинка для кожної теми.
+ * Рядки посередині діляться навпіл і обтікають фото, під нього заходять лише краї літер.
+ * Рядки маніфесту в ui[locale].philosophy.lines: на комп'ютері кожен з нового рядка (як у макеті),
+ * на планшеті й телефоні текст тече суцільно.
+ */
+import { Image } from 'astro:assets';
+import bgDark from '../assets/philosophy/bg-dark.jpg';
+import bgLight from '../assets/philosophy/bg-light.jpg';
+import photo from '../assets/philosophy/photo-light.jpg';
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].philosophy;
+
+type Part = { kind: 'text' | 'accent' | 'script'; value: string };
+// *слово* — акцент, {meaning} / {human} — рукописне слово
+const parse = (line: string): Part[] =>
+  line
+    .split(/(\{[a-z]+\}|\*[^*]+\*)/)
+    .filter(Boolean)
+    .map((chunk) =>
+      chunk.startsWith('{')
+        ? { kind: 'script', value: chunk.slice(1, -1) }
+        : chunk.startsWith('*')
+          ? { kind: 'accent', value: chunk.slice(1, -1) }
+          : { kind: 'text', value: chunk },
+    );
+// «|» — місце фото: рядок ділиться на дві половини, що обтікають фото з боків.
+// Пробіл біля рукописного слова замінює проміжок 16 (margin), тому його прибираємо
+const lines = t.lines.map((line) =>
+  line.split('|').map((half) => parse(half.trim().replace(/\s*(\{[a-z]+\})\s*/g, '$1'))),
+);
+// Фото стоїть на рядках, поділених «|» (три поспіль), і заввишки рівно з них
+const splitRows = lines.flatMap((halves, n) => (halves.length > 1 ? [n + 1] : []));
+const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}` : '1 / -1';
+---
+
+<section class="philo" aria-label={t.label}>
+  <div class="philo__bg" aria-hidden="true">
+    <Image src={bgDark} alt="" class="philo__bg-img philo__bg-img--dark" quality={95} loading="lazy" />
+    <Image src={bgLight} alt="" class="philo__bg-img philo__bg-img--light" quality={95} loading="lazy" />
+  </div>
+
+  <div class="philo__meta">
+    <p class="philo__script philo__script--m" aria-hidden="true">our philosophy</p>
+    <p class="philo__label">{t.studio}</p>
+  </div>
+
+  <div class="philo__manifest">
+    <p class="philo__text">
+      {
+        lines.map((halves, n) => (
+          <>
+            {n > 0 && ' '}
+            <span class:list={['philo__line', { 'philo__line--split': halves.length > 1 }]} style={`grid-row: ${n + 1}`}>
+              {halves.map((parts, h) => (
+                <>
+                  {h > 0 && ' '}
+                  <span class="philo__half">
+                    {parts.map((part, i) =>
+                      part.kind === 'script' ? (
+                        <span
+                          class:list={['philo__script philo__script--xl', h === 0 && i === 0 ? 'is-start' : 'is-end']}
+                          aria-hidden="true"
+                          data-script
+                        >
+                          {part.value}
+                        </span>
+                      ) : part.kind === 'accent' ? (
+                        <span class="philo__accent">{part.value}</span>
+                      ) : (
+                        part.value
+                      ),
+                    )}
+                  </span>
+                </>
+              ))}
+            </span>
+          </>
+        ))
+      }
+      <span class="philo__photo" aria-hidden="true" style={`grid-row: ${photoRows}`}>
+        <Image src={photo} alt="" widths={[200, 400, 600]} sizes="168px" loading="lazy" />
+      </span>
+    </p>
+  </div>
+
+  <p class="philo__label philo__caption">{t.caption}</p>
+</section>
+
+<style>
+  .philo {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-64);
+    padding: var(--space-96) var(--gutter);
+    overflow: hidden;
+    background: var(--bg-page);
+  }
+
+  /* Маки на 60 % (у макеті 40 — власниця попросила помітніший фон, 13.12.2026);
+     картинка розтягнута на весь блок, як у макеті */
+  .philo__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .philo__bg :global(.philo__bg-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: fill;
+    /* У Figma фон лише 576 × 1024 і розтягнутий на весь блок: розмиття ховає квадратики
+       стиснення (картинка й так м'яка, «димна»); scale — щоб краї не світлішали від розмиття */
+    filter: blur(var(--space-12));
+    transform: scale(1.06);
+  }
+
+  .philo__bg :global(.philo__bg-img--light),
+  :global(:root[data-theme='light']) .philo__bg :global(.philo__bg-img--dark) {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .philo__bg :global(.philo__bg-img--light) {
+    display: block;
+  }
+
+  /* ---------- «our philosophy» і підпис студії ---------- */
+  .philo__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .philo__script {
+    color: var(--text-accent);
+    font-family: var(--font-script);
+    white-space: nowrap;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .philo__script--m {
+    font-weight: var(--text-script-m--font-weight);
+    font-size: var(--text-script-m);
+    line-height: var(--text-script-m--line-height);
+  }
+
+  .philo__label {
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .philo__caption {
+    text-align: center;
+  }
+
+  /* ---------- Маніфест: кожен рядок — ряд сітки, фото по центру на трьох рядках ----------
+     Рядки, позначені «|», діляться навпіл і обтікають фото: між половинами проміжок 128,
+     фото (168) ховає лише краї літер — по 20 з кожного боку. Фото заввишки з ці три рядки
+     (рішення власниці, 13.12.2026; у макеті фото 200 × 320 лежить поверх тексту) */
+  .philo__text {
+    --photo-width: 168px;
+    --photo-gap: var(--space-128);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .philo__line {
+    grid-column: 1;
+    white-space: nowrap;
+  }
+
+  /* Половини рядка — по краях проміжку, що стоїть точно по центру (під фото) */
+  .philo__line--split {
+    justify-self: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--photo-gap) minmax(0, 1fr);
+  }
+  .philo__line--split .philo__half:first-child {
+    justify-self: end;
+  }
+  /* Права половина — на 12 далі від фото: її слова (faut, le, créer) ховались помітніше за ліві (13.12.2026) */
+  .philo__line--split .philo__half:last-child {
+    grid-column: 3;
+    justify-self: start;
+    margin-inline-start: var(--space-12);
+  }
+
+  /* Акцентні слова — малими літерами, кольору акценту (Figma) */
+  .philo__accent {
+    color: var(--text-accent);
+    text-transform: none;
+  }
+
+  /* Рукописне слово стоїть поруч із текстом через проміжок 16, по центру висоти рядка */
+  .philo__script--xl {
+    color: var(--text-tertiary); /* «meaning» і «human» — text/tertiary (Figma, 13.12.2026) */
+    display: inline-block;
+    vertical-align: middle;
+    font-weight: var(--text-script-xl--font-weight);
+    font-size: var(--text-script-xl);
+    line-height: var(--text-script-xl--line-height);
+  }
+  .philo__script--xl.is-start {
+    margin-inline-end: var(--space-16);
+  }
+  .philo__script--xl.is-end {
+    margin-inline-start: var(--space-16);
+  }
+
+  .philo__photo {
+    position: relative;
+    z-index: 1;
+    grid-column: 1;
+    align-self: stretch;
+    display: block;
+    width: var(--photo-width);
+    overflow: hidden;
+    border-radius: var(--radius-full); /* Figma: заокруглення 100 % — капсула (13.12.2026) */
+  }
+
+  .philo__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Екрани вужчі за 1680: маніфест, фото й проміжок зменшуються разом з екраном
+     (повний розмір — від 1680, щоб половини рядків уміщались і на 1512) */
+  @media (min-width: 1101px) and (max-width: 1679px) {
+    .philo__text {
+      --photo-width: calc(168px * 100vw / 1680px);
+      --photo-gap: calc(var(--space-128) * 100vw / 1680px);
+      font-size: calc(var(--text-display-l) * 100vw / 1680px);
+    }
+    .philo__script--xl {
+      font-size: calc(var(--text-script-xl) * 100vw / 1680px);
+    }
+  }
+
+  /* Планшет і телефон: текст тече суцільно, рукописні слова — в рядку, фото — під текстом по центру */
+  @media (max-width: 1100px) {
+    .philo__text {
+      display: block;
+    }
+    .philo__line,
+    .philo__line--split {
+      display: inline;
+      white-space: normal;
+    }
+    .philo__photo {
+      margin: var(--space-40) auto 0;
+      aspect-ratio: var(--aspect-philosophy-photo);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .philo {
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
+    }
+    .philo__meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-16);
+    }
+    .philo__text {
+      --photo-width: 160px;
+    }
+  }
+</style>

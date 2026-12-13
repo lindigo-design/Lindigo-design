@@ -306,7 +306,10 @@ export function initFluid(root: HTMLElement | null, options: FluidOptions = {}):
   }
 
   /* ---------- Картинки ---------- */
-  const imageFor = (theme: Theme) => rootEl.querySelector<HTMLImageElement>(`[data-fluid-src="${theme}"]`);
+  // своя картинка для теми, а якщо її немає — спільна для обох тем ([data-fluid-src="both"], футер)
+  const imageFor = (theme: Theme) =>
+    rootEl.querySelector<HTMLImageElement>(`[data-fluid-src="${theme}"]`) ??
+    rootEl.querySelector<HTMLImageElement>('[data-fluid-src="both"]');
   const currentTheme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
   function whenLoaded(img: HTMLImageElement): Promise<boolean> {

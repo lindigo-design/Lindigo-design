@@ -33,7 +33,7 @@ export const ui = {
   fr: {
     // ЧЕРНЕТКА перекладу — на вичитку
     cta: { title: 'Parlez-nous de votre projet', text: 'Le premier appel est gratuit. Nous commencerons par des questions sur votre activité.', message: 'Discuter de votre projet' },
-    footerNav: { site: 'Site', calculator: 'Calculateur', social: 'Réseaux', contact: 'Nous joindre', email: 'E-mail', messenger: 'Messagerie', legal: 'Mentions légales', privacy: 'Confidentialité' },
+    footerNav: { site: 'Site', calculator: 'Calculateur', social: 'Réseaux', contact: 'Nous joindre', email: 'E-mail', messenger: 'Messagerie', legal: 'Mentions légales', privacy: 'Confidentialité', region: 'Normandie · France', services: 'Sites · Interfaces · Marques', photo: 'Photo et contenu' }, // region/services/photo — Figma 13.12.2026, ЧЕРНЕТКА
     // Заглушка сторінок, яких ще немає. ЧЕРНЕТКА — на вичитку
     stub: { text: 'Cette page est en cours de création.' },
     // Сторінка послуги «UI/UX дизайн і прототипування» (Figma «UI дизайн», 231:3260 / 243:866). Переклад від Яни, 23.11.2026
@@ -180,6 +180,12 @@ export const ui = {
     faq: {
       eyebrow: 'FAQ',
       title: 'Questions fréquentes',
+      // Figma «Lindigo design new site», 13.12.2026 — ЧЕРНЕТКА, на вичитку
+      ask: {
+        title: `Vous n’avez pas trouvé votre réponse${NBSP}?`,
+        text: 'Écrivez-nous ou réservez un appel gratuit. Nous répondrons personnellement à votre question.',
+        link: 'Poser une question',
+      },
       items: [
         { q: `Combien coûte un projet${NBSP}?`, a: `Le prix dépend du type de projet, de sa complexité et du volume de travail. Nous donnons le prix définitif après le brief${NBSP}: il dépend des besoins de votre projet.`, link: { lead: 'Pour une première estimation, utilisez', text: `notre${NBSP}calculateur`, path: '/calculator/' } },
         { q: `Comment se passe le paiement${NBSP}?`, a: `En plusieurs fois. Pour un site${NBSP}: 30${NBSP}% au démarrage, 50${NBSP}% après validation du design et 20${NBSP}% à la livraison. Pour un logo${NBSP}: 70${NBSP}% au démarrage et 30${NBSP}% à la livraison.` },
@@ -222,11 +228,24 @@ export const ui = {
       ],
     },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
-    photos: { eyebrow: 'Photo et contenu', title: 'Des photos au service de votre marque', more: 'Voir les photos', strip: 'Exemples de photos' },
+    photos: {
+      eyebrow: 'Photo et contenu',
+      title: 'Des photos au service de votre marque',
+      more: 'Voir les photos',
+      strip: 'Exemples de photos',
+      // Figma «Lindigo design new site», 13.12.2026. ЧЕРНЕТКА перекладу, на вичитку
+      count: `06${NBSP}photos`,
+      kinds: [
+        { title: 'Shootings pour le site', note: 'contenu des pages' },
+        { title: 'Contenu pour les réseaux sociaux', note: 'Instagram, publications' },
+        { title: 'Lancement de produit', note: 'photo et vidéo' },
+      ],
+    },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     process: {
       eyebrow: 'Six étapes, de l’appel au lancement',
       title: 'Notre méthode',
+      count: `06${NBSP}étapes`, // ЧЕРНЕТКА, на вичитку
       steps: [
         { title: 'Premier échange & Brief', text: 'Le premier appel est gratuit. Vous nous présentez votre projet et nous vous posons des questions sur votre activité et vos clients. Nous définissons ensemble les délais et la personne qui prendra les décisions de votre côté. Après l’appel, vous recevez un court récapitulatif écrit.' },
         { title: 'Proposition', text: 'Nous détaillons ce que nous allons réaliser, le coût, les délais et l’ordre des étapes. Vous signez la proposition et versez un acompte. Nous pouvons alors commencer.' },
@@ -248,13 +267,16 @@ export const ui = {
       next: 'Projet suivant',
       // ЧЕРНЕТКА: пояснення до вимкнених стрілок (озвучує читач екрана), на вичитку
       navDisabled: 'Pour l’instant, il n’y a qu’un seul projet.',
+      // Figma «Lindigo design new site», 13.12.2026: усі чотири напрями на вкладках, порожні — «незабаром». ЧЕРНЕТКА, на вичитку
+      directions: { site: 'Site web', shop: 'Boutique en ligne', branding: 'Identité de marque', app: 'Application' },
+      soon: 'bientôt',
+      caseLabel: 'Projet',
       items: [
         {
           slug: 'datatixx',
           // Напрям: site | shop | branding | app. На головній — найновіша робота кожного напряму (перша в списку)
           direction: 'site',
           name: 'DataTixx',
-          tab: 'Site web',
           tags: ['Identité de marque', 'Site web', 'Design de service web'],
           task: 'Expliquer sur le site ce que fait datixxia, la plateforme de DataTixx. Le service utilise les données des appels d’offres publics pour estimer les bénéfices de n’importe quel secteur d’activité, dans n’importe quelle région.',
           found: 'Qui visite le site et ce que chaque public doit comprendre en premier. Une entreprise veut savoir où le marché se développe. Une banque ou un assureur cherche à évaluer la fiabilité d’un secteur. Une chambre de commerce veut connaître la situation des entreprises de sa région.',
@@ -263,15 +285,31 @@ export const ui = {
         },
       ],
     },
+    // Блок «04б Філософія» (Figma «Lindigo design new site», 13.12.2026). ЧЕРНЕТКА перекладу, на вичитку.
+    // Рядки маніфесту — як у макеті (на комп'ютері кожен з нового рядка, на планшеті й телефоні текст тече суцільно).
+    // *слово* — акцентний колір, {meaning} / {human} — декоративні рукописні слова (латиною, однакові для всіх мов),
+    // «|» — місце фото: рядок ділиться навпіл і обтікає його з боків (три рядки поспіль — фото заввишки з них)
+    // Біжуча стрічка зі сферами між «Філософією» і «Як ми працюємо» (Figma «04в Стрічки»)
+    spheres: {
+      label: 'Domaines',
+      items: ['Santé et bien-être', 'Maison et nature', 'Start-up', 'Finance et analyse', 'Éducation et culture', 'E-commerce'],
+    },
+    philosophy: {
+      label: 'Notre philosophie',
+      studio: 'Lindigo Design Studio',
+      caption: 'Form · Sense · Human',
+      lines: ['Avant de donner', '{meaning} *forme* à une', 'idée, il|faut en', 'saisir|le *sens*.', 'Avant de|créer', 'un design, savoir', 'pour qui. {human}'],
+    },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     principles: {
-      eyebrow: 'Nos principes',
-      leadMuted: 'Le design donne forme à vos idées.',
-      lead: 'Et les met au service de vos objectifs.',
-      body: [
-        'Un bon design rend les choses complexes plus simples à comprendre et les interactions plus naturelles. Il aide les utilisateurs à trouver rapidement les informations dont ils ont besoin, à naviguer facilement dans les produits numériques et à reconnaître votre marque à travers différents points de contact. De la première découverte à l’utilisation quotidienne, chaque détail contribue à créer une expérience cohérente.',
-        'Ces quatre principes guident les décisions que nous prenons dans chaque projet.',
-      ],
+      // Figma «Lindigo design new site», 13.12.2026; нові фрази — ЧЕРНЕТКА перекладу, на вичитку
+      eyebrow: 'Ce qui compte pour nous',
+      title: 'Principes',
+      count: `04${NBSP}principes`,
+      lead: 'Le design donne forme à vos idées',
+      leadMuted: `et les met au service de vos objectifs. Un bon design rend les choses complexes plus simples à comprendre et les interactions plus${NBSP}naturelles.`,
+      concepts: ['Le complexe rendu clair', 'Des interactions naturelles', 'Une expérience cohérente'],
+      outro: 'Ces quatre principes guident les décisions que nous prenons dans chaque projet.',
       items: [
         { title: 'Chaque élément a sa raison d’être', text: `Chaque bouton, image et bloc a un rôle précis${NBSP}: aider les visiteurs à comprendre votre activité et à passer à l’étape suivante.` },
         { title: 'Votre public avant tout', text: 'Nous choisissons les typographies, les couleurs et les mises en page en fonction des personnes que vous souhaitez toucher.' },
@@ -283,6 +321,8 @@ export const ui = {
     directions: {
       eyebrow: 'Ce que nous faisons',
       title: 'Nos expertises',
+      // ЧЕРНЕТКА — на вичитку
+      count: `05${NBSP}expertises`,
       more: 'En savoir plus',
       items: [
         {
@@ -340,7 +380,13 @@ export const ui = {
       home: 'Lindigo Design Studio, accueil',
     },
     hero: {
-      title: ['D’abord la stratégie.', 'Ensuite un design', 'qui fonctionne.'],
+      // Перший екран (Figma «Lindigo design new site», 13.12.2026): два рядки великим шрифтом і підзаголовок
+      title: ['D’abord', 'la stratégie.'],
+      tagline: `Ensuite un design qui${NBSP}fonctionne.`,
+      // ЧЕРНЕТКА перекладу нових підписів — на вичитку
+      studio: 'Studio de design',
+      place: 'Normandie · France',
+      services: 'Sites · Interfaces · Marques',
       // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
       lead: `Votre entreprise a son histoire et ses objectifs. Nous les étudions et créons des sites, des interfaces et des marques qui répondent à vos${NBSP}enjeux.`,
       leadWidth: '680px',
@@ -353,7 +399,7 @@ export const ui = {
   en: {
     // ЧЕРНЕТКА перекладу — на вичитку
     cta: { title: 'Tell us about your project', text: 'The first call is free. We’ll start with questions about your business.', message: 'Discuss your project' },
-    footerNav: { site: 'Site', calculator: 'Calculator', social: 'Social', contact: 'Get in touch', email: 'Email', messenger: 'Messenger', legal: 'Legal notice', privacy: 'Privacy' },
+    footerNav: { site: 'Site', calculator: 'Calculator', social: 'Social', contact: 'Get in touch', email: 'Email', messenger: 'Messenger', legal: 'Legal notice', privacy: 'Privacy', region: 'Normandy · France', services: 'Websites · Interfaces · Brands', photo: 'Photo & content' }, // region/services/photo — Figma 13.12.2026, ЧЕРНЕТКА
     // Заглушка сторінок, яких ще немає. ЧЕРНЕТКА — на вичитку
     stub: { text: 'This page is under construction.' },
     // Сторінка послуги «UI/UX дизайн і прототипування». Переклад від Яни, 23.11.2026
@@ -499,6 +545,12 @@ export const ui = {
     faq: {
       eyebrow: 'FAQ',
       title: 'FAQ',
+      // Figma «Lindigo design new site», 13.12.2026 — ЧЕРНЕТКА, на вичитку
+      ask: {
+        title: 'Didn’t find your answer?',
+        text: 'Write to us or book a free call. We’ll answer your question personally.',
+        link: 'Ask a question',
+      },
       items: [
         { q: 'How much does a project cost?', a: 'The price depends on the type of project, its complexity and the amount of work. We give the final price after the brief: it depends on what your project needs.', link: { lead: 'For a first estimate, use', text: `our${NBSP}calculator`, path: '/calculator/' } },
         { q: 'How does payment work?', a: `In instalments. For a website: 30${NBSP}% upfront, 50${NBSP}% after the design is approved and 20${NBSP}% on delivery. For a logo: 70${NBSP}% upfront and 30${NBSP}% on delivery.` },
@@ -540,11 +592,24 @@ export const ui = {
       ],
     },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
-    photos: { eyebrow: 'Photo & content', title: 'Photos that work for your brand', more: 'See photos', strip: 'Photo examples' },
+    photos: {
+      eyebrow: 'Photo & content',
+      title: 'Photos that work for your brand',
+      more: 'See photos',
+      strip: 'Photo examples',
+      // Figma «Lindigo design new site», 13.12.2026. ЧЕРНЕТКА перекладу, на вичитку
+      count: `06${NBSP}photos`,
+      kinds: [
+        { title: 'Website shoots', note: 'page content' },
+        { title: 'Social media content', note: 'Instagram, posts' },
+        { title: 'Product launch', note: 'photo and video' },
+      ],
+    },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     process: {
       eyebrow: 'Six steps from the first call to launch',
       title: 'How we work',
+      count: `06${NBSP}steps`, // ЧЕРНЕТКА, на вичитку
       steps: [
         { title: 'Introduction & Brief', text: 'The first call is free. You tell us about your project, and we ask questions about your business and your customers. We agree on timelines and who will make decisions on your side. After the call, you receive a short written summary.' },
         { title: 'Proposal', text: 'We outline what we’ll do, how much it will cost, the timeline and the order of work. You sign the proposal and pay a deposit. Then we get started.' },
@@ -565,13 +630,16 @@ export const ui = {
       prev: 'Previous case',
       next: 'Next case',
       navDisabled: 'There is only one project for now.',
+      // Figma «Lindigo design new site», 13.12.2026: усі чотири напрями на вкладках, порожні — «незабаром». ЧЕРНЕТКА, на вичитку
+      directions: { site: 'Website', shop: 'Online store', branding: 'Branding', app: 'App' },
+      soon: 'coming soon',
+      caseLabel: 'Case',
       items: [
         {
           slug: 'datatixx',
           // Напрям: site | shop | branding | app. На головній — найновіша робота кожного напряму (перша в списку)
           direction: 'site',
           name: 'DataTixx',
-          tab: 'Website',
           tags: ['Branding', 'Website', 'Web service design'],
           task: 'Explain what datixxia, the DataTixx platform, does through its website. The service uses public tender data to estimate profits for any industry in any region.',
           found: 'Who visits the website and what each audience needs to understand first. A company wants to know where the market is growing. A bank or insurer wants to assess how reliable an industry is. A chamber of commerce wants to understand how businesses in its region are performing.',
@@ -580,15 +648,28 @@ export const ui = {
         },
       ],
     },
+    // Блок «04б Філософія» (Figma «Lindigo design new site», 13.12.2026). ЧЕРНЕТКА перекладу, на вичитку
+    // Біжуча стрічка зі сферами між «Філософією» і «Як ми працюємо» (Figma «04в Стрічки»)
+    spheres: {
+      label: 'Industries',
+      items: ['Health & Wellbeing', 'Home & Nature', 'Startups', 'Finance & Analytics', 'Education & Culture', 'E-commerce'],
+    },
+    philosophy: {
+      label: 'Our philosophy',
+      studio: 'Lindigo Design Studio',
+      caption: 'Form · Sense · Human',
+      lines: ['Before giving', '{meaning} an idea *form*,', 'grasp its|*sense*.', 'Before|designing,', 'know|who', 'it’s for. {human}'],
+    },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     principles: {
-      eyebrow: 'Our principles',
-      leadMuted: 'Design gives shape to your ideas.',
-      lead: 'And helps you turn them into results that matter.',
-      body: [
-        'Good design makes complex things easier to understand and interactions feel natural. It helps people quickly find the information they need, navigate digital products with ease and recognize your brand across different touchpoints. From the first impression to everyday use, every detail contributes to a consistent experience.',
-        'These four principles guide the decisions we make in every project.',
-      ],
+      // Figma «Lindigo design new site», 13.12.2026; нові фрази — ЧЕРНЕТКА перекладу, на вичитку
+      eyebrow: 'What matters to us',
+      title: 'Principles',
+      count: `04${NBSP}principles`,
+      lead: 'Design gives shape to your ideas',
+      leadMuted: `and helps you turn them into results that matter. Good design makes complex things easier to understand and interactions feel${NBSP}natural.`,
+      concepts: ['Complex made clear', 'Natural interactions', 'A consistent experience'],
+      outro: 'These four principles guide the decisions we make in every project.',
       items: [
         { title: 'Every element has a job', text: 'Every button, image and block has a clear role: to help visitors understand you and take the next step.' },
         { title: 'Your audience first', text: 'We choose fonts, colours and layouts for the people you want to reach.' },
@@ -600,6 +681,8 @@ export const ui = {
     directions: {
       eyebrow: 'What we do',
       title: 'Expertise',
+      // ЧЕРНЕТКА — на вичитку
+      count: `05${NBSP}areas`,
       more: 'Learn more',
       items: [
         {
@@ -657,7 +740,12 @@ export const ui = {
       home: 'Lindigo Design Studio, home',
     },
     hero: {
-      title: ['Strategy first.', 'Then a design', 'that works.'],
+      title: ['Strategy', 'first.'],
+      tagline: `Then a design that${NBSP}works.`,
+      // ЧЕРНЕТКА перекладу нових підписів — на вичитку
+      studio: 'Design studio',
+      place: 'Normandy · France',
+      services: 'Websites · Interfaces · Brands',
       // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
       lead: `Your business has its own story and goals. We study them and create websites, interfaces and brands that fit your${NBSP}needs.`,
       leadWidth: '665px',
@@ -669,7 +757,7 @@ export const ui = {
   },
   uk: {
     cta: { title: 'Розкажіть про свій проєкт', text: 'Перший дзвінок безкоштовний. Почнемо з питань про ваш бізнес.', message: 'Обговорити проєкт' },
-    footerNav: { site: 'Сайт', calculator: 'Калькулятор', social: 'Соцмережі', contact: 'Зв’язок', email: 'Email', messenger: 'Месенджер', legal: 'Mentions légales', privacy: 'Confidentialité' },
+    footerNav: { site: 'Сайт', calculator: 'Калькулятор', social: 'Соцмережі', contact: 'Зв’язок', email: 'Email', messenger: 'Месенджер', legal: 'Mentions légales', privacy: 'Confidentialité', region: 'Нормандія · Франція', services: 'Сайти · Інтерфейси · Бренди', photo: 'Фото й контент' },
     // Заглушка сторінок, яких ще немає. ЧЕРНЕТКА — на вичитку
     stub: { text: 'Ця сторінка ще в роботі.' },
     // Сторінка послуги «UI/UX дизайн і прототипування» — тексти з макета Figma
@@ -814,6 +902,12 @@ export const ui = {
     faq: {
       eyebrow: 'FAQ',
       title: 'Часті питання',
+      // Figma «Lindigo design new site», 13.12.2026
+      ask: {
+        title: 'Не знайшли відповідь?',
+        text: 'Напишіть нам або запишіться на безкоштовний дзвінок. Відповімо на ваше питання особисто.',
+        link: 'Поставити питання',
+      },
       items: [
         { q: 'Скільки коштує проєкт?', a: 'Вартість залежить від типу проєкту, його складності й обсягу роботи. Остаточну вартість називаємо після брифінгу: вона залежить від потреб вашого проєкту.', link: { lead: 'Для першої оцінки скористайтеся', text: `нашим${NBSP}калькулятором`, path: '/calculator/' } },
         { q: 'Як проходить оплата?', a: `Частинами. Для сайту: 30${NBSP}% на старті, 50${NBSP}% після погодження дизайну і 20${NBSP}% під час здачі. Для логотипа: 70${NBSP}% на старті і 30${NBSP}% під час здачі.` },
@@ -853,10 +947,23 @@ export const ui = {
         },
       ],
     },
-    photos: { eyebrow: 'Фото й контент', title: 'Фото, які працюють на бренд', more: 'Дивитися фото', strip: 'Приклади фото' },
+    photos: {
+      eyebrow: 'Фото й контент',
+      title: 'Фото, які працюють на бренд',
+      more: 'Дивитися фото',
+      strip: 'Приклади фото',
+      // Figma «Lindigo design new site», 13.12.2026
+      count: `06${NBSP}кадрів`,
+      kinds: [
+        { title: 'Зйомки для сайту', note: 'наповнення сторінок' },
+        { title: 'Контент для соцмереж', note: 'Instagram, публікації' },
+        { title: 'Запуск продукту', note: 'фото й відео' },
+      ],
+    },
     process: {
       eyebrow: 'Шість кроків від дзвінка до запуску',
       title: 'Як ми працюємо',
+      count: `06${NBSP}кроків`,
       steps: [
         { title: 'Знайомство і брифінг', text: 'Перший дзвінок безкоштовний. Ви розповідаєте про проєкт, а ми ставимо запитання про ваш бізнес і клієнтів. Домовляємося про строки й про те, хто з вашого боку ухвалює рішення. Після дзвінка ви отримуєте короткий письмовий підсумок.' },
         { title: 'Пропозиція', text: 'Описуємо, що саме зробимо, скільки це коштуватиме, у які строки та в якій послідовності. Ви підписуєте пропозицію та вносите передоплату. Після цього починаємо роботу.' },
@@ -876,6 +983,10 @@ export const ui = {
       prev: 'Попередній кейс',
       next: 'Наступний кейс',
       navDisabled: 'Поки що тут одна робота.',
+      // Figma «Lindigo design new site», 13.12.2026: усі чотири напрями на вкладках, порожні — «незабаром»
+      directions: { site: 'Сайт', shop: 'Інтернет-магазин', branding: 'Брендинг', app: 'Застосунок' },
+      soon: 'незабаром',
+      caseLabel: 'Кейс',
       // Кейси Luigi Contessi, «Логотипи» й Frelia є в макеті лише назвами на вкладках — чекаємо на зміст
       items: [
         {
@@ -883,7 +994,6 @@ export const ui = {
           // Напрям: site | shop | branding | app. На головній — найновіша робота кожного напряму (перша в списку)
           direction: 'site',
           name: 'DataTixx',
-          tab: 'Сайт',
           tags: ['Брендинг', 'Сайт', 'Дизайн вебсервісу'],
           task: 'Пояснити на сайті, що робить datixxia. Сервіс бере дані публічних тендерів і за ними рахує прибуток будь-якої галузі в будь-якому регіоні.',
           found: 'Хто приходить на сайт і що кожен має зрозуміти першим. Компанія хоче знати, де ринок росте. Банк чи страхова — наскільки надійна галузь. Торгова палата — як почуваються бізнеси її регіону.',
@@ -892,14 +1002,27 @@ export const ui = {
         },
       ],
     },
+    // Блок «04б Філософія» (Figma «Lindigo design new site», 13.12.2026)
+    // Біжуча стрічка зі сферами між «Філософією» і «Як ми працюємо» (Figma «04в Стрічки»)
+    spheres: {
+      label: 'Сфери',
+      items: ['Здоров’я й добробут', 'Дім і природа', 'Стартапи', 'Фінанси й аналітика', 'Освіта й культура', 'E-commerce'],
+    },
+    philosophy: {
+      label: 'Наша філософія',
+      studio: 'Lindigo Design Studio',
+      caption: 'Form · Sense · Human',
+      lines: ['Перш ніж надати ідеї', '{meaning} *форму*, потрібно', 'зрозуміти|її *сенс*.', 'Перш ніж|створити', 'дизайн —|зрозуміти,', 'для кого він. {human}'],
+    },
     principles: {
-      eyebrow: 'Наші принципи',
-      leadMuted: 'Дизайн надає форму вашим ідеям.',
-      lead: 'І спрямовує їх на досягнення ваших цілей.',
-      body: [
-        'Хороший дизайн робить складне зрозумілим, а взаємодію — природною. Він допомагає людям швидко знаходити потрібну інформацію, орієнтуватися в цифрових продуктах і впізнавати бренд у різних точках контакту. Від першого знайомства до щоденного використання кожна деталь формує цілісне враження.',
-        'Ці чотири принципи визначають рішення, які ми приймаємо в кожному проєкті.',
-      ],
+      // Figma «Lindigo design new site», 13.12.2026
+      eyebrow: 'Що для нас важливо',
+      title: 'Принципи',
+      count: `04${NBSP}принципи`,
+      lead: 'Дизайн надає форму вашим ідеям і',
+      leadMuted: `спрямовує їх на досягнення ваших цілей. Хороший дизайн робить складне зрозумілим, а взаємодію —${NBSP}природною.`,
+      concepts: ['Складне — зрозуміле', 'Природна взаємодія', 'Цілісне враження'],
+      outro: 'Ці чотири принципи визначають рішення, які ми приймаємо в кожному проєкті.',
       items: [
         { title: 'Кожен елемент має своє призначення', text: 'Кожна кнопка, зображення та блок мають чітку роль: допомогти відвідувачам зрозуміти вашу діяльність і зробити наступний крок.' },
         { title: 'Ваша аудиторія — на першому місці', text: 'Ми обираємо шрифти, кольори та композицію з урахуванням людей, до яких ви хочете звернутися.' },
@@ -910,6 +1033,7 @@ export const ui = {
     directions: {
       eyebrow: 'Що ми робимо',
       title: 'Напрями',
+      count: `05${NBSP}напрямів`,
       more: 'Детальніше',
       items: [
         {
@@ -967,7 +1091,11 @@ export const ui = {
       home: 'Lindigo Design Studio, головна',
     },
     hero: {
-      title: ['Спочатку стратегія.', 'Потім дизайн,', 'який працює.'],
+      title: ['Спочатку', 'стратегія.'],
+      tagline: `Потім дизайн, який${NBSP}працює.`,
+      studio: 'Студія дизайну',
+      place: 'Нормандія · Франція',
+      services: 'Сайти · Інтерфейси · Бренди',
       lead: `Ваш бізнес має власну історію та цілі. Ми вивчаємо їх та створюємо сайти, інтерфейси та бренди, які відповідають вашим${NBSP}задачам.`,
       leadWidth: '665px',
       primary: 'Обговорити проєкт',

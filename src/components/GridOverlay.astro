@@ -1,0 +1,55 @@
+---
+/**
+ * Службова накладка сітки макета (12 / 8 / 2 колонки, як --grid-columns) для перевірки, що блоки
+ * стоять по колонках. Прихована; вмикається клавішами Shift + G або адресою з ?grid.
+ * Колір — як у Figma Layout grid: Burgundy 700, 8 %.
+ */
+---
+
+<div class="grid-overlay" aria-hidden="true" hidden>
+  <div class="grid-overlay__inner grid">
+    {Array.from({ length: 12 }, (_, i) => <span data-col={i + 1}></span>)}
+  </div>
+</div>
+
+<script>
+  const overlay = document.querySelector<HTMLElement>('.grid-overlay');
+  if (overlay) {
+    if (new URLSearchParams(location.search).has('grid')) overlay.hidden = false;
+    document.addEventListener('keydown', (e) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.shiftKey && e.code === 'KeyG') overlay.hidden = !overlay.hidden;
+    });
+  }
+</script>
+
+<style>
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    padding-inline: var(--gutter);
+  }
+  .grid-overlay[hidden] {
+    display: none;
+  }
+  .grid-overlay__inner {
+    height: 100%;
+  }
+  .grid-overlay__inner span {
+    background: color-mix(in srgb, var(--burgundy-700) 8%, transparent);
+  }
+  /* колонок більше, ніж у сітці на цій ширині, — зайві ховаємо */
+  @media (max-width: 1100px) {
+    .grid-overlay__inner span:nth-child(n + 9) {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .grid-overlay__inner span:nth-child(n + 3) {
+      display: none;
+    }
+  }
+</style>
