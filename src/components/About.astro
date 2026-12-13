@@ -1,18 +1,16 @@
 ---
 /**
- * Блок «07 Про студію» (Figma «07 Про студію new», темна й світла тема).
- * Сітка 296 | 521 | 439 на 1512 (разом 1352 з проміжками 48), на інших ширинах — у тих самих пропорціях:
- *  - згори підпис (ліва колонка) і заголовок із двох речень над двома правими колонками;
- *  - вступ Mulish 28 — у середній колонці, під заголовком;
- *  - текст і «Про студію» — на дві ліві колонки, притиснуті до низу фото;
- *  - фото 439 × 494 праворуч.
+ * Блок «08 Про студію» (Figma «Lindigo design new site», 12:2613 темна / 12:11275 світла).
+ * Верх: ліворуч назва студії в три рядки, праворуч заголовок — сіре речення H2 і акцентне
+ * Display L великими літерами у два рядки (другий з відступом). Заголовок трохи заходить на фото.
+ * Низ: ліворуч текст 488 (рукописне «our story», номер, вступ Body L, текст Body M, «Про студію»,
+ * соцмережі), притиснутий до низу; праворуч портрет 720 × 922 до самого низу блоку.
  */
 import { Image } from 'astro:assets';
 import portrait from '../assets/about/portrait.jpg';
-import allDark from '../assets/works/all-dark.svg';
-import allLight from '../assets/works/all-light.svg';
+import ArrowCircle from '../assets/icons/arrow-circle.svg';
 import RevealWords from './RevealWords.astro';
-import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
+import { keepLastWords, localePath, socialLinks, ui, type Locale } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -20,239 +18,349 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale].about;
+// соцмережі в порядку макета: Behance, Instagram, LinkedIn
+const socials = ['Behance', 'Instagram', 'LinkedIn'].map((n) => socialLinks.find((s) => s.name === n)!);
+
+// Акцентне речення у два рядки: після тире, а якщо його немає — посередині за довжиною
+function splitLead(text: string): [string, string] {
+  const dash = text.indexOf(' — ');
+  if (dash !== -1) return [text.slice(0, dash + 2), text.slice(dash + 3)];
+  const words = text.split(' ');
+  let best = 1;
+  let diff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const d = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length);
+    if (d < diff) {
+      diff = d;
+      best = i;
+    }
+  }
+  return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+}
+const [leadA, leadB] = splitLead(t.lead);
+// найдовший рядок (з відступом другого) — щоб довгі мови зменшували шрифт і не виходили за край
+const chars = Math.max(leadA.length, leadB.length + 2);
 ---
 
-<section class="about glow-studio" aria-labelledby="about-title">
-  <div class="about__grid">
-    <p class="about__eyebrow">{t.eyebrow}</p>
-    <h2 class="about__lead" id="about-title">
+<section class="about" aria-labelledby="about-title" style={`--lead-chars: ${chars}`}>
+  <div class="about__top">
+    <p class="about__studio" aria-hidden="true"><span>Lindigo</span><span>Design</span><span>Studio</span></p>
+    <h2 class="about__title" id="about-title">
       <span class="about__muted">{t.leadMuted}</span>
-      {' '}<span class="about__strong">{keepLastWords(t.lead)}</span>
+      {' '}
+      <span class="about__accent">
+        <span class="about__line">{leadA}</span>
+        {' '}
+        <span class="about__line about__line--indent">{leadB}</span>
+      </span>
     </h2>
+  </div>
 
-    <!-- вступ проявляється під час гортання (рішення Яни 23.11.2026) -->
-    <p class="about__intro" data-reveal-text><RevealWords text={keepLastWords(t.intro)} /></p>
-
-    <div class="about__main">
-      <div class="about__text">
+  <div class="about__bottom">
+    <div class="about__text">
+      <p class="about__script" aria-hidden="true">our story</p>
+      <p class="about__num" aria-hidden="true">(07)</p>
+      <!-- вступ проявляється під час гортання (рішення Яни 23.11.2026) -->
+      <p class="about__intro" data-reveal-text><RevealWords text={keepLastWords(t.intro)} /></p>
+      <div class="about__body">
         {t.text.map((p) => <p>{keepLastWords(p)}</p>)}
       </div>
       <a class="about__more" href={localePath(locale, '/studio/')}>
         {t.more}
-        <span class="about__more-icon" aria-hidden="true">
-          <img src={allDark.src} width="36" height="36" alt="" data-theme-only="dark" />
-          <img src={allLight.src} width="36" height="36" alt="" data-theme-only="light" />
-        </span>
+        <ArrowCircle class="about__arrow" width="36" height="36" aria-hidden="true" />
       </a>
+      <ul class="about__social">
+        {
+          socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer">
+                {s.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
     <div class="about__photo">
-      <Image src={portrait} alt="" widths={[440, 880]} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 300px, 439px" loading="lazy" />
+      <Image src={portrait} alt="" widths={[480, 720, 1440]} sizes="(max-width: 900px) 100vw, 720px" loading="lazy" />
     </div>
   </div>
 </section>
 
 <style>
+  /* Знизу без відступу: портрет стоїть на нижньому краї блоку */
   .about {
-    padding: var(--space-120) var(--gutter);
-    background: var(--section-bg-alt);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-96) var(--gutter) 0;
+    background: var(--bg-page);
+    overflow: hidden;
   }
 
-  :global(:root:not([data-theme='light'])) .about {
-    background: var(--glow-studio), var(--section-bg-alt);
+  /* ---------- Верх: назва студії і заголовок, заходить на фото на 40 ---------- */
+  .about__top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-40);
+    margin-bottom: calc(-1 * var(--space-40));
   }
 
-  /* Рядки: заголовок | вступ (забирає вільну висоту) | текст і посилання (по низу фото) */
-  .about__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 296fr) minmax(0, 521fr) minmax(0, 439fr);
-    grid-template-rows: auto 1fr auto;
-    gap: var(--space-40) var(--space-48);
-  }
-
-  .about__eyebrow {
-    grid-area: 1 / 1;
-    padding-top: clamp(6px, 0.86vw, 13px);
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
+  .about__studio,
+  .about__num,
+  .about__social {
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--accent-text);
   }
 
-  /* Кожне речення з нового рядка */
-  .about__lead {
-    grid-area: 1 / 2 / 2 / 4;
+  .about__studio {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  /* Шрифт акценту: Display L 96, на вужчих екранах і довших мовах — менше, щоб найдовший рядок вміщався */
+  .about__title {
+    --accent-size: min(
+      var(--text-display-l),
+      calc(var(--text-display-l) * 100vw / 1512px),
+      calc((100vw - 2 * var(--gutter)) / (var(--lead-chars) * 0.78))
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-16);
+    min-width: 0;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.5rem, 2.65vw, 2.5rem);
-    line-height: clamp(2rem, 4.1vw, 3.875rem);
-  }
-
-  .about__lead > span {
-    display: block;
   }
 
   .about__muted {
-    color: var(--text-supplement);
+    color: var(--text-tertiary);
+    text-align: right;
+    font-weight: var(--text-h2--font-weight);
+    font-size: min(var(--text-h2), calc(var(--text-h2) * 100vw / 1512px));
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
   }
 
-  /* Сіре речення завжди одним рядком, як у макеті */
-  @media (min-width: 1101px) {
-    .about__muted {
-      white-space: nowrap;
-    }
+  .about__accent {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-accent);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--accent-size);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
   }
 
-  .about__intro {
-    grid-area: 2 / 2;
-    font-size: clamp(1.25rem, 1.85vw, 1.75rem);
-    line-height: 150%;
-    color: var(--text-soft);
+  .about__line {
+    white-space: nowrap;
   }
 
-  .about__main {
-    grid-area: 3 / 1 / 4 / 3;
+  /* другий рядок зсунутий на п'ять пробілів, як у макеті */
+  .about__line--indent {
+    padding-left: 1.5em;
+  }
+
+  /* ---------- Низ: текст і портрет ---------- */
+  .about__bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-64);
+  }
+
+  .about__text {
+    flex: 0 1 488px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-40);
+    padding: var(--space-120) 0 var(--space-96);
   }
 
-  /* Текст 20 на ширину до 854, між абзацами — порожній рядок */
-  .about__text {
+  /* «our story» — Script M, правим краєм виходить за колонку на 120, над номером */
+  .about__script {
+    align-self: flex-end;
+    margin-right: calc(-1 * var(--space-120));
+    margin-bottom: calc(-1 * var(--space-32));
+    color: var(--text-accent);
+    font-family: var(--font-script);
+    font-weight: var(--text-script-m--font-weight);
+    font-size: var(--text-script-m);
+    line-height: var(--text-script-m--line-height);
+    letter-spacing: var(--text-script-m--letter-spacing);
+    white-space: nowrap;
+  }
+
+  .about__num {
+    color: var(--text-accent);
+  }
+
+  .about__intro {
+    font-family: var(--font-body);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+
+  .about__body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-32);
-    max-width: 854px;
-    font-weight: 500;
-    font-size: var(--text-body-lead);
-    line-height: var(--text-body-lead--line-height);
-    color: var(--text-soft);
+    gap: var(--space-24);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
   }
 
+  /* «Про студію» (Figma «Кнопка · Текстова», як «Детальніше» в «Напрямах»):
+     наведення і фокус — лінія під текстом, стрілка зсувається вправо на 4 */
   .about__more {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-12);
-    font-weight: var(--text-title-16--font-weight);
-    font-size: var(--text-title-16);
-    line-height: var(--text-title-16--line-height);
-    text-decoration: none;
-    border-radius: var(--radius-full);
+    gap: var(--space-8);
+    padding: var(--space-4) 0 var(--space-4) var(--space-4);
+    border-radius: var(--radius-8);
+    color: var(--text-accent);
+    font-family: var(--font-body);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: var(--space-4);
+    transition: text-decoration-color var(--dur-btn) var(--ease-out-in);
   }
 
-  .about__more-icon img {
-    display: block;
+  .about__more :global(.about__arrow) {
+    flex-shrink: 0;
     transition: transform var(--dur-btn) var(--ease-out-in);
   }
 
-  @media (hover: hover) {
-    .about__more:hover .about__more-icon img {
-      transform: rotate(45deg);
-    }
-  }
-  .about__more:focus-visible .about__more-icon img {
-    transform: rotate(45deg);
+  /* Соцмережі: Label великими літерами, 4 між рядками, 24 над ними */
+  .about__social {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-24) 0 0;
+    list-style: none;
   }
 
-  /* Фото 439 × 494 на 1512; кадр як у макеті — обличчя у верхній третині */
+  .about__social a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: var(--space-4);
+    border-radius: var(--radius-8);
+    transition: text-decoration-color var(--dur-btn) var(--ease-out-in);
+  }
+
+  @media (hover: hover) {
+    .about__more:hover,
+    .about__social a:hover {
+      text-decoration-color: currentColor;
+    }
+    .about__more:hover :global(.about__arrow) {
+      transform: translateX(var(--space-4));
+    }
+  }
+  .about__more:focus-visible,
+  .about__social a:focus-visible {
+    text-decoration-color: currentColor;
+  }
+  .about__more:focus-visible :global(.about__arrow) {
+    transform: translateX(var(--space-4));
+  }
+
   .about__photo {
-    grid-area: 2 / 3 / 4 / 4;
+    flex: 0 1 720px;
+    min-width: 0;
     aspect-ratio: var(--aspect-about-photo);
     overflow: hidden;
-    border-radius: var(--radius-20);
   }
 
   .about__photo :global(img) {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 25.3%;
+    object-position: 50% 34%;
   }
 
-  /* Вужчий комп'ютер і планшет: підпис над заголовком, фото 300 праворуч від вступу й тексту */
-  @media (max-width: 1100px) {
-    .about__grid {
-      grid-template-columns: minmax(0, 1fr) 300px;
-      grid-template-rows: auto auto auto 1fr;
-      gap: var(--space-32);
+  /* Планшет: текст над портретом, портрет на всю ширину до низу блоку */
+  @media (max-width: 900px) {
+    .about__top {
+      flex-direction: column;
+      gap: var(--space-24);
+      margin-bottom: var(--space-40);
     }
-    .about__eyebrow {
-      grid-area: 1 / 1 / 2 / 3;
-      padding-top: 0;
-      margin-bottom: calc(var(--space-16) * -1);
-    }
-    .about__lead {
-      grid-area: 2 / 1 / 3 / 3;
-    }
-    .about__intro {
-      grid-area: 3 / 1;
-    }
-    .about__main {
-      grid-area: 4 / 1;
-      gap: var(--space-32);
-    }
-    /* фото на всю висоту вступу й тексту поруч, а не за пропорцією (рішення Яни 23.11.2026) */
-    .about__photo {
-      grid-area: 3 / 2 / 5 / 3;
-      aspect-ratio: auto;
+    .about__title {
+      --accent-size: calc((100vw - 2 * var(--gutter)) / (var(--lead-chars) * 0.78));
       align-self: stretch;
-      position: relative;
+      align-items: flex-start;
     }
-    /* картинка не розпирає блок: висоту задає текст, фото закінчується по лінії кнопки «Студія» */
-    .about__photo :global(img) {
-      position: absolute;
-      inset: 0;
+    .about__muted {
+      text-align: left;
+    }
+    .about__bottom {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
     }
     .about__text {
-      gap: var(--space-28);
-      font-size: var(--text-body-l);
-      line-height: var(--text-body-l--line-height);
+      flex: none;
+      padding: var(--space-40) 0 var(--space-56);
     }
-  }
-
-  /* Один стовпчик: фото під текстом */
-  @media (max-width: 760px) {
-    .about__grid {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: none;
-    }
-    .about__eyebrow,
-    .about__lead,
-    .about__intro,
-    .about__main,
-    .about__photo {
-      grid-area: auto;
+    .about__script {
+      align-self: flex-start;
+      margin: 0 0 calc(-1 * var(--space-16));
     }
     .about__photo {
-      width: 100%;
-      max-width: 420px;
-      aspect-ratio: var(--aspect-about-photo);
-    }
-    .about__photo :global(img) {
-      position: static;
+      flex: none;
     }
   }
 
   @media (max-width: 640px) {
     .about {
-      padding: var(--space-56) var(--space-20);
+      padding-top: var(--space-56);
+    }
+    .about__muted {
+      font-size: var(--text-h2-mobile);
+      line-height: var(--text-h2-mobile--line-height);
+      letter-spacing: 0;
     }
     .about__text {
-      gap: var(--space-24);
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
+      gap: var(--space-32);
     }
-    .about__photo {
-      border-radius: var(--radius-16);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about__more,
+    .about__more :global(.about__arrow),
+    .about__social a {
+      transition: none;
     }
   }
 </style>
 
 <script>
-  // вступ проявляється під час гортання (спільний ефект, стилі в global.css)
   import '../scripts/reveal-text';
 </script>
