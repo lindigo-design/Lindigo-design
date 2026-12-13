@@ -227,6 +227,7 @@ export const ui = {
     process: {
       eyebrow: 'Six étapes, de l’appel au lancement',
       title: 'Notre méthode',
+      count: `06${NBSP}étapes`, // ЧЕРНЕТКА, на вичитку
       steps: [
         { title: 'Premier échange & Brief', text: 'Le premier appel est gratuit. Vous nous présentez votre projet et nous vous posons des questions sur votre activité et vos clients. Nous définissons ensemble les délais et la personne qui prendra les décisions de votre côté. Après l’appel, vous recevez un court récapitulatif écrit.' },
         { title: 'Proposition', text: 'Nous détaillons ce que nous allons réaliser, le coût, les délais et l’ordre des étapes. Vous signez la proposition et versez un acompte. Nous pouvons alors commencer.' },
@@ -567,6 +568,7 @@ export const ui = {
     process: {
       eyebrow: 'Six steps from the first call to launch',
       title: 'How we work',
+      count: `06${NBSP}steps`, // ЧЕРНЕТКА, на вичитку
       steps: [
         { title: 'Introduction & Brief', text: 'The first call is free. You tell us about your project, and we ask questions about your business and your customers. We agree on timelines and who will make decisions on your side. After the call, you receive a short written summary.' },
         { title: 'Proposal', text: 'We outline what we’ll do, how much it will cost, the timeline and the order of work. You sign the proposal and pay a deposit. Then we get started.' },
@@ -897,6 +899,7 @@ export const ui = {
     process: {
       eyebrow: 'Шість кроків від дзвінка до запуску',
       title: 'Як ми працюємо',
+      count: `06${NBSP}кроків`,
       steps: [
         { title: 'Знайомство і брифінг', text: 'Перший дзвінок безкоштовний. Ви розповідаєте про проєкт, а ми ставимо запитання про ваш бізнес і клієнтів. Домовляємося про строки й про те, хто з вашого боку ухвалює рішення. Після дзвінка ви отримуєте короткий письмовий підсумок.' },
         { title: 'Пропозиція', text: 'Описуємо, що саме зробимо, скільки це коштуватиме, у які строки та в якій послідовності. Ви підписуєте пропозицію та вносите передоплату. Після цього починаємо роботу.' },

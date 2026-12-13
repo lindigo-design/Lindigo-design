@@ -1,19 +1,17 @@
 ---
 /**
- * Блок «04 Як ми працюємо» (Figma «Головна · Варіант 2», темна й світла тема).
- * Шість кроків сходинками: ряд 1 — 01, 02; ряд 2 — порожньо, 03, 04; ряд 3 — 05 і широка 06 з кнопками.
- * Кроки читаються зліва направо, зверху вниз (план, «Варіант A після правок Яни»).
- * Сітка: три колонки по 435 px на 1512, між ними 24 px. Перший крок — щільна картка.
- * Темна тема — фрейм Figma «04 Як ми працюємо -new»: радіальний градієнт (синій угорі праворуч →
- * майже чорний) і вирізана від фону медуза (шар фону 20 % Color Dodge вимкнено — було надто світло знизу)
- * (прозорий PNG, тож фон більше не пікселізується разом із нею).
- * Світла тема — медуза зі світлого фото угорі на всю ширину, низ розчиняється у фон блоку.
- * Картки — скло з розмиттям 24 px, тож крізь них видно розмиту медузу.
+ * Блок «05 Як ми працюємо» (Figma «Lindigo design new site»: «05 Як ми працюємо · Editorial · Сітка · Dark / Light», 13.12.2026).
+ * Заголовок як у «Напрямах»: підпис, назва Display L кольору акценту, лічильник праворуч (50 %), лінія знизу.
+ * Кроки — без карток: лінія згори, номер H1 кольору акценту, назва H3, текст Body M.
+ * Сітка на 6 колонок: ряд 1 — кроки 01–03 по третині; ряд 2 — фото листівок (половина) і кроки 04–06 стовпчиком,
+ * в останньому кроці кнопки. Фон — тюльпани на 20 %, однакові в обох темах.
+ *
+ * Той самий блок стоїть на сторінці послуги («Етапи і результат», UiuxPage) з власними текстами (content):
+ * там без фото — усі кроки в сітці по три, під текстом кроку «Результат», одна кнопка.
  */
 import { Image } from 'astro:assets';
-import jellyDark from '../assets/process/jellyfish-dark-cut.webp'; // вирізана медуза, прозорий фон (макет -new)
-// import glowDark from '../assets/backgrounds/dark-horizontal.jpg'; // шар Color Dodge вимкнено
-import jellyLight from '../assets/process/jellyfish-light.webp'; // прозорий фон (макет)
+import tulips from '../assets/process/tulips-bg.jpg';
+import stationery from '../assets/process/stationery.jpg';
 import Button from './Button.astro';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
 
@@ -27,6 +25,7 @@ interface Props {
   content?: {
     eyebrow: string;
     title: string;
+    count?: string;
     lead?: string;
     resultLabel?: string;
     steps: { title: string; text: string; result?: string }[];
@@ -34,66 +33,96 @@ interface Props {
   };
 }
 
+type Step = { title: string; text: string; result?: string };
+
 const { locale, content } = Astro.props;
 const t = content ?? ui[locale].process;
+const count = 'count' in t ? t.count : undefined;
 const lead = content?.lead;
 const resultLabel = content?.resultLabel;
 const action = content?.action;
 const menu = ui[locale].menu;
 const pad = (n: number) => String(n).padStart(2, '0');
+// Фото й розкладка «три згори, три поруч із фото» — тільки на головній
+const withPhoto = !content;
+const steps: (Step & { n: number })[] = t.steps.map((step: Step, i: number) => ({ ...step, n: i + 1 }));
+const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
 ---
 
-<section class="process" aria-labelledby="process-title">
-  <!-- Темна тема (макет «-new»): градієнт блоку + фон 20 % Color Dodge + вирізана медуза -->
-  <div class="process__dark" aria-hidden="true" data-theme-only="dark">
-    <!-- Шар фону 20 % Color Dodge вимкнено (як у макеті): знизу робив блок занадто світлим.
-    <Image class="process__glow" src={glowDark} alt="" widths={[960, 1600, 2048, 2752]} sizes="100vw" loading="lazy" />
-    -->
-    <Image class="process__jelly" src={jellyDark} alt="" widths={[960, 1600, 2048, 2752]} sizes="(min-width: 1900px) 1900px, 108vw" loading="lazy" />
-  </div>
-  <!-- Світла тема -->
-  <div class="process__bg" aria-hidden="true" data-theme-only="light">
-    <Image src={jellyLight} alt="" widths={[800, 1200, 1600, 2048, 2752]} sizes="100vw" loading="lazy" />
+<section class:list={['process', { 'process--photo': withPhoto }]} aria-labelledby="process-title">
+  <div class="process__bg" aria-hidden="true">
+    <Image src={tulips} alt="" widths={[800, 1200, 1600]} sizes="100vw" loading="lazy" />
   </div>
 
   <header class="process__head">
-    <p class="process__eyebrow">{t.eyebrow}</p>
-    <h2 class="process__title" id="process-title">{t.title}</h2>
-    {lead && <p class="process__lead">{keepLastWords(lead)}</p>}
+    <div class="process__name">
+      <p class="process__eyebrow">{t.eyebrow}</p>
+      <h2 class="process__title" id="process-title">{t.title}</h2>
+      {lead && <p class="process__lead">{keepLastWords(lead)}</p>}
+    </div>
+    {count && <p class="process__count">{count}</p>}
   </header>
 
-  <!-- Картки з'являються по одній під час прокрутки (data-reveal-each, src/scripts/reveal-row.ts) -->
-  <ol class="process__steps" data-reveal-each data-reveal-at="0.85">
+  <div class="process__grid">
     {
-      t.steps.map((step: { title: string; text: string; result?: string }, i: number) => (
-        <li class:list={['step', `step--${i + 1}`]}>
-          <div class="step__head">
-            <p class="step__num" aria-hidden="true">{pad(i + 1)}</p>
-            <h3 class="step__title">{step.title}</h3>
-          </div>
-          <p class="step__text">{keepLastWords(step.text)}</p>
-          {step.result && (
-            <div class="step__result">
-              <p class="step__result-label">{resultLabel}</p>
-              <p class="step__result-text">{keepLastWords(step.result)}</p>
+      groups.map((group, g) => (
+        <>
+          {withPhoto && g === 1 && (
+            <div class="process__photo">
+              <Image
+                src={stationery}
+                alt=""
+                widths={[480, 800, 1100, 1400]}
+                sizes="(max-width: 1100px) 100vw, 46vw"
+                loading="lazy"
+              />
             </div>
           )}
-          {i === t.steps.length - 1 && (
-            <div class="step__actions">
-              {action ? (
-                <Button href={localePath(locale, '/contact/')} variant="primary">{action}</Button>
-              ) : (
-                <>
-                  <Button href={localePath(locale, '/contact/')} variant="primary">{menu.call}</Button>
-                  <Button href={localePath(locale, '/contact/#message')} variant="secondary">{menu.message}</Button>
-                </>
-              )}
-            </div>
-          )}
-        </li>
+          <!-- Кроки з'являються по одному під час прокрутки (data-reveal-each, src/scripts/reveal-row.ts) -->
+          <ol
+            class:list={['process__steps', g === 0 ? 'process__steps--top' : 'process__steps--side']}
+            start={group[0].n}
+            data-reveal-each
+            data-reveal-at="0.85"
+          >
+            {group.map((step) => (
+              <li class="step">
+                <p class="step__num" aria-hidden="true">
+                  {pad(step.n)}
+                </p>
+                <h3 class="step__title">{step.title}</h3>
+                <p class="step__text">{keepLastWords(step.text)}</p>
+                {step.result && (
+                  <div class="step__result">
+                    <p class="step__result-label">{resultLabel}</p>
+                    <p class="step__result-text">{keepLastWords(step.result)}</p>
+                  </div>
+                )}
+                {step.n === steps.length && (
+                  <div class="step__actions">
+                    {action ? (
+                      <Button href={localePath(locale, '/contact/')} variant="primary">
+                        {action}
+                      </Button>
+                    ) : (
+                      <>
+                        <Button href={localePath(locale, '/contact/')} variant="primary">
+                          {menu.call}
+                        </Button>
+                        <Button href={localePath(locale, '/contact/#message')} variant="secondary">
+                          {menu.message}
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </>
       ))
     }
-  </ol>
+  </div>
 </section>
 
 <style>
@@ -102,172 +131,164 @@ const pad = (n: number) => String(n).padStart(2, '0');
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
-    padding: var(--space-120) var(--gutter);
-    /* темна (макет «-new», кольори оновлено 24.11.2026): радіальний градієнт із центром угорі праворуч (1029, 337 на 1512 × 1298) */
-    background: radial-gradient(
-      ellipse 78% 100% at 68% 26%,
-      var(--plum-700) 0%,
-      var(--plum-900) 31%,
-      var(--plum-950) 65%,
-      var(--night) 100%
-    );
+    gap: var(--space-96);
+    padding: var(--space-96) var(--gutter);
     overflow: hidden;
+    background: var(--bg-page);
   }
 
-  .process__dark {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  /* темний фон-градієнт поверх градієнта блоку: 20 %, Color Dodge */
-  .process__dark :global(.process__glow) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.2;
-    mix-blend-mode: color-dodge;
-  }
-
-  /* вирізана медуза: розмір і місце — від колонки вмісту (як у макеті 1512: колонка 1352,
-     медуза 1624 = 1,2012 колонки, лівий край на 0,1195 колонки лівіше за колонку), угорі.
-     Так на широкому екрані медуза стоїть відносно карток так само, як на 1512.
-     Пропорція рамки 1624 × 1019.5 (у макеті трохи розтягнута по висоті) */
-  .process__dark :global(.process__jelly) {
-    --col: calc(100% - 2 * var(--gutter));
-    /* ширша за макет колонка — медуза росте повільніше (на 1800 це ≈ 87 % від пропорційного) */
-    --jelly-w: min(calc(var(--col) * 1.2012), calc(1624px + (var(--col) - 1352px) * 0.6));
-    position: absolute;
-    top: 0;
-    /* правий край прив'язаний як у макеті (на 0,0817 колонки правіше за колонку), щоб купол
-       лишався над картками 02 і 04 */
-    left: calc(var(--gutter) + var(--col) * 1.0817 - var(--jelly-w));
-    width: var(--jelly-w);
-    height: auto;
-    max-width: none;
-    aspect-ratio: var(--aspect-process-jelly);
-    object-fit: fill;
-  }
-
-  :global(:root[data-theme='light']) .process {
-    background: var(--section-bg);
-  }
-
-  /* Світла тема: медуза на 30 px нижче (макет), фон у неї прозорий */
-  :global(:root[data-theme='light']) .process__bg {
-    top: 1.98vw;
-  }
-
-  /* Медуза: угорі на всю ширину, пропорція рамки з макета 1512 × 932 */
+  /* Тюльпани на 20 % в обох темах: картинка на всю ширину, трохи зсунута вгору (Figma) */
   .process__bg {
     position: absolute;
-    inset: 0 0 auto;
+    inset: 0;
     z-index: -1;
-    /* на всю ширину екрана; висота — пропорція рамки з макета 1512 × 932, але не вище блоку */
-    width: 100%;
-    height: min(61.64vw, 100%);
-    /* низ фото розчиняється у фон блоку — без видимої межі */
-    -webkit-mask-image: linear-gradient(#000 70%, transparent);
-    mask-image: linear-gradient(#000 70%, transparent);
+    opacity: 0.2;
+    pointer-events: none;
   }
 
   .process__bg :global(img) {
     width: 100%;
     height: 100%;
+    max-width: none;
     object-fit: cover;
-    object-position: 50% 50%;
+    object-position: 50% 14%;
   }
 
-
+  /* ---------- Заголовок блоку (як у «Напрямах») ---------- */
   .process__head {
     display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .process__name {
+    display: flex;
     flex-direction: column;
-    gap: var(--space-16);
+    gap: var(--space-24);
+    min-width: 0;
   }
 
   .process__eyebrow,
-  .step__num {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
+  .process__count,
+  .step__result-label {
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--accent-text);
+  }
+
+  .process__count {
+    opacity: 0.5;
+    white-space: nowrap;
   }
 
   .process__title {
+    color: var(--text-accent);
     font-family: var(--font-display);
-    font-weight: var(--text-h2--font-weight);
-    font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
   }
 
-  /* Сходинки: три колонки, 24 px між ними й між рядами */
-  .process__steps {
+  .process__lead {
+    max-width: 720px;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+
+  /* ---------- Сітка: 6 колонок, проміжок 40 ---------- */
+  .process__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-24);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--space-40);
+    row-gap: var(--space-64);
+  }
+
+  .process__steps {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .step--1 { grid-area: 1 / 1; }
-  .step--2 { grid-area: 1 / 2; }
-  .step--3 { grid-area: 2 / 2; }
-  .step--4 { grid-area: 2 / 3; }
-  .step--5 { grid-area: 3 / 1; }
-  .step--6 { grid-area: 3 / 2 / 4 / 4; }
+  /* Ряд кроків по третині (на головній — 01–03, на сторінці послуги — усі) */
+  .process__steps--top {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-40);
+    row-gap: var(--space-64);
+  }
 
+  /* Фото листівок — ліва половина другого ряду, заввишки з кроки 04–06 */
+  .process__photo {
+    grid-column: 1 / 4;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-8);
+  }
+
+  .process__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .process__steps--side {
+    grid-column: 4 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  /* ---------- Крок: лінія згори, номер, назва, текст ---------- */
   .step {
     display: flex;
     flex-direction: column;
-    gap: var(--space-20);
-    padding: var(--space-32);
-    border: 1px solid var(--step-border);
-    border-radius: var(--radius-28);
-    background: var(--step-bg);
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
+    align-items: flex-start;
+    gap: var(--space-16);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-strong);
   }
 
-  .step--1 {
-    border-color: var(--step-first-border);
-    background: var(--step-first-bg);
-  }
-
-  .step__head {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
+  .step__num {
+    color: var(--text-accent);
+    font-family: var(--font-display);
+    font-weight: var(--text-h1--font-weight);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
   }
 
   .step__title {
+    color: var(--text-primary);
     font-family: var(--font-display);
-    font-weight: var(--text-h4--font-weight);
-    font-size: var(--text-h4);
-    line-height: var(--text-h4--line-height);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
   }
 
-  .step__text {
-    font-size: var(--text-body-l);
-    line-height: var(--text-body-l--line-height);
-    color: var(--text-soft);
-  }
-
-  .step--6 .step__text {
-    max-width: 640px;
-  }
-
-  /* Підзаголовок блоку і «Результат» кроку (сторінка послуги, Figma «04 Етапи і результат») */
-  .process__lead {
-    font-size: var(--text-body-l);
-    line-height: var(--text-body-l--line-height);
+  .step__text,
+  .step__result-text {
+    max-width: 560px;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
   }
 
   .step__result {
@@ -276,88 +297,77 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: var(--space-4);
   }
 
-  .step__result-label {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
-    text-transform: uppercase;
-    color: var(--accent-text);
-  }
-
   .step__result-text {
-    font-weight: var(--text-title-16--font-weight);
-    font-size: var(--text-title-16);
-    line-height: var(--text-title-16--line-height);
+    color: var(--text-primary);
   }
 
   .step__actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-16);
-    padding-top: var(--space-12);
+    padding-top: var(--space-16);
   }
 
-  /* Вужчий екран: два стовпчики, порядок 01–06 зберігається */
+  /* ---------- Планшет: кроки по два, фото над кроками 04–06 на всю ширину ---------- */
   @media (max-width: 1100px) {
-    .process__steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .process {
+      gap: var(--space-64);
     }
-    .step--1 { grid-area: 1 / 1; }
-    .step--2 { grid-area: 1 / 2; }
-    .step--3 { grid-area: 2 / 1; }
-    .step--4 { grid-area: 2 / 2; }
-    .step--5 { grid-area: 3 / 1; }
-    .step--6 { grid-area: 3 / 2; }
-    .step__title {
-      font-size: 1.375rem; /* 22px */
-      line-height: 136.3636%; /* 30px */
-    }
-  }
-
-  @media (max-width: 760px) {
-    .process__steps {
+    .process__grid {
       grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-48);
     }
-    .step--1,
-    .step--2,
-    .step--3,
-    .step--4,
-    .step--5,
-    .step--6 {
-      grid-area: auto;
+    .process__steps--top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--space-48);
+    }
+    .process__photo,
+    .process__steps--side {
+      grid-column: 1;
+    }
+    .process__photo {
+      aspect-ratio: var(--aspect-photo-wide);
+    }
+    /* кроки 04–06 — так само по два */
+    .process__steps--side {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-40);
+      row-gap: var(--space-48);
     }
   }
 
-  /* Телефон */
+  /* Телефон: усе в один стовпчик */
   @media (max-width: 640px) {
     .process {
-      gap: var(--space-24);
-      padding: var(--space-56) var(--space-20);
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
     }
-    .process__title {
-      font-size: 2rem; /* 32px */
-      line-height: 125%; /* 40px */
-    }
-    .process__steps {
+    .process__head {
+      flex-direction: column;
+      align-items: flex-start;
       gap: var(--space-16);
+      padding-bottom: var(--space-24);
+    }
+    .process__name {
+      gap: var(--space-16);
+    }
+    .process__steps--top,
+    .process__steps--side {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-32);
+    }
+    .process__grid {
+      row-gap: var(--space-32);
     }
     .step {
-      gap: var(--space-16);
-      padding: var(--space-24);
-      border-radius: var(--radius-24);
-    }
-    .step__text {
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
+      gap: var(--space-12);
+      padding-top: var(--space-16);
     }
     .step__actions {
       flex-direction: column;
       align-items: stretch;
-    }
-    .step__actions :global(.btn) {
-      height: 50px;
+      width: 100%;
     }
   }
 </style>
