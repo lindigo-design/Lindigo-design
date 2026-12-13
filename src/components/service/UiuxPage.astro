@@ -33,7 +33,7 @@ const path = '/services/ui-ux/';
   <main>
     <ServiceHeroEditorial locale={locale} content={t.hero} script="interfaces" worksHref="#projects" />
     <ServiceMarquee services={t.hero.tags} servicesLabel={t.hero.tagsLabel} industries={t.hero.industries} industriesLabel={t.hero.industriesLabel} />
-    <ServiceAudience content={t.audience} bannerHref={localePath(locale, '/services/sites/')} />
+    <ServiceAudience content={t.audience} />
     <ServiceProjects locale={locale} id="projects" />
     <Process locale={locale} content={t.stages} />
     <ServicePricing locale={locale} content={t.pricing} calcHref={`${localePath(locale, '/calculator/')}?service=uiux`} />

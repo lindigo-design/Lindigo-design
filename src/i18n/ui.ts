@@ -61,19 +61,14 @@ export const ui = {
       },
       audience: {
         eyebrow: `Pour qui${NBSP}?`,
-        title: `Quand avez-vous besoin d’un design UI/UX${NBSP}?`,
+        // TODO: вичитати (Figma 12:4017: «Коли потрібен»)
+        title: 'Quand en avez-\u2060vous besoin', // \u2060 — без переносу після дефіса
         lead: 'Pas besoin d’un cahier des charges finalisé. Il suffit de savoir quel problème votre produit doit résoudre.',
         items: [
           { title: 'Nouveau produit', text: `Vous avez une idée d’application mobile ou web${NBSP}? Nous vous aidons à définir les fonctionnalités essentielles et à visualiser son fonctionnement avant le développement.` },
           { title: 'Refonte d’un produit', text: `Vos utilisateurs se perdent dans la navigation ou ne trouvent pas les fonctionnalités recherchées${NBSP}? Nous identifions les points de difficulté et proposons des améliorations.` },
           { title: 'Prototype de présentation', text: `Vous souhaitez présenter une idée à votre équipe, à vos partenaires ou à des investisseurs${NBSP}? Nous créons un prototype interactif qu’ils pourront explorer et tester.` },
         ],
-        // банер «Сайти під ключ» у кінці блоку (рішення Яни 24.11.2026)
-        banner: {
-          title: `Besoin d’une landing page ou d’un site vitrine${NBSP}?`,
-          text: 'Pour les petits sites, nous proposons une prestation distincte, de la conception au développement et à la mise en ligne.',
-          action: 'Sites web clés en main',
-        },
       },
       projects: {
         eyebrow: 'Nos réalisations',
@@ -432,19 +427,14 @@ export const ui = {
       },
       audience: {
         eyebrow: 'Who it’s for',
-        title: 'When Do You Need UI/UX Design?',
+        // TODO: вичитати (Figma 12:4017: «Коли потрібен»)
+        title: 'When you need it',
         lead: 'You don’t need a finished technical brief. It’s enough to know what problem your product needs to solve.',
         items: [
           { title: 'New Product', text: 'Have an idea for an app or web application? We’ll help you define the core features and show how everything will work before development begins.' },
           { title: 'Product Redesign', text: 'Are users getting lost in the navigation or struggling to find key features? We’ll identify where they run into difficulties and suggest improvements.' },
           { title: 'Presentation Prototype', text: 'Need to present an idea to your team, partners, or investors? We’ll create an interactive prototype they can explore and test.' },
         ],
-        // банер «Сайти під ключ» у кінці блоку (рішення Яни 24.11.2026)
-        banner: {
-          title: 'Need a Landing Page or a Simple Business Website?',
-          text: 'We offer a separate service for smaller websites — from design through development to launch.',
-          action: 'Complete Website Solutions',
-        },
       },
       projects: {
         eyebrow: 'Our work',
@@ -795,19 +785,13 @@ export const ui = {
       },
       audience: {
         eyebrow: 'Для кого',
-        title: 'Коли потрібен UI/UX дизайн',
+        title: 'Коли потрібен',
         lead: 'Не обов’язково мати готове технічне завдання. Достатньо розуміти, яку проблему має вирішити продукт.',
         items: [
           { title: 'Новий продукт', text: 'Маєте ідею застосунку чи вебсервісу? Допоможемо визначити основні функції та показати, як усе працюватиме, ще до розробки.' },
           { title: 'Оновлення продукту', text: 'Користувачі плутаються в меню або не знаходять потрібні функції? Перевіримо, де виникають труднощі, і запропонуємо зміни.' },
           { title: 'Прототип для презентації', text: 'Потрібно показати ідею команді, партнерам чи інвесторам? Створимо інтерактивний прототип, який можна відкрити й протестувати.' },
         ],
-        // банер «Сайти під ключ» у кінці блоку (рішення Яни 24.11.2026)
-        banner: {
-          title: 'Потрібен лендинг або сайт-візитівка?',
-          text: 'Для невеликих сайтів у нас є окрема послуга — від дизайну до розробки та запуску.',
-          action: 'Сайти під ключ',
-        },
       },
       projects: {
         eyebrow: 'Роботи',
