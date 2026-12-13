@@ -30,7 +30,7 @@ const [open, close] = marks[locale];
 
 <section class="reviews" aria-labelledby="reviews-title" data-reviews>
   <div class="reviews__bg" aria-hidden="true">
-    <Image src={tulips} alt="" widths={[800, 1200, 1600]} sizes="100vw" loading="lazy" />
+    <Image src={tulips} alt="" widths={[800, 1200, 1530]} sizes="100vw" quality={90} loading="lazy" />
   </div>
 
   <div class="reviews__text">
@@ -116,6 +116,15 @@ const [open, close] = marks[locale];
     max-width: none;
     object-fit: cover;
     object-position: 50% 12%;
+  }
+
+  /* Оригінал тюльпанів лише 1530 px завширшки: на великих екранах його розтягнуто,
+     тож трохи розмиваємо, щоб не було видно квадратиків стиснення */
+  @media (min-width: 1600px) {
+    .reviews__bg :global(img) {
+      filter: blur(var(--space-4));
+      transform: scale(1.02);
+    }
   }
 
   /* ---------- Текст: підпис угорі, решта притиснута до низу, 32 між рядами ---------- */

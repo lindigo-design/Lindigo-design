@@ -40,7 +40,7 @@ const count = `${pad(t.items.length)} ${countWord(t.items.length)}`;
 
 <section class="faq" aria-labelledby="faq-title" data-faq>
   <div class="faq__bg" aria-hidden="true">
-    <Image src={tulips} alt="" widths={[800, 1200, 1600]} sizes="100vw" loading="lazy" />
+    <Image src={tulips} alt="" widths={[800, 1200, 1530]} sizes="100vw" quality={90} loading="lazy" />
   </div>
 
   <header class="faq__head">
@@ -115,6 +115,15 @@ const count = `${pad(t.items.length)} ${countWord(t.items.length)}`;
     max-width: none;
     object-fit: cover;
     object-position: 50% 12%;
+  }
+
+  /* Оригінал тюльпанів лише 1530 px завширшки: на великих екранах його розтягнуто,
+     тож трохи розмиваємо, щоб не було видно квадратиків стиснення */
+  @media (min-width: 1600px) {
+    .faq__bg :global(img) {
+      filter: blur(var(--space-4));
+      transform: scale(1.02);
+    }
   }
 
   /* ---------- Заголовок блоку (як у «Напрямах») ---------- */

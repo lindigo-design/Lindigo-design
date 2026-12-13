@@ -46,8 +46,8 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
 
 <section class="philo" aria-label={t.label}>
   <div class="philo__bg" aria-hidden="true">
-    <Image src={bgDark} alt="" class="philo__bg-img philo__bg-img--dark" loading="lazy" />
-    <Image src={bgLight} alt="" class="philo__bg-img philo__bg-img--light" loading="lazy" />
+    <Image src={bgDark} alt="" class="philo__bg-img philo__bg-img--dark" quality={95} loading="lazy" />
+    <Image src={bgLight} alt="" class="philo__bg-img philo__bg-img--light" quality={95} loading="lazy" />
   </div>
 
   <div class="philo__meta">
@@ -126,6 +126,10 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
     height: 100%;
     max-width: none;
     object-fit: fill;
+    /* У Figma фон лише 576 × 1024 і розтягнутий на весь блок: розмиття ховає квадратики
+       стиснення (картинка й так м'яка, «димна»); scale — щоб краї не світлішали від розмиття */
+    filter: blur(var(--space-12));
+    transform: scale(1.06);
   }
 
   .philo__bg :global(.philo__bg-img--light),
