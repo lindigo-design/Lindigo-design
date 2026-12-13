@@ -180,6 +180,12 @@ export const ui = {
     faq: {
       eyebrow: 'FAQ',
       title: 'Questions fréquentes',
+      // Figma «Lindigo design new site», 13.12.2026 — ЧЕРНЕТКА, на вичитку
+      ask: {
+        title: `Vous n’avez pas trouvé votre réponse${NBSP}?`,
+        text: 'Écrivez-nous ou réservez un appel gratuit. Nous répondrons personnellement à votre question.',
+        link: 'Poser une question',
+      },
       items: [
         { q: `Combien coûte un projet${NBSP}?`, a: `Le prix dépend du type de projet, de sa complexité et du volume de travail. Nous donnons le prix définitif après le brief${NBSP}: il dépend des besoins de votre projet.`, link: { lead: 'Pour une première estimation, utilisez', text: `notre${NBSP}calculateur`, path: '/calculator/' } },
         { q: `Comment se passe le paiement${NBSP}?`, a: `En plusieurs fois. Pour un site${NBSP}: 30${NBSP}% au démarrage, 50${NBSP}% après validation du design et 20${NBSP}% à la livraison. Pour un logo${NBSP}: 70${NBSP}% au démarrage et 30${NBSP}% à la livraison.` },
@@ -534,6 +540,12 @@ export const ui = {
     faq: {
       eyebrow: 'FAQ',
       title: 'FAQ',
+      // Figma «Lindigo design new site», 13.12.2026 — ЧЕРНЕТКА, на вичитку
+      ask: {
+        title: 'Didn’t find your answer?',
+        text: 'Write to us or book a free call. We’ll answer your question personally.',
+        link: 'Ask a question',
+      },
       items: [
         { q: 'How much does a project cost?', a: 'The price depends on the type of project, its complexity and the amount of work. We give the final price after the brief: it depends on what your project needs.', link: { lead: 'For a first estimate, use', text: `our${NBSP}calculator`, path: '/calculator/' } },
         { q: 'How does payment work?', a: `In instalments. For a website: 30${NBSP}% upfront, 50${NBSP}% after the design is approved and 20${NBSP}% on delivery. For a logo: 70${NBSP}% upfront and 30${NBSP}% on delivery.` },
@@ -880,6 +892,12 @@ export const ui = {
     faq: {
       eyebrow: 'FAQ',
       title: 'Часті питання',
+      // Figma «Lindigo design new site», 13.12.2026
+      ask: {
+        title: 'Не знайшли відповідь?',
+        text: 'Напишіть нам або запишіться на безкоштовний дзвінок. Відповімо на ваше питання особисто.',
+        link: 'Поставити питання',
+      },
       items: [
         { q: 'Скільки коштує проєкт?', a: 'Вартість залежить від типу проєкту, його складності й обсягу роботи. Остаточну вартість називаємо після брифінгу: вона залежить від потреб вашого проєкту.', link: { lead: 'Для першої оцінки скористайтеся', text: `нашим${NBSP}калькулятором`, path: '/calculator/' } },
         { q: 'Як проходить оплата?', a: `Частинами. Для сайту: 30${NBSP}% на старті, 50${NBSP}% після погодження дизайну і 20${NBSP}% під час здачі. Для логотипа: 70${NBSP}% на старті і 30${NBSP}% під час здачі.` },
