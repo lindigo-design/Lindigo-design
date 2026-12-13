@@ -112,6 +112,11 @@ const { locale, content: t, script, worksHref } = Astro.props;
     max-width: none;
     object-fit: cover;
     opacity: 0.4;
+    /* Як у Figma: фільтри картинки «Експозиція −0.23», «Насиченість −0.15» (у світлій −0.06) */
+    filter: brightness(0.65) saturate(0.85);
+  }
+  :global(:root[data-theme='light']) .sh__bg :global(img) {
+    filter: brightness(0.65) saturate(0.94);
   }
 
   /* ---------- Заголовок ---------- */
@@ -185,7 +190,7 @@ const { locale, content: t, script, worksHref } = Astro.props;
   /* Другий рядок: H2 з відступом 160, поруч рукописний напис (низи по одній лінії) */
   .sh__sub {
     display: flex;
-    align-items: flex-end;
+    align-items: baseline;
     gap: var(--space-32);
     padding-left: var(--space-160);
     color: var(--text-heading);
