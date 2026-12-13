@@ -33,7 +33,7 @@ export const ui = {
   fr: {
     // ЧЕРНЕТКА перекладу — на вичитку
     cta: { title: 'Parlez-nous de votre projet', text: 'Le premier appel est gratuit. Nous commencerons par des questions sur votre activité.', message: 'Discuter de votre projet' },
-    footerNav: { site: 'Site', calculator: 'Calculateur', social: 'Réseaux', contact: 'Nous joindre', email: 'E-mail', messenger: 'Messagerie', legal: 'Mentions légales', privacy: 'Confidentialité' },
+    footerNav: { site: 'Site', calculator: 'Calculateur', social: 'Réseaux', contact: 'Nous joindre', email: 'E-mail', messenger: 'Messagerie', legal: 'Mentions légales', privacy: 'Confidentialité', region: 'Normandie · France', services: 'Sites · Interfaces · Marques', photo: 'Photo et contenu' }, // region/services/photo — Figma 13.12.2026, ЧЕРНЕТКА
     // Заглушка сторінок, яких ще немає. ЧЕРНЕТКА — на вичитку
     stub: { text: 'Cette page est en cours de création.' },
     // Сторінка послуги «UI/UX дизайн і прототипування» (Figma «UI дизайн», 231:3260 / 243:866). Переклад від Яни, 23.11.2026
@@ -394,7 +394,7 @@ export const ui = {
   en: {
     // ЧЕРНЕТКА перекладу — на вичитку
     cta: { title: 'Tell us about your project', text: 'The first call is free. We’ll start with questions about your business.', message: 'Discuss your project' },
-    footerNav: { site: 'Site', calculator: 'Calculator', social: 'Social', contact: 'Get in touch', email: 'Email', messenger: 'Messenger', legal: 'Legal notice', privacy: 'Privacy' },
+    footerNav: { site: 'Site', calculator: 'Calculator', social: 'Social', contact: 'Get in touch', email: 'Email', messenger: 'Messenger', legal: 'Legal notice', privacy: 'Privacy', region: 'Normandy · France', services: 'Websites · Interfaces · Brands', photo: 'Photo & content' }, // region/services/photo — Figma 13.12.2026, ЧЕРНЕТКА
     // Заглушка сторінок, яких ще немає. ЧЕРНЕТКА — на вичитку
     stub: { text: 'This page is under construction.' },
     // Сторінка послуги «UI/UX дизайн і прототипування». Переклад від Яни, 23.11.2026
@@ -747,7 +747,7 @@ export const ui = {
   },
   uk: {
     cta: { title: 'Розкажіть про свій проєкт', text: 'Перший дзвінок безкоштовний. Почнемо з питань про ваш бізнес.', message: 'Обговорити проєкт' },
-    footerNav: { site: 'Сайт', calculator: 'Калькулятор', social: 'Соцмережі', contact: 'Зв’язок', email: 'Email', messenger: 'Месенджер', legal: 'Mentions légales', privacy: 'Confidentialité' },
+    footerNav: { site: 'Сайт', calculator: 'Калькулятор', social: 'Соцмережі', contact: 'Зв’язок', email: 'Email', messenger: 'Месенджер', legal: 'Mentions légales', privacy: 'Confidentialité', region: 'Нормандія · Франція', services: 'Сайти · Інтерфейси · Бренди', photo: 'Фото й контент' },
     // Заглушка сторінок, яких ще немає. ЧЕРНЕТКА — на вичитку
     stub: { text: 'Ця сторінка ще в роботі.' },
     // Сторінка послуги «UI/UX дизайн і прототипування» — тексти з макета Figma
