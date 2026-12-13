@@ -54,7 +54,6 @@ const total = t.items.length;
         <p class="directions__eyebrow">{t.eyebrow}</p>
         <h2 class="directions__title" id="directions-title">{t.title}</h2>
       </div>
-      <p class="directions__count">{t.count}</p>
     </header>
 
     <ol class="directions__list">
@@ -146,7 +145,6 @@ const total = t.items.length;
   }
 
   .directions__eyebrow,
-  .directions__count,
   .direction__num,
   .direction__tags {
     color: var(--text-tertiary);
@@ -166,10 +164,6 @@ const total = t.items.length;
     line-height: var(--text-display-l--line-height);
     letter-spacing: var(--text-display-l--letter-spacing);
     text-transform: uppercase;
-  }
-
-  .directions__count {
-    white-space: nowrap;
   }
 
   /* ---------- Картки ---------- */

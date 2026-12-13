@@ -37,7 +37,6 @@ type Step = { title: string; text: string; result?: string };
 
 const { locale, content } = Astro.props;
 const t = content ?? ui[locale].process;
-const count = 'count' in t ? t.count : undefined;
 const lead = content?.lead;
 const resultLabel = content?.resultLabel;
 const action = content?.action;
@@ -60,7 +59,6 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
       <h2 class="process__title" id="process-title">{t.title}</h2>
       {lead && <p class="process__lead">{keepLastWords(lead)}</p>}
     </div>
-    {count && <p class="process__count">{count}</p>}
   </header>
 
   <div class="process__grid">
@@ -172,7 +170,6 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
   }
 
   .process__eyebrow,
-  .process__count,
   .step__result-label {
     color: var(--text-tertiary);
     font-family: var(--font-body);
@@ -181,11 +178,6 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
     line-height: var(--text-label--line-height);
     letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-  }
-
-  .process__count {
-    opacity: 0.5;
-    white-space: nowrap;
   }
 
   .process__title {

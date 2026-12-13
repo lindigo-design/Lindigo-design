@@ -246,7 +246,7 @@
   --text-button-m--letter-spacing: 0;
   --text-nav: 1rem; /* 16px */
   --text-nav--line-height: 150%;
-  --text-nav--font-weight: 600;
+  --text-nav--font-weight: 500; /* Figma Desktop/UI/Nav: Unbounded Medium 16 / 24 (13.12.2026) */
   --text-nav--letter-spacing: 0;
   --text-label: 0.75rem; /* 12px */
   --text-label--line-height: 133.3333%;
@@ -651,7 +651,7 @@ a {
 .type-script-xl { font: var(--text-script-xl--font-weight) var(--text-script-xl)/var(--text-script-xl--line-height) var(--font-script); letter-spacing: var(--text-script-xl--letter-spacing); }
 .type-script-m { font: var(--text-script-m--font-weight) var(--text-script-m)/var(--text-script-m--line-height) var(--font-script); letter-spacing: var(--text-script-m--letter-spacing); }
 .type-button-l { font: var(--text-button-l--font-weight) var(--text-button-l)/var(--text-button-l--line-height) var(--font-display); letter-spacing: var(--text-button-l--letter-spacing); }
-.type-nav { font: var(--text-nav--font-weight) var(--text-nav)/var(--text-nav--line-height) var(--font-body); letter-spacing: var(--text-nav--letter-spacing); }
+.type-nav { font: var(--text-nav--font-weight) var(--text-nav)/var(--text-nav--line-height) var(--font-display); letter-spacing: var(--text-nav--letter-spacing); }
 .type-label { font: var(--text-label--font-weight) var(--text-label)/var(--text-label--line-height) var(--font-body); letter-spacing: var(--text-label--letter-spacing); text-transform: uppercase; }
 .type-caption { font: var(--text-caption--font-weight) var(--text-caption)/var(--text-caption--line-height) var(--font-body); letter-spacing: var(--text-caption--letter-spacing); }
 /* H1–H5, Body L/M/S, Button M — значення вже з нової системи */

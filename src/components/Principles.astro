@@ -31,7 +31,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <p class="principles__eyebrow">{t.eyebrow}</p>
       <h2 class="principles__title" id="principles-title">{t.title}</h2>
     </div>
-    <p class="principles__count">{t.count}</p>
   </header>
 
   <div class="principles__cols grid">
@@ -114,7 +113,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .principles__eyebrow,
-  .principles__count,
   .principle__num {
     color: var(--text-tertiary);
     font-family: var(--font-body);
@@ -135,9 +133,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     text-transform: uppercase;
   }
 
-  .principles__count {
-    white-space: nowrap;
-  }
 
   /* ---------- Колонки по сітці макета: фото — колонки 1–4, текст — 7–12 ---------- */
   .principles__media {

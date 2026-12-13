@@ -132,8 +132,8 @@ const menuLabel = ui[locale].menu.label;
 
   /* «Записатися на дзвінок» — текстом (UI/Nav). Наведення і фокус: лінія під текстом */
   .header__call {
-    color: var(--text-primary);
-    font-family: var(--font-body);
+    color: var(--text-heading);
+    font-family: var(--font-display);
     font-weight: var(--text-nav--font-weight);
     font-size: var(--text-nav);
     line-height: var(--text-nav--line-height);
@@ -163,7 +163,7 @@ const menuLabel = ui[locale].menu.label;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--text-primary);
+    color: var(--text-heading);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
@@ -185,7 +185,7 @@ const menuLabel = ui[locale].menu.label;
   .header__burger-icon span {
     width: 28px;
     height: 1px;
-    background: var(--icon-primary);
+    background: currentColor;
     transition: transform var(--dur-btn) var(--ease-out-in);
   }
 

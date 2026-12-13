@@ -25,17 +25,7 @@ const { locale, content } = Astro.props;
 const t: { eyebrow: string; title: string; items: FaqItem[] } = content ?? ui[locale].faq;
 const ask = ui[locale].faq.ask;
 
-// Лічильник «08 питань»: число з нулем попереду і слово в потрібній формі
 const pad = (n: number) => String(n).padStart(2, '0');
-function countWord(n: number): string {
-  if (locale === 'uk') {
-    const d = n % 10;
-    const h = n % 100;
-    return d >= 1 && d <= 4 && (h < 11 || h > 14) ? 'питання' : 'питань';
-  }
-  return n === 1 ? 'question' : 'questions';
-}
-const count = `${pad(t.items.length)} ${countWord(t.items.length)}`;
 ---
 
 <section class="faq" aria-labelledby="faq-title" data-faq>
@@ -48,7 +38,6 @@ const count = `${pad(t.items.length)} ${countWord(t.items.length)}`;
       <p class="faq__eyebrow">{t.eyebrow}</p>
       <h2 class="faq__title" id="faq-title">{t.title}</h2>
     </div>
-    <p class="faq__count">{count}</p>
   </header>
 
   <div class="faq__body">
@@ -144,7 +133,6 @@ const count = `${pad(t.items.length)} ${countWord(t.items.length)}`;
   }
 
   .faq__eyebrow,
-  .faq__count,
   .faq__num {
     color: var(--text-tertiary);
     font-family: var(--font-body);
@@ -154,10 +142,6 @@ const count = `${pad(t.items.length)} ${countWord(t.items.length)}`;
     letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
     white-space: nowrap;
-  }
-
-  .faq__count {
-    opacity: 0.5;
   }
 
   .faq__title {
