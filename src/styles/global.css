@@ -41,6 +41,8 @@
   --text-secondary: #f3ede3cc;
   --text-tertiary: #f3ede3a3;
   --text-accent: var(--burgundy-100);
+  /* Рукописні слова в картках (Figma text/accent-blend): накладаються з mix-blend-mode: difference */
+  --text-accent-blend: var(--burgundy-100);
   --text-on-action: var(--milk-100);
   --border-subtle: #f3ede329;
   --border-strong: #f3ede366;
@@ -68,6 +70,8 @@
   --text-secondary: #252321cc;
   --text-tertiary: #252321a3;
   --text-accent: var(--burgundy-700);
+  /* #8dddc6 у режимі difference на світлому фоні дає бордовий */
+  --text-accent-blend: #8dddc6;
   --text-on-action: var(--milk-100);
   --border-subtle: #25232129;
   --border-strong: #25232166;

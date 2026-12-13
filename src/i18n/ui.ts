@@ -283,6 +283,8 @@ export const ui = {
     directions: {
       eyebrow: 'Ce que nous faisons',
       title: 'Nos expertises',
+      // ЧЕРНЕТКА — на вичитку
+      count: `05${NBSP}expertises`,
       more: 'En savoir plus',
       items: [
         {
@@ -606,6 +608,8 @@ export const ui = {
     directions: {
       eyebrow: 'What we do',
       title: 'Expertise',
+      // ЧЕРНЕТКА — на вичитку
+      count: `05${NBSP}areas`,
       more: 'Learn more',
       items: [
         {
@@ -921,6 +925,7 @@ export const ui = {
     directions: {
       eyebrow: 'Що ми робимо',
       title: 'Напрями',
+      count: `05${NBSP}напрямів`,
       more: 'Детальніше',
       items: [
         {
