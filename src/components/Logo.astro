@@ -2,7 +2,7 @@
 /**
  * Логотип Lindigo Design (Figma «Lindigo design new site», компонент «Logo Lindigo design white 1», 161 × 52, 13.12.2026).
  * Три SVG-частини: знак, «design» і «lindigo», розставлені за координатами з Figma.
- * Темна тема — білий (#FFFFFF), світла — Graphite 900 (#1C1A19) (Figma «Lindigo design new site», 13.12.2026).
+ * Темна тема — білий (#FFFFFF), світла — Burgundy 950 (--text-heading, Figma «Lindigo design new site», 13.12.2026).
  * Стоїть у шапці й у меню; посилання й підпис задає місце, де логотип використано.
  *
  * Наведення і фокус з клавіатури на посилання з логотипом: заливка переливається фірмовим
@@ -19,11 +19,12 @@ import lightLindigo from '../assets/logo/light-lindigo.svg';
 interface Props {
   /** Ширина в px (висота пропорційна 161 × 52). У шапці 161, у футері 300 */
   width?: number;
-  /** heading — у світлій темі логотип кольору заголовків (--text-heading, Burgundy 950), як у футері */
+  /** heading (за замовчуванням) — у світлій темі логотип кольору заголовків (--text-heading, Burgundy 950, Figma 13.12.2026);
+      default — графітовий SVG */
   tone?: 'default' | 'heading';
 }
 
-const { width = 161, tone = 'default' } = Astro.props;
+const { width = 161, tone = 'heading' } = Astro.props;
 
 /* Форми частин для маски градієнта (колір маски не важливий, важлива форма) */
 const masks = `--mask-icon: url("${darkIcon.src}"); --mask-design: url("${darkDesign.src}"); --mask-lindigo: url("${darkLindigo.src}")`;

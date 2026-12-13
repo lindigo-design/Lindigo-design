@@ -3,7 +3,7 @@
  * Блок «02 Напрями» (Figma «Lindigo design new site»: «02 Напрями · Editorial» світла й «· Dark», 13.12.2026).
  * Заголовок: підпис, назва Display L кольору акценту, лічильник праворуч, лінія знизу.
  * П'ять карток (фон --bg-surface, радіус 16, поля 64): номер «01 / 05», рукописне слово (декор, однакове для всіх мов,
- * накладається з mix-blend-mode: difference), назва H3, пунктир, опис, мітки й «Детальніше» зі стрілкою в колі.
+ * колір акценту), назва H3, пунктир, опис, мітки й «Детальніше» зі стрілкою в колі.
  * Фото праворуч у непарних картках і ліворуч у парних. Фон блоку — паперова фактура на 20 % (lighten).
  *
  * Стопка карток (поведінка як у Kota Creative, збережена з попереднього дизайну):
@@ -219,8 +219,7 @@ const total = t.items.length;
   /* Рукописне слово: у непарних картках праворуч, у парних — ліворуч (Figma) */
   .direction__script {
     padding-bottom: var(--space-24);
-    color: var(--text-accent-blend);
-    mix-blend-mode: difference;
+    color: var(--text-accent); /* Figma: text/accent-blend прибрано, 13.12.2026 */
     font-family: var(--font-script);
     font-weight: var(--text-script-xl--font-weight);
     font-size: var(--text-script-xl);
