@@ -182,14 +182,14 @@ const total = t.items.length;
     list-style: none;
   }
 
-  /* Картка: фон surface, рамка, радіус 16, поля 64; текст і фото розходяться по краях */
+  /* Картка: фон surface, рамка, радіус 16, поля 64; текст до 560, фото забирає решту ширини
+     (на широкому екрані стає горизонтальнішим), між ними сталий відступ 64 */
   .direction {
     position: relative;
     isolation: isolate;
     display: flex;
     align-items: stretch;
-    justify-content: space-between;
-    gap: var(--space-40);
+    gap: var(--space-64);
     padding: var(--space-64);
     overflow: clip;
     border: 1px solid var(--border-subtle);
@@ -316,11 +316,11 @@ const total = t.items.length;
     }
   }
 
-  /* Фото 624 × 560, радіус 8 */
+  /* Фото від 624 завширшки (росте з екраном) × 560, радіус 8 */
   .direction__media {
     position: relative;
     z-index: 1;
-    flex: 0 1 624px;
+    flex: 1 1 624px;
     min-width: 0;
     height: 560px;
     overflow: hidden;

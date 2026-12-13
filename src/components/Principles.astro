@@ -252,20 +252,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: var(--space-12);
   }
 
+  /* Назва 20 / 32, опис Body M 16 / 24 (у макеті 16 і 12 — власниця попросила більший опис, 13.12.2026) */
   .principle__title {
     color: var(--text-primary);
     font-family: var(--font-body);
-    font-weight: var(--text-button-m--font-weight);
-    font-size: var(--text-button-m);
-    line-height: var(--text-button-m--line-height);
+    font-weight: var(--text-h5--font-weight);
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
   }
 
   .principle__text {
     color: var(--text-secondary);
     font-family: var(--font-body);
-    font-weight: var(--text-body-s--font-weight);
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
   }
 
   /* Поява під час прокрутки (скрипт reveal-row ставить --n і is-visible): лінія прокреслюється за 0,8 с,
