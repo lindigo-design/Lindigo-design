@@ -10,7 +10,7 @@
 import { Image } from 'astro:assets';
 import SliderNav from './SliderNav.astro';
 import ArrowCircle from '../assets/icons/arrow-circle.svg';
-import tulips from '../assets/backgrounds/tulips-dark.jpg'; // спільний фон з «FAQ»
+import tulips from '../assets/backgrounds/tulips-reviews.jpg'; // горизонтальний кадр тюльпанів (Figma, 13.12.2026)
 import datatixx from '../assets/works/datatixx.jpg';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
 
@@ -30,7 +30,7 @@ const [open, close] = marks[locale];
 
 <section class="reviews" aria-labelledby="reviews-title" data-reviews>
   <div class="reviews__bg" aria-hidden="true">
-    <Image src={tulips} alt="" widths={[800, 1200, 1530]} sizes="100vw" quality={90} loading="lazy" />
+    <Image src={tulips} alt="" widths={[1200, 2000, 2800, 4202]} sizes="132vw" quality={88} loading="lazy" />
   </div>
 
   <div class="reviews__text">
@@ -101,30 +101,25 @@ const [open, close] = marks[locale];
     overflow: hidden;
   }
 
-  /* Тюльпани на 20 % в обох темах: на всю ширину, трохи зсунуті вгору (Figma) */
+  /* Тюльпани на 20 % в обох темах. Кадр більший за блок і зсунутий, як у Figma:
+     ширина 132,32 %, висота 150,4 %, зліва −16,82 %, згори −13,3 % */
   .reviews__bg {
     position: absolute;
     inset: 0;
     z-index: -1;
+    overflow: hidden;
     opacity: 0.2;
     pointer-events: none;
   }
 
   .reviews__bg :global(img) {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    left: -16.82%;
+    top: -13.3%;
+    width: 132.32%;
+    height: 150.4%;
     max-width: none;
     object-fit: cover;
-    object-position: 50% 12%;
-  }
-
-  /* Оригінал тюльпанів лише 1530 px завширшки: на великих екранах його розтягнуто,
-     тож трохи розмиваємо, щоб не було видно квадратиків стиснення */
-  @media (min-width: 1600px) {
-    .reviews__bg :global(img) {
-      filter: blur(var(--space-4));
-      transform: scale(1.02);
-    }
   }
 
   /* ---------- Текст: підпис угорі, решта притиснута до низу, 32 між рядами ---------- */
