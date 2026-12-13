@@ -1,6 +1,6 @@
 ---
 /**
- * Логотип Lindigo Design (Figma, компонент «Logo + icon», 151 × 54).
+ * Логотип Lindigo Design (Figma «Lindigo design new site», компонент «Logo Lindigo design white 1», 161 × 52, 13.12.2026).
  * Три SVG-частини: знак, «design» і «lindigo», розставлені за координатами з Figma.
  * Темна тема — білий (#FFFFFF), світла — Graphite 900 (#1C1A19) (Figma «Lindigo design new site», 13.12.2026).
  * Стоїть у шапці й у меню; посилання й підпис задає місце, де логотип використано.
@@ -17,11 +17,11 @@ import lightDesign from '../assets/logo/light-design.svg';
 import lightLindigo from '../assets/logo/light-lindigo.svg';
 
 interface Props {
-  /** Ширина в px (висота пропорційна 151 × 54). У шапці 151, у футері 300 */
+  /** Ширина в px (висота пропорційна 161 × 52). У шапці 161, у футері 300 */
   width?: number;
 }
 
-const { width = 151 } = Astro.props;
+const { width = 161 } = Astro.props;
 
 /* Форми частин для маски градієнта (колір маски не важливий, важлива форма) */
 const masks = `--mask-icon: url("${darkIcon.src}"); --mask-design: url("${darkDesign.src}"); --mask-lindigo: url("${darkLindigo.src}")`;
@@ -36,9 +36,9 @@ const sets = [
   {
     sets.map((s) => (
       <span class="logo__set" data-theme-only={s.theme}>
-        <img class="logo__icon" src={s.icon.src} width="24.9614" height="34.354" alt="" />
-        <img class="logo__design" src={s.design.src} width="46.2191" height="15.6728" alt="" />
-        <img class="logo__lindigo" src={s.lindigo.src} width="112.263" height="32.8338" alt="" />
+        <img class="logo__icon" src={s.icon.src} width="35.3753" height="48.9453" alt="" />
+        <img class="logo__design" src={s.design.src} width="49.5947" height="16.8949" alt="" />
+        <img class="logo__lindigo" src={s.lindigo.src} width="120.441" height="35.4035" alt="" />
       </span>
     ))
   }
@@ -46,14 +46,14 @@ const sets = [
 </span>
 
 <style>
-  /* 151 × 54 як у Figma; частини стоять у відсотках, тож логотип масштабується цілим */
+  /* 161 × 52 як у Figma; частини стоять у відсотках, тож логотип масштабується цілим */
   .logo {
-    --lw: var(--logo-w, 151px);
-    --lh: calc(var(--lw) * 54 / 151);
+    --lw: var(--logo-w, 161px);
+    --lh: calc(var(--lw) * 52 / 161);
     position: relative;
     display: block;
     width: var(--lw);
-    aspect-ratio: 151 / 54;
+    aspect-ratio: 161 / 52;
   }
 
   .logo__set {
@@ -76,21 +76,21 @@ const sets = [
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-size:
-      calc(var(--lw) * 0.1653) calc(var(--lh) * 0.6362),
-      calc(var(--lw) * 0.3061) calc(var(--lh) * 0.2902),
-      calc(var(--lw) * 0.7435) calc(var(--lh) * 0.6081);
+      calc(var(--lw) * 0.2197) calc(var(--lh) * 0.9412),
+      calc(var(--lw) * 0.3081) calc(var(--lh) * 0.3249),
+      calc(var(--lw) * 0.748) calc(var(--lh) * 0.6808);
     mask-size:
-      calc(var(--lw) * 0.1653) calc(var(--lh) * 0.6362),
-      calc(var(--lw) * 0.3061) calc(var(--lh) * 0.2902),
-      calc(var(--lw) * 0.7435) calc(var(--lh) * 0.6081);
+      calc(var(--lw) * 0.2197) calc(var(--lh) * 0.9412),
+      calc(var(--lw) * 0.3081) calc(var(--lh) * 0.3249),
+      calc(var(--lw) * 0.748) calc(var(--lh) * 0.6808);
     -webkit-mask-position:
-      calc(var(--lw) * 0.027) calc(var(--lh) * 0.1783),
-      calc(var(--lw) * 0.2724) calc(var(--lh) * 0.0761),
-      calc(var(--lw) * 0.2287) calc(var(--lh) * 0.3089);
+      calc(var(--lw) * 0.0026) calc(var(--lh) * 0.0509),
+      calc(var(--lw) * 0.2891) calc(var(--lh) * 0.0512),
+      calc(var(--lw) * 0.2452) calc(var(--lh) * 0.312);
     mask-position:
-      calc(var(--lw) * 0.027) calc(var(--lh) * 0.1783),
-      calc(var(--lw) * 0.2724) calc(var(--lh) * 0.0761),
-      calc(var(--lw) * 0.2287) calc(var(--lh) * 0.3089);
+      calc(var(--lw) * 0.0026) calc(var(--lh) * 0.0509),
+      calc(var(--lw) * 0.2891) calc(var(--lh) * 0.0512),
+      calc(var(--lw) * 0.2452) calc(var(--lh) * 0.312);
     transition: opacity var(--dur-btn) var(--ease-out-in);
   }
 
@@ -139,27 +139,28 @@ const sets = [
     max-width: none;
   }
 
-  /* Знак: inset 17.83% 80.77% 18.55% 2.7% */
+  /* Місця частин у відсотках від 161 × 52 (Figma: внутрішня рамка зсунута на 1 вниз і ширша на 0,62 %) */
+  /* Знак 35,4 × 48,9 */
   .logo__icon {
-    left: 2.7%;
-    top: 17.83%;
-    width: 16.53%;
-    height: 63.62%;
+    left: 0.26%;
+    top: 5.09%;
+    width: 21.97%;
+    height: 94.12%;
   }
 
-  /* «design»: inset 7.61% 42.15% 63.37% 27.24% */
+  /* «design» 49,6 × 16,9 */
   .logo__design {
-    left: 27.24%;
-    top: 7.61%;
-    width: 30.61%;
-    height: 29.02%;
+    left: 28.91%;
+    top: 5.12%;
+    width: 30.81%;
+    height: 32.49%;
   }
 
-  /* «lindigo»: inset 30.89% 2.78% 8.3% 22.87% */
+  /* «lindigo» 120,4 × 35,4 */
   .logo__lindigo {
-    left: 22.87%;
-    top: 30.89%;
-    width: 74.35%;
-    height: 60.81%;
+    left: 24.52%;
+    top: 31.2%;
+    width: 74.8%;
+    height: 68.08%;
   }
 </style>
