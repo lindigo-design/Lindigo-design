@@ -408,13 +408,20 @@ export function initFluid(root: HTMLElement | null, options: FluidOptions = {}):
     const n = parseInt(v, 16);
     return Number.isNaN(n) || v.length !== 6 ? [0, 0, 0] : [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
   };
-  /** Темна орхідея й помаранчевий частіше за інші й трохи яскравіші (рішення Яни 24.11.2026) */
+  /** Нова палітра (Figma «Lindigo design new site», 14.12.2026): відтінки бургунді.
+      Темна тема — від рожевого burgundy/100 до burgundy/500–600 (як градієнт логотипа);
+      світла — глибші burgundy/500–700: на світлому фоні фарба лягає м'якою темною димкою.
+      Прозорість фарби — найяскравіший канал кольору, тож темні відтінки підсилені (boost), щоб не губилися. */
   const boost = (name: string, k: number) => hex(name).map((v) => v * k) as [number, number, number];
-  const deep = () => boost('--orchid-deep', C.PAINT_ORCHID_BOOST);
-  const orange = () => boost('--orange', C.PAINT_ORANGE_BOOST);
-  const palette = paint ? [deep(), orange(), deep(), hex('--orchid'), deep(), orange(), hex('--indigo-600')] : [];
+  const paletteDark = paint
+    ? [boost('--burgundy-500', C.PAINT_DARK_BOOST), hex('--burgundy-100'), boost('--burgundy-600', C.PAINT_DARK_BOOST), boost('--burgundy-500', C.PAINT_DARK_BOOST)]
+    : [];
+  const paletteLight = paint
+    ? [boost('--burgundy-600', C.PAINT_LIGHT_BOOST), boost('--burgundy-500', C.PAINT_LIGHT_BOOST), boost('--burgundy-700', C.PAINT_LIGHT_BOOST)]
+    : [];
 
   function paintColor(now: number, amount: number): [number, number, number] {
+    const palette = currentTheme() === 'light' ? paletteLight : paletteDark;
     const t = (now / 1000 / C.PAINT_COLOR_TIME) % palette.length;
     const i = Math.floor(t);
     const k = t - i;
