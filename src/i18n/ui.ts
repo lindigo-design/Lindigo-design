@@ -265,13 +265,14 @@ export const ui = {
     },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     principles: {
-      eyebrow: 'Nos principes',
-      leadMuted: 'Le design donne forme à vos idées.',
-      lead: 'Et les met au service de vos objectifs.',
-      body: [
-        'Un bon design rend les choses complexes plus simples à comprendre et les interactions plus naturelles. Il aide les utilisateurs à trouver rapidement les informations dont ils ont besoin, à naviguer facilement dans les produits numériques et à reconnaître votre marque à travers différents points de contact. De la première découverte à l’utilisation quotidienne, chaque détail contribue à créer une expérience cohérente.',
-        'Ces quatre principes guident les décisions que nous prenons dans chaque projet.',
-      ],
+      // Figma «Lindigo design new site», 13.12.2026; нові фрази — ЧЕРНЕТКА перекладу, на вичитку
+      eyebrow: 'Ce qui compte pour nous',
+      title: 'Principes',
+      count: `04${NBSP}principes`,
+      lead: 'Le design donne forme à vos idées',
+      leadMuted: `et les met au service de vos objectifs. Un bon design rend les choses complexes plus simples à comprendre et les interactions plus${NBSP}naturelles.`,
+      concepts: ['Le complexe rendu clair', 'Des interactions naturelles', 'Une expérience cohérente'],
+      outro: 'Ces quatre principes guident les décisions que nous prenons dans chaque projet.',
       items: [
         { title: 'Chaque élément a sa raison d’être', text: `Chaque bouton, image et bloc a un rôle précis${NBSP}: aider les visiteurs à comprendre votre activité et à passer à l’étape suivante.` },
         { title: 'Votre public avant tout', text: 'Nous choisissons les typographies, les couleurs et les mises en page en fonction des personnes que vous souhaitez toucher.' },
@@ -590,13 +591,14 @@ export const ui = {
     },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     principles: {
-      eyebrow: 'Our principles',
-      leadMuted: 'Design gives shape to your ideas.',
-      lead: 'And helps you turn them into results that matter.',
-      body: [
-        'Good design makes complex things easier to understand and interactions feel natural. It helps people quickly find the information they need, navigate digital products with ease and recognize your brand across different touchpoints. From the first impression to everyday use, every detail contributes to a consistent experience.',
-        'These four principles guide the decisions we make in every project.',
-      ],
+      // Figma «Lindigo design new site», 13.12.2026; нові фрази — ЧЕРНЕТКА перекладу, на вичитку
+      eyebrow: 'What matters to us',
+      title: 'Principles',
+      count: `04${NBSP}principles`,
+      lead: 'Design gives shape to your ideas',
+      leadMuted: `and helps you turn them into results that matter. Good design makes complex things easier to understand and interactions feel${NBSP}natural.`,
+      concepts: ['Complex made clear', 'Natural interactions', 'A consistent experience'],
+      outro: 'These four principles guide the decisions we make in every project.',
       items: [
         { title: 'Every element has a job', text: 'Every button, image and block has a clear role: to help visitors understand you and take the next step.' },
         { title: 'Your audience first', text: 'We choose fonts, colours and layouts for the people you want to reach.' },
@@ -908,13 +910,14 @@ export const ui = {
       ],
     },
     principles: {
-      eyebrow: 'Наші принципи',
-      leadMuted: 'Дизайн надає форму вашим ідеям.',
-      lead: 'І спрямовує їх на досягнення ваших цілей.',
-      body: [
-        'Хороший дизайн робить складне зрозумілим, а взаємодію — природною. Він допомагає людям швидко знаходити потрібну інформацію, орієнтуватися в цифрових продуктах і впізнавати бренд у різних точках контакту. Від першого знайомства до щоденного використання кожна деталь формує цілісне враження.',
-        'Ці чотири принципи визначають рішення, які ми приймаємо в кожному проєкті.',
-      ],
+      // Figma «Lindigo design new site», 13.12.2026
+      eyebrow: 'Що для нас важливо',
+      title: 'Принципи',
+      count: `04${NBSP}принципи`,
+      lead: 'Дизайн надає форму вашим ідеям і',
+      leadMuted: `спрямовує їх на досягнення ваших цілей. Хороший дизайн робить складне зрозумілим, а взаємодію —${NBSP}природною.`,
+      concepts: ['Складне — зрозуміле', 'Природна взаємодія', 'Цілісне враження'],
+      outro: 'Ці чотири принципи визначають рішення, які ми приймаємо в кожному проєкті.',
       items: [
         { title: 'Кожен елемент має своє призначення', text: 'Кожна кнопка, зображення та блок мають чітку роль: допомогти відвідувачам зрозуміти вашу діяльність і зробити наступний крок.' },
         { title: 'Ваша аудиторія — на першому місці', text: 'Ми обираємо шрифти, кольори та композицію з урахуванням людей, до яких ви хочете звернутися.' },

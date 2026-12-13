@@ -213,6 +213,10 @@
   --text-script-m--line-height: 62.5%;
   --text-script-m--font-weight: 400;
   --text-script-m--letter-spacing: 0;
+  --text-body-xl: 2rem; /* 32px — Figma Body/XL */
+  --text-body-xl--line-height: 137.5%;
+  --text-body-xl--font-weight: 400;
+  --text-body-xl--letter-spacing: -0.01em;
   --text-body-l: 1.25rem; /* 20px */
   --text-body-l--line-height: 160%;
   --text-body-l--font-weight: 400;
@@ -278,10 +282,6 @@
   --text-h6--line-height: 133.3333%; /* 24px */
   --text-h6--font-weight: 600;
   --text-h6--letter-spacing: 0;
-  --text-body-xl: 1.75rem; /* 28px */
-  --text-body-xl--line-height: 142.8571%; /* 40px */
-  --text-body-xl--font-weight: 400;
-  --text-body-xl--letter-spacing: 0;
   --text-body-lead: 1.25rem; /* 20px */
   --text-body-lead--line-height: 150%; /* 30px */
   --text-body-lead--font-weight: 400;
@@ -356,7 +356,7 @@
   --aspect-stage-photo: 560 / 360; /* картинка етапу, «Як ми працюємо» */
   --aspect-project-cover: 664 / 523; /* обкладинка проєкту, «Вибрані проєкти» */
   --aspect-about-photo: 439 / 494; /* фото «Про студію» */
-  --aspect-principles-photo: 435 / 260; /* фото «Принципи» */
+  --aspect-principles-photo: 384 / 582; /* фото «Принципи» (Figma «Lindigo design new site», 13.12.2026) */
   --aspect-review-photo: 664 / 540; /* фото «Відгуки» (до 900 px) */
   --aspect-photo-wide: 16 / 10; /* фото «Напрями» і «Принципи» на телефоні */
   --aspect-process-jelly: 1624 / 1019.5; /* декоративний купол «Як ми працюємо» */
@@ -424,6 +424,9 @@
 /* Нова система тексту: планшет (Figma Tablet) */
 @media (max-width: 1100px) {
   :root {
+    /* Body XL: у Figma планшетного й мобільного розміру ще немає — пропозиція */
+    --text-body-xl: 1.75rem; /* 28px */
+    --text-body-xl--line-height: 142.8571%;
     --text-display-xl: 5.5rem; /* 88px */
     --text-display-xl--line-height: 95.4545%;
     --text-display-l: 4rem; /* 64px */
@@ -448,6 +451,8 @@
 /* Нова система тексту: телефон (Figma Mobile) */
 @media (max-width: 640px) {
   :root {
+    --text-body-xl: 1.25rem; /* 20px */
+    --text-body-xl--line-height: 140%;
     --text-display-xl: 3rem; /* 48px */
     --text-display-xl--line-height: 100%;
     --text-display-l: 2.5rem; /* 40px */
