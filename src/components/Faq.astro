@@ -245,7 +245,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     align-items: center;
     gap: var(--space-32);
     padding: var(--space-32) 0;
-    color: var(--text-primary);
+    color: var(--text-heading);
     list-style: none;
     cursor: pointer;
     transition: color var(--dur-btn) var(--ease-out-in);
@@ -268,7 +268,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     flex: 1 1 0;
     min-width: 0;
     font-family: var(--font-display);
-    color: var(--text-heading);
     font-weight: var(--text-h4--font-weight);
     font-size: var(--text-h4);
     line-height: var(--text-h4--line-height);
@@ -305,7 +304,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     left: 50%;
     width: var(--space-16);
     height: 1px;
-    background: var(--icon-primary);
+    background: currentColor; /* колір рядка: при наведенні й фокусі — акцент разом із питанням */
     transform: translate(-50%, -50%);
     transition: transform var(--dur-btn) var(--ease-out-in);
   }
