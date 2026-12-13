@@ -207,9 +207,11 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
   .philo__line--split .philo__half:first-child {
     justify-self: end;
   }
+  /* Права половина — на 12 далі від фото: її слова (faut, le, créer) ховались помітніше за ліві (13.12.2026) */
   .philo__line--split .philo__half:last-child {
     grid-column: 3;
     justify-self: start;
+    margin-inline-start: var(--space-12);
   }
 
   /* Акцентні слова — малими літерами, кольору акценту (Figma) */
