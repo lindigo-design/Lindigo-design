@@ -266,6 +266,15 @@ export const ui = {
         },
       ],
     },
+    // Блок «04б Філософія» (Figma «Lindigo design new site», 13.12.2026). ЧЕРНЕТКА перекладу, на вичитку.
+    // Рядки маніфесту — як у макеті (на комп'ютері кожен з нового рядка, на планшеті й телефоні текст тече суцільно).
+    // *слово* — акцентний колір, {meaning} / {human} — декоративні рукописні слова (латиною, однакові для всіх мов)
+    philosophy: {
+      label: 'Notre philosophie',
+      studio: 'Lindigo Design Studio',
+      caption: 'Form · Sense · Human',
+      lines: ['Avant de donner', '{meaning} *forme* à une', 'idée, il faut en', 'saisir le *sens*.', 'Avant de créer', 'un design, savoir', 'pour qui. {human}'],
+    },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     principles: {
       // Figma «Lindigo design new site», 13.12.2026; нові фрази — ЧЕРНЕТКА перекладу, на вичитку
@@ -595,6 +604,13 @@ export const ui = {
         },
       ],
     },
+    // Блок «04б Філософія» (Figma «Lindigo design new site», 13.12.2026). ЧЕРНЕТКА перекладу, на вичитку
+    philosophy: {
+      label: 'Our philosophy',
+      studio: 'Lindigo Design Studio',
+      caption: 'Form · Sense · Human',
+      lines: ['Before giving', '{meaning} an idea *form*,', 'grasp its *sense*.', 'Before designing,', 'understand', 'who it’s for. {human}'],
+    },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     principles: {
       // Figma «Lindigo design new site», 13.12.2026; нові фрази — ЧЕРНЕТКА перекладу, на вичитку
@@ -917,6 +933,13 @@ export const ui = {
           pageNote: 'Також ми спроєктували вебсервіс платформи. Екрани не показуємо: продукт під NDA.',
         },
       ],
+    },
+    // Блок «04б Філософія» (Figma «Lindigo design new site», 13.12.2026)
+    philosophy: {
+      label: 'Наша філософія',
+      studio: 'Lindigo Design Studio',
+      caption: 'Form · Sense · Human',
+      lines: ['Перш ніж надати ідеї', '{meaning} *форму*, потрібно', 'зрозуміти її *сенс*.', 'Перш ніж створити', 'дизайн — зрозуміти,', 'для кого він. {human}'],
     },
     principles: {
       // Figma «Lindigo design new site», 13.12.2026
