@@ -1,0 +1,109 @@
+---
+/**
+ * Біжуча стрічка зі сферами, з якими працюємо (Figma «04в Стрічки»: світла 31:35537, темна 37:35676).
+ * Стоїть на головній між «Філософією» і «Як ми працюємо» як роздільник блоків.
+ * Фон — колір сторінки, текст Heading/H3 (Unbounded 32 / 40) кольору акценту, між словами крапка 8 px того ж кольору,
+ * проміжки 32. Стрічка безперервно їде вліво; під мишкою зупиняється, при «менше руху» стоїть.
+ *
+ * Доступність: екранний читач чує перелік один раз (перша копія — список із назвою), повтори приховані.
+ */
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].spheres;
+---
+
+<section class="spheres">
+  <div class="spheres__track">
+    {
+      [0, 1, 2, 3].map((copy) => (
+        <ul class="spheres__group" data-title-case aria-label={copy === 0 ? t.label : undefined} aria-hidden={copy === 0 ? undefined : 'true'}>
+          {t.items.map((item) => (
+            <li class="spheres__item">
+              <span class="spheres__dot" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .spheres {
+    display: flex;
+    overflow: hidden;
+    padding-block: var(--space-32);
+    background: var(--bg-page);
+    color: var(--text-accent);
+  }
+
+  /* Доріжка — чотири однакові копії, анімація зсуває її рівно на половину: рух без розриву */
+  .spheres__track {
+    display: flex;
+    flex-shrink: 0;
+    animation: spheres-left 80s linear infinite;
+  }
+
+  @media (hover: hover) {
+    .spheres:hover .spheres__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes spheres-left {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .spheres__group {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spheres__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-32);
+    padding-left: var(--space-32);
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    white-space: nowrap;
+  }
+
+  .spheres__dot {
+    flex-shrink: 0;
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  @media (max-width: 640px) {
+    .spheres {
+      padding-block: var(--space-20);
+    }
+    .spheres__item {
+      gap: var(--space-20);
+      padding-left: var(--space-20);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spheres__track {
+      animation: none;
+    }
+  }
+</style>

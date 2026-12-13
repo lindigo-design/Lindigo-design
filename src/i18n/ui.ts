@@ -289,6 +289,11 @@ export const ui = {
     // Рядки маніфесту — як у макеті (на комп'ютері кожен з нового рядка, на планшеті й телефоні текст тече суцільно).
     // *слово* — акцентний колір, {meaning} / {human} — декоративні рукописні слова (латиною, однакові для всіх мов),
     // «|» — місце фото: рядок ділиться навпіл і обтікає його з боків (три рядки поспіль — фото заввишки з них)
+    // Біжуча стрічка зі сферами між «Філософією» і «Як ми працюємо» (Figma «04в Стрічки»)
+    spheres: {
+      label: 'Domaines',
+      items: ['Santé et bien-être', 'Maison et nature', 'Start-up', 'Finance et analyse', 'Éducation et culture', 'E-commerce'],
+    },
     philosophy: {
       label: 'Notre philosophie',
       studio: 'Lindigo Design Studio',
@@ -644,6 +649,11 @@ export const ui = {
       ],
     },
     // Блок «04б Філософія» (Figma «Lindigo design new site», 13.12.2026). ЧЕРНЕТКА перекладу, на вичитку
+    // Біжуча стрічка зі сферами між «Філософією» і «Як ми працюємо» (Figma «04в Стрічки»)
+    spheres: {
+      label: 'Industries',
+      items: ['Health & Wellbeing', 'Home & Nature', 'Startups', 'Finance & Analytics', 'Education & Culture', 'E-commerce'],
+    },
     philosophy: {
       label: 'Our philosophy',
       studio: 'Lindigo Design Studio',
@@ -993,6 +1003,11 @@ export const ui = {
       ],
     },
     // Блок «04б Філософія» (Figma «Lindigo design new site», 13.12.2026)
+    // Біжуча стрічка зі сферами між «Філософією» і «Як ми працюємо» (Figma «04в Стрічки»)
+    spheres: {
+      label: 'Сфери',
+      items: ['Здоров’я й добробут', 'Дім і природа', 'Стартапи', 'Фінанси й аналітика', 'Освіта й культура', 'E-commerce'],
+    },
     philosophy: {
       label: 'Наша філософія',
       studio: 'Lindigo Design Studio',
