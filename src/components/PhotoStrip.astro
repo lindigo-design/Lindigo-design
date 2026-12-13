@@ -4,7 +4,12 @@
  * Згори підпис і лічильник кадрів, назва H1 кольору акценту, абзац Body XL (той самий текст, що в «Напрямах»).
  * Нижче — що знімаємо (три пункти, з відступом на ширину двох фото), ряд із шести фото 280 px заввишки
  * і низ: посилання «Дивитися фото», підпис посередині й назва студії праворуч.
- * Фон — колір сторінки. Фото злегка збільшується при наведенні.
+ * Фон — колір сторінки.
+ * Фото — не рівний ряд, як у макеті, а стрічка-карусель (власниця попросила повернути, 13.12.2026):
+ * перше фото велике (360 × 540), решта менші (300 × 440); кожні 3,5 с друге збільшується й стає на місце першого,
+ * а попереднє переходить у кінець. Стрічка заходить за правий край екрана. Пауза — поки на стрічці курсор чи фокус,
+ * поки блок поза екраном або вкладка прихована. Свайп і стрілки на клавіатурі гортають вперед і назад.
+ * Фото злегка збільшується при наведенні. З «зменшити рух» — звичайна стрічка, яку гортають самі.
  */
 import { Image } from 'astro:assets';
 import photo1 from '../assets/photos/home-1.jpg';
@@ -50,11 +55,12 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
       }
     </ul>
 
-    <ul class="photos__row" aria-label={t.strip}>
+    <!-- Стрічка гортається; tabindex — щоб її можна було гортати стрілками з клавіатури -->
+    <ul class="photos__strip" aria-label={t.strip} tabindex="0" data-photo-strip>
       {
         photos.map((src) => (
           <li class="photos__item">
-            <Image src={src} alt="" widths={[240, 480, 800]} sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 15vw" loading="lazy" />
+            <Image src={src} alt="" widths={[360, 720]} sizes="360px" loading="lazy" />
           </li>
         ))
       }
@@ -120,20 +126,25 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
   }
 
   /* ---------- Галерея: що знімаємо, ряд фото, низ ---------- */
+  /* Розміри фото стрічки: звичайне 300 × 440, перше (головне) 360 × 540 */
   .photos__gallery {
-    --photo-gap: var(--space-16);
+    --w: 300px;
+    --h: 440px;
+    --w-big: 360px;
+    --h-big: 540px;
+    --strip-gap: var(--space-20);
     display: flex;
     flex-direction: column;
     gap: var(--space-32);
   }
 
-  /* Пункти починаються над третім фото: відступ — ширина двох фото з проміжками */
+  /* Пункти починаються над третім фото стрічки: відступ — ширина двох перших фото з проміжками */
   .photos__kinds {
     display: flex;
     flex-direction: column;
     gap: var(--space-12);
     margin: 0;
-    padding: 0 0 0 calc((100% - 5 * var(--photo-gap)) / 6 * 2 + 2 * var(--photo-gap));
+    padding: 0 0 0 calc(var(--w-big) + var(--w) + 2 * var(--strip-gap));
     list-style: none;
   }
 
@@ -142,12 +153,19 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
     flex-direction: column;
   }
 
+  /* Пункти: назва 20 / 32, пояснення Body M 16 / 24 (у макеті 16 і 12 — збільшено на прохання власниці, 13.12.2026) */
   .photos__kind {
     color: var(--text-primary);
     font-family: var(--font-body);
-    font-weight: var(--text-button-m--font-weight);
-    font-size: var(--text-button-m);
-    line-height: var(--text-button-m--line-height);
+    font-weight: var(--text-h5--font-weight);
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
+  }
+
+  .photos__kinds .photos__note {
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
   }
 
   .photos__note {
@@ -158,18 +176,69 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
     line-height: var(--text-caption--line-height);
   }
 
-  .photos__row {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--photo-gap);
-    margin: 0;
-    padding: 0;
+  /* ---------- Стрічка: 20 між фото, по центру по вертикалі, заходить за правий край екрана ---------- */
+  .photos__strip {
+    display: flex;
+    align-items: center;
+    gap: var(--strip-gap);
+    height: var(--h-big);
+    margin: 0 calc(var(--gutter) * -1) 0 0;
+    padding: 0 var(--gutter) 0 0;
     list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .photos__strip::-webkit-scrollbar {
+    display: none;
   }
 
   .photos__item {
-    aspect-ratio: var(--aspect-home-photo);
+    flex: 0 0 var(--w);
+    height: var(--h);
     overflow: hidden;
+    scroll-snap-align: start;
+  }
+
+  .photos__item:first-child {
+    flex-basis: var(--w-big);
+    height: var(--h-big);
+  }
+
+  /* ---------- Карусель (класи ставить скрипт) ----------
+     is-carousel — стрічка не гортається, рухаються самі фото (зсув --shift).
+     has-active — під час кроку велике те фото, що має is-active, а не перше.
+     is-moving — плавний перехід розміру й зсуву. */
+  .photos__strip.is-carousel {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+  .photos__strip.is-carousel .photos__item {
+    translate: var(--shift, 0px) 0;
+  }
+  .photos__strip.has-active .photos__item:first-child:not(.is-active) {
+    flex-basis: var(--w);
+    height: var(--h);
+  }
+  .photos__strip.has-active .photos__item.is-active {
+    flex-basis: var(--w-big);
+    height: var(--h-big);
+  }
+  .photos__item.is-entering {
+    animation: photo-enter 0.6s var(--ease-out-in);
+  }
+  @keyframes photo-enter {
+    from {
+      opacity: 0;
+    }
+  }
+  .photos__strip.is-moving .photos__item {
+    transition:
+      translate 0.9s var(--ease-out-in),
+      flex-basis 0.9s var(--ease-out-in),
+      height 0.9s var(--ease-out-in);
   }
 
   .photos__item :global(img) {
@@ -179,17 +248,28 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
     transition: scale 0.8s var(--ease-out-in);
   }
 
-  @media (hover: hover) {
+  /* Легкий зум при наведенні на фото */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .photos__item:hover :global(img) {
-      scale: 1.04;
+      scale: 1.05;
     }
   }
 
   .photos__bottom {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
-    align-items: end;
+    align-items: center;
     gap: var(--space-24);
+  }
+
+  /* підписи внизу — як мітки вгорі блоку: Label, великі літери */
+  .photos__bottom .photos__note {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   .photos__bottom > :last-child {
@@ -239,7 +319,6 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .photos__item :global(img),
     .photos__more :global(.photos__arrow) {
       transition: none;
     }
@@ -253,9 +332,6 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
     .photos__kinds {
       padding-left: 0;
     }
-    .photos__row {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 
   /* Телефон: фото по два, низ стовпчиком */
@@ -268,17 +344,124 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
       gap: var(--space-24);
     }
     .photos__gallery {
-      --photo-gap: var(--space-8);
+      --w: 198px;
+      --h: 290px;
+      --w-big: 238px;
+      --h-big: 356px;
+      --strip-gap: var(--space-12);
       gap: var(--space-24);
     }
-    .photos__row {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    /* на телефоні підпис студії — під посиланням, у рядок поруч не вміщається */
     .photos__bottom {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
+      gap: var(--space-16);
+    }
+    .photos__bottom > :last-child {
+      justify-self: start;
+    }
+    /* стрічка: ті самі пропорції, 0,66 від комп'ютера (розміри — у .photos__gallery) */
+    .photos__strip {
+      scroll-snap-type: x mandatory;
     }
     .photos__caption {
       display: none;
     }
   }
 </style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DELAY = 3500; // скільки стоїть кожне фото, мс
+  const DURATION = 900; // тривалість кроку, мс (як transition у стилях)
+
+  document.querySelectorAll<HTMLElement>('[data-photo-strip]').forEach((strip) => {
+    if (reduceMotion || strip.children.length < 2) return;
+    strip.classList.add('is-carousel');
+    let timer = 0;
+    let busy = false;
+    let onScreen = false;
+    let hovered = false;
+    let focused = false;
+
+    const items = () => Array.from(strip.children) as HTMLElement[];
+    // крок = ширина звичайного фото + проміжок
+    const stepSize = () => items()[1].offsetWidth + (parseFloat(getComputedStyle(strip).columnGap) || 0);
+    const canRun = () => onScreen && !hovered && !focused && !document.hidden;
+
+    // кінець кроку: без переходу переставляємо фото, вигляд не змінюється
+    const finish = (reorder: () => void) =>
+      window.setTimeout(() => {
+        strip.classList.remove('is-moving');
+        reorder();
+        items().forEach((it) => it.classList.remove('is-active'));
+        strip.classList.remove('has-active');
+        strip.style.removeProperty('--shift');
+        busy = false;
+        schedule();
+      }, DURATION);
+
+    // уперед: друге фото росте й їде на місце першого, перше меншає й іде в кінець
+    const next = () => {
+      if (busy) return;
+      busy = true;
+      const [first, second] = items();
+      const d = stepSize();
+      strip.classList.add('has-active', 'is-moving');
+      second.classList.add('is-active');
+      strip.style.setProperty('--shift', `${-d}px`);
+      finish(() => {
+        strip.append(first);
+        // фото, що пішло в кінець, біля правого краю проявляється, а не вискакує
+        first.classList.remove('is-entering');
+        void first.offsetWidth;
+        first.classList.add('is-entering');
+      });
+    };
+
+    // назад: останнє фото виїжджає зліва й росте, перше меншає
+    const prev = () => {
+      if (busy) return;
+      busy = true;
+      const list = items();
+      const first = list[0];
+      const last = list[list.length - 1];
+      const d = stepSize();
+      // підготовка без переходу: перше лишається великим, останнє стоїть малим за лівим краєм
+      strip.classList.add('has-active');
+      first.classList.add('is-active');
+      strip.prepend(last);
+      strip.style.setProperty('--shift', `${-d}px`);
+      void strip.offsetWidth;
+      strip.classList.add('is-moving');
+      first.classList.remove('is-active');
+      last.classList.add('is-active');
+      strip.style.setProperty('--shift', '0px');
+      finish(() => {});
+    };
+
+    const schedule = () => {
+      clearTimeout(timer);
+      if (canRun()) timer = window.setTimeout(next, DELAY);
+    };
+
+    // свайп на телефоні
+    let startX = 0;
+    strip.addEventListener('touchstart', (e) => (startX = e.touches[0].clientX), { passive: true });
+    strip.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+    });
+    // клавіатура: стрілки, коли стрічка у фокусі
+    strip.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    });
+
+    strip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovered = true; schedule(); } });
+    strip.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+    strip.addEventListener('focusin', () => { focused = true; schedule(); });
+    strip.addEventListener('focusout', () => { focused = false; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; schedule(); }, { threshold: 0.3 }).observe(strip);
+  });
+</script>
