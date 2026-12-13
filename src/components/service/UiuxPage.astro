@@ -11,14 +11,11 @@ import Process from '../Process.astro';
 import Faq from '../Faq.astro';
 import Cta from '../Cta.astro';
 import Footer from '../Footer.astro';
-import ServiceHero from './ServiceHero.astro';
+import ServiceHeroEditorial from './ServiceHeroEditorial.astro';
 import ServiceMarquee from './ServiceMarquee.astro';
 import ServiceAudience from './ServiceAudience.astro';
 import ServiceProjects from './ServiceProjects.astro';
 import ServicePricing from './ServicePricing.astro';
-// темна: dark-vertical, повернута на 270° (як у Figma: заливка з rotation 270)
-import heroDark from '../../assets/backgrounds/service-dark.jpg';
-import heroLight from '../../assets/backgrounds/service-light.jpg';
 import { localePath, ui, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -34,7 +31,7 @@ const path = '/services/ui-ux/';
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main>
-    <ServiceHero locale={locale} content={t.hero} bgDark={heroDark} bgLight={heroLight} worksHref="#projects" cardLabel={t.hero.cardLabel} />
+    <ServiceHeroEditorial locale={locale} content={t.hero} script="interfaces" worksHref="#projects" />
     <ServiceMarquee services={t.hero.tags} servicesLabel={t.hero.tagsLabel} industries={t.hero.industries} industriesLabel={t.hero.industriesLabel} />
     <ServiceAudience content={t.audience} bannerHref={localePath(locale, '/services/sites/')} />
     <ServiceProjects locale={locale} id="projects" />

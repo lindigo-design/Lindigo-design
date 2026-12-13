@@ -42,9 +42,13 @@ export const ui = {
         title: 'Design UI/UX d’applications et de plateformes web — Lindigo Design Studio',
       },
       hero: {
-        crumbs: ['Services', 'Design UI/UX d’applications et de plateformes web'],
+        crumbs: ['Services', 'Design UI/UX et prototypage'],
         crumbsLabel: 'Fil d’Ariane',
         title: `Design UI/UX d’applications et de plateformes${NBSP}web`,
+        // Перший екран у новому дизайні (Figma 14.12.2026): два рядки й лічильник. TODO relecture FR
+        titleMain: 'Design UI/UX',
+        titleSub: 'et prototypage',
+        counter: '01 / 05 services',
         lead: 'Nous concevons des applications web, des applications mobiles et des sites web complexes. Nous aidons les utilisateurs à trouver rapidement ce dont ils ont besoin et à accomplir leurs tâches sans étapes inutiles.',
         tags: ['Recherche UX', 'Design UI', 'Prototypage', 'Applications web', 'Applications mobiles'],
         // Біжучі рядки під першим екраном (Figma «02б Дві стрічки»): перший — послуги (tags), другий — сфери
@@ -410,9 +414,13 @@ export const ui = {
         title: 'UI/UX Design for Apps and Web Platforms — Lindigo Design Studio',
       },
       hero: {
-        crumbs: ['Services', 'UI/UX Design for Apps and Web Platforms'],
+        crumbs: ['Services', 'UI/UX design and prototyping'],
         crumbsLabel: 'Breadcrumbs',
         title: `UI/UX Design for${NBSP}Apps and Web${NBSP}Platforms`,
+        // TODO proofread EN
+        titleMain: 'UI/UX design',
+        titleSub: 'and prototyping',
+        counter: '01 / 05 services',
         lead: 'We design web applications, mobile apps, and complex websites. We help users find what they need quickly and complete tasks without unnecessary steps.',
         tags: ['UX Research', 'UI Design', 'Prototyping', 'Web Applications', 'Mobile Apps'],
         tagsLabel: 'What we do',
@@ -770,9 +778,12 @@ export const ui = {
         title: 'UI/UX дизайн застосунків і вебплатформ — Lindigo Design Studio',
       },
       hero: {
-        crumbs: ['Послуги', 'UI/UX дизайн застосунків і вебплатформ'],
+        crumbs: ['Послуги', 'UI/UX дизайн і прототипування'],
         crumbsLabel: 'Хлібні крихти',
         title: `UI/UX дизайн застосунків і${NBSP}вебплатформ`,
+        titleMain: 'UI/UX дизайн',
+        titleSub: 'і прототипування',
+        counter: '01 / 05 напрямів',
         lead: 'Проєктуємо вебсервіси, мобільні застосунки та складні сайти. Робимо так, щоб людина швидко знаходила потрібне і виконувала дію без зайвих кроків.',
         tags: ['UX-дослідження', 'UI-дизайн', 'Прототипування', 'Вебсервіси', 'Застосунки'],
         tagsLabel: 'Що робимо',
