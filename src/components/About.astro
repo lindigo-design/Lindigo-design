@@ -191,7 +191,8 @@ const chars = Math.max(leadA.length, leadB.length + 2);
   .about__script {
     align-self: flex-end;
     margin-right: var(--space-16);
-    margin-bottom: calc(-1 * var(--space-32));
+    /* Figma: низ напису на 20 вище за вступ; проміжок колонки 40, тож піднімаємо на 20 */
+    margin-bottom: calc(-1 * var(--space-20));
     color: var(--text-accent);
     font-family: var(--font-script);
     font-weight: var(--text-script-m--font-weight);
@@ -207,22 +208,24 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     color: inherit;
   }
 
+  /* Figma: вступ — Body XL 32 / 44, абзаци під ним — Body L 20 / 32 з порожнім рядком між ними */
   .about__intro {
     font-family: var(--font-body);
-    font-weight: var(--text-body-l--font-weight);
-    font-size: var(--text-body-l);
-    line-height: var(--text-body-l--line-height);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
   }
 
   .about__body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
+    gap: var(--space-32);
     color: var(--text-secondary);
     font-family: var(--font-body);
-    font-weight: var(--text-body-m--font-weight);
-    font-size: var(--text-body-m);
-    line-height: var(--text-body-m--line-height);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
   }
 
   /* «Про студію» (Figma «Кнопка · Текстова», як «Детальніше» в «Напрямах»):
@@ -333,7 +336,7 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     }
     .about__script {
       align-self: flex-start;
-      margin: 0 0 calc(-1 * var(--space-16));
+      margin: 0;
     }
     .about__photo {
       grid-column: 1 / -1;
