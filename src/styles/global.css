@@ -359,6 +359,7 @@
   --aspect-principles-photo: 384 / 582; /* фото «Принципи» (Figma «Lindigo design new site», 13.12.2026) */
   --aspect-review-photo: 664 / 540; /* фото «Відгуки» (до 900 px) */
   --aspect-philosophy-photo: 200 / 320; /* фото маків у «Філософії» */
+  --aspect-home-photo: 212 / 280; /* шість фото в блоці «Фото» на головній */
   --aspect-photo-wide: 16 / 10; /* фото «Напрями» і «Принципи» на телефоні */
   --aspect-process-jelly: 1624 / 1019.5; /* декоративний купол «Як ми працюємо» */
 

@@ -222,7 +222,19 @@ export const ui = {
       ],
     },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
-    photos: { eyebrow: 'Photo et contenu', title: 'Des photos au service de votre marque', more: 'Voir les photos', strip: 'Exemples de photos' },
+    photos: {
+      eyebrow: 'Photo et contenu',
+      title: 'Des photos au service de votre marque',
+      more: 'Voir les photos',
+      strip: 'Exemples de photos',
+      // Figma «Lindigo design new site», 13.12.2026. ЧЕРНЕТКА перекладу, на вичитку
+      count: `06${NBSP}photos`,
+      kinds: [
+        { title: 'Shootings pour le site', note: 'contenu des pages' },
+        { title: 'Contenu pour les réseaux sociaux', note: 'Instagram, publications' },
+        { title: 'Lancement de produit', note: 'photo et vidéo' },
+      ],
+    },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     process: {
       eyebrow: 'Six étapes, de l’appel au lancement',
@@ -563,7 +575,19 @@ export const ui = {
       ],
     },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
-    photos: { eyebrow: 'Photo & content', title: 'Photos that work for your brand', more: 'See photos', strip: 'Photo examples' },
+    photos: {
+      eyebrow: 'Photo & content',
+      title: 'Photos that work for your brand',
+      more: 'See photos',
+      strip: 'Photo examples',
+      // Figma «Lindigo design new site», 13.12.2026. ЧЕРНЕТКА перекладу, на вичитку
+      count: `06${NBSP}photos`,
+      kinds: [
+        { title: 'Website shoots', note: 'page content' },
+        { title: 'Social media content', note: 'Instagram, posts' },
+        { title: 'Product launch', note: 'photo and video' },
+      ],
+    },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     process: {
       eyebrow: 'Six steps from the first call to launch',
@@ -895,7 +919,19 @@ export const ui = {
         },
       ],
     },
-    photos: { eyebrow: 'Фото й контент', title: 'Фото, які працюють на бренд', more: 'Дивитися фото', strip: 'Приклади фото' },
+    photos: {
+      eyebrow: 'Фото й контент',
+      title: 'Фото, які працюють на бренд',
+      more: 'Дивитися фото',
+      strip: 'Приклади фото',
+      // Figma «Lindigo design new site», 13.12.2026
+      count: `06${NBSP}кадрів`,
+      kinds: [
+        { title: 'Зйомки для сайту', note: 'наповнення сторінок' },
+        { title: 'Контент для соцмереж', note: 'Instagram, публікації' },
+        { title: 'Запуск продукту', note: 'фото й відео' },
+      ],
+    },
     process: {
       eyebrow: 'Шість кроків від дзвінка до запуску',
       title: 'Як ми працюємо',
