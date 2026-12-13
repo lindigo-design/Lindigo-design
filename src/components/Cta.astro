@@ -1,16 +1,15 @@
 ---
 /**
- * Блок «09 Заклик до дії» (Figma «Головна · Варіант 2», темна й світла тема).
- * Панель із радіусом 48: розмита картинка рідини під кольором теми (складено з Figma в одну картинку),
- * заголовок 72, підпис 24 і дві кнопки по центру.
- * Панель проявляється під час прокрутки (спільний ефект [data-reveal-row], global.css і src/scripts/reveal-row.ts).
+ * Блок «10 Заклик до дії» (Figma «Lindigo design new site», 12:3171 темна / 12:11359 світла).
+ * Заголовок Display L великими літерами у три рядки з фото-«пігулками» 240 × 96 (рядки:
+ * «слово + фото», «фото + слова», «слово + фото»), під ним підпис Body L і дві кнопки по центру.
+ * Пігулки мають розмір від шрифту (1em × 2.5em), тож масштабуються разом із заголовком.
+ * Кнопки — як і раніше: головна «Обговорити проєкт» (повідомлення), друга — дзвінок (рішення Яни 24.11.2026).
  */
 import { Image } from 'astro:assets';
-import Breath from './Breath.astro';
-// Світла тема (макет): фон-градієнт 70 %, Normal, на орхідеї #dda3f7 — смуга з середини фото, повернута на 180°
-import bgLight from '../assets/backgrounds/cta-light.jpg';
-// Темна тема (макет): той самий темний градієнт 100 %, смуга 62–80 % висоти фото, поверх #150b2e 50 %
-import bgDark from '../assets/backgrounds/cta-dark.jpg';
+import ranunculus from '../assets/cta/ranunculus.jpg';
+import stationery from '../assets/cta/stationery.jpg';
+import bouquet from '../assets/cta/bouquet.jpg';
 import Button from './Button.astro';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
 
@@ -18,26 +17,45 @@ interface Props {
   locale: Locale;
   /**
    * Тексти для іншої сторінки (напр. «Заклик до дії» сторінки послуги); без них — тексти головної.
-   * text — масив: кожен елемент з нового рядка (як у макеті). call і message — підписи кнопок.
+   * text — масив: кожен елемент з нового рядка. call і message — підписи кнопок.
    */
   content?: { title: string; text: string[]; call: string; message: string };
 }
 
-// Головна дія на всьому сайті — «Discuter de votre projet»: залита кнопка, перша; дзвінок — другою, контурна
-// (рішення Яни 24.11.2026; бронювання дзвінка з графіком — окрема дія, згодом окрема форма)
 const { locale, content } = Astro.props;
 const t = ui[locale].cta;
 const menu = ui[locale].menu;
 const lines = content ? content.text : [t.text];
+const title = content?.title ?? t.title;
+
+// Заголовок у три рядки: останнє слово — третій рядок, решта навпіл (перший рядок не довший)
+// «Розкажіть | про свій | проєкт», «Parlez-nous | de votre | projet», «Tell us | about your | project»
+const words = title.split(' ');
+const last = words.pop() ?? '';
+const firstCount = Math.max(1, Math.floor(words.length / 2));
+const [row1, row2, row3] = [words.slice(0, firstCount).join(' '), words.slice(firstCount).join(' '), last];
 ---
 
-<section class="cta" aria-labelledby="cta-title" data-reveal-row>
-  <div class="cta__panel">
-    <Breath variant="cta" lightImage={bgLight} darkImage={bgDark} />
-    <div class="cta__text">
-      <h2 class="cta__title" id="cta-title">{content?.title ?? t.title}</h2>
-      <p class="cta__lead">{lines.map((line, i) => <>{i > 0 && <br />}{keepLastWords(line)}</>)}</p>
-    </div>
+<section class="cta" aria-labelledby="cta-title">
+  <h2 class="cta__title" id="cta-title">
+    <span class="cta__row">
+      <span>{row1}</span>
+      <span class="cta__pill" aria-hidden="true"><Image src={ranunculus} alt="" widths={[240, 480, 720]} sizes="240px" loading="lazy" /></span>
+    </span>
+    {' '}
+    <span class="cta__row">
+      <span class="cta__pill" aria-hidden="true"><Image src={stationery} alt="" widths={[240, 480, 720]} sizes="240px" loading="lazy" /></span>
+      <span>{row2}</span>
+    </span>
+    {' '}
+    <span class="cta__row">
+      <span>{row3}</span>
+      <span class="cta__pill" aria-hidden="true"><Image src={bouquet} alt="" widths={[240, 480, 720]} sizes="240px" loading="lazy" /></span>
+    </span>
+  </h2>
+
+  <div class="cta__bottom">
+    <p class="cta__lead">{lines.map((line, i) => <>{i > 0 && <br />}{keepLastWords(line)}</>)}</p>
     <div class="cta__actions">
       <Button href={localePath(locale, '/contact/#message')} variant="primary">{content?.message ?? t.message}</Button>
       <Button href={localePath(locale, '/contact/')} variant="secondary">{content?.call ?? menu.call}</Button>
@@ -46,44 +64,68 @@ const lines = content ? content.text : [t.text];
 </section>
 
 <style>
-  /* Єдиний виняток з правила «120 згори й знизу»: згори 56 — панель заклику ближче до блоку над нею
-     (рішення Яни 24.11.2026); на телефоні й так 56 */
   .cta {
-    padding: var(--space-56) var(--gutter) var(--space-120);
-    background: var(--section-bg);
-  }
-
-  .cta__panel {
-    position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-40);
-    padding: var(--space-120) clamp(24px, 5.29vw, 80px);
-    overflow: hidden;
-    border-radius: var(--radius-48);
+    gap: var(--space-64);
+    padding: var(--space-96) var(--gutter);
+    background: var(--bg-page);
     text-align: center;
   }
 
-
-  .cta__text {
+  /* Display L 96, на вужчих екранах пропорційно менше */
+  .cta__title {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: var(--space-16);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: min(var(--text-display-l), calc(var(--text-display-l) * 100vw / 1512px));
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
   }
 
-  .cta__title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    /* 72 на макеті; з невеликим запасом, щоб заголовок лишався в один рядок попри смугу прокрутки */
-    font-size: clamp(2rem, 4.6vw, 4.5rem);
-    line-height: 120%;
+  /* Рядок: слова і фото, 24 між ними (на 1512; далі пропорційно шрифту) */
+  .cta__row {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+    white-space: nowrap;
+  }
+
+  /* Фото-пігулка 240 × 96 при шрифті 96 */
+  .cta__pill {
+    flex-shrink: 0;
+    width: 2.5em;
+    height: 1em;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+  }
+
+  .cta__pill :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cta__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-32);
   }
 
   .cta__lead {
-    font-size: 1.5rem; /* 24px */
-    line-height: 141.6667%; /* 34px */
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
   }
 
   .cta__actions {
@@ -95,28 +137,21 @@ const lines = content ? content.text : [t.text];
 
   @media (max-width: 640px) {
     .cta {
-      padding: var(--space-56) var(--space-20);
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
     }
-    .cta__panel {
-      gap: var(--space-32);
-      padding: var(--space-64) var(--space-20);
-      border-radius: var(--radius-24);
+    .cta__title {
+      gap: var(--space-8);
+      /* найдовший рядок (PARLEZ-NOUS + фото) ≈ 11,5 em */
+      font-size: calc((100vw - 2 * var(--gutter)) / 12);
     }
-    .cta__lead {
-      font-size: var(--text-body-l);
-      line-height: var(--text-body-l--line-height);
+    .cta__bottom {
+      align-self: stretch;
+      gap: var(--space-24);
     }
     .cta__actions {
       flex-direction: column;
       align-self: stretch;
     }
-    .cta__actions :global(.btn) {
-      height: 50px;
-    }
   }
 </style>
-
-<script>
-  // Панель «Заклику» проявляється, коли блок піднявся до 60 % висоти екрана
-  import '../scripts/reveal-row';
-</script>
