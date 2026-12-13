@@ -150,12 +150,12 @@ const contact = [
     position: absolute;
     inset: 0;
     z-index: 1; /* над полотном рідини, інакше рідина малює фото без затемнення */
-    background: color-mix(in srgb, var(--bg-page) 50%, transparent);
+    background: color-mix(in srgb, var(--bg-page) 45%, transparent);
   }
 
-  /* Темна: більше контрасту, щоб квітка не здавалась сірою пеленою */
+  /* Темна: трохи тепліше, як у темному рендері з Figma (яскравість і контраст підібрано за ним) */
   :global(:root:not([data-theme='light'])) .footer__bg {
-    filter: contrast(1.3) saturate(1.1);
+    filter: saturate(1.15);
   }
 
   :global(:root[data-theme='light']) .footer__bg::before {
@@ -255,13 +255,13 @@ const contact = [
     list-style: none;
   }
 
-  /* Посилання: Nav 16 / 24, 600 */
+  /* Посилання: Figma UI/Nav — Unbounded Medium 16 / 24 (вага 500, як у --text-button-l) */
   .footer__col a {
     color: var(--text-primary);
-    font-family: var(--font-body);
-    font-weight: var(--text-button-m--font-weight);
-    font-size: var(--text-button-m);
-    line-height: var(--text-button-m--line-height);
+    font-family: var(--font-display);
+    font-weight: var(--text-button-l--font-weight);
+    font-size: var(--text-nav);
+    line-height: var(--text-nav--line-height);
     white-space: nowrap;
     text-decoration: none;
     border-radius: var(--radius-8);
@@ -385,33 +385,25 @@ const contact = [
     .footer__logo :global(.logo) {
       --logo-w: 200px !important;
     }
-    /* колонки посилань по дві в ряд */
-    .footer__left,
-    .footer__right {
+    /* одна сітка на дві колонки: бренд на всю ширину, «Сайт» і «Соцмережі» поруч,
+       «Зв'язок» (довгі посилання) — на всю ширину під ними */
+    .footer__top {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-32) var(--space-24);
     }
-    .footer__brand {
+    .footer__left,
+    .footer__right {
+      display: contents;
+    }
+    .footer__brand,
+    .footer__right > .footer__col:last-child {
       grid-column: 1 / -1;
     }
     /* на телефоні текст іде через темне стебло — у світлій темі легка світла вуаль для контрасту */
     :global(:root[data-theme='light']) .footer__bg::before {
       content: '';
       background: color-mix(in srgb, var(--bg-page) 55%, transparent);
-    }
-    .footer__top {
-      flex-direction: column;
-      gap: var(--space-32);
-    }
-    .footer__right {
-      align-self: stretch;
-      /* соцмережі короткі, «Зв'язок» довгий — друга колонка бере решту ширини */
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: var(--space-32) var(--space-48);
-    }
-    .footer__col a {
-      white-space: normal;
     }
   }
 
