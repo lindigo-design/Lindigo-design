@@ -43,14 +43,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="principles__content">
       <div class="principles__block">
         <!-- Проявляється під час гортання: слова по черзі стають з сірих основного кольору (як у «Про студію») -->
-        <p class="principles__lead" data-reveal-text><RevealWords text={keepLastWords(`${t.lead} ${t.leadMuted}`)} /></p>
+        <p class="principles__lead" data-reveal-text data-reveal-end="0.72"><RevealWords text={keepLastWords(`${t.lead} ${t.leadMuted}`)} /></p>
         <ul class="principles__concepts">
           {t.concepts.map((c) => <li>{c}</li>)}
         </ul>
       </div>
 
       <div class="principles__block">
-        <p class="principles__lead" data-reveal-text><RevealWords text={keepLastWords(t.outro)} /></p>
+        <p class="principles__lead" data-reveal-text data-reveal-end="0.72"><RevealWords text={keepLastWords(t.outro)} /></p>
         <ol class="principles__list" data-reveal-soft>
           {
             t.items.map((item, i) => (
