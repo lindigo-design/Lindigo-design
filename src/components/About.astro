@@ -1,7 +1,7 @@
 ---
 /**
  * Блок «08 Про студію» (Figma «Lindigo design new site», 12:2613 темна / 12:11275 світла).
- * Верх: ліворуч назва студії в три рядки, праворуч заголовок — сіре речення H2 і акцентне
+ * Верх: ліворуч назва студії в один рядок, праворуч заголовок — сіре речення H2 і акцентне
  * Display L великими літерами у два рядки (другий з відступом). Заголовок трохи заходить на фото.
  * Низ: ліворуч текст на все місце до фото (рукописне «our story», номер, вступ Body L, текст Body M, «Про студію»,
  * соцмережі), притиснутий до низу; праворуч портрет 720 × 922 до самого низу блоку.
@@ -44,7 +44,7 @@ const chars = Math.max(leadA.length, leadB.length + 2);
 
 <section class="about" aria-labelledby="about-title" style={`--lead-chars: ${chars}`}>
   <div class="about__top">
-    <p class="about__studio" aria-hidden="true"><span>Lindigo</span><span>Design</span><span>Studio</span></p>
+    <p class="about__studio" aria-hidden="true">Lindigo Design Studio</p>
     <h2 class="about__title" id="about-title">
       <span class="about__muted">{t.leadMuted}</span>
       {' '}
@@ -123,8 +123,6 @@ const chars = Math.max(leadA.length, leadB.length + 2);
   }
 
   .about__studio {
-    display: flex;
-    flex-direction: column;
     color: var(--text-primary);
     white-space: nowrap;
   }
