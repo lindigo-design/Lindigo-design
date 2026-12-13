@@ -2,7 +2,81 @@
 @import '@fontsource-variable/mulish';
 @import '@fontsource-variable/martian-mono';
 
-/* ---------- Палітра (Figma, колекція «Кольори», варіант 2) ---------- */
+/* Rockidate — рукописні акценти латиницею (Envato Elements, ліцензія власниці) */
+@font-face {
+  font-family: 'Rockidate';
+  src: url('../assets/fonts/rockidate.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   НОВА ДИЗАЙН-СИСТЕМА (Figma «Lindigo design new site», сторінка Design System, 13.12.2026)
+   Палітра milk / burgundy / graphite / plum і семантичні ролі для темної й світлої теми.
+   Нові блоки беруть тільки ці змінні. Старі змінні нижче (indigo, orchid…) лишаються,
+   поки всі блоки не перенесено, потім їх приберемо.
+   ========================================================================== */
+:root {
+  /* Палітра (Primitives) */
+  --milk-50: #faf7f2;
+  --milk-100: #f3ede3;
+  --milk-200: #e6dccd;
+  --burgundy-100: #ffc8c8;
+  --burgundy-500: #a33a4e;
+  --burgundy-600: #85213a;
+  --burgundy-700: #6d1a2c;
+  --burgundy-900: #3e0e19;
+  --graphite-500: #7a746d;
+  --graphite-700: #4a4642;
+  --graphite-900: #1c1a19;
+  --graphite-950: #12110f;
+  --plum-800: #3d2240;
+
+  /* Семантичні ролі — темна тема (Figma Color · Dark) */
+  --bg-page: var(--graphite-950);
+  --bg-surface: var(--graphite-900);
+  --bg-overlay: #12110fb8;
+  --text-primary: var(--milk-100);
+  --text-secondary: #f3ede3cc;
+  --text-tertiary: #f3ede3a3;
+  --text-accent: var(--burgundy-100);
+  --text-on-action: var(--milk-100);
+  --border-subtle: #f3ede329;
+  --border-strong: #f3ede366;
+  --border-focus: var(--burgundy-100);
+  --action-primary: var(--burgundy-700);
+  --action-primary-hover: var(--burgundy-600);
+  --action-primary-pressed: var(--burgundy-900);
+  --action-secondary-border: #f3ede366;
+  --action-secondary-hover: #a33a4e66;
+  --icon-primary: var(--milk-100);
+
+  --font-script: 'Rockidate', cursive;
+}
+
+:root[data-theme='light'] {
+  /* Семантичні ролі — світла тема (Figma Color · Light) */
+  --bg-page: var(--milk-100);
+  --bg-surface: var(--milk-50);
+  --bg-overlay: #12110fb8;
+  --text-primary: var(--graphite-900);
+  --text-secondary: #252321cc;
+  --text-tertiary: #252321a3;
+  --text-accent: var(--burgundy-700);
+  --text-on-action: var(--milk-100);
+  --border-subtle: #25232129;
+  --border-strong: #25232166;
+  --border-focus: var(--burgundy-700);
+  --action-primary: var(--burgundy-700);
+  --action-primary-hover: var(--burgundy-900);
+  --action-primary-pressed: var(--burgundy-900);
+  --action-secondary-border: #25232166;
+  --action-secondary-hover: #a33a4e29;
+  --icon-primary: var(--graphite-900);
+}
+
+/* ---------- Палітра (Figma, колекція «Кольори», варіант 2) — СТАРА, прибрати після переносу блоків ---------- */
 :root {
   --indigo-950: #150b2e;
   --indigo-900: #21134a;
@@ -74,9 +148,12 @@
   --space-64: 64px;
   --space-80: 80px;
   --space-96: 96px;
-  --space-120: 120px;
+  --space-120: 120px; /* старий крок, у новій системі немає */
+  --space-128: 128px;
+  --space-160: 160px;
 
-  /* Скруглення: шкала Radius з Figma */
+  /* Скруглення. Нова система: radius/xs 4, sm 8, md 12, lg 16, full 999 */
+  --radius-4: 4px;
   --radius-8: 8px; /* рамка фокусу навколо логотипа, пункти меню мов */
   --radius-12: 12px; /* кнопки, поля */
   --radius-16: 16px; /* малі зображення */
@@ -89,15 +166,83 @@
   --radius-card: var(--radius-24);
   --radius-media: var(--radius-12);
 
+  /* ---------- Текст — НОВА система (Figma Design System, Desktop / Tablet / Mobile) ----------
+     Unbounded — Display і Heading, Mulish — Body і UI, Rockidate — Script (тільки латиниця).
+     Планшет (до 1100 px) і телефон (до 640 px) змінюють ті самі змінні — медіазапити нижче :root. */
+  --text-display-xl: 8rem; /* 128px */
+  --text-display-xl--line-height: 93.75%;
+  --text-display-xl--font-weight: 400;
+  --text-display-xl--letter-spacing: -0.04em;
+  --text-display-l: 6rem; /* 96px */
+  --text-display-l--line-height: 95.8333%;
+  --text-display-l--font-weight: 400;
+  --text-display-l--letter-spacing: -0.04em;
+  --text-h1: 4rem; /* 64px */
+  --text-h1--line-height: 106.25%;
+  --text-h1--font-weight: 400;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: 2.75rem; /* 44px */
+  --text-h2--line-height: 118.1818%;
+  --text-h2--font-weight: 400;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 2rem; /* 32px */
+  --text-h3--line-height: 125%;
+  --text-h3--font-weight: 400;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h4: 1.5rem; /* 24px */
+  --text-h4--line-height: 133.3333%;
+  --text-h4--font-weight: 600;
+  --text-h4--letter-spacing: 0;
+  --text-h5: 1.25rem; /* 20px */
+  --text-h5--line-height: 160%;
+  --text-h5--font-weight: 600;
+  --text-h5--letter-spacing: 0;
+  --text-script-xl: 5.5rem; /* 88px */
+  --text-script-xl--line-height: 59.0909%;
+  --text-script-xl--font-weight: 400;
+  --text-script-xl--letter-spacing: 0;
+  --text-script-m: 4rem; /* 64px */
+  --text-script-m--line-height: 62.5%;
+  --text-script-m--font-weight: 400;
+  --text-script-m--letter-spacing: 0;
+  --text-body-l: 1.25rem; /* 20px */
+  --text-body-l--line-height: 160%;
+  --text-body-l--font-weight: 400;
+  --text-body-l--letter-spacing: 0;
+  --text-body-m: 1rem; /* 16px */
+  --text-body-m--line-height: 150%;
+  --text-body-m--font-weight: 400;
+  --text-body-m--letter-spacing: 0;
+  --text-body-s: 0.75rem; /* 12px */
+  --text-body-s--line-height: 166.6667%;
+  --text-body-s--font-weight: 400;
+  --text-body-s--letter-spacing: 0;
+  --text-button-l: 1.25rem; /* 20px */
+  --text-button-l--line-height: 140%;
+  --text-button-l--font-weight: 500;
+  --text-button-l--letter-spacing: 0;
+  --text-button-m: 1rem; /* 16px */
+  --text-button-m--line-height: 150%;
+  --text-button-m--font-weight: 600;
+  --text-button-m--letter-spacing: 0;
+  --text-nav: 1rem; /* 16px */
+  --text-nav--line-height: 150%;
+  --text-nav--font-weight: 600;
+  --text-nav--letter-spacing: 0;
+  --text-label: 0.75rem; /* 12px */
+  --text-label--line-height: 133.3333%;
+  --text-label--font-weight: 400;
+  --text-label--letter-spacing: 0.12em;
+  --text-caption: 0.75rem; /* 12px */
+  --text-caption--line-height: 133.3333%;
+  --text-caption--font-weight: 400;
+  --text-caption--letter-spacing: 0;
+  /* ---------- Старі стилі тексту — прибрати після переносу блоків ---------- */
   /* ---------- Текст (Figma: Heading, Body, Title, Button, Label) ----------
      --text-<стиль> — розмір; --text-<стиль>--line-height, --font-weight, --letter-spacing — пари до нього.
      Розмір — у rem (1rem = 16px), інтервал між рядками — у відсотках від розміру (рішення власниці 21.11.2026);
      у коментарях — те саме в px.
      Шрифт — --font-display (Heading), --font-body (Body, Title, Button), --font-mono (Label). */
-  --text-h1: 5.375rem; /* 86px */
-  --text-h1--line-height: 120%;
-  --text-h1--font-weight: 600;
-  --text-h1--letter-spacing: 0;
   /* Проміжний H1 (1600–1779 px) для першого екрана з карткою проєкту, щоб довгий заголовок лишався в 3 рядки (рішення Яни 26.11.2026) */
   --text-h1-l: 5.125rem; /* 82px */
   --text-h1-l--line-height: 120%;
@@ -117,26 +262,10 @@
   --text-display--line-height: 119.4444%; /* 86px */
   --text-display--font-weight: 600;
   --text-display--letter-spacing: 0;
-  --text-h2: 3.5rem; /* 56px */
-  --text-h2--line-height: 121.4286%; /* 68px */
-  --text-h2--font-weight: 600;
-  --text-h2--letter-spacing: 0;
-  --text-h3: 2.5rem; /* 40px */
-  --text-h3--line-height: 120%; /* 48px */
-  --text-h3--font-weight: 600;
-  --text-h3--letter-spacing: 0;
   --text-h3-s: 2.25rem; /* 36px */
   --text-h3-s--line-height: 133.3333%; /* 48px */
   --text-h3-s--font-weight: 600;
   --text-h3-s--letter-spacing: 0;
-  --text-h4: 1.625rem; /* 26px */
-  --text-h4--line-height: 130.7692%; /* 34px */
-  --text-h4--font-weight: 600;
-  --text-h4--letter-spacing: 0;
-  --text-h5: 1.375rem; /* 22px */
-  --text-h5--line-height: 127.2727%; /* 28px */
-  --text-h5--font-weight: 600;
-  --text-h5--letter-spacing: 0;
   --text-h6: 1.125rem; /* 18px */
   --text-h6--line-height: 133.3333%; /* 24px */
   --text-h6--font-weight: 600;
@@ -149,18 +278,6 @@
   --text-body-lead--line-height: 150%; /* 30px */
   --text-body-lead--font-weight: 400;
   --text-body-lead--letter-spacing: 0;
-  --text-body-l: 1.125rem; /* 18px */
-  --text-body-l--line-height: 155.5556%; /* 28px */
-  --text-body-l--font-weight: 400;
-  --text-body-l--letter-spacing: 0;
-  --text-body-m: 1rem; /* 16px */
-  --text-body-m--line-height: 150%; /* 24px */
-  --text-body-m--font-weight: 400;
-  --text-body-m--letter-spacing: 0;
-  --text-body-s: 0.875rem; /* 14px */
-  --text-body-s--line-height: 142.8571%; /* 20px */
-  --text-body-s--font-weight: 400;
-  --text-body-s--letter-spacing: 0;
   --text-title-24: 1.5rem; /* 24px */
   --text-title-24--line-height: 133.3333%; /* 32px */
   --text-title-24--font-weight: 600;
@@ -169,10 +286,6 @@
   --text-title-16--line-height: 137.5%; /* 22px */
   --text-title-16--font-weight: 600;
   --text-title-16--letter-spacing: 0;
-  --text-button-m: 1rem; /* 16px */
-  --text-button-m--line-height: 150%; /* 24px */
-  --text-button-m--font-weight: 600;
-  --text-button-m--letter-spacing: 0;
   --text-button-s: 0.875rem; /* 14px */
   --text-button-s--line-height: 142.8571%; /* 20px */
   --text-button-s--font-weight: 600;
@@ -240,79 +353,114 @@
   --aspect-photo-wide: 16 / 10; /* фото «Напрями» і «Принципи» на телефоні */
   --aspect-process-jelly: 1624 / 1019.5; /* декоративний купол «Як ми працюємо» */
 
-  /* ---------- Темна тема (основна) ---------- */
-  --bg: var(--indigo-950);
-  --fg: var(--beige-50);
-  /* Заголовки h1–h3: у темній — як основний текст, у світлій — Indigo 800 (рішення Яни, 25.11.2026) */
-  --heading: var(--fg);
-  /* Обрана кнопка-вибір (калькулятор) і активний фільтр: у темній — світла заливка, у світлій — Indigo 800 (рішення Яни, 25.11.2026) */
-  --selected-bg: var(--fg);
-  --text-muted: var(--muted-dark);
-  --accent-text: var(--orchid);
-  /* Перемикач теми (Figma, шапка): у темній обводка бежева, у світлій — Orchid Deep */
-  --switch-border: var(--beige-50);
-  /* Блоки «Варіанта 2» */
-  --section-bg: var(--night);
-  --section-bg-alt: var(--night);
-  --card-bg: rgba(54, 54, 54, 0.2);
-  --card-border: rgba(54, 54, 54, 0.2);
-  /* Основний текст абзаців: --fg на 85 % (одне значення для всіх блоків) */
-  --text-soft: color-mix(in srgb, var(--fg) 85%, transparent);
-  /* Тонкі обводки й лінії: теги, розділювачі, іконка Faq — одне значення на тему */
-  --rule: color-mix(in srgb, var(--fg) 30%, transparent);
-  --tag-border: var(--rule);
-  --more-border: color-mix(in srgb, var(--fg) 60%, transparent);
-  --text-supplement: var(--grey-supplement);
-  /* Затемнення кольором Indigo 950 поверх фото й плям (футер, заклик, «скло» шапки) */
-  --overlay-dark: rgba(21, 11, 46, 0.5);
-  /* Підписи «Задача клієнта», номери неактивних вкладок */
-  --label-muted: var(--grey-supplement);
-  /* Активна вкладка «Вибраних робіт» (Figma): Orchid / Indigo 800 */
-  --tab-active: var(--orchid);
-  --tab-muted: var(--grey-supplement); /* неактивні вкладки «Вибраних робіт» */
-  /* Стани компонентів: помилка, поле форми, вимкнений елемент */
+  /* ---------- Темна тема (основна) ----------
+     Старі ролі перенаправлено на нову дизайн-систему (13.12.2026), щоб ще не перенесені блоки
+     одразу мали нові кольори. Нові блоки беруть ролі з Figma (--bg-page, --text-primary…). */
+  --bg: var(--bg-page);
+  --fg: var(--text-primary);
+  --heading: var(--text-primary);
+  --selected-bg: var(--text-primary);
+  --text-muted: var(--text-tertiary);
+  --accent-text: var(--text-accent);
+  --switch-border: var(--border-strong);
+  --section-bg: var(--bg-page);
+  --section-bg-alt: var(--bg-page);
+  --card-bg: var(--bg-surface);
+  --card-border: var(--border-subtle);
+  --text-soft: var(--text-secondary);
+  --rule: var(--border-subtle);
+  --tag-border: var(--border-strong);
+  --more-border: var(--border-strong);
+  --text-supplement: var(--text-tertiary);
+  --overlay-dark: var(--bg-overlay);
+  --label-muted: var(--text-tertiary);
+  --tab-active: var(--text-accent);
+  --tab-muted: var(--text-tertiary);
+  /* Стани компонентів: помилка, поле форми, вимкнений елемент.
+     Колір помилки в новій системі ще не задано — лишається старий (контраст 4,5+ на нових фонах) */
   --danger: var(--red-300);
-  --field-border: color-mix(in srgb, var(--fg) 60%, transparent);
-  --field-bg: var(--card-bg);
+  --field-border: var(--border-strong);
+  --field-bg: var(--bg-surface);
   --disabled-opacity: 0.45;
-  /* «Як ми працюємо»: перший крок виділений щільною карткою */
-  --step-bg: var(--card-bg);
-  --step-border: var(--card-border);
-  --step-first-bg: var(--night); /* background dark (макет) */
-  --step-first-border: rgba(248, 238, 221, 0.16);
-  /* Три картки цін на сторінці послуги — від світлішої до темнішої (Figma «05 Скільки коштує») */
-  --plan-1-bg: var(--indigo-850);
-  --plan-2-bg: var(--indigo-900);
-  --plan-3-bg: var(--indigo-950);
-  /* банери сторінки послуги («Сайти під ключ», калькулятор): Orchid на 7 % — помітний, але не яскравіший
-     за картки над ним (рішення Яни 24.11.2026) */
-  --banner-bg: color-mix(in srgb, var(--orchid) 7%, transparent);
-  /* Калькулятор (Figma «Калькулятор — UI dark / light», 24.11.2026): картки варіантів, обраний варіант,
-     панель «Підсумок», доріжка смуги кроків і розділювач у панелі (Beige 50 на 20 % / Indigo 950 на 20 %) */
-  --choice-bg: var(--card-bg);
-  --choice-border: var(--card-border);
-  /* обраний варіант калькулятора — спокійніше, не перетягує увагу (Figma, 25.11.2026) */
-  --choice-selected-bg: var(--indigo-950);
-  --choice-selected-border: color-mix(in srgb, var(--fg) 20%, transparent);
-  --calc-panel-bg: var(--indigo-900);
-  --calc-panel-border: var(--card-border);
-  --calc-track: color-mix(in srgb, var(--fg) 20%, transparent);
-  --glass-bg: var(--overlay-dark);
-  --glass-border: rgba(248, 238, 221, 0.2);
-  --track: rgba(248, 238, 221, 0.3);
+  --step-bg: var(--bg-surface);
+  --step-border: var(--border-subtle);
+  --step-first-bg: var(--bg-page);
+  --step-first-border: var(--border-strong);
+  --plan-1-bg: var(--bg-surface);
+  --plan-2-bg: var(--bg-surface);
+  --plan-3-bg: var(--bg-page);
+  --banner-bg: var(--action-secondary-hover);
+  --choice-bg: var(--bg-surface);
+  --choice-border: var(--border-subtle);
+  --choice-selected-bg: var(--bg-page);
+  --choice-selected-border: var(--border-strong);
+  --calc-panel-bg: var(--bg-surface);
+  --calc-panel-border: var(--border-subtle);
+  --calc-track: var(--border-subtle);
+  --glass-bg: var(--bg-overlay);
+  --glass-border: var(--border-subtle);
+  --track: var(--border-strong);
 
-  --btn-primary-bg: var(--gold);
-  --btn-primary-fg: var(--indigo-950);
-  /* Наведення: Orchid → Orange, той самий градієнт, що на кільці другої кнопки (Figma, «обрано») */
-  /* Фірмовий градієнт: наведення на основну кнопку, заливка логотипа при наведенні */
-  --brand-gradient-from: var(--orchid);
-  --brand-gradient-to: var(--orange);
-  --btn-primary-hover: linear-gradient(90deg, var(--brand-gradient-from), var(--brand-gradient-to));
-  --ring-from: var(--orchid);
-  --ring-to: var(--orange);
-  --ring-press: rgba(248, 238, 221, 0.1);
+  --btn-primary-bg: var(--action-primary);
+  --btn-primary-fg: var(--text-on-action);
+  --brand-gradient-from: var(--action-primary);
+  --brand-gradient-to: var(--action-primary-hover);
+  --btn-primary-hover: var(--action-primary-hover);
+  --ring-from: var(--burgundy-500);
+  --ring-to: var(--burgundy-100);
+  --ring-press: var(--action-secondary-hover);
 
   color-scheme: dark;
+}
+
+/* Нова система тексту: планшет (Figma Tablet) */
+@media (max-width: 1100px) {
+  :root {
+    --text-display-xl: 5.5rem; /* 88px */
+    --text-display-xl--line-height: 95.4545%;
+    --text-display-l: 4rem; /* 64px */
+    --text-display-l--line-height: 100%;
+    --text-h1: 3rem; /* 48px */
+    --text-h1--line-height: 108.3333%;
+    --text-h2: 2.25rem; /* 36px */
+    --text-h2--line-height: 122.2222%;
+    --text-h3: 1.75rem; /* 28px */
+    --text-h3--line-height: 128.5714%;
+    --text-h5: 1.25rem; /* 20px */
+    --text-h5--line-height: 140%;
+    --text-script-xl: 4.5rem; /* 72px */
+    --text-script-xl--line-height: 61.1111%;
+    --text-script-m: 3rem; /* 48px */
+    --text-script-m--line-height: 58.3333%;
+    --text-button-l: 1rem; /* 16px */
+    --text-button-l--line-height: 150%;
+  }
+}
+
+/* Нова система тексту: телефон (Figma Mobile) */
+@media (max-width: 640px) {
+  :root {
+    --text-display-xl: 3rem; /* 48px */
+    --text-display-xl--line-height: 100%;
+    --text-display-l: 2.5rem; /* 40px */
+    --text-display-l--line-height: 100%;
+    --text-h1: 2.25rem; /* 36px */
+    --text-h1--line-height: 111.1111%;
+    --text-h2: 1.75rem; /* 28px */
+    --text-h2--line-height: 128.5714%;
+    --text-h3: 1.5rem; /* 24px */
+    --text-h3--line-height: 133.3333%;
+    --text-h4: 1.25rem; /* 20px */
+    --text-h4--line-height: 140%;
+    --text-h5: 1rem; /* 16px */
+    --text-h5--line-height: 150%;
+    --text-script-xl: 3.5rem; /* 56px */
+    --text-script-xl--line-height: 64.2857%;
+    --text-script-m: 2.5rem; /* 40px */
+    --text-script-m--line-height: 60%;
+    --text-body-l: 1rem; /* 16px */
+    --text-body-l--line-height: 150%;
+  }
 }
 
 /* Телефон: бічні поля 20 (Space/20, docs/figma-mobile-brief.md) — однакові в усіх блоках, як у першому екрані */
@@ -323,52 +471,10 @@
 }
 
 :root[data-theme='light'] {
-  --bg: var(--beige-50);
-  --fg: var(--indigo-950);
-  --heading: var(--indigo-800);
-  --selected-bg: var(--indigo-800);
-  --text-muted: var(--muted-light);
-  --accent-text: var(--orchid-deep);
-  --switch-border: var(--orchid-deep);
-  --section-bg: var(--cream-50);
-  /* «Фото-стрічка», «Про студію», футер — бежеві (макет) */
-  --section-bg-alt: var(--beige-50);
-  --card-bg: rgba(255, 255, 255, 0.25);
-  --card-border: rgba(54, 54, 54, 0.2);
-  --more-border: color-mix(in srgb, var(--fg) 48%, transparent);
-  /* Сіра частина великих цитат («Принципи», «Про студію»): Figma «text/muted-light», контраст 5,7 на бежевому */
-  --text-supplement: var(--muted-light);
-  --rule: color-mix(in srgb, var(--fg) 24%, transparent);
-  --label-muted: var(--indigo-800);
-  --tab-active: var(--indigo-800);
-  --tab-muted: var(--muted-deep);
+  /* Старі ролі світлої теми беруть нові ролі з блоку вище, свої значення тут — тільки винятки */
   --danger: var(--red-700);
-  --field-border: color-mix(in srgb, var(--fg) 48%, transparent);
-  --step-bg: rgba(21, 11, 46, 0.03);
-  --step-border: rgba(21, 11, 46, 0.16);
-  --step-first-bg: var(--beige-50);
-  --step-first-border: rgba(21, 11, 46, 0.16);
-  --plan-1-bg: var(--blush-50);
-  --plan-2-bg: var(--card-accent-light);
-  --plan-3-bg: var(--orchid-dark);
-  /* Orchid dark на 30 %: видно, що це інша інформація, але банер не тягне увагу на себе (рішення Яни 24.11.2026) */
-  --banner-bg: color-mix(in srgb, var(--orchid-dark) 30%, transparent);
-  --choice-bg: var(--beige-50);
-  --choice-selected-bg: var(--card-accent-light);
-  --choice-selected-border: color-mix(in srgb, var(--orchid-deep) 40%, transparent); /* Figma: Orchid deep 40 */
-  --calc-panel-bg: var(--orchid-dark);
-  --glass-bg: rgba(248, 238, 221, 0.6);
-  --glass-border: rgba(21, 11, 46, 0.16);
-  --track: rgba(21, 11, 46, 0.25);
-
-  --btn-primary-bg: var(--indigo-600);
-  --btn-primary-fg: var(--beige-50);
-  --brand-gradient-from: var(--indigo-600);
-  --brand-gradient-to: var(--orchid-deep);
-  --btn-primary-hover: linear-gradient(90deg, var(--brand-gradient-from), var(--brand-gradient-to));
-  --ring-from: var(--orchid-deep);
-  --ring-to: var(--orange);
-  --ring-press: rgba(21, 11, 46, 0.06);
+  --ring-from: var(--burgundy-700);
+  --ring-to: var(--burgundy-500);
 
   color-scheme: light;
 }
@@ -434,7 +540,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-text);
+  outline: 2px solid var(--border-focus);
   outline-offset: 3px;
 }
 
@@ -502,6 +608,16 @@ a {
 /* ---------- Текстові стилі ----------
    Шкала з Figma («Дизайн-система · Типографіка»): розмір / інтервал між рядками, px.
    Міжлітерний інтервал 8 % тільки в мітках (Label). Мобільних розмірів у шкалі немає. */
+/* Нова система (Figma Design System) */
+.type-display-xl { font: var(--text-display-xl--font-weight) var(--text-display-xl)/var(--text-display-xl--line-height) var(--font-display); letter-spacing: var(--text-display-xl--letter-spacing); }
+.type-display-l { font: var(--text-display-l--font-weight) var(--text-display-l)/var(--text-display-l--line-height) var(--font-display); letter-spacing: var(--text-display-l--letter-spacing); }
+.type-script-xl { font: var(--text-script-xl--font-weight) var(--text-script-xl)/var(--text-script-xl--line-height) var(--font-script); letter-spacing: var(--text-script-xl--letter-spacing); }
+.type-script-m { font: var(--text-script-m--font-weight) var(--text-script-m)/var(--text-script-m--line-height) var(--font-script); letter-spacing: var(--text-script-m--letter-spacing); }
+.type-button-l { font: var(--text-button-l--font-weight) var(--text-button-l)/var(--text-button-l--line-height) var(--font-body); letter-spacing: var(--text-button-l--letter-spacing); }
+.type-nav { font: var(--text-nav--font-weight) var(--text-nav)/var(--text-nav--line-height) var(--font-body); letter-spacing: var(--text-nav--letter-spacing); }
+.type-label { font: var(--text-label--font-weight) var(--text-label)/var(--text-label--line-height) var(--font-body); letter-spacing: var(--text-label--letter-spacing); text-transform: uppercase; }
+.type-caption { font: var(--text-caption--font-weight) var(--text-caption)/var(--text-caption--line-height) var(--font-body); letter-spacing: var(--text-caption--letter-spacing); }
+/* H1–H5, Body L/M/S, Button M — значення вже з нової системи */
 .type-h1 { font: var(--text-h1--font-weight) var(--text-h1)/var(--text-h1--line-height) var(--font-display); letter-spacing: var(--text-h1--letter-spacing); }
 .type-display { font: var(--text-display--font-weight) var(--text-display)/var(--text-display--line-height) var(--font-display); letter-spacing: var(--text-display--letter-spacing); }
 .type-h2 { font: var(--text-h2--font-weight) var(--text-h2)/var(--text-h2--line-height) var(--font-display); letter-spacing: var(--text-h2--letter-spacing); }
