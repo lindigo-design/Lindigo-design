@@ -1,16 +1,17 @@
 ---
 /**
- * Блок «06 Відгуки» (Figma «Головна · Варіант 2», темна й світла тема).
- * Ліворуч зображення зробленої роботи (664 × 540), праворуч скляна картка відгуку: лапки, цитата,
- * автор і підпис, «Дивитися кейс», навігація (той самий SliderNav, що в «Роботах»).
- * Відгуки беруться з ui[locale].reviews.items; лічильник рахується сам.
+ * Блок «07 Відгуки» (Figma «Lindigo design new site», 12:2569 темна / 12:11259 світла).
+ * Ліворуч текст 560: підпис угорі, унизу назва, пунктир, цитата Body XL, автор, «Дивитися кейс»
+ * і лічильник. Праворуч горизонтальне фото роботи на все місце, що лишилось, 64 від тексту
+ * (рішення власниці, 13.12.2026; у макеті 712 × 760). Фон — тюльпани на 20 %.
+ * Відгуки беруться з ui[locale].reviews.items; лічильник рахує тільки заповнені відгуки.
+ * Стрілки з'являються, лише коли відгуків більше одного (у макеті їх немає).
  */
 import { Image } from 'astro:assets';
-import Breath from './Breath.astro';
 import SliderNav from './SliderNav.astro';
-import allDark from '../assets/works/all-dark.svg';
-import allLight from '../assets/works/all-light.svg';
-import datatixx from '../assets/works/datatixx-site.jpg'; // старе фото сайту DataTixx (не мінялось)
+import ArrowCircle from '../assets/icons/arrow-circle.svg';
+import tulips from '../assets/reviews/tulips-bg.jpg';
+import datatixx from '../assets/works/datatixx.jpg';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -20,52 +21,71 @@ interface Props {
 const { locale } = Astro.props;
 const t = ui[locale].reviews;
 const images: Record<string, ImageMetadata> = { datatixx };
+const total = t.items.length;
+const pad = (n: number) => String(n).padStart(2, '0');
+// лапки за типографікою мови: французькі з нерозривними пробілами, англійські “ ”, українські « »
+const marks: Record<Locale, [string, string]> = { fr: ['«\u00A0', '\u00A0»'], en: ['“', '”'], uk: ['«', '»'] };
+const [open, close] = marks[locale];
 ---
 
 <section class="reviews" aria-labelledby="reviews-title" data-reviews>
-  <Breath variant="reviews" />
+  <div class="reviews__bg" aria-hidden="true">
+    <Image src={tulips} alt="" widths={[800, 1200, 1600]} sizes="100vw" loading="lazy" />
+  </div>
 
-  <header class="reviews__head">
+  <div class="reviews__text">
     <p class="reviews__eyebrow">{t.eyebrow}</p>
     <h2 class="reviews__title" id="reviews-title">{t.title}</h2>
-  </header>
 
-  <div class="reviews__body">
     {
       t.items.map((item, i) => (
-        <div class="review" hidden={i !== 0} data-slide>
-          <div class="review__media">
-            <Image src={images[item.slug]} alt="" widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 664px" loading="lazy" />
-          </div>
-          <figure class="review__card">
-            <blockquote class="review__quote">
-              <span class="review__mark" aria-hidden="true">“</span>
-              <p>{keepLastWords(item.quote)}</p>
-            </blockquote>
-            <figcaption class="review__author">
-              <span class="review__name">{item.author}</span>
-              <span class="review__meta">{item.meta}</span>
-            </figcaption>
-          </figure>
-        </div>
+        <figure class="review" hidden={i !== 0} data-slide>
+          <blockquote class="review__quote">
+            <p>{open}{keepLastWords(item.quote)}{close}</p>
+          </blockquote>
+          <figcaption class="review__author">
+            <span class="review__name">{item.author}</span>
+            <span class="review__meta">{item.meta}</span>
+          </figcaption>
+        </figure>
       ))
     }
 
-    <!-- Керування стоїть поверх картки, у її нижньому рядку (як у Figma); на вузьких екранах — під нею -->
-    <div class="reviews__controls">
+    <div class="reviews__nav">
       {
         t.items.map((item, i) => (
           <a class="reviews__case" href={localePath(locale, `/realisations/${item.slug}/`)} hidden={i !== 0} data-case-link>
             {t.view}
-            <span class="reviews__case-icon" aria-hidden="true">
-              <img src={allDark.src} width="36" height="36" alt="" data-theme-only="dark" />
-              <img src={allLight.src} width="36" height="36" alt="" data-theme-only="light" />
-            </span>
+            <ArrowCircle class="reviews__arrow" width="36" height="36" aria-hidden="true" />
           </a>
         ))
       }
-      <SliderNav id="reviews" prevLabel={t.prev} nextLabel={t.next} disabledNote={t.navDisabled} total={t.items.length} />
+      {
+        total > 1 ? (
+          <SliderNav id="reviews" prevLabel={t.prev} nextLabel={t.next} disabledNote={t.navDisabled} total={total} />
+        ) : (
+          <p class="reviews__count">
+            {pad(1)} / {pad(total)}
+          </p>
+        )
+      }
     </div>
+  </div>
+
+  <div class="reviews__media">
+    {
+      t.items.map((item, i) => (
+        <Image
+          src={images[item.slug]}
+          alt=""
+          widths={[600, 900, 1400]}
+          sizes="(max-width: 1100px) 100vw, 60vw"
+          loading="lazy"
+          hidden={i !== 0}
+          data-slide-media
+        />
+      ))
+    }
   </div>
 </section>
 
@@ -74,52 +94,68 @@ const images: Record<string, ImageMetadata> = { datatixx };
     position: relative;
     isolation: isolate;
     display: flex;
-    flex-direction: column;
-    gap: var(--space-56);
-    padding: var(--space-120) var(--gutter);
-    background: var(--section-bg);
+    align-items: stretch;
+    gap: var(--space-64);
+    padding: var(--space-96) var(--gutter);
+    background: var(--bg-page);
     overflow: hidden;
   }
 
-  /* Темна тема: плями світіння з макета замість фонової картинки (рішення Яни 24.11.2026) */
-  :global(:root:not([data-theme='light'])) .reviews {
-    background: var(--glow-reviews), var(--section-bg);
+  /* Тюльпани на 20 % в обох темах: на всю ширину, трохи зсунуті вгору (Figma) */
+  .reviews__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.2;
+    pointer-events: none;
   }
 
+  .reviews__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
 
-  .reviews__head {
+  /* ---------- Текст: підпис угорі, решта притиснута до низу, 32 між рядами ---------- */
+  .reviews__text {
+    flex: 0 0 560px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-16);
+    justify-content: flex-end;
+    gap: var(--space-32);
   }
 
   .reviews__eyebrow {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
+    margin-bottom: auto;
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--accent-text);
   }
 
+  /* Назва H2, під нею пунктир */
   .reviews__title {
+    padding-bottom: var(--space-32);
+    border-bottom: 1px dashed var(--border-strong);
+    color: var(--text-accent);
     font-family: var(--font-display);
     font-weight: var(--text-h2--font-weight);
     font-size: var(--text-h2);
     line-height: var(--text-h2--line-height);
-  }
-
-  /* Зображення 664 і картка, 24 px між ними, висота 540 */
-  .reviews__body {
-    position: relative;
-    --img-w: min(664px, 49.1%);
+    letter-spacing: var(--text-h2--letter-spacing);
   }
 
   .review {
     display: flex;
-    gap: var(--space-24);
-    height: 540px;
+    flex-direction: column;
+    gap: var(--space-32);
+    margin: 0;
   }
 
   .review[hidden] {
@@ -136,188 +172,165 @@ const images: Record<string, ImageMetadata> = { datatixx };
     }
   }
 
-  .review__media {
-    flex: 0 0 var(--img-w);
-    overflow: hidden;
-    border-radius: var(--radius-32);
-  }
-
-  .review__media :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 0 50%;
-  }
-
-  /* Картка: скло, 48 px усередині; знизу місце під рядок керування */
-  .review__card {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-28);
-    margin: 0;
-    padding: var(--space-48) var(--space-48) var(--space-120);
-    border: 1px solid var(--step-border);
-    border-radius: var(--radius-32);
-    background: var(--step-bg);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-  }
-
   .review__quote {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12);
     margin: 0;
-  }
-
-  .review__mark {
-    display: block;
-    height: 56px;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 6rem; /* 96px */
-    line-height: 105%;
-    color: var(--accent-text);
   }
 
   .review__quote p {
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-xl--font-weight);
     font-size: var(--text-body-xl);
     line-height: var(--text-body-xl--line-height);
-    color: var(--text-soft);
+    letter-spacing: var(--text-body-xl--letter-spacing);
   }
 
   .review__author {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
+    gap: var(--space-4);
   }
 
   .review__name {
-    font-weight: 600;
-    font-size: 1.125rem; /* 18px */
-    line-height: 144.4444%; /* 26px */
+    color: var(--text-primary);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
   }
 
   .review__meta {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    color: var(--label-muted);
+    color: var(--text-tertiary);
+    font-weight: var(--text-caption--font-weight);
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
   }
 
-  /* Рядок керування в нижній частині картки: «Дивитися кейс» зліва, стрілки справа */
-  .reviews__controls {
-    position: absolute;
-    right: 48px;
-    bottom: 48px;
-    left: calc(var(--img-w) + 24px + 48px);
+  /* ---------- Нижній рядок: «Дивитися кейс» і лічильник ---------- */
+  .reviews__nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-16);
+    padding-top: var(--space-16);
   }
 
+  .reviews__count {
+    color: var(--text-tertiary);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* «Дивитися кейс» (Figma «Кнопка · Текстова», як «Детальніше» в «Напрямах»):
+     наведення і фокус — лінія під текстом, стрілка зсувається вправо на 4 */
   .reviews__case {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-12);
-    font-weight: var(--text-title-16--font-weight);
-    font-size: var(--text-title-16);
-    line-height: var(--text-title-16--line-height);
-    text-decoration: none;
-    border-radius: var(--radius-full);
+    gap: var(--space-8);
+    padding: var(--space-4) 0 var(--space-4) var(--space-4);
+    border-radius: var(--radius-8);
+    color: var(--text-accent);
+    font-family: var(--font-body);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: var(--space-4);
+    transition: text-decoration-color var(--dur-btn) var(--ease-out-in);
   }
 
   .reviews__case[hidden] {
     display: none;
   }
 
-  .reviews__case-icon img {
-    display: block;
+  .reviews__case :global(.reviews__arrow) {
+    flex-shrink: 0;
     transition: transform var(--dur-btn) var(--ease-out-in);
   }
 
   @media (hover: hover) {
-    .reviews__case:hover .reviews__case-icon img {
-      transform: rotate(45deg);
+    .reviews__case:hover {
+      text-decoration-color: currentColor;
+    }
+    .reviews__case:hover :global(.reviews__arrow) {
+      transform: translateX(var(--space-4));
     }
   }
-  .reviews__case:focus-visible .reviews__case-icon img {
-    transform: rotate(45deg);
+  .reviews__case:focus-visible {
+    text-decoration-color: currentColor;
+  }
+  .reviews__case:focus-visible :global(.reviews__arrow) {
+    transform: translateX(var(--space-4));
   }
 
-  .reviews__controls :global(.slider-nav) {
-    gap: var(--space-16);
+  /* ---------- Фото роботи: горизонтальне, на все місце праворуч, по центру тексту ---------- */
+  .reviews__media {
+    flex: 1 1 0;
+    min-width: 0;
+    align-self: center;
+    aspect-ratio: var(--aspect-review-photo);
+    overflow: hidden;
   }
 
+  .reviews__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .reviews__media :global(img[hidden]) {
+    display: none;
+  }
+
+  /* Планшет і телефон: фото над текстом */
   @media (max-width: 1100px) {
-    .review__card {
-      padding: var(--space-32) var(--space-32) var(--space-120);
+    .reviews {
+      flex-direction: column-reverse;
+      gap: var(--space-40);
     }
-    .reviews__controls {
-      right: 32px;
-      bottom: 32px;
-      left: calc(var(--img-w) + 24px + 32px);
+    .reviews__text,
+    .reviews__media {
+      flex: none;
+    }
+    .reviews__media {
+      align-self: stretch;
+    }
+    .reviews__eyebrow {
+      margin-bottom: 0;
     }
     .review__quote p {
-      font-size: 1.375rem; /* 22px */
-      line-height: 145.4545%; /* 32px */
-    }
-  }
-
-  /* Зображення над карткою; керування під карткою */
-  @media (max-width: 900px) {
-    .review {
-      flex-direction: column;
-      height: auto;
-    }
-    .review__media {
-      flex: none;
-      aspect-ratio: var(--aspect-review-photo);
-      max-height: 420px;
-    }
-    .review__card {
-      padding-bottom: var(--space-32);
-    }
-    .reviews__controls {
-      position: static;
-      margin-top: var(--space-24);
+      font-size: var(--text-body-l);
+      line-height: var(--text-body-l--line-height);
+      letter-spacing: 0;
     }
   }
 
   @media (max-width: 640px) {
     .reviews {
+      gap: var(--space-32);
+      padding: var(--space-56) var(--gutter);
+    }
+    .reviews__text {
       gap: var(--space-24);
-      padding: var(--space-56) var(--space-20);
     }
     .reviews__title {
-      font-size: 2rem; /* 32px */
-      line-height: 125%; /* 40px */
+      padding-bottom: var(--space-24);
+      font-weight: var(--text-h2-mobile--font-weight);
+      font-size: var(--text-h2-mobile);
+      line-height: var(--text-h2-mobile--line-height);
+      letter-spacing: 0;
     }
     .review {
-      gap: var(--space-16);
+      gap: var(--space-24);
     }
-    .review__media,
-    .review__card {
-      border-radius: var(--radius-24);
-    }
-    .review__card {
-      gap: var(--space-20);
-      padding: var(--space-24);
-    }
-    .review__mark {
-      height: 40px;
-      font-size: 4.5rem; /* 72px */
-    }
-    .review__quote p {
-      font-size: var(--text-body-l);
-      line-height: var(--text-body-l--line-height);
-    }
-    .reviews__controls {
-      flex-wrap: wrap;
+    .reviews__nav {
+      padding-top: 0;
     }
   }
 
@@ -325,12 +338,17 @@ const images: Record<string, ImageMetadata> = { datatixx };
     .review.is-entering {
       animation: none;
     }
+    .reviews__case,
+    .reviews__case :global(.reviews__arrow) {
+      transition: none;
+    }
   }
 </style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((root) => {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+    const media = Array.from(root.querySelectorAll<HTMLElement>('[data-slide-media]'));
     const links = Array.from(root.querySelectorAll<HTMLElement>('[data-case-link]'));
     const current = root.querySelector<HTMLElement>('[data-slider-current]');
     let index = 0;
@@ -338,11 +356,11 @@ const images: Record<string, ImageMetadata> = { datatixx };
     function show(next: number) {
       const n = (next + slides.length) % slides.length;
       if (n === index) return;
-      slides[index].hidden = true;
-      links[index].hidden = true;
+      [slides, media, links].forEach((list) => {
+        if (list[index]) list[index].hidden = true;
+        if (list[n]) list[n].hidden = false;
+      });
       index = n;
-      slides[index].hidden = false;
-      links[index].hidden = false;
       slides[index].classList.remove('is-entering');
       void slides[index].offsetWidth;
       slides[index].classList.add('is-entering');
