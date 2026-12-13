@@ -2,7 +2,7 @@
 /**
  * Блок «03 Принципи» (Figma «Lindigo design new site»: «03 Принципи · Editorial B · Dark / Light», 13.12.2026).
  * Заголовок як у «Напрямах»: підпис, назва Display L кольору акценту, лічильник праворуч, лінія знизу.
- * Дві колонки: ліва — фото букета 384 × 582 (притиснуте донизу) з рукописним «philosophy» (декор),
+ * Дві колонки: ліва — фото букета 384 × 582 (притиснуте донизу) з рукописним «with care» (декор),
  * права (672) — лід Body XL (друга частина тьмяніша), три поняття під лінією, підсумкова фраза
  * і чотири принципи сіткою 2 × 2. Фон — та сама троянда, що в першому екрані, на 20 %.
  * Принципи з'являються під час прокрутки по черзі 01 → 04: лінія прокреслюється, за нею проявляється текст.
@@ -37,7 +37,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="principles__cols">
     <div class="principles__media">
       <Image src={bouquet} alt="" widths={[400, 800, 1200]} sizes="(max-width: 900px) 100vw, 384px" loading="lazy" />
-      <p class="principles__script" aria-hidden="true">philosophy</p>
+      <p class="principles__script" aria-hidden="true">with care</p>
     </div>
 
     <div class="principles__content">
@@ -161,7 +161,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-radius: inherit;
   }
 
-  /* «philosophy»: Rockidate Script M, 50 %, біля верхнього краю фото, вирівняне праворуч.
+  /* «with care»: Rockidate Script M, 50 %, біля верхнього краю фото, вирівняне праворуч.
      Темна тема — колір акценту, світла — молочний (Figma) */
   .principles__script {
     position: absolute;
