@@ -6,9 +6,9 @@
  * Figma «Lindigo design new site», 13–14.12.2026.
  * Стоїть у шапці й у меню; посилання й підпис задає місце, де логотип використано.
  *
- * Наведення і фокус з клавіатури на посилання з логотипом: заливка переливається фірмовим
- * градієнтом (--brand-gradient-from → --brand-gradient-to). Шар градієнта вирізано за формою
- * тих самих SVG (mask), тож сам логотип не змінюється.
+ * Наведення і фокус з клавіатури на посилання з логотипом (Figma «Логотип», State=Hover, 14.12.2026):
+ * нерухомий діагональний градієнт burgundy/100 → burgundy/500 (рожевий → бургунді) в обох темах.
+ * Шар градієнта вирізано за формою тих самих SVG (mask), тож сам логотип не змінюється.
  */
 import darkIcon from '../assets/logo/dark-icon.svg';
 import darkDesign from '../assets/logo/dark-design.svg';
@@ -96,10 +96,9 @@ const sets = [
     transition: opacity var(--dur-btn) var(--ease-out-in);
   }
 
+  /* Figma: лінійний градієнт під кутом (матриця 0,8 / 0,6 на 161 × 52), кінці кольорів на 14 % і 86 % */
   .logo__flow {
-    background-image: linear-gradient(90deg, var(--brand-gradient-from), var(--brand-gradient-to), var(--brand-gradient-from));
-    background-size: calc(var(--lw) * 2) 100%;
-    background-repeat: repeat-x;
+    background-image: linear-gradient(157deg, var(--burgundy-100) 14%, var(--burgundy-500) 86%);
   }
 
   /* tone="heading": суцільна заливка за формою тих самих SVG — у темній темі icon/primary, у світлій burgundy/700 */
@@ -116,11 +115,10 @@ const sets = [
     opacity: 0;
   }
 
-  /* Наведення й фокус з клавіатури: те саме переливання (вимога «Компоненти зі станами») */
+  /* Наведення й фокус з клавіатури: той самий градієнт (вимога «Компоненти зі станами») */
   @media (hover: hover) {
     :global(a:hover) > .logo .logo__flow {
       opacity: 1;
-      animation: logo-flow 3s linear infinite;
     }
     :global(a:hover) > .logo .logo__set,
     :global(a:hover) > .logo .logo__solid {
@@ -130,7 +128,6 @@ const sets = [
 
   :global(a:focus-visible) > .logo .logo__flow {
     opacity: 1;
-    animation: logo-flow 3s linear infinite;
   }
 
   :global(a:focus-visible) > .logo .logo__set,
@@ -138,22 +135,11 @@ const sets = [
     opacity: 0 !important;
   }
 
-  /* Градієнт повторюється з кроком у дві ширини логотипа — зсув на цей крок дає безшовне коло */
-  @keyframes logo-flow {
-    to {
-      background-position-x: calc(var(--lw) * 2);
-    }
-  }
-
-  /* Без руху: градієнт з'являється, але не переливається */
+  /* Без руху: градієнт з'являється одразу, без проявлення */
   @media (prefers-reduced-motion: reduce) {
     .logo__fill,
     .logo__set {
       transition: none;
-    }
-    :global(a:hover) > .logo .logo__flow,
-    :global(a:focus-visible) > .logo .logo__flow {
-      animation: none;
     }
   }
 
