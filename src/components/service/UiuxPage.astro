@@ -16,6 +16,7 @@ import ServiceMarquee from './ServiceMarquee.astro';
 import ServiceAudience from './ServiceAudience.astro';
 import ServiceProjects from './ServiceProjects.astro';
 import ServicePricing from './ServicePricing.astro';
+import stagesPhoto from '../../assets/services/ui-ux/atlasona.jpg';
 import { localePath, ui, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -35,7 +36,7 @@ const path = '/services/ui-ux/';
     <ServiceMarquee services={t.hero.tags} servicesLabel={t.hero.tagsLabel} industries={t.hero.industries} industriesLabel={t.hero.industriesLabel} />
     <ServiceAudience content={t.audience} />
     <ServiceProjects locale={locale} id="projects" />
-    <Process locale={locale} content={t.stages} />
+    <Process locale={locale} content={t.stages} photo={stagesPhoto} />
     <ServicePricing locale={locale} content={t.pricing} calcHref={`${localePath(locale, '/calculator/')}?service=uiux`} />
     <Faq locale={locale} content={t.faq} />
     <Cta locale={locale} content={t.cta} />

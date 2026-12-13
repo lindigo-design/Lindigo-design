@@ -103,6 +103,8 @@ export const ui = {
       },
       stages: {
         eyebrow: 'Étapes et livrables',
+        // великий заголовок блоку (Figma 12:4230: «Етапи») — TODO: вичитати
+        heading: 'Étapes',
         title: 'De la recherche au design final',
         lead: 'Chaque étape aboutit à un livrable concret. Vous savez ce qui a été réalisé et ce qui vient ensuite.',
         resultLabel: 'Livrable',
@@ -110,9 +112,9 @@ export const ui = {
           { title: 'Recherche UX', text: 'Nous étudions votre public cible, vos concurrents et les objectifs du produit. Nous identifions les besoins des utilisateurs et les difficultés qu’ils pourraient rencontrer.', result: 'Résultats de la recherche et recommandations.' },
           { title: 'Parcours utilisateurs et structure', text: 'Nous définissons les pages et les fonctionnalités nécessaires. Nous concevons le parcours de l’utilisateur, du premier écran jusqu’à l’action souhaitée.', result: 'Arborescence du site et parcours utilisateurs.' },
           { title: 'Wireframes', text: 'Nous créons des schémas d’écrans sans habillage graphique superflu. Nous vérifions l’emplacement des informations, des boutons et des éléments de navigation.', result: 'Wireframes en noir et blanc des écrans clés.' },
-          { title: 'Design UI', text: 'Nous choisissons les couleurs, les typographies et les composants, puis concevons les écrans. Nous créons une identité visuelle cohérente pour l’interface.', result: 'Maquettes graphiques.' },
+          { title: 'Design UI', text: 'Nous choisissons les couleurs, les typographies et les composants, puis concevons les écrans. Nous créons une identité visuelle cohérente pour l’interface.', result: 'Maquettes graphiques dans Figma.' },
           { title: 'Prototype et vérification', text: 'Nous réalisons un prototype interactif. Nous vérifions la logique de navigation et la clarté des actions principales, puis corrigeons les problèmes identifiés.', result: 'Prototype interactif et maquettes finales.' },
-          { title: 'Transmission aux développeurs', text: 'Nous préparons les fichiers de design, les composants et les explications nécessaires à l’équipe de développement.', result: 'Fichiers de design organisés pour la mise en œuvre.' },
+          { title: 'Transmission aux développeurs', text: 'Nous préparons les fichiers de design, les composants et les explications nécessaires à l’équipe de développement.', result: 'Projet Figma organisé pour la mise en œuvre.' },
         ],
         action: 'Discuter de votre projet',
       },
@@ -470,6 +472,7 @@ export const ui = {
       },
       stages: {
         eyebrow: 'Stages & deliverables',
+        heading: 'Stages', // TODO: вичитати
         title: 'From Research to Final Design',
         lead: 'Every stage has a clear deliverable. You’ll know what’s been completed and what comes next.',
         resultLabel: 'Deliverable',
@@ -477,9 +480,9 @@ export const ui = {
           { title: 'UX Research', text: 'We study your audience, competitors and product goals. We identify what users need and where they might encounter difficulties.', result: 'Research findings and recommendations.' },
           { title: 'User Flows & Structure', text: 'We define the necessary pages and features. We map the user’s journey from the first screen to their intended action.', result: 'Sitemap and user flows.' },
           { title: 'Wireframes', text: 'We create screen layouts without unnecessary visual styling. We check how information, buttons and navigation are arranged.', result: 'Black-and-white wireframes of key screens.' },
-          { title: 'UI Design', text: 'We choose colours, typography and components, and design the screens. We establish a consistent visual language for the interface.', result: 'Design mockups.' },
+          { title: 'UI Design', text: 'We choose colours, typography and components, and design the screens. We establish a consistent visual language for the interface.', result: 'Design mockups in Figma.' },
           { title: 'Prototyping & Testing', text: 'We build an interactive prototype. We check navigation logic and whether key actions are easy to understand, then address the issues we find.', result: 'Interactive prototype and final designs.' },
-          { title: 'Developer Handoff', text: 'We prepare design files, components and the necessary explanations for developers.', result: 'Organised design files ready for implementation.' },
+          { title: 'Developer Handoff', text: 'We prepare design files, components and the necessary explanations for developers.', result: 'An organised Figma project ready for implementation.' },
         ],
         action: 'Discuss Your Project',
       },
@@ -827,6 +830,7 @@ export const ui = {
       },
       stages: {
         eyebrow: 'Етапи і результат',
+        heading: 'Етапи',
         title: 'Від дослідження до готового дизайну',
         lead: 'Кожен етап має свій результат. Ви бачите, що вже зроблено і що буде далі.',
         resultLabel: 'Результат',
@@ -834,11 +838,11 @@ export const ui = {
           { title: 'UX-дослідження', text: 'Вивчаємо вашу аудиторію, конкурентів і завдання продукту. З’ясовуємо, що людям потрібно та які труднощі можуть виникнути.', result: 'Висновки дослідження та рекомендації.' },
           { title: 'Сценарії та структура', text: 'Визначаємо, які сторінки й функції потрібні. Продумуємо шлях користувача від першого екрана до потрібної дії.', result: 'Карта сторінок і сценарії користування.' },
           { title: 'Схеми екранів', text: 'Створюємо схеми екранів без зайвого оформлення. Перевіряємо розташування інформації, кнопок і переходів.', result: 'Чорно-білі схеми ключових екранів.' },
-          { title: 'UI-дизайн', text: 'Підбираємо кольори, шрифти, компоненти та оформлюємо екрани. Створюємо єдиний візуальний стиль інтерфейсу.', result: 'Дизайн-макети.' },
+          { title: 'UI-дизайн', text: 'Підбираємо кольори, шрифти, компоненти та оформлюємо екрани. Створюємо єдиний візуальний стиль інтерфейсу.', result: 'Дизайн-макети у Figma.' },
           { title: 'Прототип і перевірка', text: 'Збираємо інтерактивний прототип. Перевіряємо логіку переходів і зрозумілість основних дій, виправляємо знайдені проблеми.', result: 'Інтерактивний прототип і фінальні макети.' },
-          { title: 'Передача в розробку', text: 'Готуємо дизайн-файли, компоненти та необхідні пояснення для розробників.', result: 'Організовані дизайн-файли для реалізації.' },
+          { title: 'Передача в розробку', text: 'Готуємо дизайн-файли, компоненти та необхідні пояснення для розробників.', result: 'Організований Figma-проєкт для реалізації.' },
         ],
-        action: 'Обговорити проєкт',
+        action: 'Обговорити завдання',
       },
       pricing: {
         eyebrow: 'Вартість',

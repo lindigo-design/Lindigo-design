@@ -6,10 +6,12 @@
  * Сітка на 6 колонок: ряд 1 — кроки 01–03 по третині; ряд 2 — фото листівок (половина) і кроки 04–06 стовпчиком,
  * в останньому кроці кнопки. Фон — тюльпани на 20 %, однакові в обох темах.
  *
- * Той самий блок стоїть на сторінці послуги («Етапи і результат», UiuxPage) з власними текстами (content):
- * там без фото — усі кроки в сітці по три, під текстом кроку «Результат», одна кнопка.
+ * Той самий блок стоїть на сторінці послуги («Етапи», UiuxPage; Figma 12:4230 / 12:4863) з власними текстами (content):
+ * великий заголовок heading, під лінією вступ праворуч (title як H3 + lead Body XL), фото свого проєкту (photo),
+ * під текстом кроку «Результат» у рядок, головна кнопка з текстом action.
  */
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import tulips from '../assets/process/tulips-bg.jpg';
 import stationery from '../assets/process/stationery.jpg';
 import Button from './Button.astro';
@@ -24,6 +26,8 @@ interface Props {
    */
   content?: {
     eyebrow: string;
+    /** Великий заголовок; тоді title стає першим рядком вступу */
+    heading?: string;
     title: string;
     count?: string;
     lead?: string;
@@ -31,19 +35,23 @@ interface Props {
     steps: { title: string; text: string; result?: string }[];
     action?: string;
   };
+  /** Фото другого ряду (на головній — листівки); без нього на сторінці послуги кроки йдуть по три */
+  photo?: ImageMetadata;
 }
 
 type Step = { title: string; text: string; result?: string };
 
-const { locale, content } = Astro.props;
+const { locale, content, photo } = Astro.props;
 const t = content ?? ui[locale].process;
 const lead = content?.lead;
 const resultLabel = content?.resultLabel;
 const action = content?.action;
 const menu = ui[locale].menu;
 const pad = (n: number) => String(n).padStart(2, '0');
-// Фото й розкладка «три згори, три поруч із фото» — тільки на головній
-const withPhoto = !content;
+// Фото й розкладка «три згори, три поруч із фото»: на головній і там, де передано photo
+const withPhoto = !content || !!photo;
+const photoSrc = photo ?? stationery;
+const heading = content?.heading;
 const steps: (Step & { n: number })[] = t.steps.map((step: Step, i: number) => ({ ...step, n: i + 1 }));
 const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
 ---
@@ -56,11 +64,20 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
   <header class="process__head">
     <div class="process__name">
       <p class="process__eyebrow">{t.eyebrow}</p>
-      <h2 class="process__title" id="process-title">{t.title}</h2>
-      {lead && <p class="process__lead">{keepLastWords(lead)}</p>}
+      <h2 class="process__title" id="process-title">{heading ?? t.title}</h2>
+      {lead && !heading && <p class="process__lead">{keepLastWords(lead)}</p>}
     </div>
   </header>
 
+  <div class="process__body">
+  {
+    heading && (
+      <div class="process__intro">
+        <p class="process__slogan">{t.title}</p>
+        {lead && <p class="process__intro-lead">{keepLastWords(lead)}</p>}
+      </div>
+    )
+  }
   <div class="process__grid">
     {
       groups.map((group, g) => (
@@ -68,7 +85,7 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
           {withPhoto && g === 1 && (
             <div class="process__photo">
               <Image
-                src={stationery}
+                src={photoSrc}
                 alt=""
                 widths={[480, 800, 1100, 1400]}
                 sizes="(max-width: 1100px) 100vw, 46vw"
@@ -98,20 +115,12 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
                 )}
                 {step.n === steps.length && (
                   <div class="step__actions">
-                    {action ? (
-                      <Button href={localePath(locale, '/contact/')} variant="primary">
-                        {action}
-                      </Button>
-                    ) : (
-                      <>
-                        <Button href={localePath(locale, '/contact/')} variant="primary">
-                          {menu.call}
-                        </Button>
-                        <Button href={localePath(locale, '/contact/#message')} variant="secondary">
-                          {menu.message}
-                        </Button>
-                      </>
-                    )}
+                    <Button href={localePath(locale, '/contact/')} variant="primary">
+                      {action ?? menu.call}
+                    </Button>
+                    <Button href={localePath(locale, '/contact/#message')} variant="secondary">
+                      {menu.message}
+                    </Button>
                   </div>
                 )}
               </li>
@@ -120,6 +129,7 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
         </>
       ))
     }
+  </div>
   </div>
 </section>
 
@@ -197,6 +207,38 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
     font-weight: var(--text-body-l--font-weight);
     font-size: var(--text-body-l);
     line-height: var(--text-body-l--line-height);
+  }
+
+  /* ---------- Вступ (сторінка послуги): праворуч, 896 px завширшки ---------- */
+  .process__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+  }
+
+  .process__intro {
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    max-width: 896px;
+  }
+
+  .process__slogan {
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+  }
+
+  .process__intro-lead {
+    color: var(--text-secondary);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
   }
 
   /* ---------- Сітка: 6 колонок, проміжок 40 ---------- */
@@ -283,14 +325,21 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
     line-height: var(--text-body-m--line-height);
   }
 
+  /* «Результат»: підпис і текст у рядок (Figma: Label + Body M SemiBold) */
   .step__result {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+    align-items: baseline;
+    gap: var(--space-16);
+    padding-top: var(--space-8);
+  }
+
+  .step__result-label {
+    flex: none;
   }
 
   .step__result-text {
     color: var(--text-primary);
+    font-weight: var(--text-button-m--font-weight);
   }
 
   .step__actions {
@@ -304,6 +353,10 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
   @media (max-width: 1100px) {
     .process {
       gap: var(--space-64);
+    }
+    .process__intro {
+      align-self: stretch;
+      max-width: none;
     }
     .process__grid {
       grid-template-columns: minmax(0, 1fr);
@@ -342,6 +395,12 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
       padding-bottom: var(--space-24);
     }
     .process__name {
+      gap: var(--space-16);
+    }
+    .process__body {
+      gap: var(--space-32);
+    }
+    .process__intro {
       gap: var(--space-16);
     }
     .process__steps--top,
