@@ -292,10 +292,12 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
       gap: var(--space-40);
       padding: var(--space-56) var(--gutter);
     }
+    /* «our philosophy» і підпис — по центру, як текст маніфесту */
     .philo__meta {
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       gap: var(--space-16);
+      text-align: center;
     }
     .philo__text {
       --photo-width: 160px;
