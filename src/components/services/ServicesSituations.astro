@@ -66,7 +66,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           const image = i === 0 ? situationSites : directionImages[item.direction];
           return (
             <div class="solution" role="tabpanel" id={`situation-panel-${i}`} aria-labelledby={`situation-tab-${i}`} hidden={i !== 0}>
-              <Image class="solution__img" src={image} alt="" widths={[548, 1096]} sizes="(max-width: 1100px) 100vw, 548px" loading="lazy" />
+              <Image class="solution__img" src={image} alt="" widths={[548, 1096]} sizes="(max-width: 1100px) 100vw, 42vw" loading="lazy" />
               <p class="solution__label">{t.solutionLabel}</p>
               <h3 class="solution__title">{item.solution?.title ?? dir.title}</h3>
               <p class:list={['solution__text', { 'is-pending': !item.solution }]}>{keepLastWords(item.solution?.text ?? t.pending)}</p>
@@ -152,18 +152,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--text-secondary);
   }
 
-  /* Список 756 і рішення 548 по краях (між ними 48 на 1512) */
+  /* Сітка: список і рішення в пропорції макета (756 : 548 ≈ 7 : 5) зі сталим проміжком 48.
+     Колонки ростуть разом, тож на широких екранах рішення не відʼїжджає від списку (зауваження власниці 14.12.2026). */
   .situations__body {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
     gap: var(--space-48);
   }
 
   .situations__list {
-    flex: 1 1 0;
     min-width: 0;
-    max-width: 756px;
     display: flex;
     flex-direction: column;
   }
@@ -223,7 +222,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* Рішення: фото 548 × 360, мітка, назва H3, опис, посилання */
   .solution {
-    flex: 0 0 min(548px, 42%);
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -297,16 +296,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       gap: var(--space-64);
     }
     .situations__body {
-      flex-direction: column;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-40);
-    }
-    .situations__list {
-      max-width: none;
-      width: 100%;
-    }
-    .solution {
-      flex: none;
-      width: 100%;
     }
     .solution :global(.solution__img) {
       aspect-ratio: var(--aspect-photo-wide);
