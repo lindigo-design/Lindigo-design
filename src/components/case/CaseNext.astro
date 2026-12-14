@@ -1,0 +1,184 @@
+---
+/**
+ * «Наступний проєкт» унизу кейса (Figma «Кейс … · Editorial», 14 Наступний проєкт; 14.12.2026).
+ * Лінія згори. Мітка і посилання «Усі роботи» (акцентне, зі стрілкою в колі), назва проєкту Display XL
+ * великими літерами, унизу ліворуч — напрями (Label) і кнопка «Дивитися кейс», праворуч — обкладинка 776 × 440.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from '../Button.astro';
+import ArrowCircle from '../../assets/icons/arrow-circle.svg';
+import { localePath, type Locale } from '../../i18n/ui';
+import type { CaseText } from '../../i18n/cases/types';
+
+interface Props {
+  locale: Locale;
+  content: CaseText['next'];
+  /** Шлях наступного кейса без мови: '/realisations/marishami/' */
+  href: string;
+  cover: ImageMetadata;
+}
+
+const { locale, content: t, href, cover } = Astro.props;
+const link = localePath(locale, href);
+---
+
+<section class="kn" aria-labelledby="kn-title">
+  <div class="kn__meta">
+    <p class="kn__label">{t.label}</p>
+    <a class="kn__all" href={localePath(locale, '/realisations/')}>
+      <span>{t.all}</span>
+      <ArrowCircle class="kn__arrow" width="36" height="36" aria-hidden="true" />
+    </a>
+  </div>
+
+  <h2 class="kn__title" id="kn-title">{t.title}</h2>
+
+  <div class="kn__bottom">
+    <div class="kn__desc">
+      <p class="kn__tags">{t.tags}</p>
+      <Button href={link} variant="secondary" arrow>{t.link}</Button>
+    </div>
+    <a class="kn__cover" href={link} tabindex="-1" aria-hidden="true">
+      <Image src={cover} alt="" widths={[600, 776, 1552]} sizes="(max-width: 1100px) 94vw, 776px" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .kn {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+    padding: var(--space-120) var(--gutter);
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .kn__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8) var(--space-24);
+  }
+
+  .kn__label,
+  .kn__all {
+    white-space: nowrap;
+  }
+
+  .kn__label,
+  .kn__tags {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+  .kn__tags {
+    color: var(--text-secondary);
+  }
+
+  /* Акцентне посилання зі стрілкою в колі, як «Хочете спершу дізнатися ціну?» на «Контактах» */
+  .kn__all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4);
+    border-radius: var(--radius-full);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
+  }
+  .kn__arrow {
+    flex: none;
+    transition: translate var(--dur-btn) var(--ease-out-in);
+  }
+  @media (hover: hover) {
+    .kn__all:hover .kn__arrow {
+      translate: var(--space-4) 0;
+    }
+  }
+  .kn__all:focus-visible .kn__arrow {
+    translate: var(--space-4) 0;
+  }
+
+  .kn__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--text-display-xl--font-weight);
+    font-size: var(--text-display-xl);
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--text-display-xl--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .kn__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-48);
+  }
+
+  .kn__desc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-24);
+  }
+
+  .kn__cover {
+    flex: 0 1 776px;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-8);
+  }
+
+  .kn__cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-case-next);
+    object-fit: cover;
+    transition: scale 0.6s var(--ease-out-in);
+  }
+  @media (hover: hover) {
+    .kn__cover:hover :global(img) {
+      scale: 1.03;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kn__arrow,
+    .kn__cover :global(img) {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .kn__bottom {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+    .kn__cover {
+      flex: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kn {
+      gap: var(--space-32);
+      padding-block: var(--space-56);
+    }
+    .kn__bottom {
+      gap: var(--space-32);
+    }
+  }
+</style>

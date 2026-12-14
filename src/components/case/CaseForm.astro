@@ -1,0 +1,289 @@
+---
+/**
+ * Коротка форма внизу кейса (Figma «Кейс … · Editorial», 15 Коротка форма; 14.12.2026).
+ * Ліворуч заклик: мітка акцентом, H3, Body M і посилання «Інші способи зв’язку» на «Контакти».
+ * Праворуч форма: ім'я й email, компанія й сайт (по два в ряд), повідомлення, згода, кнопка й примітка.
+ * Поля в рамці, як на «Контактах» (так просила власниця для форм сайту, 14.12.2026), а не з лінією знизу, як у макеті.
+ * Лист надсилає той самий public/api/contact-request.php, що й форма «Контактів»; логіка — case-form-client.ts.
+ * Тексти полів, помилок і подяки — спільні з «Контактами» (src/i18n/contact.ts).
+ */
+import Button from '../Button.astro';
+import Field from '../Field.astro';
+import Checkbox from '../Checkbox.astro';
+import ArrowCircle from '../../assets/icons/arrow-circle.svg';
+import { contactInfo, contactText } from '../../i18n/contact';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+import type { CaseText } from '../../i18n/cases/types';
+
+interface Props {
+  locale: Locale;
+  content: CaseText['form'];
+  /** Назва кейса — у темі листа, щоб було видно, звідки запит */
+  source: string;
+}
+
+const { locale, content: t, source } = Astro.props;
+const c = contactText[locale];
+const f = c.form;
+const endpoint = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${contactInfo.endpoint}`;
+const privacy = localePath(locale, '/confidentialite/');
+const texts = {
+  sending: f.sending,
+  errName: f.errName,
+  errEmail: f.errEmail,
+  errConsent: f.errConsent,
+  failed: f.failed,
+  subject: `${f.subject} · ${source}`,
+  thanksTitle: c.thanks.title,
+  thanksText: c.thanks.text,
+  labels: { company: f.company, site: f.site },
+};
+---
+
+<section class="kf" aria-labelledby="kf-title" data-case-form data-locale={locale} data-endpoint={endpoint} data-email={contactInfo.email}>
+  <script type="application/json" data-case-form-texts set:html={JSON.stringify(texts)} />
+
+  <div class="kf__call">
+    <p class="kf__label">{t.label}</p>
+    <h2 class="kf__title" id="kf-title">{t.title}</h2>
+    <p class="kf__text">{keepLastWords(t.text)}</p>
+    <a class="kf__link" href={localePath(locale, '/contact/')}>
+      <span>{t.other}</span>
+      <ArrowCircle class="kf__arrow" width="36" height="36" aria-hidden="true" />
+    </a>
+  </div>
+
+  <div class="kf__side">
+    <form class="kf__form" data-form novalidate>
+      <div class="kf__fields">
+        <Field id="kf-name" name="name" label={`${f.name} *`} autocomplete="name" required liveError hideLabel />
+        <Field id="kf-email" name="email" type="email" label={`${f.email} *`} autocomplete="email" required liveError hideLabel />
+        <Field id="kf-company" name="company" label={f.company} autocomplete="organization" hideLabel />
+        <Field id="kf-site" name="site" type="url" inputmode="url" label={f.site} autocomplete="url" hideLabel />
+        <div class="kf__wide">
+          <Field id="kf-message" name="message" type="textarea" label={t.message} maxlength={contactInfo.messageMax} hideLabel />
+        </div>
+      </div>
+      <!-- Пастка для ботів, як у формі «Контактів» -->
+      <div class="kf__trap" aria-hidden="true">
+        <label>Ne pas remplir <input type="text" name="ld_extra" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <Checkbox id="kf-consent" name="consent" required liveError>
+        {f.consent}{' '}<a href={privacy}>{f.privacy}</a>
+      </Checkbox>
+      <div class="kf__submit">
+        <Button type="submit">{t.submit}</Button>
+        <p class="kf__note">{keepLastWords(t.note)}</p>
+        <p class="kf__failed" data-failed role="alert" hidden></p>
+      </div>
+    </form>
+
+    <div class="kf__thanks" data-thanks hidden>
+      <p class="kf__label">{c.thanks.eyebrow}</p>
+      <h3 class="kf__thanks-title" tabindex="-1" data-thanks-title></h3>
+      <p class="kf__text" data-thanks-text></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCaseForm } from './case-form-client';
+  document.querySelectorAll<HTMLElement>('[data-case-form]').forEach(initCaseForm);
+</script>
+
+<style>
+  /* Дві колонки: заклик (424) і форма (856) */
+  .kf {
+    display: grid;
+    grid-template-columns: minmax(0, 424fr) minmax(0, 856fr);
+    gap: var(--space-64);
+    padding: var(--space-120) var(--gutter);
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .kf__call {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-24);
+  }
+
+  .kf__label {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .kf__title,
+  .kf__thanks-title {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+  }
+
+  .kf__text {
+    color: var(--text-secondary);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .kf__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4);
+    border-radius: var(--radius-full);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
+  }
+  .kf__arrow {
+    flex: none;
+    transition: translate var(--dur-btn) var(--ease-out-in);
+  }
+  @media (hover: hover) {
+    .kf__link:hover .kf__arrow {
+      translate: var(--space-4) 0;
+    }
+  }
+  .kf__link:focus-visible .kf__arrow {
+    translate: var(--space-4) 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kf__arrow {
+      transition: none;
+    }
+  }
+
+  /* ---------- Форма ---------- */
+  .kf__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+  .kf__form[hidden],
+  .kf__thanks[hidden],
+  .kf__failed[hidden] {
+    display: none;
+  }
+
+  .kf__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+  .kf__wide {
+    grid-column: 1 / -1;
+  }
+
+  /* Поля як у «Контактах»: тло картки, тонка обводка, текст Body L */
+  .kf__form :global(.field__control) {
+    border-color: var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+  .kf__form :global(.field__control::placeholder) {
+    color: var(--text-tertiary);
+  }
+  .kf__form :global(textarea.field__control) {
+    height: 160px;
+    min-height: 160px;
+  }
+  @media (hover: hover) {
+    .kf__form :global(.field__control:hover:not(:disabled)) {
+      border-color: var(--border-strong);
+    }
+  }
+  .kf__form :global(.field__control:focus) {
+    border-color: var(--border-focus);
+  }
+  .kf__form :global(.field--error .field__control) {
+    border-color: var(--danger);
+  }
+
+  /* Згода: квадрат 24, текст Body S другого рівня */
+  .kf__form :global(.checkbox__box) {
+    width: var(--space-24);
+    height: var(--space-24);
+    margin-top: 0;
+  }
+  .kf__form :global(.checkbox__input:not(:checked)) {
+    border-color: var(--border-strong);
+  }
+  .kf__form :global(.checkbox__label) {
+    color: var(--text-secondary);
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+  }
+  .kf__form :global(.checkbox__label a) {
+    color: inherit;
+  }
+
+  .kf__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .kf__submit {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+
+  .kf__note,
+  .kf__failed {
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+    color: var(--text-tertiary);
+  }
+  .kf__failed {
+    color: var(--danger);
+  }
+  .kf__failed :global(a) {
+    color: inherit;
+  }
+
+  .kf__thanks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  @media (max-width: 1100px) {
+    .kf {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-48);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kf {
+      gap: var(--space-40);
+      padding-block: var(--space-56);
+    }
+    .kf__fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kf__wide {
+      grid-column: auto;
+    }
+  }
+</style>
