@@ -3,7 +3,8 @@
  * Блок «07 Відгуки» (Figma «Lindigo design new site», 12:2569 темна / 12:11259 світла).
  * Ліворуч текст 560: підпис угорі, унизу назва, пунктир, цитата Body XL, автор, «Дивитися кейс»
  * і лічильник. Праворуч горизонтальне фото роботи на все місце, що лишилось, 64 від тексту
- * (рішення власниці, 13.12.2026; у макеті 712 × 760). Фон — тюльпани на 20 %.
+ * (рішення власниці, 13.12.2026; у макеті 712 × 760). Фон — тюльпани на 20 %
+ * (на «Контактах» без фону: background={false}, рішення власниці 14.12.2026).
  * Відгуки беруться з ui[locale].reviews.items; лічильник рахує тільки заповнені відгуки.
  * Стрілки з'являються, лише коли відгуків більше одного (у макеті їх немає).
  */
@@ -16,9 +17,11 @@ import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
+  /** Фонове фото тюльпанів (за замовчуванням є) */
+  background?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, background = true } = Astro.props;
 const t = ui[locale].reviews;
 const images: Record<string, ImageMetadata> = { datatixx };
 const total = t.items.length;
@@ -29,9 +32,13 @@ const [open, close] = marks[locale];
 ---
 
 <section class="reviews" aria-labelledby="reviews-title" data-reviews>
-  <div class="reviews__bg" aria-hidden="true">
-    <Image src={tulips} alt="" widths={[1200, 2000, 2800, 4202]} sizes="132vw" quality={88} loading="lazy" />
-  </div>
+  {
+    background && (
+      <div class="reviews__bg" aria-hidden="true">
+        <Image src={tulips} alt="" widths={[1200, 2000, 2800, 4202]} sizes="132vw" quality={88} loading="lazy" />
+      </div>
+    )
+  }
 
   <div class="reviews__text">
     <p class="reviews__eyebrow">{t.eyebrow}</p>
