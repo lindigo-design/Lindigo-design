@@ -16,7 +16,7 @@ export type ProjectSlug = 'datatixx' | 'frelia' | 'luigi-contessi' | 'marishami'
 
 export interface ServicesText {
   meta: { title: string; description: string };
-  hero: { crumbs: [string, string]; title: string; counter: string; lead: string };
+  hero: { crumbs: [string, string]; title: string; lead: string };
   situations: {
     eyebrow: string;
     /** Великий заголовок блоку (Display L) */
@@ -68,7 +68,6 @@ const uk: ServicesText = {
     crumbs: ['Головна', 'Послуги'],
     // новий макет (Figma 14.12.2026): знову «Послуги», поруч рукописне «what we do»
     title: 'Послуги',
-    counter: '05 напрямів',
     lead: 'Допомагаємо бізнесу створювати нові продукти, розвивати наявні та будувати впізнаваний бренд. Поєднуємо брендинг, дизайн, технології та візуальний контент відповідно до ваших бізнес-завдань.',
   },
   situations: {
@@ -280,7 +279,6 @@ const en: ServicesText = {
   hero: {
     crumbs: ['Home', 'Services'],
     title: 'Services',
-    counter: '05 services', // TODO: перевірити
     lead: 'We help businesses create new products, develop existing ones and build a recognisable brand. We combine branding, design, technology and visual content to meet your business needs.',
   },
   situations: {
@@ -489,7 +487,6 @@ const fr: ServicesText = {
   hero: {
     crumbs: ['Accueil', 'Services'],
     title: 'Services',
-    counter: '05 services', // TODO: перевірити
     lead: 'Nous aidons les entreprises à créer de nouveaux produits, à faire évoluer ceux qui existent déjà et à construire une marque reconnaissable. Nous associons branding, design, technologie et contenu visuel pour répondre à vos besoins.',
   },
   situations: {
