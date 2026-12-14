@@ -292,6 +292,13 @@ const bgWidths = [768, 1280, 1920, 2752];
     }
   }
 
+  /* Великі екрани (ширші за макет 1512): знизу на 96 більше, щоб низ не прилипав до краю (рішення власниці 15.12.2026) */
+  @media (min-width: 1513px) {
+    .hero {
+      padding-bottom: calc(var(--space-56) + var(--space-96));
+    }
+  }
+
   /* ---------- Низ: опис, кнопки, остання робота ---------- */
   .hero__bottom {
     display: flex;
@@ -406,8 +413,18 @@ const bgWidths = [768, 1280, 1920, 2752];
       gap: var(--space-16);
       padding-top: var(--space-32);
     }
+    /* на телефоні рядок послуг не видно, але він лишається в розмітці для пошукових систем і читачів екрана
+       (як .visually-hidden; рішення власниці 15.12.2026) */
     .hero__services {
-      padding-top: 0;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
     }
     .hero__tagline {
       text-align: left;

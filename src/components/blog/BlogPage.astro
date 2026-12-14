@@ -14,7 +14,8 @@ import WorksInstagram from '../works/WorksInstagram.astro';
 import BlogList from './BlogList.astro';
 import { blogText } from '../../i18n/blog';
 import { worksText } from '../../i18n/works';
-import type { Locale } from '../../i18n/ui';
+import { blogArticles, blogPath } from '../../data/blog';
+import { localePath, ui, type Locale } from '../../i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -25,13 +26,20 @@ const t = blogText[locale];
 const path = '/blog/';
 /** Ширина заголовка «Блог» в em (з запасом) — щоб на вузьких екранах він зменшувався, а не виходив за поля */
 const fit: Record<Locale, number> = { uk: 3.2, en: 3.2, fr: 3.2 };
+// Картка «Нова стаття» в першому екрані — найновіша готова стаття
+const latest = blogArticles.find((a) => a.ready) ?? blogArticles[0];
+const card = {
+  label: t.newLabel,
+  footer: t.minutes.replace('{n}', String(latest.minutes)),
+  item: { slug: latest.slug, title: t.articles[latest.slug].title.replace(/\u00AD/g, ''), cover: latest.cover, href: localePath(locale, blogPath(latest.slug)) },
+};
 ---
 
 <Base locale={locale} title={t.meta.title} description={t.meta.description} path={path}>
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main>
-    <WorksHero locale={locale} content={t.hero} fit={fit} />
+    <WorksHero locale={locale} content={t.hero} fit={fit} actions={[{ label: ui[locale].cta.message, href: localePath(locale, '/contact/') }]} card={card} />
     <BlogList locale={locale} />
     <WorksInstagram content={worksText[locale].instagram} />
     <Cta locale={locale} />

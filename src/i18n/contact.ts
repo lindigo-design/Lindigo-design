@@ -39,6 +39,8 @@ export interface ContactText {
     lead: string;
     /** Рядок під описом: питання і посилання на калькулятор */
     calc: { question: string; link: string };
+    /** Головна кнопка першого екрана: веде до форми (Figma «Hero · оновлено · Контакти», 14.12.2026) */
+    tell: string;
   };
   form: {
     eyebrow: string;
@@ -103,16 +105,17 @@ export interface ContactText {
 
 const uk: ContactText = {
   meta: {
-    title: 'Контакти — Lindigo Design Studio',
+    title: 'Контакти – Lindigo Design Studio',
     description: 'Розкажіть про проєкт у формі. Ми прочитаємо особисто і відповімо протягом двох робочих днів.',
   },
   hero: {
     crumbs: ['Головна', 'Контакти'],
     crumbsLabel: 'Хлібні крихти',
     title: ['Обговоримо', 'ваш проєкт'],
-    response: 'Відповідь — 2 робочі дні',
+    response: 'Відповідь – 2 робочі дні',
     lead: 'Розкажіть про проєкт у формі нижче. Ми прочитаємо особисто і відповімо протягом двох робочих днів.',
     calc: { question: 'Хочете спершу дізнатися ціну?', link: 'Калькулятор вартості' },
+    tell: 'Розповісти про проєкт',
   },
   form: {
     eyebrow: 'Написати нам',
@@ -210,7 +213,7 @@ const uk: ContactText = {
     eyebrow: 'FAQ',
     title: 'Часті питання',
     items: [
-      { q: 'Що підготувати до дзвінка?', a: 'Нічого складного. Розкажіть, чим займаєтесь і що хочете отримати. Якщо є сайт, приклади або бриф — надішліть посилання.' },
+      { q: 'Що підготувати до дзвінка?', a: 'Нічого складного. Розкажіть, чим займаєтесь і що хочете отримати. Якщо є сайт, приклади або бриф – надішліть посилання.' },
       { q: 'Перший дзвінок платний?', a: 'Ні, він безкоштовний. 30 хвилин, щоб зрозуміти задачу і чи підходимо ми одне одному.' },
       { q: 'Я не знаю свій бюджет. Це проблема?', a: `Ні. Оберіть «Ще не${N}знаю». На дзвінку розкажемо, від чого залежить ціна, і запропонуємо кілька варіантів обсягу.` },
       { q: 'Якими мовами ви працюєте? З якими країнами?', a: 'Французькою, англійською та українською. Працюємо з клієнтами з будь-якої країни: зустрічі онлайн, документи французькою або англійською.' },
@@ -221,7 +224,7 @@ const uk: ContactText = {
 
 const fr: ContactText = {
   meta: {
-    title: 'Contact — Lindigo Design Studio',
+    title: 'Contact – Lindigo Design Studio',
     description: `Parlez-nous de votre projet dans le formulaire. Nous le lisons personnellement et répondons sous deux jours${N}ouvrés.`,
   },
   hero: {
@@ -231,6 +234,7 @@ const fr: ContactText = {
     response: `Réponse sous 2${N}jours ouvrés`, // TODO: перевірити
     lead: `Parlez-nous de votre projet dans le formulaire ci-dessous. Nous le lirons personnellement et vous répondrons sous deux jours${N}ouvrés.`,
     calc: { question: `Vous voulez d’abord connaître le prix${N}?`, link: 'Calculateur de prix' }, // TODO: перевірити
+    tell: 'Présenter votre projet', // TODO relecture FR
   },
   form: {
     eyebrow: 'Nous écrire',
@@ -340,7 +344,7 @@ const fr: ContactText = {
 
 const en: ContactText = {
   meta: {
-    title: 'Contact — Lindigo Design Studio',
+    title: 'Contact – Lindigo Design Studio',
     description: 'Tell us about your project in the form. We read every request personally and reply within two business days.',
   },
   hero: {
@@ -350,6 +354,7 @@ const en: ContactText = {
     response: 'Reply within 2 business days', // TODO: перевірити
     lead: 'Tell us about your project in the form below. We’ll read it personally and reply within two business days.',
     calc: { question: 'Want to know the price first?', link: 'Pricing calculator' }, // TODO: перевірити
+    tell: 'Tell us about your project', // TODO proofread EN
   },
   form: {
     eyebrow: 'Write to us',

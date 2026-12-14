@@ -7,6 +7,8 @@ export interface FeaturedWork {
   slug: string;
   title: string;
   cover: ImageMetadata;
+  /** Куди веде картка (з мовою); без нього — сторінка кейса /realisations/<slug>/ */
+  href?: string;
 }
 
 export const featuredWorks: FeaturedWork[] = [

@@ -3,8 +3,8 @@
  * Блок «03 Принципи» (Figma «Lindigo design new site»: «03 Принципи · Editorial B · Dark / Light», 13.12.2026).
  * Заголовок як у «Напрямах»: підпис, назва Display L кольору акценту, лічильник праворуч, лінія знизу.
  * Дві колонки: ліва — фото букета 384 × 582 (притиснуте донизу) з рукописним «with care» (декор),
- * права (672) — лід Body XL (друга частина тьмяніша), три поняття під лінією, підсумкова фраза
- * і чотири принципи сіткою 2 × 2. Фон — та сама троянда, що в першому екрані, на 20 %.
+ * права (664) — лід Body XL (друга частина тьмяніша), за 48 — підсумкова фраза, за 24 — лінія
+ * і чотири принципи сіткою 2 × 2 (три поняття під лідом прибрано, Figma 15.12.2026). Фон — та сама троянда, що в першому екрані, на 20 %.
  * Принципи з'являються під час прокрутки по черзі 01 → 04: лінія прокреслюється, за нею проявляється текст.
  */
 import { Image } from 'astro:assets';
@@ -44,9 +44,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="principles__block">
         <!-- Проявляється під час гортання: слова по черзі стають з сірих основного кольору (як у «Про студію») -->
         <p class="principles__lead" data-reveal-text data-reveal-end="0.72"><RevealWords text={keepLastWords(`${t.lead} ${t.leadMuted}`)} /></p>
-        <ul class="principles__concepts">
-          {t.concepts.map((c) => <li>{c}</li>)}
-        </ul>
       </div>
 
       <div class="principles__block">
@@ -175,13 +172,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
     grid-column: 7 / -1;
     display: flex;
     flex-direction: column;
-    gap: var(--space-80);
+    gap: var(--space-48);
   }
 
   .principles__block {
     display: flex;
     flex-direction: column;
-    gap: var(--space-40);
+    gap: var(--space-24);
   }
 
   .principles__lead {
@@ -193,22 +190,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     letter-spacing: var(--text-body-xl--letter-spacing);
   }
 
-
-  /* Три поняття під лінією */
-  .principles__concepts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-24);
-    margin: 0;
-    padding: var(--space-24) 0 0;
-    list-style: none;
-    border-top: 1px solid var(--border-strong);
-    color: var(--text-secondary);
-    font-family: var(--font-body);
-    font-weight: var(--text-body-m--font-weight);
-    font-size: var(--text-body-m);
-    line-height: var(--text-body-m--line-height);
-  }
 
   /* ---------- Чотири принципи: сітка 2 × 2 під лінією ---------- */
   .principles__list {
@@ -240,12 +221,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   /* Назва 20 / 32, опис Body M 16 / 24 (у макеті 16 і 12 — власниця попросила більший опис, 13.12.2026) */
+  /* Button M: Mulish SemiBold 16 / 24 (Figma 15.12.2026) */
   .principle__title {
     color: var(--text-primary);
     font-family: var(--font-body);
-    font-weight: var(--text-h5--font-weight);
-    font-size: var(--text-h5);
-    line-height: var(--text-h5--line-height);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+    letter-spacing: var(--text-button-m--letter-spacing);
   }
 
   .principle__text {
@@ -289,10 +272,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
     .principles__content {
       grid-column: 4 / -1;
-      gap: var(--space-56);
-    }
-    .principles__block {
-      gap: var(--space-32);
     }
   }
 
@@ -324,15 +303,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       gap: var(--space-16);
     }
     .principles__content {
-      gap: var(--space-48);
-    }
-    .principles__block {
-      gap: var(--space-24);
-    }
-    .principles__concepts {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-8);
-      padding-top: var(--space-16);
+      gap: var(--space-40);
     }
     .principles__list {
       grid-template-columns: minmax(0, 1fr);

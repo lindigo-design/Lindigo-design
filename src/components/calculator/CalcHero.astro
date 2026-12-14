@@ -4,14 +4,16 @@
  * темна 12:5736, світла — у 12:6188; 14.12.2026).
  * Фон: розмиті рожеві ранункулюси на 40 % над кольором сторінки (однакове фото в обох темах).
  * Зверху: хлібні крихти й «Сайти · магазини · бренди» (Label; у макеті — «6 кроків», замінено на прохання власниці). Заголовок Display XL великими літерами у два рядки:
- * перший — зліва, другий — праворуч. Нижче опис Body XL з відступом зліва 456, а ліворуч від нього —
- * рукописне «let's see» (Script M, акцент; декор, однаковий для всіх мов).
+ * перший — зліва, другий — праворуч, ліворуч від другого рядка — рукописне «let's see» (Script M, акцент; декор, однаковий
+ * для всіх мов). Знизу опис Body L під пунктиром і кнопки «Обговорити проєкт», «Дивитися роботи»
+ * (оновлення 14.12.2026, Figma «Hero · оновлено · Калькулятор» 96:50772; будова — як у першому екрані послуги).
  * Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
  */
 import { Image } from 'astro:assets';
+import Button from '../Button.astro';
 import HeroPaint from '../HeroPaint.astro';
 import bg from '../../assets/backgrounds/calculator-ranunculus.jpg';
-import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+import { keepLastWords, localePath, ui, type Locale } from '../../i18n/ui';
 import type { CalcTexts } from '../../i18n/calculator';
 
 interface Props {
@@ -20,6 +22,7 @@ interface Props {
 }
 
 const { locale, content: t } = Astro.props;
+const actions = ui[locale].uiux.hero;
 /**
  * Ширина найдовшого рядка заголовка в em (виміряно в браузері, з запасом): за нею заголовок зменшується, щоб уміститися між полями.
  * На телефоні рядки можуть переноситися, тож там рахуємо за найдовшим словом.
@@ -47,27 +50,29 @@ const fitPhone: Record<Locale, number> = { uk: 5.8, en: 5.8, fr: 5.9 };
 
     <h1 class="clh__title" id="clh-title">
       <span class="clh__line">{t.title[0]}</span>
-      <span class="clh__line clh__line--end">{t.title[1]}</span>
+      <span class="clh__line clh__line--end"><span class="clh__script" data-script aria-hidden="true">let’s see</span>{t.title[1]}</span>
     </h1>
   </div>
 
   <div class="clh__intro">
-    <span class="clh__script" aria-hidden="true">let’s see</span>
     <p class="clh__lead">{keepLastWords(t.lead)}</p>
+    <div class="clh__actions">
+      <Button href={localePath(locale, '/contact/')} variant="primary">{actions.primary}</Button>
+      <Button href={localePath(locale, '/realisations/')} variant="secondary">{actions.secondary}</Button>
+    </div>
   </div>
 </section>
 
 <style>
-  /* Згори — шапка (лежить поверх: 28 + 77) і ще 96 до хлібних крихт, разом 200; знизу 128 */
+  /* Як перший екран послуги: згори 104 (шапка лежить поверх), знизу 56; заголовок — посередині вільного місця */
   .clh {
     position: relative;
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--space-48);
     min-height: 100vh;
     min-height: 100svh;
-    padding: calc(var(--space-120) + var(--space-80)) var(--gutter) var(--space-128);
+    padding: calc(var(--space-96) + var(--space-8)) var(--gutter) var(--space-56);
     overflow: hidden;
     background: var(--bg-page);
     color: var(--text-primary);
@@ -92,9 +97,10 @@ const fitPhone: Record<Locale, number> = { uk: 5.8, en: 5.8, fr: 5.9 };
 
   /* ---------- Заголовок ---------- */
   .clh__head {
+    margin-block: auto;
     display: flex;
     flex-direction: column;
-    gap: var(--space-40);
+    gap: var(--space-16);
   }
 
   .clh__meta {
@@ -163,23 +169,40 @@ const fitPhone: Record<Locale, number> = { uk: 5.8, en: 5.8, fr: 5.9 };
     white-space: nowrap;
   }
 
+  /* другий рядок праворуч; «let's see» — ліворуч від нього за 16, низи по одній лінії */
   .clh__line--end {
     align-self: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    column-gap: var(--space-16);
     text-align: right;
   }
 
-  /* ---------- Опис з відступом зліва (456 з 1352); у відступі праворуч — «let's see» ---------- */
+  /* Великі екрани (ширші за макет 1512): знизу на 96 більше, щоб низ не прилипав до краю (рішення власниці 15.12.2026) */
+  @media (min-width: 1513px) {
+    .clh {
+      padding-bottom: calc(var(--space-56) + var(--space-96));
+    }
+  }
+
+  /* ---------- Низ: опис під пунктиром і кнопки ---------- */
   .clh__intro {
-    display: grid;
-    grid-template-columns: min(456px, 34%) minmax(0, 896px);
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-32);
+  }
+
+  .clh__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-20);
   }
 
   .clh__script {
-    /* у макеті напис закінчується за 34 від опису й піднятий над його першим рядком */
-    margin-top: calc(-1 * var(--space-32));
-    padding-right: var(--space-32);
-    text-align: right;
+    text-transform: none;
     color: var(--text-accent);
     font-family: var(--font-script);
     font-weight: var(--text-script-m--font-weight);
@@ -189,34 +212,35 @@ const fitPhone: Record<Locale, number> = { uk: 5.8, en: 5.8, fr: 5.9 };
     white-space: nowrap;
   }
 
+  /* Пунктир над описом; опис не ширший за 548 (Figma) */
   .clh__lead {
+    max-width: 548px;
+    padding-top: var(--space-20);
+    border-top: 1px dashed var(--border-strong);
     color: var(--text-secondary);
     font-family: var(--font-body);
-    font-weight: var(--text-body-xl--font-weight);
-    font-size: var(--text-body-xl);
-    line-height: var(--text-body-xl--line-height);
-    letter-spacing: var(--text-body-xl--letter-spacing);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
   }
 
-  /* ---------- Планшет: «let's see» праворуч над описом ---------- */
+  /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
     .clh {
-      padding-top: calc(var(--space-120) + var(--space-40));
+      padding-top: var(--space-128);
     }
     .clh__intro {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-16);
+      margin-top: var(--space-48);
     }
-    .clh__script {
-      margin-top: 0;
-      padding-right: 0;
+    .clh__lead {
+      max-width: none;
     }
   }
 
   /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .clh {
-      gap: var(--space-40);
       padding-top: var(--space-120);
       padding-bottom: var(--space-96); /* плаваюча панель браузера на iPhone лежить поверх низу екрана */
     }
@@ -236,6 +260,15 @@ const fitPhone: Record<Locale, number> = { uk: 5.8, en: 5.8, fr: 5.9 };
     }
     .clh__line {
       white-space: normal;
+    }
+    /* кнопки на всю ширину екрана, між ними 12 */
+    .clh__intro {
+      align-items: stretch;
+    }
+    .clh__actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-12);
     }
   }
 </style>

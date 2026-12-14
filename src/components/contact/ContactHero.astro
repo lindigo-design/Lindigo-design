@@ -55,26 +55,27 @@ const fitPhone: Record<Locale, number> = { uk: 9, en: 5.2, fr: 9.4 }; // fr і u
     </div>
   </div>
 
+  <!-- Знизу: опис під пунктиром, кнопки «Розповісти про проєкт» (до форми) і «Калькулятор вартості»
+       (оновлення 14.12.2026, Figma «Hero · оновлено · Контакти» 98:51120) -->
   <div class="ch__intro">
     <p class="ch__lead">{keepLastWords(t.lead)}</p>
-    <p class="ch__calc">
-      <span>{t.calc.question}</span>
-      <Button href={localePath(locale, '/calculator/')} variant="secondary" arrow>{t.calc.link}</Button>
-    </p>
+    <div class="ch__actions">
+      <Button href="#contact-form" variant="primary">{t.tell}</Button>
+      <Button href={localePath(locale, '/calculator/')} variant="secondary">{t.calc.link}</Button>
+    </div>
   </div>
 </section>
 
 <style>
-  /* Згори — шапка (лежить поверх: 28 + 77) і ще 96 до хлібних крихт, разом 200; знизу 128 */
+  /* Як перший екран послуги: згори 104 (шапка лежить поверх), знизу 56; заголовок — посередині вільного місця */
   .ch {
     position: relative;
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--space-48);
     min-height: 100vh;
     min-height: 100svh;
-    padding: calc(var(--space-120) + var(--space-80)) var(--gutter) var(--space-128);
+    padding: calc(var(--space-96) + var(--space-8)) var(--gutter) var(--space-56);
     overflow: hidden;
     background: var(--bg-page);
     color: var(--text-primary);
@@ -99,9 +100,10 @@ const fitPhone: Record<Locale, number> = { uk: 9, en: 5.2, fr: 9.4 }; // fr і u
 
   /* ---------- Заголовок ---------- */
   .ch__head {
+    margin-block: auto;
     display: flex;
     flex-direction: column;
-    gap: var(--space-40);
+    gap: var(--space-16);
   }
 
   .ch__meta {
@@ -192,53 +194,56 @@ const fitPhone: Record<Locale, number> = { uk: 9, en: 5.2, fr: 9.4 }; // fr і u
     white-space: nowrap;
   }
 
-  /* ---------- Опис і калькулятор: з відступом зліва, як у макеті (456 з 1352) ---------- */
+  /* Великі екрани (ширші за макет 1512): знизу на 96 більше, щоб низ не прилипав до краю (рішення власниці 15.12.2026) */
+  @media (min-width: 1513px) {
+    .ch {
+      padding-bottom: calc(var(--space-56) + var(--space-96));
+    }
+  }
+
+  /* ---------- Низ: опис під пунктиром і кнопки ---------- */
   .ch__intro {
-    align-self: flex-end;
-    width: min(896px, 100%);
-    margin-right: auto;
-    margin-left: min(456px, 34%);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-24);
+    gap: var(--space-32);
   }
 
+  /* опис 625 завширшки (Figma 98:51120) */
   .ch__lead {
+    max-width: 625px;
+    padding-top: var(--space-20);
+    border-top: 1px dashed var(--border-strong);
     color: var(--text-secondary);
     font-family: var(--font-body);
-    font-weight: var(--text-body-xl--font-weight);
-    font-size: var(--text-body-xl);
-    line-height: var(--text-body-xl--line-height);
-    letter-spacing: var(--text-body-xl--letter-spacing);
-  }
-
-  .ch__calc {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-8) var(--space-16);
-    color: var(--text-secondary);
     font-weight: var(--text-body-l--font-weight);
     font-size: var(--text-body-l);
     line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
+  }
+
+  .ch__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-20);
   }
 
   /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
     .ch {
-      padding-top: calc(var(--space-120) + var(--space-40));
+      padding-top: var(--space-128);
     }
     .ch__intro {
-      width: 100%;
-      margin-left: 0;
+      margin-top: var(--space-48);
+    }
+    .ch__lead {
+      max-width: none;
     }
   }
 
   /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .ch {
-      gap: var(--space-40);
       padding-top: var(--space-120);
       padding-bottom: var(--space-96); /* плаваюча панель браузера на iPhone лежить поверх низу екрана */
     }
@@ -259,12 +264,14 @@ const fitPhone: Record<Locale, number> = { uk: 9, en: 5.2, fr: 9.4 }; // fr і u
     .ch__line {
       white-space: normal;
     }
-    /* кнопка калькулятора — на всю ширину, під питанням */
-    .ch__calc {
-      align-self: stretch;
+    /* кнопки на всю ширину екрана, між ними 12 */
+    .ch__intro {
+      align-items: stretch;
+    }
+    .ch__actions {
       flex-direction: column;
       align-items: stretch;
-      gap: var(--space-16);
+      gap: var(--space-12);
     }
   }
 </style>

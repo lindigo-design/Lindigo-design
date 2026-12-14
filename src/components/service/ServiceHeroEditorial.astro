@@ -8,6 +8,9 @@
  * Знизу: опис під пунктиром, дві кнопки; праворуч остання робота (спільний WorkCard).
  * Будова й поведінка на вужчих екранах — як у першому екрані головної (hero/Hero.astro).
  * Фарба від мишки — спільний HeroPaint (на перших екранах усіх сторінок, крім головної).
+ * Оновлення 14.12.2026 (Figma «Hero · оновлено · Послуга: …» 96:49043 і далі): від підпису до заголовка 16, знизу 56;
+ * рукописний напис — одразу за другим рядком (after, UI/UX), далеко за ним (far: магазини, брендинг, фото)
+ * або над кінцем заголовка (top: сайти).
  */
 import { Image } from 'astro:assets';
 import Button from '../Button.astro';
@@ -34,13 +37,15 @@ interface Props {
   };
   /** Рукописний напис після другого рядка (декор) */
   script?: string;
+  /** Де стоїть напис: одразу за другим рядком, далеко за ним або над кінцем заголовка */
+  scriptPlace?: 'after' | 'far' | 'top';
   /** Куди веде друга кнопка (якір блоку робіт на цій сторінці) */
   worksHref: string;
   /** Роботи для картки «Остання робота»; без них — як на головній */
   works?: FeaturedWork[];
 }
 
-const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.props;
+const { locale, content: t, script, scriptPlace = 'after', worksHref, works = featuredWorks } = Astro.props;
 ---
 
 <section class="sh" aria-labelledby="sh-title">
@@ -63,10 +68,11 @@ const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.p
     <!-- Для читачів екрана заголовок — обидва рядки; видимий другий рядок — окремо, без Title Case -->
     <h1 class="sh__title" id="sh-title">
       {t.titleMain}<span class="visually-hidden"> {t.titleSub}</span>
+      {script && scriptPlace === 'top' && <span class="sh__script sh__script--top" data-script aria-hidden="true">{script}</span>}
     </h1>
-    <p class="sh__sub" aria-hidden="true">
+    <p class:list={['sh__sub', `sh__sub--${scriptPlace}`]} aria-hidden="true">
       <span>{t.titleSub}</span>
-      {script && <span class="sh__script">{script}</span>}
+      {script && <span class:list={['sh__script', { 'sh__script--line': scriptPlace === 'top' }]}>{script}</span>}
     </p>
   </div>
 
@@ -93,8 +99,8 @@ const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.p
     flex-direction: column;
     min-height: 100vh;
     min-height: 100svh;
-    /* 104 зверху: верх по центру між шапкою (105) і низом, як у Figma (14.12.2026); знизу 128 */
-    padding: calc(var(--space-96) + var(--space-8)) var(--gutter) var(--space-128);
+    /* 104 зверху: верх по центру між шапкою (105) і низом, як у Figma (14.12.2026); знизу 56 (оновлення 14.12.2026) */
+    padding: calc(var(--space-96) + var(--space-8)) var(--gutter) var(--space-56);
     overflow: hidden;
     background: var(--bg-page);
     color: var(--text-primary);
@@ -133,7 +139,7 @@ const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.p
     display: flex;
     justify-content: space-between;
     gap: var(--space-24);
-    padding-bottom: var(--space-40);
+    padding-bottom: var(--space-16);
   }
 
   .sh__crumbs ol,
@@ -180,6 +186,8 @@ const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.p
   }
 
   .sh__title {
+    position: relative;
+    align-self: flex-start;
     color: var(--text-heading);
     font-family: var(--font-display);
     font-weight: var(--text-display-xl--font-weight);
@@ -214,10 +222,34 @@ const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.p
     white-space: nowrap;
   }
 
+  /* far: напис далеко за другим рядком (≈ 224 від нього, Figma: x 730 при другому рядку до ~500) */
+  .sh__sub--far {
+    gap: calc(var(--space-160) + var(--space-64));
+  }
+
+  /* top: напис над кінцем заголовка, трохи заходить на останню літеру (Figma «Сайти під ключ»: −6 і −9 від верху) */
+  .sh__script--top {
+    position: absolute;
+    left: 100%;
+    top: calc(var(--space-8) * -1);
+    margin-left: calc(var(--space-8) * -1);
+    text-transform: none;
+  }
+  .sh__script--line {
+    display: none;
+  }
+
   /* Ноутбуки вужчі за 1512: заголовок зменшується разом з екраном (128 — на 1512) */
   @media (min-width: 1101px) and (max-width: 1511px) {
     .sh__title {
       font-size: calc(var(--text-display-xl) * 100vw / 1512px);
+    }
+  }
+
+  /* Великі екрани (ширші за макет 1512): знизу на 96 більше, щоб низ не прилипав до краю (рішення власниці 15.12.2026) */
+  @media (min-width: 1513px) {
+    .sh {
+      padding-bottom: calc(var(--space-56) + var(--space-96));
     }
   }
 
@@ -272,6 +304,16 @@ const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.p
       flex-wrap: wrap;
       padding-left: var(--space-64);
     }
+    /* на вужчих екранах напис завжди одразу за другим рядком */
+    .sh__sub--far {
+      gap: var(--space-32);
+    }
+    .sh__script--top {
+      display: none;
+    }
+    .sh__script--line {
+      display: inline;
+    }
     .sh__bottom {
       flex-direction: column;
       align-items: stretch;
@@ -299,7 +341,8 @@ const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.p
       justify-content: flex-end;
       padding-bottom: var(--space-24);
     }
-    .sh__sub {
+    .sh__sub,
+    .sh__sub--far {
       gap: var(--space-8) var(--space-16);
       padding-left: var(--space-32);
     }

@@ -1,17 +1,19 @@
 ---
 /**
- * Перший екран сторінки «Роботи» (Figma «Lindigo design new site», «Роботи · Editorial · Dark · v2 фільтр зверху»,
- * 01 Hero 78:40621; світла — 78:39775; 14.12.2026).
+ * Перший екран сторінок «Роботи» і «Блог» (Figma «Lindigo design new site», «Hero · оновлено · Роботи» 98:51265,
+ * «Hero · оновлено · Блог» 99:51577; світлі — 98:51335, 99:51500; 14.12.2026).
  * Фон: розмиті рожеві ранункулюси на 40 % над кольором сторінки — те саме фото, що на калькуляторі (однакове в обох темах).
- * Зверху хлібні крихти й «Брендинг · сайти · застосунки» (Label). Заголовок Display XL великими літерами в один рядок
- * (у макеті 120 / 112 — найближчий стиль системи Display XL 128). Нижче опис Body XL з відступом зліва 456,
- * під кінцем опису — рукописне «case by case» (Script M, акцент; декор, однаковий для всіх мов).
+ * Будова — як у першому екрані послуги: екран заввишки з вікно, згори хлібні крихти й підпис (Label), заголовок
+ * Display XL великими літерами і поруч рукописний напис (Script M, акцент; декор, однаковий для всіх мов) — посередині
+ * вільного місця; знизу опис Body L під пунктиром і кнопки; у блогу праворуч — картка «Нова стаття».
  * Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
- * Той самий перший екран у блогу (BlogPage) — зі своїми текстами й шириною заголовка (fit).
  */
 import { Image } from 'astro:assets';
+import Button from '../Button.astro';
 import HeroPaint from '../HeroPaint.astro';
+import WorkCard from '../WorkCard.astro';
 import bg from '../../assets/backgrounds/calculator-ranunculus.jpg';
+import type { FeaturedWork } from '../../data/featured';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 import type { WorksText } from '../../i18n/works';
 
@@ -20,11 +22,15 @@ interface Props {
   content: WorksText['hero'];
   /** Ширина заголовка в em для кожної мови; без неї — заголовок «Роботи» */
   fit?: Record<Locale, number>;
+  /** Кнопки: перша — головна (зі стрілкою), друга — другорядна */
+  actions: { label: string; href: string }[];
+  /** Картка праворуч унизу (блог: «Нова стаття») */
+  card?: { label: string; footer: string; item: FeaturedWork };
 }
 
 /** Ширина заголовка «Роботи» в em (виміряно в браузері, з запасом): за нею заголовок зменшується, щоб уміститися між полями */
 const worksFit: Record<Locale, number> = { uk: 5.1, en: 3.9, fr: 8.6 };
-const { locale, content: t, fit = worksFit } = Astro.props;
+const { locale, content: t, fit = worksFit, actions, card } = Astro.props;
 ---
 
 <section class="wh" aria-labelledby="wh-title" style={`--fit: ${fit[locale]}`}>
@@ -44,24 +50,35 @@ const { locale, content: t, fit = worksFit } = Astro.props;
       <p class="wh__counter">{t.counter}</p>
     </div>
 
-    <h1 class="wh__title" id="wh-title">{t.title}</h1>
+    <div class="wh__row">
+      <h1 class="wh__title" id="wh-title">{t.title}</h1>
+      <span class="wh__script" aria-hidden="true">{t.script}</span>
+    </div>
   </div>
 
-  <div class="wh__intro">
-    <p class="wh__lead">{keepLastWords(t.lead)}</p>
-    <span class="wh__script" aria-hidden="true">{t.script}</span>
+  <div class="wh__bottom">
+    <div class="wh__intro">
+      <p class="wh__lead">{keepLastWords(t.lead)}</p>
+      <div class="wh__actions">
+        {actions.map((a, i) => (
+          <Button href={a.href} variant={i === 0 ? 'primary' : 'secondary'}>{a.label}</Button>
+        ))}
+      </div>
+    </div>
+    {card && <WorkCard locale={locale} works={[card.item]} label={card.label} footer={card.footer} />}
   </div>
 </section>
 
 <style>
-  /* Згори — шапка (лежить поверх: 28 + 77) і ще 96 до хлібних крихт, разом 200; знизу 128 */
+  /* Як перший екран послуги: згори 104 (шапка лежить поверх), знизу 56; заголовок — посередині вільного місця */
   .wh {
     position: relative;
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--space-48);
-    padding: calc(var(--space-120) + var(--space-80)) var(--gutter) var(--space-128);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--space-96) + var(--space-8)) var(--gutter) var(--space-56);
     overflow: hidden;
     background: var(--bg-page);
     color: var(--text-primary);
@@ -85,9 +102,10 @@ const { locale, content: t, fit = worksFit } = Astro.props;
   }
 
   .wh__head {
+    margin-block: auto;
     display: flex;
     flex-direction: column;
-    gap: var(--space-40);
+    gap: var(--space-16);
   }
 
   .wh__meta {
@@ -138,6 +156,14 @@ const { locale, content: t, fit = worksFit } = Astro.props;
     text-align: right;
   }
 
+  /* Заголовок і напис: низи по одній лінії, проміжок 16 */
+  .wh__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-8) var(--space-16);
+  }
+
   .wh__title {
     margin: 0;
     color: var(--text-primary);
@@ -151,28 +177,7 @@ const { locale, content: t, fit = worksFit } = Astro.props;
     white-space: nowrap;
   }
 
-  /* ---------- Опис з відступом зліва (456 з 1352); «case by case» — під кінцем опису, праворуч ---------- */
-  .wh__intro {
-    position: relative;
-    width: min(896px, 100% - min(456px, 34%));
-    margin-left: min(456px, 34%);
-  }
-
-  .wh__lead {
-    margin: 0;
-    color: var(--text-secondary);
-    font-family: var(--font-body);
-    font-weight: var(--text-body-xl--font-weight);
-    font-size: var(--text-body-xl);
-    line-height: var(--text-body-xl--line-height);
-    letter-spacing: var(--text-body-xl--letter-spacing);
-  }
-
-  /* у макеті напис закінчується за 58 від правого краю опису й опускається нижче за його останній рядок */
   .wh__script {
-    position: absolute;
-    top: calc(100% - var(--space-12));
-    right: var(--space-56);
     color: var(--text-accent);
     font-family: var(--font-script);
     font-weight: var(--text-script-m--font-weight);
@@ -183,27 +188,75 @@ const { locale, content: t, fit = worksFit } = Astro.props;
     pointer-events: none;
   }
 
-  /* ---------- Планшет: опис на всю ширину ---------- */
+  /* Великі екрани (ширші за макет 1512): знизу на 96 більше, щоб низ не прилипав до краю (рішення власниці 15.12.2026) */
+  @media (min-width: 1513px) {
+    .wh {
+      padding-bottom: calc(var(--space-56) + var(--space-96));
+    }
+  }
+
+  /* ---------- Низ: опис, кнопки, картка ---------- */
+  .wh__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-48);
+  }
+
+  .wh__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-32);
+  }
+
+  /* Пунктир над описом; опис не ширший за 548 (Figma) */
+  .wh__lead {
+    margin: 0;
+    max-width: 548px;
+    padding-top: var(--space-20);
+    border-top: 1px dashed var(--border-strong);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
+  }
+
+  .wh__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-20);
+  }
+
+  .wh__bottom > :global(.work-card) {
+    flex-shrink: 0;
+  }
+
+  /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
     .wh {
-      padding-top: calc(var(--space-120) + var(--space-40));
-      padding-bottom: var(--space-120);
+      padding-top: var(--space-128);
     }
-    .wh__intro {
-      width: min(896px, 100%);
-      margin-left: 0;
+    .wh__bottom {
+      flex-direction: column;
+      align-items: stretch;
+      margin-top: var(--space-48);
     }
-    .wh__script {
-      right: 0;
+    .wh__lead {
+      max-width: none;
+    }
+    .wh__bottom > :global(.work-card) {
+      width: min(100%, 480px);
     }
   }
 
   /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .wh {
-      gap: var(--space-40);
       padding-top: var(--space-120);
-      padding-bottom: var(--space-56);
+      padding-bottom: var(--space-96); /* плаваюча панель браузера на iPhone лежить поверх низу екрана */
     }
     /* хлібних крихт на телефоні немає (правило власниці 24.11.2026) */
     .wh__crumbs {
@@ -215,14 +268,17 @@ const { locale, content: t, fit = worksFit } = Astro.props;
     .wh__head {
       gap: var(--space-24);
     }
+    /* кнопки на всю ширину екрана, між ними 12 */
     .wh__intro {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-16);
+      align-items: stretch;
     }
-    .wh__script {
-      position: static;
-      align-self: flex-end;
+    .wh__actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-12);
+    }
+    .wh__bottom > :global(.work-card) {
+      width: 100%;
     }
   }
 </style>

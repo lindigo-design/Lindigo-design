@@ -23,7 +23,7 @@ const socials = ['Behance', 'Instagram', 'LinkedIn'].map((n) => socialLinks.find
 
 // Акцентне речення у два рядки: після тире, а якщо його немає — посередині за довжиною
 function splitLead(text: string): [string, string] {
-  const dash = text.indexOf(' — ');
+  const dash = text.indexOf(' – ');
   if (dash !== -1) return [text.slice(0, dash + 2), text.slice(dash + 3)];
   const words = text.split(' ');
   let best = 1;

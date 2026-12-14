@@ -40,12 +40,12 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
   // ---------------------------------------------------------------- Сайти під ключ
   sites: {
     uk: {
-      meta: { title: 'Сайти під ключ: лендинги, візитівки, корпоративні сайти — Lindigo Design Studio' },
+      meta: { title: 'Сайти під ключ: лендинги, візитівки, корпоративні сайти – Lindigo Design Studio' },
       hero: {
         crumb: 'Сайти під ключ',
         titleMain: 'Сайти',
         titleSub: 'під ключ',
-        counter: '02 / 05 напрямів',
+        counter: 'Корпоративні сайти · Лендинги · Портфоліо',
         lead: 'Робимо сайт від структури до запуску: дизайн, тексти, розробка й домен. Ви отримуєте готовий сайт, який легко оновлювати самим.',
         tags: ['Лендинги', 'Сайти-візитівки', 'Корпоративні сайти', 'Тексти', 'Розробка'],
       },
@@ -121,7 +121,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         items: [
           { q: 'Чи зможу я сам змінювати сайт?', a: 'Так. Після запуску показуємо, як змінювати тексти, фото й додавати сторінки. Програмувати для цього не потрібно.' },
           { q: 'На якій платформі ви робите сайти?', a: 'Обираємо платформу під завдання: щоб сайт швидко працював і вам було зручно його оновлювати. Що саме підійде, пояснюємо після знайомства з проєктом.' },
-          { q: 'Що потрібно для початку роботи?', a: 'Розкажіть про свій бізнес, клієнтів і те, що має робити сайт. Якщо є логотип, фото, тексти чи приклади сайтів, які вам подобаються, надішліть їх. Якщо немає — почнемо з розмови.' },
+          { q: 'Що потрібно для початку роботи?', a: 'Розкажіть про свій бізнес, клієнтів і те, що має робити сайт. Якщо є логотип, фото, тексти чи приклади сайтів, які вам подобаються, надішліть їх. Якщо немає – почнемо з розмови.' },
           { q: 'Чи можна замовити лише дизайн?', a: 'Так. Можемо зробити макети сайту у Figma, а розробку ви доручите своїй команді. Обсяг і вартість узгоджуємо окремо.' },
           { q: 'Хто пише тексти для сайту?', a: 'Можемо написати тексти самі за матеріалами й розмовою з вами або відредагувати ваші. Що саме входить у ціну, вказано в картці кожної послуги.' },
           { q: 'Скільки часу займає створення сайту?', a: 'Це залежить від кількості сторінок, мов і того, хто готує тексти. Після брифу ми визначаємо етапи й узгоджуємо терміни.' },
@@ -132,12 +132,12 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO relecture FR
     fr: {
-      meta: { title: 'Sites web clés en main\u00A0: landing pages, sites vitrines, sites d’entreprise — Lindigo Design Studio' },
+      meta: { title: 'Sites web clés en main\u00A0: landing pages, sites vitrines, sites d’entreprise – Lindigo Design Studio' },
       hero: {
         crumb: 'Sites web clés en main',
         titleMain: 'Sites web',
         titleSub: 'clés en main',
-        counter: '02 / 05 services',
+        counter: 'Sites vitrines · Landing pages · Portfolios', // TODO relecture FR
         lead: 'Nous créons votre site de la structure à la mise en ligne\u00A0: design, textes, développement et nom de domaine. Vous recevez un site prêt à l’emploi, facile à mettre à jour vous-même.',
         tags: ['Landing pages', 'Sites vitrines', 'Sites d’entreprise', 'Rédaction', 'Développement'],
       },
@@ -224,12 +224,12 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO proofread EN
     en: {
-      meta: { title: 'Turnkey Websites: Landing Pages, Business and Corporate Sites — Lindigo Design Studio' },
+      meta: { title: 'Turnkey Websites: Landing Pages, Business and Corporate Sites – Lindigo Design Studio' },
       hero: {
         crumb: 'Turnkey websites',
         titleMain: 'Websites',
         titleSub: 'turnkey',
-        counter: '02 / 05 services',
+        counter: 'Corporate websites · Landing pages · Portfolios', // TODO proofread EN
         lead: 'We build your website from structure to launch: design, copy, development and domain. You get a finished site that’s easy to update yourself.',
         tags: ['Landing pages', 'Business websites', 'Corporate websites', 'Copywriting', 'Development'],
       },
@@ -319,12 +319,12 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
   // ---------------------------------------------------------------- Інтернет-магазини
   shops: {
     uk: {
-      meta: { title: 'Інтернет-магазини на Shopify і власному коді — Lindigo Design Studio' },
+      meta: { title: 'Інтернет-магазини на Shopify і власному коді – Lindigo Design Studio' },
       hero: {
         crumb: 'Інтернет-магазини',
         titleMain: 'Інтернет-',
         titleSub: 'магазини',
-        counter: '03 / 05 напрямів',
+        counter: 'Онлайн-магазини · Каталоги товарів · Редизайн',
         lead: 'Робимо магазини, де покупець легко знаходить товар, кладе його в кошик і оплачує без зайвих кроків. Працюємо з Shopify або власним кодом.',
         tags: ['Каталог', 'Кошик', 'Оплата', 'Доставка', 'Shopify'],
       },
@@ -411,12 +411,12 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO relecture FR
     fr: {
-      meta: { title: 'Boutiques en ligne sur Shopify ou sur mesure — Lindigo Design Studio' },
+      meta: { title: 'Boutiques en ligne sur Shopify ou sur mesure – Lindigo Design Studio' },
       hero: {
         crumb: 'Boutiques en ligne',
         titleMain: 'Boutiques',
         titleSub: 'en ligne',
-        counter: '03 / 05 services',
+        counter: 'Boutiques en ligne · Catalogues produits · Refonte', // TODO relecture FR
         lead: 'Nous créons des boutiques où l’acheteur trouve facilement un produit, l’ajoute au panier et paie sans étapes inutiles. Nous travaillons avec Shopify ou en code sur mesure.',
         tags: ['Catalogue', 'Panier', 'Paiement', 'Livraison', 'Shopify'],
       },
@@ -503,12 +503,12 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO proofread EN
     en: {
-      meta: { title: 'Online Shops on Shopify or Custom Code — Lindigo Design Studio' },
+      meta: { title: 'Online Shops on Shopify or Custom Code – Lindigo Design Studio' },
       hero: {
         crumb: 'Online shops',
         titleMain: 'Online',
         titleSub: 'shops',
-        counter: '03 / 05 services',
+        counter: 'Online stores · Product catalogs · Redesign', // TODO proofread EN
         lead: 'We build shops where buyers easily find a product, add it to the cart and pay without extra steps. We work with Shopify or custom code.',
         tags: ['Catalogue', 'Cart', 'Payment', 'Delivery', 'Shopify'],
       },
@@ -598,12 +598,12 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
   // ---------------------------------------------------------------- Брендинг і логотипи
   branding: {
     uk: {
-      meta: { title: 'Брендинг і логотипи: логобук, фірмовий стиль, брендбук — Lindigo Design Studio' },
+      meta: { title: 'Брендинг і логотипи: логобук, фірмовий стиль, брендбук – Lindigo Design Studio' },
       hero: {
         crumb: 'Брендинг і логотипи',
         titleMain: 'Брендинг',
         titleSub: 'і логотипи',
-        counter: '04 / 05 напрямів',
+        counter: 'Логотип · Стиль · Логобук',
         lead: 'Створюємо логотип і правила, як ним користуватися. Ваш бренд виглядає однаково на вивісці, упаковці, сайті та в соцмережах.',
         tags: ['Логотипи', 'Логобуки', 'Фірмовий стиль', 'Брендбуки', 'Пакування'],
       },
@@ -677,7 +677,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
       faq: {
         title: 'Питання про брендинг',
         items: [
-          { q: 'Чим логобук відрізняється від брендбука?', a: 'Логобук — це правила для логотипа: версії, відступи, кольори. Брендбук — правила для всього бренду: шрифти, графіка, носії, тон спілкування.' },
+          { q: 'Чим логобук відрізняється від брендбука?', a: 'Логобук – це правила для логотипа: версії, відступи, кольори. Брендбук – правила для всього бренду: шрифти, графіка, носії, тон спілкування.' },
           { q: 'Скільки варіантів логотипа я побачу?', a: 'Спершу показуємо кілька напрямів, а потім доводимо до ладу той, що ви оберете. Кількість варіантів і раундів правок указана в картці кожної послуги.' },
           { q: 'Кому належать права на логотип?', a: 'Після оплати права на використання логотипа й фірмового стилю переходять до вас. Умови передачі прав фіксуємо в договорі.' },
           { q: 'Чи можна оновити старий логотип, а не робити новий?', a: 'Так. Якщо клієнти вже впізнають ваш знак, зберігаємо головне й оновлюємо форму, кольори чи шрифт.' },
@@ -690,12 +690,12 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO relecture FR
     fr: {
-      meta: { title: 'Identité de marque et logos\u00A0: logobook, charte graphique, brandbook — Lindigo Design Studio' },
+      meta: { title: 'Identité de marque et logos\u00A0: logobook, charte graphique, brandbook – Lindigo Design Studio' },
       hero: {
         crumb: 'Identité de marque et logos',
         titleMain: 'Branding',
         titleSub: 'et logos',
-        counter: '04 / 05 services',
+        counter: 'Logo · Identité · Logobook', // TODO relecture FR
         lead: 'Nous créons votre logo et les règles pour l’utiliser. Votre marque garde la même allure sur l’enseigne, l’emballage, le site et les réseaux sociaux.',
         tags: ['Logos', 'Logobooks', 'Identité visuelle', 'Brandbooks', 'Packaging'],
       },
@@ -782,12 +782,12 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO proofread EN
     en: {
-      meta: { title: 'Branding and Logos: Logobook, Visual Identity, Brandbook — Lindigo Design Studio' },
+      meta: { title: 'Branding and Logos: Logobook, Visual Identity, Brandbook – Lindigo Design Studio' },
       hero: {
         crumb: 'Branding and logos',
         titleMain: 'Branding',
         titleSub: 'and logos',
-        counter: '04 / 05 services',
+        counter: 'Logo · Identity · Logobook', // TODO proofread EN
         lead: 'We create your logo and the rules for using it. Your brand looks the same on the sign, the packaging, the website and social media.',
         tags: ['Logos', 'Logobooks', 'Visual identity', 'Brandbooks', 'Packaging'],
       },
@@ -877,7 +877,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
   // ---------------------------------------------------------------- Фото й контент
   photo: {
     uk: {
-      meta: { title: 'Фото й контент для сайтів, магазинів і соцмереж — Lindigo Design Studio' },
+      meta: { title: 'Фото й контент для сайтів, магазинів і соцмереж – Lindigo Design Studio' },
       hero: {
         crumb: 'Фото й контент',
         titleMain: 'Фото',
@@ -970,7 +970,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO relecture FR
     fr: {
-      meta: { title: 'Photo et contenu pour sites, boutiques et réseaux sociaux — Lindigo Design Studio' },
+      meta: { title: 'Photo et contenu pour sites, boutiques et réseaux sociaux – Lindigo Design Studio' },
       hero: {
         crumb: 'Photo et contenu',
         titleMain: 'Photo',
@@ -1063,7 +1063,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO proofread EN
     en: {
-      meta: { title: 'Photo and Content for Websites, Shops and Social Media — Lindigo Design Studio' },
+      meta: { title: 'Photo and Content for Websites, Shops and Social Media – Lindigo Design Studio' },
       hero: {
         crumb: 'Photo and content',
         titleMain: 'Photo',

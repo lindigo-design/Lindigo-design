@@ -43,7 +43,7 @@ export interface WorksText {
 export const worksText: Record<Locale, WorksText> = {
   uk: {
     meta: {
-      title: 'Роботи — Lindigo Design',
+      title: 'Роботи – Lindigo Design',
       description: 'Сайти, інтернет-магазини, бренди й застосунки студії Lindigo Design. Оберіть тип роботи або сферу, щоб побачити проєкти, схожі на ваш.',
     },
     hero: {
@@ -121,7 +121,7 @@ export const worksText: Record<Locale, WorksText> = {
   // TODO: чернетка, вичитати власниці
   fr: {
     meta: {
-      title: 'Réalisations — Lindigo Design',
+      title: 'Réalisations – Lindigo Design',
       description: 'Sites, boutiques en ligne, marques et applications du studio Lindigo Design. Choisissez un type de projet ou un secteur pour voir des réalisations proches de la vôtre.',
     },
     hero: {
@@ -200,7 +200,7 @@ export const worksText: Record<Locale, WorksText> = {
   // TODO: чернетка, вичитати власниці
   en: {
     meta: {
-      title: 'Work — Lindigo Design',
+      title: 'Work – Lindigo Design',
       description: 'Websites, online shops, brands and apps by Lindigo Design studio. Pick a type of work or an industry to see projects like yours.',
     },
     hero: {

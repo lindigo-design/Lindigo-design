@@ -34,12 +34,13 @@ export const ui = {
     // ЧЕРНЕТКА перекладу — на вичитку
     cta: { title: 'Parlez-nous de votre projet', text: 'Le premier appel est gratuit. Nous commencerons par des questions sur votre activité.', message: 'Discuter de votre projet' },
     footerNav: { site: 'Site', calculator: 'Calculateur', social: 'Réseaux', contact: 'Nous joindre', email: 'E-mail', messenger: 'Messagerie', legal: 'Mentions légales', privacy: 'Confidentialité', region: 'Normandie · France', services: 'Sites · Interfaces · Marques', photo: 'Photo et contenu' }, // region/services/photo — Figma 13.12.2026, ЧЕРНЕТКА
+    heroCalc: 'Calculer le coût', // кнопка «Розрахувати вартість» у перших екранах (Figma 14.12.2026); TODO relecture FR
     // Заглушка сторінок, яких ще немає. ЧЕРНЕТКА — на вичитку
     stub: { text: 'Cette page est en cours de création.' },
     // Сторінка послуги «UI/UX дизайн і прототипування» (Figma «UI дизайн», 231:3260 / 243:866). Переклад від Яни, 23.11.2026
     uiux: {
       meta: {
-        title: 'Design UI/UX d’applications et de plateformes web — Lindigo Design Studio',
+        title: 'Design UI/UX d’applications et de plateformes web – Lindigo Design Studio',
       },
       hero: {
         crumbs: ['Services', 'Design UI/UX et prototypage'],
@@ -138,7 +139,7 @@ export const ui = {
             title: 'Design d’une application mobile',
             for: 'Pour les produits destinés à être utilisés sur smartphone.',
             price: `8${NBSP}500${NBSP}€`,
-            items: ['Principaux parcours utilisateurs et navigation de l’application', `Jusqu’à 20${NBSP}écrans pour une seule plateforme — iOS ou Android`, `Bibliothèque de composants${NBSP}: boutons, formulaires, cartes et leurs états`, 'Prototype interactif consultable sur smartphone', 'Fichiers de design pour les développeurs', `3${NBSP}séries de modifications à chaque étape`],
+            items: ['Principaux parcours utilisateurs et navigation de l’application', `Jusqu’à 20${NBSP}écrans pour une seule plateforme – iOS ou Android`, `Bibliothèque de composants${NBSP}: boutons, formulaires, cartes et leurs états`, 'Prototype interactif consultable sur smartphone', 'Fichiers de design pour les développeurs', `3${NBSP}séries de modifications à chaque étape`],
             action: 'Discuter d’une application mobile',
           },
           {
@@ -382,7 +383,7 @@ export const ui = {
       rights: 'Tous droits réservés',
     },
     meta: {
-      title: 'Lindigo Design Studio — d’abord la stratégie, ensuite le design',
+      title: 'Lindigo Design Studio – d’abord la stratégie, ensuite le design',
       description:
         'Nous concevons des services web, des sites et des marques pour les startups et les PME. Chaque choix dans la maquette a une raison.',
     },
@@ -414,12 +415,13 @@ export const ui = {
     // ЧЕРНЕТКА перекладу — на вичитку
     cta: { title: 'Tell us about your project', text: 'The first call is free. We’ll start with questions about your business.', message: 'Discuss your project' },
     footerNav: { site: 'Site', calculator: 'Calculator', social: 'Social', contact: 'Get in touch', email: 'Email', messenger: 'Messenger', legal: 'Legal notice', privacy: 'Privacy', region: 'Normandy · France', services: 'Websites · Interfaces · Brands', photo: 'Photo & content' }, // region/services/photo — Figma 13.12.2026, ЧЕРНЕТКА
+    heroCalc: 'Estimate the cost', // TODO proofread EN
     // Заглушка сторінок, яких ще немає. ЧЕРНЕТКА — на вичитку
     stub: { text: 'This page is under construction.' },
     // Сторінка послуги «UI/UX дизайн і прототипування». Переклад від Яни, 23.11.2026
     uiux: {
       meta: {
-        title: 'UI/UX Design for Apps and Web Platforms — Lindigo Design Studio',
+        title: 'UI/UX Design for Apps and Web Platforms – Lindigo Design Studio',
       },
       hero: {
         crumbs: ['Services', 'UI/UX design and prototyping'],
@@ -514,7 +516,7 @@ export const ui = {
             title: 'Mobile App Design',
             for: 'For products designed to be used on smartphones.',
             price: '€8,500',
-            items: ['Core user flows and app navigation', 'Up to 20 screens for one platform — iOS or Android', 'Component library: buttons, forms, cards and their states', 'Interactive prototype for viewing on a smartphone', 'Design files for developer handoff', '3 rounds of revisions at each stage'],
+            items: ['Core user flows and app navigation', 'Up to 20 screens for one platform – iOS or Android', 'Component library: buttons, forms, cards and their states', 'Interactive prototype for viewing on a smartphone', 'Design files for developer handoff', '3 rounds of revisions at each stage'],
             action: 'Discuss a Mobile App',
           },
           {
@@ -531,7 +533,7 @@ export const ui = {
         ],
         banner: {
           title: 'Need a Landing Page or a Simple Business Website?',
-          text: 'We offer a separate service for smaller websites — from design through development to launch.',
+          text: 'We offer a separate service for smaller websites – from design through development to launch.',
           action: 'Complete Website Solutions',
         },
         // ЧЕРНЕТКА перекладу — на вичитку; не показується (у новому макеті немає)
@@ -590,7 +592,7 @@ export const ui = {
       lead: 'Thoughtful design makes a difference.',
       intro: 'Lindigo Design is a French design studio with Ukrainian roots. Our work brings together strategy, technology and aesthetics. We work with small and medium-sized businesses and startups worldwide, in French, English and Ukrainian.',
       text: [
-        'We take your project from idea to launch: from brand identity and websites to digital products, photography and content. No need to find a designer, developer and photographer separately — we bring everything together so it all works as one.',
+        'We take your project from idea to launch: from brand identity and websites to digital products, photography and content. No need to find a designer, developer and photographer separately – we bring everything together so it all works as one.',
         'We like to understand more than what’s written in the brief. That’s where thoughtful solutions begin.',
       ],
       more: 'About the studio',
@@ -751,7 +753,7 @@ export const ui = {
       rights: 'All rights reserved',
     },
     meta: {
-      title: 'Lindigo Design Studio — strategy first, then design',
+      title: 'Lindigo Design Studio – strategy first, then design',
       description:
         'We design web services, websites and brands for startups and small and medium-sized businesses. Every choice in the mockup has a reason.',
     },
@@ -781,12 +783,13 @@ export const ui = {
   uk: {
     cta: { title: 'Розкажіть про свій проєкт', text: 'Перший дзвінок безкоштовний. Почнемо з питань про ваш бізнес.', message: 'Обговорити проєкт' },
     footerNav: { site: 'Сайт', calculator: 'Калькулятор', social: 'Соцмережі', contact: 'Зв’язок', email: 'Email', messenger: 'Месенджер', legal: 'Mentions légales', privacy: 'Confidentialité', region: 'Нормандія · Франція', services: 'Сайти · Інтерфейси · Бренди', photo: 'Фото й контент' },
+    heroCalc: 'Розрахувати вартість', // кнопка в перших екранах «Послуги» й «Роботи» (Figma 14.12.2026)
     // Заглушка сторінок, яких ще немає. ЧЕРНЕТКА — на вичитку
     stub: { text: 'Ця сторінка ще в роботі.' },
     // Сторінка послуги «UI/UX дизайн і прототипування» — тексти з макета Figma
     uiux: {
       meta: {
-        title: 'UI/UX дизайн застосунків і вебплатформ — Lindigo Design Studio',
+        title: 'UI/UX дизайн застосунків і вебплатформ – Lindigo Design Studio',
       },
       hero: {
         crumbs: ['Послуги', 'UI/UX дизайн і прототипування'],
@@ -818,7 +821,7 @@ export const ui = {
         eyebrow: 'Роботи',
         heading: 'Проєкти',
         title: ['Складні завдання.', 'Зрозумілі рішення.'],
-        lead: 'Перетворюємо складні процеси на зручні інтерфейси, а бізнес-ідеї — на продукти, якими приємно користуватися.',
+        lead: 'Перетворюємо складні процеси на зручні інтерфейси, а бізнес-ідеї – на продукти, якими приємно користуватися.',
         filterLabel: 'Фільтр за сферою',
         all: 'Усі',
         categories: { finance: 'Фінанси й аналітика', education: 'Освіта й культура', ecommerce: 'E-commerce і маркетплейси', health: 'Здоров’я й добробут', home: 'Дім і природа' },
@@ -871,14 +874,14 @@ export const ui = {
             title: 'Прототип ключового сценарію',
             for: 'Щоб перевірити ідею до початку розробки або представити її інвесторам.',
             price: `3${NBSP}200${NBSP}€`,
-            items: ['Один основний сценарій — наприклад, реєстрація або оформлення замовлення', `До 10${NBSP}екранів`, 'Короткий аналіз цільової аудиторії та конкурентів', 'Схеми екранів і візуальний дизайн у стилі вашого бренду', 'Інтерактивний прототип у Figma, який можна переглянути та протестувати', `3${NBSP}раунди правок`],
+            items: ['Один основний сценарій – наприклад, реєстрація або оформлення замовлення', `До 10${NBSP}екранів`, 'Короткий аналіз цільової аудиторії та конкурентів', 'Схеми екранів і візуальний дизайн у стилі вашого бренду', 'Інтерактивний прототип у Figma, який можна переглянути та протестувати', `3${NBSP}раунди правок`],
             action: 'Обговорити прототип',
           },
           {
             title: 'Дизайн мобільного застосунку',
             for: 'Для продуктів, якими користуватимуться зі смартфона.',
             price: `8${NBSP}500${NBSP}€`,
-            items: ['Основні сценарії та навігація застосунку', `До 20${NBSP}екранів для однієї платформи — iOS або Android`, 'Бібліотека компонентів: кнопки, форми, картки та їхні стани', 'Інтерактивний прототип для перегляду на смартфоні', 'Дизайн-файли для передачі розробникам', `3${NBSP}раунди правок на кожному етапі`],
+            items: ['Основні сценарії та навігація застосунку', `До 20${NBSP}екранів для однієї платформи – iOS або Android`, 'Бібліотека компонентів: кнопки, форми, картки та їхні стани', 'Інтерактивний прототип для перегляду на смартфоні', 'Дизайн-файли для передачі розробникам', `3${NBSP}раунди правок на кожному етапі`],
             action: 'Обговорити застосунок',
           },
           {
@@ -895,7 +898,7 @@ export const ui = {
         ],
         banner: {
           title: 'Потрібен лендинг або сайт-візитівка?',
-          text: 'Для невеликих сайтів у нас є окрема послуга — від дизайну до розробки та запуску.',
+          text: 'Для невеликих сайтів у нас є окрема послуга – від дизайну до розробки та запуску.',
           action: 'Сайти під ключ',
         },
         // не показується (у новому макеті немає)
@@ -910,9 +913,9 @@ export const ui = {
         eyebrow: 'FAQ',
         title: 'Питання про UI/UX',
         items: [
-          { q: 'Чим UX відрізняється від UI?', a: 'UX — це те, як працює продукт: де знаходяться потрібні функції та наскільки легко ними користуватися. UI — це те, як виглядають екрани: кольори, кнопки, шрифти та інші елементи. Разом вони формують інтерфейс.' },
+          { q: 'Чим UX відрізняється від UI?', a: 'UX – це те, як працює продукт: де знаходяться потрібні функції та наскільки легко ними користуватися. UI – це те, як виглядають екрани: кольори, кнопки, шрифти та інші елементи. Разом вони формують інтерфейс.' },
           { q: 'Ви також розробляєте застосунки?', a: 'Ми створюємо UX/UI дизайн і прототипи вебсервісів та мобільних застосунків. Програмна розробка узгоджується окремо.' },
-          { q: 'Що потрібно для початку проєкту?', a: 'Розкажіть, що хочете створити, для кого і яку задачу має вирішувати продукт. Якщо є приклади, документація чи готові матеріали — надішліть їх. Якщо ні, почнемо з обговорення.' },
+          { q: 'Що потрібно для початку проєкту?', a: 'Розкажіть, що хочете створити, для кого і яку задачу має вирішувати продукт. Якщо є приклади, документація чи готові матеріали – надішліть їх. Якщо ні, почнемо з обговорення.' },
           { q: 'Чи можна замовити лише UX-дослідження?', a: 'Так. Дослідження можна замовити як окрему послугу. Ви отримаєте висновки та рекомендації, які допоможуть визначити подальші кроки.' },
           { q: 'Чи можна змінювати дизайн під час роботи?', a: `Так. На кожному етапі передбачено 3${NBSP}раунди правок. Якщо змін потрібно більше, обговорюємо їхній обсяг і вартість заздалегідь.` },
           { q: 'Скільки часу займає UI/UX дизайн?', a: 'Це залежить від складності продукту, кількості екранів і необхідних перевірок. Після брифінгу визначаємо етапи та погоджуємо строки.' },
@@ -943,17 +946,17 @@ export const ui = {
         { q: 'Чи можна зупинитися після аналізу?', a: `Так. Після етапу стратегії й структури ви можете зупинитись. Тоді ви платите лише передоплату 30${NBSP}% і забираєте результати аналізу: карту сайту й чорно-білі макети.` },
         { q: 'Коли сайт буде готовий?', a: 'Строк записуємо в пропозиції для вашого проєкту. Він рахується від дня, коли ви передали всі матеріали: тексти, фото й доступи.' },
         { q: 'Що буде після запуску?', a: 'Місяць після запуску безкоштовно виправляємо свої помилки. Далі на вибір: платна підтримка сайту або 5 годин безкоштовного навчання, як із ним працювати.' },
-        { q: 'Що потрібно від мене для початку роботи?', a: 'Для першого дзвінка — розповісти про бізнес і показати, що вже є. Для роботи над сайтом — тексти, фото й доступи.' },
+        { q: 'Що потрібно від мене для початку роботи?', a: 'Для першого дзвінка – розповісти про бізнес і показати, що вже є. Для роботи над сайтом – тексти, фото й доступи.' },
         { q: 'Як швидко ви відповідаєте?', a: 'Протягом двох робочих днів.' },
       ],
     },
     about: {
       eyebrow: 'Про студію',
       leadMuted: 'Красивий дизайн привертає увагу.',
-      lead: 'Продуманий — має значення.',
-      intro: 'Lindigo Design — французька дизайн-студія з українським корінням. У нашій роботі поєднуються стратегія, технології та естетика. Працюємо з малим і середнім бізнесом та стартапами по всьому світу французькою, англійською та українською.',
+      lead: 'Продуманий – має значення.',
+      intro: 'Lindigo Design – французька дизайн-студія з українським корінням. У нашій роботі поєднуються стратегія, технології та естетика. Працюємо з малим і середнім бізнесом та стартапами по всьому світу французькою, англійською та українською.',
       text: [
-        'Ведемо проєкт від ідеї до реалізації: від айдентики та сайтів до цифрових продуктів, фотографії й контенту. Вам не потрібно окремо шукати дизайнера, розробника та фотографа — ми об’єднуємо ці напрями, щоб усе працювало як єдине ціле.',
+        'Ведемо проєкт від ідеї до реалізації: від айдентики та сайтів до цифрових продуктів, фотографії й контенту. Вам не потрібно окремо шукати дизайнера, розробника та фотографа – ми об’єднуємо ці напрями, щоб усе працювало як єдине ціле.',
         'Ми любимо розуміти більше, ніж написано в брифі. Саме з цього народжуються рішення, які працюють.',
       ],
       more: 'Про студію',
@@ -996,7 +999,7 @@ export const ui = {
         { title: 'Знайомство і брифінг', text: 'Перший дзвінок безкоштовний. Ви розповідаєте про проєкт, а ми ставимо запитання про ваш бізнес і клієнтів. Домовляємося про строки й про те, хто з вашого боку ухвалює рішення. Після дзвінка ви отримуєте короткий письмовий підсумок.' },
         { title: 'Пропозиція', text: 'Описуємо, що саме зробимо, скільки це коштуватиме, у які строки та в якій послідовності. Ви підписуєте пропозицію та вносите передоплату. Після цього починаємо роботу.' },
         { title: 'Стратегія і структура', text: 'Спочатку розбираємося в завданні. Вивчаємо ваших клієнтів і ринок та визначаємо, яким має бути результат: структура сайту, характер бренду чи логіка застосунку. Від вас потрібні матеріали, які вже є: тексти, фото, доступи.' },
-        { title: 'Дизайн', text: 'Показуємо перші варіанти: стартову сторінку, екрани застосунку або ескізи логотипа. Ви обираєте напрям, і ми доводимо дизайн до кінця. У вартість входять три кола правок. Після затвердження дизайну — наступна частина оплати.' },
+        { title: 'Дизайн', text: 'Показуємо перші варіанти: стартову сторінку, екрани застосунку або ескізи логотипа. Ви обираєте напрям, і ми доводимо дизайн до кінця. У вартість входять три кола правок. Після затвердження дизайну – наступна частина оплати.' },
         { title: 'Реалізація і перевірка', text: 'Втілюємо затверджений дизайн: збираємо сайт, готуємо файли бренду або прототип. Перевіряємо якість і те, чи все відповідає вашим очікуванням та нашим домовленостям. Ви переглядаєте готову роботу перед передачею.' },
         { title: 'Запуск і передача', text: 'Запускаємо сайт на вашому домені або передаємо готові файли й показуємо, як ними користуватися. Ви вносите фінальну частину оплати й отримуєте все необхідне для подальшої роботи з вашим проєктом.' },
       ],
@@ -1024,7 +1027,7 @@ export const ui = {
           name: 'DataTixx',
           tags: ['Брендинг', 'Сайт', 'Дизайн вебсервісу'],
           task: 'Пояснити на сайті, що робить datixxia. Сервіс бере дані публічних тендерів і за ними рахує прибуток будь-якої галузі в будь-якому регіоні.',
-          found: 'Хто приходить на сайт і що кожен має зрозуміти першим. Компанія хоче знати, де ринок росте. Банк чи страхова — наскільки надійна галузь. Торгова палата — як почуваються бізнеси її регіону.',
+          found: 'Хто приходить на сайт і що кожен має зрозуміти першим. Компанія хоче знати, де ринок росте. Банк чи страхова – наскільки надійна галузь. Торгова палата – як почуваються бізнеси її регіону.',
           // Для майбутньої сторінки кейсу (на головній не показується)
           pageNote: 'Також ми спроєктували вебсервіс платформи. Екрани не показуємо: продукт під NDA.',
         },
@@ -1040,7 +1043,7 @@ export const ui = {
       label: 'Наша філософія',
       studio: 'Lindigo Design Studio',
       caption: 'Form · Sense · Human',
-      lines: ['Перш ніж надати ідеї', '{meaning} *форму*, потрібно', 'зрозуміти|її *сенс*.', 'Перш ніж|створити', 'дизайн —|зрозуміти,', 'для кого він. {human}'],
+      lines: ['Перш ніж надати ідеї', '{meaning} *форму*, потрібно', 'зрозуміти|її *сенс*.', 'Перш ніж|створити', 'дизайн –|зрозуміти,', 'для кого він. {human}'],
     },
     principles: {
       // Figma «Lindigo design new site», 13.12.2026
@@ -1048,12 +1051,12 @@ export const ui = {
       title: 'Принципи',
       count: `04${NBSP}принципи`,
       lead: 'Дизайн надає форму вашим ідеям і',
-      leadMuted: `спрямовує їх на досягнення ваших цілей. Хороший дизайн робить складне зрозумілим, а взаємодію —${NBSP}природною.`,
-      concepts: ['Складне — зрозуміле', 'Природна взаємодія', 'Цілісне враження'],
+      leadMuted: `спрямовує їх на досягнення ваших цілей. Хороший дизайн робить складне зрозумілим, а взаємодію –${NBSP}природною.`,
+      concepts: ['Складне – зрозуміле', 'Природна взаємодія', 'Цілісне враження'],
       outro: 'Ці чотири принципи визначають рішення, які ми приймаємо в кожному проєкті.',
       items: [
         { title: 'Кожен елемент має своє призначення', text: 'Кожна кнопка, зображення та блок мають чітку роль: допомогти відвідувачам зрозуміти вашу діяльність і зробити наступний крок.' },
-        { title: 'Ваша аудиторія — на першому місці', text: 'Ми обираємо шрифти, кольори та композицію з урахуванням людей, до яких ви хочете звернутися.' },
+        { title: 'Ваша аудиторія – на першому місці', text: 'Ми обираємо шрифти, кольори та композицію з урахуванням людей, до яких ви хочете звернутися.' },
         { title: 'Творча співпраця', text: 'Ви знаєте свій бізнес краще за всіх. Ми знаємо, як втілити ці знання в дизайні. Найкращий результат народжується тоді, коли ми працюємо разом.' },
         { title: 'Створено для розвитку', text: 'Ми створюємо систему кольорів, шрифтів і готових до використання елементів. Коли вам знадобиться нова сторінка або продукт, їх буде легко додати, зберігаючи єдиний візуальний стиль.' },
       ],
@@ -1108,7 +1111,7 @@ export const ui = {
       rights: 'Усі права захищені',
     },
     meta: {
-      title: 'Lindigo Design Studio — спочатку стратегія, потім дизайн',
+      title: 'Lindigo Design Studio – спочатку стратегія, потім дизайн',
       description:
         'Проєктуємо вебсервіси, сайти й бренди для стартапів, малого й середнього бізнесу. Кожне рішення в макеті має причину.',
     },
