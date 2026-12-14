@@ -7,6 +7,7 @@
  * (у макеті 120 / 112 — найближчий стиль системи Display XL 128). Нижче опис Body XL з відступом зліва 456,
  * під кінцем опису — рукописне «case by case» (Script M, акцент; декор, однаковий для всіх мов).
  * Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
+ * Той самий перший екран у блогу (BlogPage) — зі своїми текстами й шириною заголовка (fit).
  */
 import { Image } from 'astro:assets';
 import HeroPaint from '../HeroPaint.astro';
@@ -17,11 +18,13 @@ import type { WorksText } from '../../i18n/works';
 interface Props {
   locale: Locale;
   content: WorksText['hero'];
+  /** Ширина заголовка в em для кожної мови; без неї — заголовок «Роботи» */
+  fit?: Record<Locale, number>;
 }
 
-const { locale, content: t } = Astro.props;
-/** Ширина заголовка в em (виміряно в браузері, з запасом): за нею заголовок зменшується, щоб уміститися між полями */
-const fit: Record<Locale, number> = { uk: 5.1, en: 3.9, fr: 8.6 };
+/** Ширина заголовка «Роботи» в em (виміряно в браузері, з запасом): за нею заголовок зменшується, щоб уміститися між полями */
+const worksFit: Record<Locale, number> = { uk: 5.1, en: 3.9, fr: 8.6 };
+const { locale, content: t, fit = worksFit } = Astro.props;
 ---
 
 <section class="wh" aria-labelledby="wh-title" style={`--fit: ${fit[locale]}`}>

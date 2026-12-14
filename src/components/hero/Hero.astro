@@ -20,6 +20,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale].hero;
+// Другий рядок може мати «|»: там він ділиться на два на планшеті й телефоні
+const line2 = t.title[1].split('|');
 const bgWidths = [768, 1280, 1920, 2752];
 ---
 
@@ -58,7 +60,7 @@ const bgWidths = [768, 1280, 1920, 2752];
 
     <h1 class="hero__title">
       <span class="hero__line">{t.title[0]}</span>
-      <span class="hero__line hero__line--indent">{t.title[1]}<span class="hero__script" data-script aria-hidden="true">always</span></span>
+      <span class="hero__line hero__line--indent">{line2.slice(0, -1).map((w) => <>{w}<span class="hero__gap"> </span><br class="hero__br" /></>)}<span class="hero__last">{line2.at(-1)}<span class="hero__script" data-script aria-hidden="true">always</span></span></span>
       <span class="visually-hidden"> {t.tagline}</span>
     </h1>
 
@@ -91,7 +93,8 @@ const bgWidths = [768, 1280, 1920, 2752];
     flex-direction: column;
     min-height: 100vh;
     min-height: 100svh;
-    padding: var(--space-128) var(--gutter) var(--space-56);
+    /* 104 зверху: заголовок по центру між шапкою (105) і низом, як у Figma (14.12.2026) */
+    padding: calc(var(--space-96) + var(--space-8)) var(--gutter) var(--space-56);
     overflow: hidden;
     color: var(--text-primary);
   }
@@ -211,12 +214,30 @@ const bgWidths = [768, 1280, 1920, 2752];
     padding-left: var(--space-96);
   }
 
+  /* «|» у другому рядку — місце, де на планшеті й телефоні рядок ділиться на два (англійське «comes|first.») */
+  .hero__br {
+    display: none;
+  }
+
+  /* «always» прив'язане до останнього слова, а не до найширшого рядка */
+  .hero__last {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Англійський другий рядок «comes first.» довший за інші мови: менший відступ, щоб «always» не виходило за край */
+  @media (min-width: 1101px) {
+    :global(html[lang='en']) .hero__line--indent {
+      padding-left: var(--space-48);
+    }
+  }
+
   /* «always»: Rockidate, 70 %, стоїть одразу за другим рядком і трохи заходить на нього.
      Темна тема — колір акценту, світла — молочний (Figma) */
   .hero__script {
     position: absolute;
     left: 100%;
-    bottom: var(--space-32);
+    bottom: var(--space-12);
     margin-left: var(--space-12);
     color: var(--text-accent);
     opacity: 0.7;
@@ -242,8 +263,10 @@ const bgWidths = [768, 1280, 1920, 2752];
     padding-top: var(--space-40);
   }
 
+  /* Підпис трохи нижче за верх рожевого рядка (Figma 14.12.2026) */
   .hero__services {
     flex-shrink: 0;
+    padding-top: var(--space-8);
   }
 
   .hero__tagline {
@@ -306,8 +329,17 @@ const bgWidths = [768, 1280, 1920, 2752];
 
   /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
+    .hero {
+      padding-top: var(--space-128);
+    }
     .hero__line--indent {
       padding-left: var(--space-64);
+    }
+    .hero__br {
+      display: inline;
+    }
+    .hero__gap {
+      display: none;
     }
     .hero__script {
       bottom: var(--space-24);
@@ -348,6 +380,9 @@ const bgWidths = [768, 1280, 1920, 2752];
       flex-direction: column;
       gap: var(--space-16);
       padding-top: var(--space-32);
+    }
+    .hero__services {
+      padding-top: 0;
     }
     .hero__tagline {
       text-align: left;

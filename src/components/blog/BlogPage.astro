@@ -1,0 +1,40 @@
+---
+/**
+ * Сторінка блогу /blog/ (Figma «Lindigo design new site»: «Блог · Editorial · Dark» 83:46338, світла 83:45957; 14.12.2026).
+ * Блоки: перший екран (спільний з «Роботами» WorksHero), головна стаття й сітка статей з рубриками (BlogList),
+ * Instagram (спільний WorksInstagram), «Заклик до дії» з текстами головної, футер.
+ */
+import Base from '../../layouts/Base.astro';
+import Header from '../Header.astro';
+import Menu from '../Menu.astro';
+import Cta from '../Cta.astro';
+import Footer from '../Footer.astro';
+import WorksHero from '../works/WorksHero.astro';
+import WorksInstagram from '../works/WorksInstagram.astro';
+import BlogList from './BlogList.astro';
+import { blogText } from '../../i18n/blog';
+import { worksText } from '../../i18n/works';
+import type { Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = blogText[locale];
+const path = '/blog/';
+/** Ширина заголовка «Блог» в em (з запасом) — щоб на вузьких екранах він зменшувався, а не виходив за поля */
+const fit: Record<Locale, number> = { uk: 3.2, en: 3.2, fr: 3.2 };
+---
+
+<Base locale={locale} title={t.meta.title} description={t.meta.description} path={path}>
+  <Header locale={locale} path={path} />
+  <Menu locale={locale} path={path} />
+  <main>
+    <WorksHero locale={locale} content={t.hero} fit={fit} />
+    <BlogList locale={locale} />
+    <WorksInstagram content={worksText[locale].instagram} />
+    <Cta locale={locale} />
+  </main>
+  <Footer locale={locale} path={path} />
+</Base>

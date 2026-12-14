@@ -119,8 +119,10 @@ const total = works.length;
     display: flex;
     flex-direction: column;
     gap: var(--space-8);
-    /* місце під лічильник, який стоїть поза посиланням */
+    /* місце під лічильник, який стоїть поза посиланням; ширина не менша за лінію лічильника,
+       щоб картка закінчувалася там, де лінія (по правому краю сітки) */
     padding-bottom: var(--footer-height);
+    min-width: 160px;
   }
 
   .work-card__eyebrow {
