@@ -386,8 +386,19 @@ const bgWidths = [768, 1280, 1920, 2752];
     .hero__head {
       --indent: var(--space-32);
     }
+    /* рядки не наїжджають один на одного: інтерліньяж — з токена (правило власниці для h1 на телефоні, 14.12.2026) */
+    .hero__line {
+      margin-bottom: 0;
+    }
+    /* «always» — під останнім словом, правим краєм по ньому, щоб не виходило за край екрана */
+    .hero__title {
+      padding-bottom: var(--space-24);
+    }
     .hero__script {
-      bottom: var(--space-16);
+      top: calc(100% - var(--space-24));
+      right: 0;
+      bottom: auto;
+      left: auto;
       margin-left: 0;
     }
     .hero__sub {

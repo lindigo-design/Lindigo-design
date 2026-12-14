@@ -370,11 +370,12 @@
     --text-body-xl: 1.25rem; /* 20px */
     --text-body-xl--line-height: 140%;
     --text-display-xl: 3rem; /* 48px */
-    --text-display-xl--line-height: 100%;
+    /* заголовки h1 на телефоні — з трохи більшим інтерліньяжем, щоб великі літери не злипалися (рішення власниці, 14.12.2026) */
+    --text-display-xl--line-height: 110%;
     --text-display-l: 2.5rem; /* 40px */
-    --text-display-l--line-height: 100%;
+    --text-display-l--line-height: 110%;
     --text-h1: 2.25rem; /* 36px */
-    --text-h1--line-height: 111.1111%;
+    --text-h1--line-height: 120%;
     --text-h2: 1.75rem; /* 28px */
     --text-h2--line-height: 128.5714%;
     --text-h3: 1.5rem; /* 24px */
