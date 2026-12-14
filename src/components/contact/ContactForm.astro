@@ -659,6 +659,12 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
     .contact-form :global(.pill) {
       white-space: normal;
     }
+    /* на телефоні кнопки на всю ширину */
+    .contact-form__submit :global(.btn),
+    .contact-form__failed :global(.btn),
+    .contact-thanks__actions :global(.btn) {
+      align-self: stretch;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

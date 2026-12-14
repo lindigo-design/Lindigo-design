@@ -1378,6 +1378,15 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
       gap: var(--space-56);
       padding: var(--space-56) var(--gutter);
     }
+    /* на телефоні кнопки на всю ширину; «Назад» — текстом під «Далі» */
+    .calc__nav > [data-next] {
+      flex: 1 1 100%;
+    }
+    .calc__nav :global(.btn),
+    .calc-form__submit :global(.btn),
+    .calc-thanks__call :global(.btn) {
+      width: 100%;
+    }
     .calc__questions,
     .calc__group,
     .calc__stage {
