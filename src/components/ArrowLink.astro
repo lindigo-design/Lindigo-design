@@ -1,0 +1,49 @@
+---
+/**
+ * Текстове посилання зі стрілкою в колі (Figma «Кнопка · Текстова», Button M + стрілка 36):
+ * колір акценту, padding 4, проміжок 8. Наведення й фокус — стрілка зсувається вправо на 4 px.
+ * Решта атрибутів (data-*, target, rel, aria-*) передаються на <a>.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import ArrowCircle from '../assets/icons/arrow-circle.svg';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<a class:list={['arrow-link', className]} {...attrs}>
+  <span><slot /></span>
+  <ArrowCircle class="arrow-link__icon" width="36" height="36" aria-hidden="true" />
+</a>
+
+<style>
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4);
+    border-radius: var(--radius-full);
+    font-family: var(--font-body);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .arrow-link__icon {
+    flex: none;
+    transition: translate var(--dur-btn) var(--ease-out-in);
+  }
+
+  @media (hover: hover) {
+    .arrow-link:hover .arrow-link__icon {
+      translate: var(--space-4) 0;
+    }
+  }
+  .arrow-link:focus-visible .arrow-link__icon {
+    translate: var(--space-4) 0;
+  }
+</style>

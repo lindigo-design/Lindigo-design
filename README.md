@@ -26,7 +26,7 @@ Les pages « Réalisations », « Services », « Studio » et « Contact » ne 
 - CSS natif avec variables (palette Lindigo, thèmes sombre et clair)
 - TypeScript pour les scripts
 - WebGL 2 pour le fluide du premier écran
-- Polices auto-hébergées via Fontsource : Unbounded (titres), Mulish (texte), Martian Mono (libellés)
+- Polices auto-hébergées : Unbounded (titres) et Mulish (texte, libellés) via Fontsource, Rockidate (accents manuscrits, `src/assets/fonts/`) ; Martian Mono reste seulement dans le sélecteur de langue et les flèches du slider
 
 ## Démarrer
 

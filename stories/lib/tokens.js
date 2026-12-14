@@ -30,11 +30,13 @@ function pick(pred) {
   });
 }
 
-/** Палітра: блок :root з hex-кольорами */
-export const palette = pick((t) => t.selector === ':root' && /^#[0-9a-f]{3,8}$/i.test(t.value));
-
 /** Ролі: змінні, що перевизначаються у світлій темі */
 const lightNames = new Set(tokens.filter((t) => t.selector.includes(LIGHT)).map((t) => t.name));
+
+/** Палітра: блок :root з hex-кольорами, крім ролей (--bg-*, --text-*, --border-*, --action-*, --icon-*) */
+export const palette = pick(
+  (t) => t.selector === ':root' && /^#[0-9a-f]{3,8}$/i.test(t.value) && !lightNames.has(t.name) && !/^--(bg|text|border|action|icon)-/.test(t.name),
+);
 export const roles = pick((t) => t.selector === ':root' && lightNames.has(t.name) && !/^--(text-[a-z0-9-]+--|disabled)/.test(t.name));
 export const lightValue = (name) => tokens.find((t) => t.name === name && t.selector.includes(LIGHT))?.value;
 

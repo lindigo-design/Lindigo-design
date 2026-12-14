@@ -1,0 +1,225 @@
+---
+/**
+ * Перший екран сторінки «Роботи» (Figma «Lindigo design new site», «Роботи · Editorial · Dark · v2 фільтр зверху»,
+ * 01 Hero 78:40621; світла — 78:39775; 14.12.2026).
+ * Фон: розмиті рожеві ранункулюси на 40 % над кольором сторінки — те саме фото, що на калькуляторі (однакове в обох темах).
+ * Зверху хлібні крихти й «Брендинг · сайти · застосунки» (Label). Заголовок Display XL великими літерами в один рядок
+ * (у макеті 120 / 112 — найближчий стиль системи Display XL 128). Нижче опис Body XL з відступом зліва 456,
+ * під кінцем опису — рукописне «case by case» (Script M, акцент; декор, однаковий для всіх мов).
+ * Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
+ */
+import { Image } from 'astro:assets';
+import HeroPaint from '../HeroPaint.astro';
+import bg from '../../assets/backgrounds/calculator-ranunculus.jpg';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+import type { WorksText } from '../../i18n/works';
+
+interface Props {
+  locale: Locale;
+  content: WorksText['hero'];
+}
+
+const { locale, content: t } = Astro.props;
+/** Ширина заголовка в em (виміряно в браузері, з запасом): за нею заголовок зменшується, щоб уміститися між полями */
+const fit: Record<Locale, number> = { uk: 5.1, en: 3.9, fr: 8.6 };
+---
+
+<section class="wh" aria-labelledby="wh-title" style={`--fit: ${fit[locale]}`}>
+  <div class="wh__bg" aria-hidden="true">
+    <Image src={bg} alt="" widths={[768, 1280, 1530]} sizes="100vw" loading="eager" fetchpriority="high" />
+  </div>
+  <HeroPaint />
+
+  <div class="wh__head">
+    <div class="wh__meta">
+      <nav class="wh__crumbs" aria-label={t.crumbsLabel}>
+        <ol>
+          <li><a href={localePath(locale, '/')}>{t.crumbs[0]}</a></li>
+          <li aria-current="page">{t.crumbs[1]}</li>
+        </ol>
+      </nav>
+      <p class="wh__counter">{t.counter}</p>
+    </div>
+
+    <h1 class="wh__title" id="wh-title">{t.title}</h1>
+  </div>
+
+  <div class="wh__intro">
+    <p class="wh__lead">{keepLastWords(t.lead)}</p>
+    <span class="wh__script" aria-hidden="true">{t.script}</span>
+  </div>
+</section>
+
+<style>
+  /* Згори — шапка (лежить поверх: 28 + 77) і ще 96 до хлібних крихт, разом 200; знизу 128 */
+  .wh {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+    padding: calc(var(--space-120) + var(--space-80)) var(--gutter) var(--space-128);
+    overflow: hidden;
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .wh__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .wh__bg :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0.4;
+  }
+
+  .wh__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .wh__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .wh__crumbs ol,
+  .wh__counter {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .wh__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .wh__crumbs li:not(:last-child)::after {
+    content: '/';
+    padding-inline: var(--space-4);
+  }
+
+  .wh__crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .wh__crumbs a:hover {
+      color: var(--text-accent);
+    }
+  }
+  .wh__crumbs a:focus-visible {
+    color: var(--text-accent);
+  }
+
+  .wh__counter {
+    text-align: right;
+  }
+
+  .wh__title {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-xl--font-weight);
+    /* 128 на широких екранах; вужче — менше, щоб заголовок умістився між полями */
+    font-size: min(var(--text-display-xl), calc((100vw - 2 * var(--gutter)) / var(--fit)));
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--text-display-xl--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ---------- Опис з відступом зліва (456 з 1352); «case by case» — під кінцем опису, праворуч ---------- */
+  .wh__intro {
+    position: relative;
+    width: min(896px, 100% - min(456px, 34%));
+    margin-left: min(456px, 34%);
+  }
+
+  .wh__lead {
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+  }
+
+  /* у макеті напис закінчується за 58 від правого краю опису й опускається нижче за його останній рядок */
+  .wh__script {
+    position: absolute;
+    top: calc(100% - var(--space-12));
+    right: var(--space-56);
+    color: var(--text-accent);
+    font-family: var(--font-script);
+    font-weight: var(--text-script-m--font-weight);
+    font-size: var(--text-script-m);
+    line-height: var(--text-script-m--line-height);
+    letter-spacing: var(--text-script-m--letter-spacing);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* ---------- Планшет: опис на всю ширину ---------- */
+  @media (max-width: 1100px) {
+    .wh {
+      padding-top: calc(var(--space-120) + var(--space-40));
+      padding-bottom: var(--space-120);
+    }
+    .wh__intro {
+      width: min(896px, 100%);
+      margin-left: 0;
+    }
+    .wh__script {
+      right: 0;
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .wh {
+      gap: var(--space-40);
+      padding-top: var(--space-120);
+      padding-bottom: var(--space-56);
+    }
+    /* хлібних крихт на телефоні немає (правило власниці 24.11.2026) */
+    .wh__crumbs {
+      display: none;
+    }
+    .wh__meta {
+      justify-content: flex-end;
+    }
+    .wh__head {
+      gap: var(--space-24);
+    }
+    .wh__intro {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-16);
+    }
+    .wh__script {
+      position: static;
+      align-self: flex-end;
+    }
+  }
+</style>

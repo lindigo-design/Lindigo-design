@@ -1,0 +1,126 @@
+import type { ImageMetadata } from 'astro';
+import type { Locale } from '../i18n/ui';
+import fleursDeMatisa from '../assets/works/covers/fleurs-de-matisa.jpg';
+import coeurDeCafe from '../assets/works/covers/coeur-de-cafe.jpg';
+import datatixx from '../assets/works/covers/datatixx.jpg';
+import luigiContessi from '../assets/works/covers/luigi-contessi.jpg';
+import haulOffroad from '../assets/works/covers/haul-offroad.jpg';
+import atlasona from '../assets/works/covers/atlasona.jpg';
+import frelia from '../assets/works/covers/frelia.jpg';
+import staryLev from '../assets/works/covers/stary-lev.jpg';
+import greenthumbhub from '../assets/works/covers/greenthumbhub.jpg';
+import solvia from '../assets/works/covers/solvia.jpg';
+import smart from '../assets/works/covers/smart.jpg';
+
+/**
+ * Каталог сторінки «Роботи» (Figma «Lindigo design new site», «Роботи · Editorial · Dark · v2 фільтр зверху» 78:40381,
+ * світла 78:39775, меню фільтра 78:40720; 14.12.2026).
+ * Тип роботи й сфера — ключі для фільтрів; назви — у src/i18n/works.ts.
+ * Кількість у меню фільтра рахується з цього переліку.
+ */
+export type WorkType = 'sites' | 'shops' | 'apps' | 'branding' | 'photo';
+export type WorkSphere = 'flowers' | 'restaurants' | 'finance' | 'lifestyle' | 'auto' | 'ecommerce' | 'health' | 'education' | 'garden';
+
+/** Порядок пунктів у меню «Тип роботи» (Figma 78:40740) */
+export const workTypes: WorkType[] = ['sites', 'shops', 'apps', 'branding', 'photo'];
+/** Порядок пунктів у меню «Сфера» — як проєкти йдуть на сторінці */
+export const workSpheres: WorkSphere[] = ['flowers', 'restaurants', 'finance', 'lifestyle', 'auto', 'ecommerce', 'health', 'education', 'garden'];
+
+export interface Work {
+  slug: string;
+  /** Власна назва; якщо в мовах різна — об'єкт за мовою */
+  title: string | Record<Locale, string>;
+  types: WorkType[];
+  sphere: WorkSphere;
+  cover: ImageMetadata;
+}
+
+export const workTitle = (w: Work, locale: Locale) => (typeof w.title === 'string' ? w.title : w.title[locale]);
+
+const works = {
+  fleursDeMatisa: { slug: 'fleurs-de-matisa', title: 'Fleurs de Matisa', types: ['branding'], sphere: 'flowers', cover: fleursDeMatisa },
+  coeurDeCafe: { slug: 'coeur-de-cafe', title: 'Cœur de café', types: ['branding'], sphere: 'restaurants', cover: coeurDeCafe },
+  datatixx: { slug: 'datatixx', title: 'DataTixx', types: ['sites', 'branding'], sphere: 'finance', cover: datatixx },
+  luigiContessi: { slug: 'luigi-contessi', title: 'Luigi Contessi', types: ['sites'], sphere: 'lifestyle', cover: luigiContessi },
+  haulOffroad: { slug: 'haul-offroad', title: 'Haul Offroad', types: ['shops'], sphere: 'auto', cover: haulOffroad },
+  atlasona: { slug: 'atlasona', title: 'Atlasona', types: ['apps'], sphere: 'ecommerce', cover: atlasona },
+  frelia: { slug: 'frelia', title: 'Frelia', types: ['apps'], sphere: 'health', cover: frelia },
+  // Назва перекладена (рішення Яни 24.11.2026, як на сторінці UI/UX)
+  staryLev: {
+    slug: 'stary-lev',
+    title: { uk: 'Видавництво Старого Лева', en: 'The Old Lion Publishing House', fr: 'The Old Lion Publishing House' },
+    types: ['apps'],
+    sphere: 'education',
+    cover: staryLev,
+  },
+  greenthumbhub: { slug: 'greenthumbhub', title: 'GreenThumbHub', types: ['apps'], sphere: 'garden', cover: greenthumbhub },
+  solvia: { slug: 'solvia', title: 'Solvia', types: ['apps'], sphere: 'health', cover: solvia },
+  smart: { slug: 'smart', title: 'SMART', types: ['apps'], sphere: 'education', cover: smart },
+} satisfies Record<string, Work>;
+
+/**
+ * Розмір картки в ряду: скільки колонок сітки з 12 займає на комп'ютері і яка пропорція обкладинки
+ * (у макеті 1352 = 12 колонок по 90,67 з проміжком 24: 8 → 892, 4 → 435, 7 → 780, 5 → 548, 6 → 664, 3 → 320).
+ */
+export type CardSize = 'brand-main' | 'brand-side' | 'site' | 'app-main' | 'app-wide' | 'thumb';
+
+export interface WorkCard {
+  work: Work;
+  size: CardSize;
+}
+
+export interface WorkModule {
+  id: 'branding' | 'sites' | 'apps';
+  /** Які типи вмикає посилання «Усі …» в шапці модуля */
+  linkTypes: WorkType[];
+  /** Великий проєкт ліворуч на всю висоту ряду (модуль «Сайти»: DataTixx) */
+  featured?: Work;
+  /** Ряди карток */
+  rows: WorkCard[][];
+}
+
+export const workModules: WorkModule[] = [
+  {
+    id: 'branding',
+    linkTypes: ['branding'],
+    rows: [
+      [
+        { work: works.fleursDeMatisa, size: 'brand-main' },
+        { work: works.coeurDeCafe, size: 'brand-side' },
+      ],
+    ],
+  },
+  {
+    id: 'sites',
+    linkTypes: ['sites', 'shops'],
+    featured: works.datatixx,
+    rows: [
+      [
+        { work: works.luigiContessi, size: 'site' },
+        { work: works.haulOffroad, size: 'site' },
+      ],
+    ],
+  },
+  {
+    id: 'apps',
+    linkTypes: ['apps'],
+    rows: [
+      [
+        { work: works.atlasona, size: 'app-main' },
+        { work: works.frelia, size: 'app-wide' },
+      ],
+      [
+        { work: works.staryLev, size: 'thumb' },
+        { work: works.greenthumbhub, size: 'thumb' },
+        { work: works.solvia, size: 'thumb' },
+        { work: works.smart, size: 'thumb' },
+      ],
+    ],
+  },
+];
+
+/** Усі проєкти каталогу (кожен один раз) */
+export const allWorks: Work[] = Object.values(works);
+
+/** Шляхи сторінок кейсів; готові кейси (Fleurs de Matisa) прибираються із заглушок у stubs.ts */
+export const workPaths = allWorks.map((w) => `/realisations/${w.slug}/`);

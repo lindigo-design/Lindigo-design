@@ -1,0 +1,126 @@
+---
+/**
+ * Блок Instagram на сторінці «Роботи» (Figma «Lindigo design new site», 04 Instagram 78:40526; 14.12.2026).
+ * Шапка: мітка і назва акаунта (стиль H2) ліворуч, «Підписатися» праворуч; під нею чотири квадратні пости.
+ * Пости — фото з макета, не підтягуються з Instagram автоматично.
+ * Мітка — заголовок блоку (h2): назва акаунта лишається як є, без Title Case.
+ */
+import { Image } from 'astro:assets';
+import ArrowLink from '../ArrowLink.astro';
+import post1 from '../../assets/works/instagram/post-1.jpg';
+import post2 from '../../assets/works/instagram/post-2.jpg';
+import post3 from '../../assets/works/instagram/post-3.jpg';
+import post4 from '../../assets/works/instagram/post-4.jpg';
+import { socialLinks } from '../../i18n/ui';
+import type { WorksText } from '../../i18n/works';
+
+interface Props {
+  content: WorksText['instagram'];
+}
+
+const { content: t } = Astro.props;
+const instagram = socialLinks.find((s) => s.name === 'Instagram')!.href;
+const handle = `@${instagram.replace(/\/$/, '').split('/').pop()}`;
+const posts = [post1, post2, post3, post4];
+---
+
+<section class="wi" aria-labelledby="wi-title">
+  <div class="wi__head">
+    <div class="wi__name">
+      <h2 class="wi__label" id="wi-title">{t.label}</h2>
+      <p class="wi__handle">{handle}</p>
+    </div>
+    <ArrowLink href={instagram} target="_blank" rel="noopener">{t.link}</ArrowLink>
+  </div>
+
+  <ul class="wi__posts" role="list">
+    {
+      posts.map((p) => (
+        <li class="wi__post">
+          <Image src={p} alt="" widths={[330, 660]} sizes="(max-width: 640px) 50vw, (max-width: 1100px) 25vw, 326px" loading="lazy" />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .wi {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    padding: var(--space-96) var(--gutter);
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .wi__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .wi__name {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    min-width: 0;
+  }
+
+  .wi__label {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .wi__handle {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .wi__posts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wi__post {
+    overflow: hidden;
+    border-radius: var(--radius-12);
+  }
+
+  .wi__post :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-instagram-post);
+    object-fit: cover;
+  }
+
+  @media (max-width: 640px) {
+    .wi {
+      gap: var(--space-32);
+      padding-block: var(--space-56);
+    }
+    .wi__posts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
+  }
+</style>

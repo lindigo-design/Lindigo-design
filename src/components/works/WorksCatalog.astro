@@ -1,0 +1,756 @@
+---
+/**
+ * Каталог сторінки «Роботи» (Figma «Lindigo design new site», 02 Каталог 78:40399; меню фільтра відкрите — 78:40720,
+ * пункт меню «Фільтр · Чекбокс» 77:39254; 14.12.2026).
+ *
+ * Панель фільтрів: «Фільтри» (відкриває меню «Тип роботи»), два меню з позначками («Тип роботи», «Сфера») і підсумок
+ * «Показано N проєктів». У меню: пункти з кількістю проєктів, «Скинути» і «Показати N». Вибране застосовується кнопкою
+ * «Показати»; закрите без неї меню повертає попередній вибір. Усередині меню пункти об'єднуються через «або», між
+ * меню — через «і»; нічого не вибрано — показано все. Вибір пишеться в адресу (?type=…&sphere=…), тож посилання
+ * «Усі бренди», «Усі сайти», «Усі застосунки» — звичайні посилання з потрібним фільтром.
+ *
+ * Модулі: шапка (мітка + H2 ліворуч, опис і посилання «Усі …» праворуч) і картки в сітці з 12 колонок
+ * (розміри — у src/data/works.ts). Модуль без видимих карток ховається. Картка — посилання на кейс.
+ * Великий проєкт (DataTixx): фото на всю висоту ряду, затемнення graphite-a 16 → 80 %, світлий текст в обох темах.
+ */
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import ArrowLink from '../ArrowLink.astro';
+import { allWorks, workModules, workSpheres, workTitle, workTypes, type Work, type WorkCard } from '../../data/works';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+import type { WorksText } from '../../i18n/works';
+
+interface Props {
+  locale: Locale;
+  content: WorksText;
+}
+
+const { locale, content: t } = Astro.props;
+const f = t.filters;
+const total = allWorks.length;
+const plural = new Intl.PluralRules(locale);
+const result = (n: number) => (f.result[plural.select(n)] ?? f.result.other).replace('{n}', String(n));
+
+const menus = [
+  { id: 'type', label: f.type, options: workTypes.map((k) => ({ key: k, name: t.types[k], count: allWorks.filter((w) => w.types.includes(k)).length })) },
+  { id: 'sphere', label: f.sphere, options: workSpheres.map((k) => ({ key: k, name: t.spheres[k], count: allWorks.filter((w) => w.sphere === k).length })) },
+] as const;
+
+const cardData = (w: Work) => ({ 'data-card': '', 'data-types': w.types.join(' '), 'data-sphere': w.sphere });
+const href = (w: Work) => localePath(locale, `/realisations/${w.slug}/`);
+const catalogPath = localePath(locale, '/realisations/');
+const sizes: Record<WorkCard['size'], string> = {
+  'brand-main': '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 892px',
+  'brand-side': '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 435px',
+  site: '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 664px',
+  'app-main': '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 548px',
+  'app-wide': '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 780px',
+  thumb: '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 320px',
+};
+
+const texts = { show: f.show, result: f.result, locale };
+---
+
+<section class="wc" id="works-catalog" aria-label={f.label} data-works-catalog data-texts={JSON.stringify(texts)}>
+  <div class="wc__bar">
+    <button class="wc__chip" type="button" data-open-first aria-controls="wc-panel-type">
+      <svg class="wc__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3 5H17M6 10H14M8.5 15H11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+      <span>{f.label}</span>
+    </button>
+
+    {
+      menus.map((m) => (
+        <div class="wc__menu" data-menu={m.id}>
+          <button class="wc__chip" type="button" aria-expanded="false" aria-controls={`wc-panel-${m.id}`} data-toggle>
+            <span>{m.label}</span>
+            <span class="wc__badge" data-badge hidden />
+            <svg class="wc__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="wc__panel" id={`wc-panel-${m.id}`} role="group" aria-label={m.label} data-panel hidden>
+            <ul class="wc__options">
+              {m.options.map((o) => (
+                <li>
+                  <label class:list={['wc__option', { 'is-empty': o.count === 0 }]}>
+                    <input class="wc__check" type="checkbox" name={m.id} value={o.key} disabled={o.count === 0} />
+                    <svg class="wc__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M6 10.5l2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="wc__name">{o.name}</span>
+                    <span class="wc__count">{o.count}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+            <div class="wc__actions">
+              <button class="wc__reset" type="button" data-reset>{f.reset}</button>
+              <Button arrow={false} class="wc__apply">{f.show.replace('{n}', String(total))}</Button>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+
+    <p class="wc__result" aria-live="polite" data-result>{result(total)}</p>
+  </div>
+
+  <div class="wc__modules">
+    {
+      workModules.map((mod) => {
+        const m = t.modules[mod.id];
+        const titleId = `wc-${mod.id}-title`;
+        return (
+          <section class="wc__module" aria-labelledby={titleId} data-module>
+            <div class="wc__head">
+              <div class="wc__head-main">
+                <p class="wc__label">{m.label}</p>
+                <h2 class="wc__title" id={titleId}>{keepLastWords(m.title)}</h2>
+              </div>
+              <div class="wc__head-side">
+                <p class="wc__text">{keepLastWords(m.text)}</p>
+                <ArrowLink href={`${catalogPath}?type=${mod.linkTypes.join(',')}#works-catalog`} data-filter-link={mod.linkTypes.join(',')}>
+                  {m.link}
+                </ArrowLink>
+              </div>
+            </div>
+
+            <ul class="wc__grid" role="list">
+              {mod.featured && (
+                <li class="wc__featured" {...cardData(mod.featured)}>
+                  <a class="wc__featured-link" href={href(mod.featured)}>
+                    <Image class="wc__featured-img" src={mod.featured.cover} alt="" widths={[640, 1000, 1400]} sizes="(max-width: 1100px) 100vw, 664px" loading="lazy" />
+                    <div class="wc__featured-body">
+                      <span class="wc__featured-tags">{t.featured.tags}</span>
+                      <h3 class="wc__featured-title">
+                        <span data-keep-case>{workTitle(mod.featured, locale)}</span>
+                      </h3>
+                      <span class="wc__featured-text">{t.featured.text}</span>
+                      <span class="wc__featured-more">
+                        <span>{t.featured.link}</span>
+                        <svg class="wc__featured-arrow" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+                          <path
+                            d="M18 3C9.735 3 3 9.735 3 18C3 26.265 9.735 33 18 33C26.265 33 33 26.265 33 18C33 9.735 26.265 3 18 3ZM19.065 25.065L16.95 22.95L20.385 19.515H10.5V16.515H20.385L16.95 13.08L19.065 10.965L26.13 18.03L19.065 25.095V25.065Z"
+                            fill="currentColor"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              )}
+              {mod.rows.flat().map(({ work, size }) => (
+                <li class:list={['wc__card', `wc__card--${size}`]} {...cardData(work)}>
+                  <a class="wc__card-link" href={href(work)}>
+                    <span class="wc__cover">
+                      <Image src={work.cover} alt="" widths={[480, 800, 1200, 1800]} sizes={sizes[size]} loading="lazy" />
+                    </span>
+                    <div class="wc__caption">
+                      <h3 class="wc__name-title">
+                        <span data-keep-case>{workTitle(work, locale)}</span>
+                      </h3>
+                      <span class="wc__sphere">{t.spheres[work.sphere]}</span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+
+    <div class="wc__empty" data-empty hidden>
+      <p class="wc__empty-text">{f.empty}</p>
+      <ArrowLink href={`${catalogPath}#works-catalog`} data-filter-link="">{f.emptyReset}</ArrowLink>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initWorksCatalog } from './works-client';
+  initWorksCatalog();
+</script>
+
+<style>
+  /* Каталог: зверху й знизу 96 (Figma 02 Каталог), між панеллю й модулями та між модулями — 96 */
+  .wc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-96);
+    padding: var(--space-96) var(--gutter);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    scroll-margin-top: var(--space-96);
+  }
+
+  /* ---------- Панель фільтрів ---------- */
+  .wc__bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-12);
+    padding-bottom: var(--space-24);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .wc__menu {
+    position: relative;
+  }
+
+  .wc__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    height: var(--space-48);
+    padding: 0 var(--space-20);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: var(--text-nav--font-weight);
+    font-size: var(--text-nav);
+    line-height: var(--text-nav--line-height);
+    letter-spacing: var(--text-nav--letter-spacing);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    .wc__chip:hover {
+      border-color: var(--text-accent);
+    }
+  }
+
+  /* відкрите меню або є вибрані пункти: обводка 1,5 акценту (Figma 78:40727) */
+  .wc__chip[aria-expanded='true'],
+  .wc__chip.is-active {
+    border-color: var(--text-accent);
+  }
+
+  .wc__icon,
+  .wc__chevron {
+    flex: none;
+  }
+
+  .wc__chevron {
+    transition: rotate 0.2s ease;
+  }
+  .wc__chip[aria-expanded='true'] .wc__chevron {
+    rotate: 180deg;
+  }
+
+  .wc__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-24);
+    height: var(--space-24);
+    border-radius: 50%;
+    background: var(--action-primary);
+    color: var(--text-on-action);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+  }
+  .wc__badge[hidden] {
+    display: none;
+  }
+
+  .wc__result {
+    margin: 0 0 0 auto;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ---------- Меню фільтра (Figma 78:40740): 320, padding 16, радіус 16 ---------- */
+  .wc__panel {
+    position: absolute;
+    top: calc(100% + var(--space-24));
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: 320px;
+    padding: var(--space-16);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-16);
+    background: var(--bg-surface);
+    box-shadow: 0 var(--space-12) var(--space-16) color-mix(in srgb, var(--burgundy-950) 12%, transparent);
+  }
+  .wc__panel[hidden] {
+    display: none;
+  }
+
+  .wc__options {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Пункт: увесь рядок 40 — зона натискання */
+  .wc__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    min-height: var(--space-40);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    cursor: pointer;
+  }
+
+  .wc__check {
+    appearance: none;
+    flex: none;
+    width: var(--space-20);
+    height: var(--space-20);
+    margin: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-4);
+    background: transparent;
+    cursor: inherit;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .wc__mark {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--text-on-action);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .wc__check:checked {
+    border-color: var(--action-primary);
+    background: var(--action-primary);
+  }
+  .wc__check:checked ~ .wc__mark {
+    opacity: 1;
+  }
+  .wc__check:checked ~ .wc__name {
+    color: var(--text-primary);
+  }
+
+  @media (hover: hover) {
+    .wc__option:hover .wc__check:not(:checked, :disabled) {
+      border-color: var(--text-accent);
+    }
+  }
+
+  .wc__option.is-empty {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  .wc__name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .wc__count,
+  .wc__label,
+  .wc__sphere,
+  .wc__featured-tags {
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .wc__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+    margin-top: var(--space-8);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .wc__reset {
+    padding: var(--space-4);
+    border: 0;
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--text-accent);
+    font-family: var(--font-body);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+    cursor: pointer;
+  }
+
+  /* ---------- Модулі ---------- */
+  .wc__modules {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-96);
+  }
+
+  .wc__module {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+  .wc__module[hidden] {
+    display: none;
+  }
+
+  .wc__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    align-items: start;
+    gap: var(--space-64);
+  }
+
+  .wc__head-main,
+  .wc__head-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+
+  .wc__label,
+  .wc__text {
+    margin: 0;
+  }
+
+  .wc__title {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .wc__text {
+    color: var(--text-secondary);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  /* Сітка з 12 колонок (на планшеті 8, на телефоні 2): картка займає стільки колонок, скільки в макеті */
+  .wc__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    gap: var(--space-40) var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wc__card[hidden],
+  .wc__featured[hidden] {
+    display: none;
+  }
+
+  .wc__card--brand-main {
+    --span: 8;
+    --ratio: var(--aspect-works-brand-main);
+  }
+  .wc__card--brand-side {
+    --span: 4;
+    --ratio: var(--aspect-works-brand-side);
+  }
+  .wc__card--site {
+    --span: 6;
+    --ratio: var(--aspect-works-site);
+  }
+  .wc__card--app-main {
+    --span: 5;
+    --ratio: var(--aspect-works-app-main);
+  }
+  .wc__card--app-wide {
+    --span: 7;
+    --ratio: var(--aspect-works-app-wide);
+  }
+  .wc__card--thumb {
+    --span: 3;
+    --ratio: var(--aspect-works-thumb);
+  }
+
+  .wc__card {
+    grid-column: span var(--span);
+    min-width: 0;
+  }
+
+  .wc__card-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radius-12);
+  }
+
+  .wc__cover {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-12);
+  }
+
+  .wc__cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+    transition: scale 0.6s var(--ease-out-in);
+  }
+
+  .wc__caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .wc__name-title {
+    margin: 0;
+    overflow: hidden;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h5--font-weight);
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
+    letter-spacing: var(--text-h5--letter-spacing);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease;
+  }
+
+  .wc__sphere {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* Наведення й фокус: фото трохи наближається, назва — кольору акценту */
+  @media (hover: hover) {
+    .wc__card-link:hover .wc__cover :global(img),
+    .wc__featured-link:hover .wc__featured-img {
+      scale: 1.03;
+    }
+    .wc__card-link:hover .wc__name-title {
+      color: var(--text-accent);
+    }
+    .wc__featured-link:hover .wc__featured-arrow {
+      translate: var(--space-4) 0;
+    }
+  }
+  .wc__card-link:focus-visible .wc__cover :global(img),
+  .wc__featured-link:focus-visible .wc__featured-img {
+    scale: 1.03;
+  }
+  .wc__card-link:focus-visible .wc__name-title {
+    color: var(--text-accent);
+  }
+  .wc__featured-link:focus-visible .wc__featured-arrow {
+    translate: var(--space-4) 0;
+  }
+
+  /* ---------- Великий проєкт: 6 колонок на два ряди, текст унизу ---------- */
+  .wc__featured {
+    grid-column: span 6;
+    grid-row: span 2;
+    min-width: 0;
+  }
+
+  .wc__featured-link {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    min-height: 100%;
+    aspect-ratio: var(--aspect-works-featured);
+    padding: var(--space-48);
+    overflow: hidden;
+    border-radius: var(--radius-12);
+    color: var(--milk-100);
+    text-decoration: none;
+  }
+
+  .wc__featured-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, var(--graphite-a-16) 35%, var(--graphite-a-80));
+  }
+
+  .wc__featured-img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.6s var(--ease-out-in);
+  }
+
+  .wc__featured-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+
+  /* світлий текст на затемненому фото — однаковий в обох темах (молочний 100 і 80 %) */
+  .wc__featured-tags,
+  .wc__featured-text {
+    color: color-mix(in srgb, var(--milk-100) 80%, transparent);
+  }
+
+  .wc__featured-title {
+    margin: 0;
+    color: var(--milk-100);
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .wc__featured-text {
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .wc__featured-more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4);
+    color: var(--burgundy-100);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+  }
+
+  .wc__featured-arrow {
+    flex: none;
+    transition: translate var(--dur-btn) var(--ease-out-in);
+  }
+
+  /* ---------- Порожній результат ---------- */
+  .wc__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+  .wc__empty[hidden] {
+    display: none;
+  }
+
+  .wc__empty-text {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+
+  /* ---------- Планшет: картки по дві в ряд, великий проєкт — на всю ширину ---------- */
+  @media (max-width: 1100px) {
+    .wc,
+    .wc__modules {
+      gap: var(--space-80);
+    }
+    .wc__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-24);
+    }
+    .wc__card {
+      --span: 4;
+      --ratio: var(--aspect-works-site);
+    }
+    .wc__featured {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    /* фото на всю ширину низьке — текст переносимо під фото на темну плашку, щоб не накладався на ноутбук */
+    .wc__featured-link {
+      justify-content: flex-start;
+      aspect-ratio: auto;
+      padding: 0;
+      background: var(--graphite-950);
+    }
+    .wc__featured-link::after {
+      content: none;
+    }
+    .wc__featured-img {
+      position: static;
+      z-index: auto;
+      height: auto;
+      aspect-ratio: var(--aspect-works-site);
+    }
+    .wc__featured-body {
+      padding: var(--space-32);
+    }
+  }
+
+  /* ---------- Телефон: одна колонка ---------- */
+  @media (max-width: 640px) {
+    .wc {
+      gap: var(--space-48);
+      padding-block: var(--space-56);
+    }
+    .wc__modules {
+      gap: var(--space-56);
+    }
+    .wc__module {
+      gap: var(--space-32);
+    }
+    .wc__bar {
+      gap: var(--space-8);
+    }
+    .wc__result {
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+    .wc__menu {
+      position: static;
+    }
+    /* меню — під панеллю на всю ширину */
+    .wc__panel {
+      top: calc(100% + var(--space-8));
+      width: 100%;
+    }
+    .wc__card {
+      --span: 2;
+    }
+    .wc__grid {
+      row-gap: var(--space-32);
+    }
+    .wc__featured-body {
+      padding: var(--space-24);
+    }
+  }
+</style>
