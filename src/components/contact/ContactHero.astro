@@ -1,0 +1,296 @@
+---
+/**
+ * Перший екран сторінки «Контакти», новий дизайн (Figma «Lindigo design new site», «Контакти», 01 Hero:
+ * темна 12:9176, світла 20:33917; 14.12.2026).
+ * Фон: розмите фото ранункулюсів за мокрим склом на 20 % над кольором сторінки (однакове в обох темах).
+ * Зверху: хлібні крихти й «Відповідь — 2 робочі дні» (Label). Заголовок Display XL великими літерами у два рядки:
+ * перший — зліва, другий — праворуч, під ним рукописне «together» (Script M, акцент; декор, однаковий для всіх мов).
+ * Нижче, з відступом зліва 456: опис Body XL і рядок «Хочете спершу дізнатися ціну?» з посиланням на калькулятор.
+ * Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
+ */
+import { Image } from 'astro:assets';
+import HeroPaint from '../HeroPaint.astro';
+import ArrowCircle from '../../assets/icons/arrow-circle.svg';
+import bg from '../../assets/backgrounds/contact-ranunculus.jpg';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+import type { ContactText } from '../../i18n/contact';
+
+interface Props {
+  locale: Locale;
+  content: ContactText['hero'];
+}
+
+const { locale, content: t } = Astro.props;
+/**
+ * Ширина найдовшого рядка заголовка в em (виміряно в браузері, з запасом): за нею заголовок зменшується, щоб уміститися між полями.
+ * На телефоні рядки можуть переноситися, тож там рахуємо за найдовшим словом.
+ */
+const fit: Record<Locale, number> = { uk: 8.6, en: 10.7, fr: 8.8 };
+const fitPhone: Record<Locale, number> = { uk: 8.8, en: 5.2, fr: 7.9 };
+---
+
+<section class="ch" aria-labelledby="ch-title" style={`--fit: ${fit[locale]}; --fit-phone: ${fitPhone[locale]}`}>
+  <div class="ch__bg" aria-hidden="true">
+    <Image src={bg} alt="" widths={[736]} sizes="100vw" loading="eager" fetchpriority="high" />
+  </div>
+  <HeroPaint />
+
+  <div class="ch__head">
+    <div class="ch__meta">
+      <nav class="ch__crumbs" aria-label={t.crumbsLabel}>
+        <ol>
+          <li><a href={localePath(locale, '/')}>{t.crumbs[0]}</a></li>
+          <li aria-current="page">{t.crumbs[1]}</li>
+        </ol>
+      </nav>
+      <p class="ch__response">{t.response}</p>
+    </div>
+
+    <div class="ch__lines">
+      <h1 class="ch__title" id="ch-title">
+        <span class="ch__line">{t.title[0]}</span>
+        <span class="ch__line ch__line--end">{t.title[1]}</span>
+      </h1>
+      <span class="ch__script" aria-hidden="true">together</span>
+    </div>
+  </div>
+
+  <div class="ch__intro">
+    <p class="ch__lead">{keepLastWords(t.lead)}</p>
+    <p class="ch__calc">
+      <span>{t.calc.question}</span>
+      <a class="ch__link" href={localePath(locale, '/calculator/')}>
+        <span>{t.calc.link}</span>
+        <ArrowCircle class="ch__arrow" width="36" height="36" aria-hidden="true" />
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Згори — шапка (лежить поверх: 28 + 77) і ще 96 до хлібних крихт, разом 200; знизу 128 */
+  .ch {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--space-120) + var(--space-80)) var(--gutter) var(--space-128);
+    overflow: hidden;
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .ch__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .ch__bg :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0.2;
+  }
+
+  /* ---------- Заголовок ---------- */
+  .ch__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .ch__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .ch__crumbs ol,
+  .ch__response {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .ch__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .ch__crumbs li:not(:last-child)::after {
+    content: '/';
+    padding-inline: var(--space-4);
+  }
+
+  .ch__crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .ch__crumbs a:hover {
+      color: var(--text-accent);
+    }
+  }
+  .ch__crumbs a:focus-visible {
+    color: var(--text-accent);
+  }
+
+  .ch__response {
+    text-align: right;
+  }
+
+  /* Рядки заголовка: перший зліва, другий і «together» праворуч */
+  .ch__lines {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .ch__title {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-xl--font-weight);
+    /* 128 на широких екранах; вужче — менше, щоб найдовший рядок умістився між полями */
+    font-size: min(var(--text-display-xl), calc((100vw - 2 * var(--gutter)) / var(--fit)));
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--text-display-xl--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .ch__line {
+    white-space: nowrap;
+  }
+
+  .ch__line--end {
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .ch__script {
+    color: var(--text-accent);
+    font-family: var(--font-script);
+    font-weight: var(--text-script-m--font-weight);
+    font-size: var(--text-script-m);
+    line-height: var(--text-script-m--line-height);
+    letter-spacing: var(--text-script-m--letter-spacing);
+    white-space: nowrap;
+  }
+
+  /* ---------- Опис і калькулятор: з відступом зліва, як у макеті (456 з 1352) ---------- */
+  .ch__intro {
+    align-self: flex-end;
+    width: min(896px, 100%);
+    margin-right: auto;
+    margin-left: min(456px, 34%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-24);
+  }
+
+  .ch__lead {
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+  }
+
+  .ch__calc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8) var(--space-16);
+    color: var(--text-secondary);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+
+  .ch__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4);
+    border-radius: var(--radius-full);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
+  }
+  .ch__arrow {
+    flex: none;
+    transition: translate var(--dur-btn) var(--ease-out-in);
+  }
+  @media (hover: hover) {
+    .ch__link:hover .ch__arrow {
+      translate: var(--space-4) 0;
+    }
+  }
+  .ch__link:focus-visible .ch__arrow {
+    translate: var(--space-4) 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ch__arrow {
+      transition: none;
+    }
+  }
+
+  /* ---------- Планшет ---------- */
+  @media (max-width: 1100px) {
+    .ch {
+      padding-top: calc(var(--space-120) + var(--space-40));
+    }
+    .ch__intro {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .ch {
+      gap: var(--space-40);
+      padding-top: var(--space-120);
+      padding-bottom: var(--space-96); /* плаваюча панель браузера на iPhone лежить поверх низу екрана */
+    }
+    /* хлібних крихт на телефоні немає (правило власниці 24.11.2026) */
+    .ch__crumbs {
+      display: none;
+    }
+    .ch__meta {
+      justify-content: flex-end;
+    }
+    .ch__head {
+      gap: var(--space-24);
+    }
+    /* рядки переносяться за словами, розмір — за найдовшим словом */
+    .ch__title {
+      font-size: min(var(--text-display-xl), calc((100vw - 2 * var(--gutter)) / var(--fit-phone)));
+    }
+    .ch__line {
+      white-space: normal;
+    }
+  }
+</style>

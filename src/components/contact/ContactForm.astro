@@ -1,9 +1,11 @@
 ---
 /**
- * Блок «02 Форма і контакти» сторінки «Контакти» (Figma 450:5680; світла — у 453:6272).
+ * Блок «02 Форма і контакти» сторінки «Контакти». Новий дизайн 14.12.2026: Figma «Lindigo design new site»,
+ * темна 12:9229, світла 12:9560 (раніше — «UI дизайн» 450:5680).
  * Ліворуч картка з формою запиту: «Мене цікавить» (пігулки, кілька), ім'я, email, компанія, сайт, бюджет (пігулки, один),
  * повідомлення, файл, згода, кнопка. Праворуч картка «Інші способи» (email з кнопкою «Скопіювати», месенджер,
  * соцмережі, де ми, мови) — липне під шапкою.
+ * Підписи полів — усередині поля (видимий підпис схований для очей, лишається для скрінрідерів).
  * Після відправки на місці форми — подяка («02б Стани форми»); збій — повідомлення під кнопкою з листом на пошту.
  * Логіка — contact-client.ts. Лист надсилає public/api/contact-request.php.
  */
@@ -12,8 +14,7 @@ import Field from '../Field.astro';
 import Pills from '../Pills.astro';
 import Checkbox from '../Checkbox.astro';
 import FileField from '../FileField.astro';
-import arrowDark from '../../assets/works/all-dark.svg';
-import arrowLight from '../../assets/works/all-light.svg';
+import ArrowCircle from '../../assets/icons/arrow-circle.svg';
 import { contactInfo, contactText } from '../../i18n/contact';
 import { keepLastWords, localePath, socialLinks, type Locale } from '../../i18n/ui';
 
@@ -36,6 +37,7 @@ const texts = {
   errConsent: f.errConsent,
   errFileSize: f.errFileSize,
   errFileType: f.errFileType,
+  errMessageLong: f.errMessageLong,
   fileChosen: f.fileChosen,
   failed: f.failed,
   subject: f.subject,
@@ -78,10 +80,10 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
         </fieldset>
 
         <div class="contact-form__fields">
-          <Field id="contact-name" name="name" label={`${f.name} *`} autocomplete="name" required liveError />
-          <Field id="contact-email" name="email" type="email" label={`${f.email} *`} autocomplete="email" required liveError />
-          <Field id="contact-company" name="company" label={f.company} autocomplete="organization" />
-          <Field id="contact-site" name="site" type="url" inputmode="url" label={f.site} autocomplete="url" />
+          <Field id="contact-name" name="name" label={`${f.name} *`} autocomplete="name" required liveError hideLabel />
+          <Field id="contact-email" name="email" type="email" label={`${f.email} *`} autocomplete="email" required liveError hideLabel />
+          <Field id="contact-company" name="company" label={f.company} autocomplete="organization" hideLabel />
+          <Field id="contact-site" name="site" type="url" inputmode="url" label={f.site} autocomplete="url" hideLabel />
         </div>
 
         <fieldset class="contact-form__group" aria-describedby="contact-budget-hint">
@@ -92,9 +94,9 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
           <Pills name="budget" options={f.budget.options} class="contact-form__pills" />
         </fieldset>
 
-        <Field id="contact-message" name="message" type="textarea" label={f.message} placeholder={f.messagePlaceholder} />
+        <Field id="contact-message" name="message" type="textarea" label={f.message} placeholder={f.messagePlaceholder} hint={f.messageHint} counter={contactInfo.messageMax} liveError hideLabel />
 
-        <FileField id="contact-file" name="attachment" label={keepLastWords(f.file)} accept={contactInfo.fileAccept} removeLabel={f.fileRemove} liveError />
+        <FileField id="contact-file" name="attachment" label={keepLastWords(f.file)} action={f.fileAction} accept={contactInfo.fileAccept} removeLabel={f.fileRemove} liveError />
 
         <!-- Пастка для ботів: людина поле не бачить (за екраном, без Tab, приховане від скрінрідерів) -->
         <div class="contact-form__trap" aria-hidden="true">
@@ -111,8 +113,10 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
           <!-- Збій відправки. role="status" на сторінці від початку, порожній: скрінрідер прочитає, коли з'явиться текст -->
           <div class="contact-form__status" data-status role="status">
             <div class="contact-form__failed" data-failed hidden>
+              <p class="contact-form__failed-eyebrow">{f.failedEyebrow}</p>
               <p class="contact-form__failed-title">{f.failedTitle}</p>
               <p class="contact-form__failed-text" data-failed-text></p>
+              <Button type="submit" variant="secondary" arrow>{f.retry}</Button>
             </div>
           </div>
         </div>
@@ -120,20 +124,22 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
 
       <!-- Подяка на місці форми -->
       <div class="contact-thanks" data-thanks hidden>
-        <span class="contact-thanks__check" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
-            <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        </span>
+        <p class="contact__eyebrow">{t.thanks.eyebrow}</p>
         <h3 class="contact-thanks__title" tabindex="-1" data-thanks-title></h3>
         <p class="contact-thanks__text" data-thanks-text></p>
-        <a class="contact-link" href={works}>
-          {t.thanks.works}
-          <span class="contact-link__icon" aria-hidden="true">
-            <img src={arrowDark.src} width="36" height="36" alt="" data-theme-only="dark" />
-            <img src={arrowLight.src} width="36" height="36" alt="" data-theme-only="light" />
-          </span>
-        </a>
+        <div class="contact-thanks__actions">
+          {
+            contactInfo.callUrl && (
+              <Button href={contactInfo.callUrl}>
+                {t.thanks.call}
+              </Button>
+            )
+          }
+          <a class="contact-link" href={works}>
+            {t.thanks.works}
+            <ArrowCircle class="contact-link__icon" width="36" height="36" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </div>
 
@@ -145,7 +151,7 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
         <div class="contact-aside__email">
           <a class="contact-aside__value" href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
           <span data-copy={contactInfo.email}>
-            <Button type="button" variant="secondary" size="sm">{a.copy}</Button>
+            <button class="contact-aside__copy" type="button"><span class="btn__label">{a.copy}</span></button>
           </span>
         </div>
         <p class="visually-hidden" aria-live="polite" data-copy-status></p>
@@ -157,10 +163,7 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
             <p class="contact-aside__label">{a.messenger}</p>
             <a class="contact-link" href={telegram} target="_blank" rel="noopener noreferrer">
               Telegram<span class="visually-hidden"> ({a.newTab})</span>
-              <span class="contact-link__icon" aria-hidden="true">
-                <img src={arrowDark.src} width="36" height="36" alt="" data-theme-only="dark" />
-                <img src={arrowLight.src} width="36" height="36" alt="" data-theme-only="light" />
-              </span>
+              <ArrowCircle class="contact-link__icon" width="36" height="36" aria-hidden="true" />
             </a>
           </div>
         )
@@ -175,10 +178,7 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
                 <a class="contact-link" href={s.href} target="_blank" rel="noopener noreferrer">
                   {s.name}
                   <span class="visually-hidden"> ({a.newTab})</span>
-                  <span class="contact-link__icon" aria-hidden="true">
-                    <img src={arrowDark.src} width="36" height="36" alt="" data-theme-only="dark" />
-                    <img src={arrowLight.src} width="36" height="36" alt="" data-theme-only="light" />
-                  </span>
+                  <ArrowCircle class="contact-link__icon" width="36" height="36" aria-hidden="true" />
                 </a>
               </li>
             ))
@@ -209,12 +209,13 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
   .contact {
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
+    gap: var(--space-48);
     padding: var(--space-120) var(--gutter);
-    background: var(--section-bg);
+    background: var(--bg-page);
+    color: var(--text-primary);
   }
 
-  /* ---------- Заголовок блоку (як «Що входить» у калькуляторі) ---------- */
+  /* ---------- Заголовок блоку: Label акцентом, H2, Body M ---------- */
   .contact__head {
     display: flex;
     flex-direction: column;
@@ -223,45 +224,50 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
 
   .contact__eyebrow,
   .contact-aside__label {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--accent-text);
+  }
+  .contact__eyebrow {
+    color: var(--text-accent);
+  }
+  .contact-aside__label {
+    color: var(--text-tertiary);
   }
 
   .contact__title {
+    color: var(--text-heading);
     font-family: var(--font-display);
     font-weight: var(--text-h2--font-weight);
     font-size: var(--text-h2);
     line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
   }
 
   .contact__lead {
-    font-size: var(--text-body-l);
-    line-height: var(--text-body-l--line-height);
+    color: var(--text-secondary);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
   }
 
-  /* ---------- Дві картки: форма і «Інші способи» ---------- */
+  /* ---------- Дві картки: форма і «Інші способи» 2 : 1 (869 і 435 з 1352), між ними завжди 48 ---------- */
   .contact__body {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
     gap: var(--space-48);
   }
 
   .contact__card,
   .contact-aside {
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-32);
-    background: var(--card-bg);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    border-radius: var(--radius-16);
+    background: var(--bg-surface);
   }
 
   .contact__card {
-    flex: 1 1 0;
     min-width: 0;
     padding: var(--space-48);
   }
@@ -270,7 +276,7 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
   .contact-form {
     display: flex;
     flex-direction: column;
-    gap: var(--space-48);
+    gap: var(--space-64);
   }
   .contact-form[hidden] {
     display: none;
@@ -295,30 +301,114 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
   .contact-aside__title,
   .contact-thanks__title {
     margin: 0;
+    color: var(--text-heading);
     font-family: var(--font-display);
     font-weight: var(--text-h4--font-weight);
     font-size: var(--text-h4);
     line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
   }
 
-  /* Body/M, приглушений */
+  /* Body/M, третій рівень тексту */
   .contact-form__hint,
-  .contact-form__note,
-  .contact-aside__muted {
+  .contact-form__note {
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
-    color: var(--text-muted);
+    color: var(--text-tertiary);
   }
 
-  /* від підказки до пігулок 24 (у групі — 8 між назвою і підказкою) */
+  /* від підказки до чіпів 24 (у групі — 8 між назвою і підказкою) */
   .contact-form__group :global(.contact-form__pills) {
     margin-top: var(--space-16);
+  }
+
+  /* Чіпи за макетом: обводка border-strong, поля 12 / 24, проміжок 12; обраний — колір тексту */
+  .contact-form :global(.pills) {
+    gap: var(--space-12);
+  }
+  .contact-form :global(.pill) {
+    padding: var(--space-12) var(--space-24);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+  .contact-form :global(.pill:has(:checked)) {
+    border-color: var(--text-primary);
+    background: var(--text-primary);
+    color: var(--bg-page);
   }
 
   .contact-form__fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-16);
+  }
+
+  /* Поля за макетом: тло сторінки, тонка обводка, текст Body L; підпис — підказкою в полі */
+  .contact-form :global(.field__control) {
+    border-color: var(--border-subtle);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+  .contact-form :global(.field__control::placeholder) {
+    color: var(--text-tertiary);
+  }
+  /* у макеті 160 заввишки; висоту можна тягнути */
+  .contact-form :global(textarea.field__control) {
+    height: 160px;
+    min-height: 160px;
+  }
+  @media (hover: hover) {
+    .contact-form :global(.field__control:hover:not(:disabled)) {
+      border-color: var(--border-strong);
+    }
+  }
+  .contact-form :global(.field__control:focus) {
+    border-color: var(--border-focus);
+  }
+  .contact-form :global(.field--error .field__control) {
+    border-color: var(--danger);
+  }
+  .contact-form :global(.field__hint),
+  .contact-form :global(.field__count:not(.field__count--over)) {
+    color: var(--text-tertiary);
+  }
+
+  /* Файл: пунктир border-strong, радіус 12, тло картки */
+  .contact-form :global(.file-field__drop) {
+    border-color: var(--border-strong);
+    border-radius: var(--radius-12);
+    background: none;
+  }
+  .contact-form :global(.file-field__label) {
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-tertiary);
+  }
+  @media (hover: hover) {
+    .contact-form :global(.file-field__drop:hover:not(:has(:disabled))) {
+      border-color: var(--border-focus);
+    }
+  }
+  .contact-form :global(.file-field__drop:has(:focus-visible)) {
+    border-color: var(--border-focus);
+  }
+
+  /* Згода: квадрат 24 з обводкою border-strong, текст Body M другого рівня */
+  .contact-form :global(.checkbox__box) {
+    width: var(--space-24);
+    height: var(--space-24);
+    margin-top: 0;
+  }
+  .contact-form :global(.checkbox__input:not(:checked)) {
+    border-color: var(--border-strong);
+  }
+  .contact-form :global(.checkbox__input) {
+    border-radius: var(--radius-4);
+  }
+  .contact-form :global(.checkbox__label) {
+    color: var(--text-secondary);
   }
 
   /* Пастка для ботів: поза екраном, не в порядку фокусу */
@@ -337,40 +427,56 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
     gap: var(--space-16);
   }
 
+  .contact-form__status {
+    align-self: stretch;
+  }
+
   /* Порожній статус не займає місця, але лишається на сторінці для скрінрідерів */
   .contact-form__status:not(:has(:not([hidden]))) {
     position: absolute;
   }
 
+  /* Збій: лінія зверху, Label, H4, Body M і кнопка «Спробувати ще раз» (Figma «Стани форми», 12:9344) */
   .contact-form__failed {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
-    padding: var(--space-24);
-    border: 1px solid var(--danger);
-    border-radius: var(--radius-16);
-    background: var(--card-bg);
+    align-items: flex-start;
+    gap: var(--space-16);
+    margin-top: var(--space-24);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-strong);
   }
   .contact-form__failed[hidden] {
     display: none;
   }
 
-  /* Title/16 і Body/M */
-  .contact-form__failed-title {
-    font-weight: var(--text-title-16--font-weight);
-    font-size: var(--text-title-16);
-    line-height: var(--text-title-16--line-height);
-  }
-  .contact-form__failed-text {
-    font-size: var(--text-body-m);
-    line-height: var(--text-body-m--line-height);
-    color: var(--text-muted);
-  }
-  .contact-form__failed-text :global(a) {
-    color: var(--fg);
+  .contact-form__failed-eyebrow {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
   }
 
-  /* ---------- Подяка ---------- */
+  .contact-form__failed-title {
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+  }
+  .contact-form__failed-text {
+    max-width: 554px;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-secondary);
+  }
+  .contact-form__failed-text :global(a) {
+    color: var(--text-primary);
+  }
+
+  /* ---------- Подяка (Figma «Стани форми», 12:9325): Label акцентом, H3, Body M, дії ---------- */
   .contact-thanks {
     display: flex;
     flex-direction: column;
@@ -381,123 +487,156 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
     display: none;
   }
 
-  .contact-thanks__check {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--space-64);
-    height: var(--space-64);
-    border-radius: 50%;
-    background: var(--btn-primary-bg);
-    color: var(--btn-primary-fg);
+  .contact-thanks .contact-thanks__title {
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
   }
 
   .contact-thanks__text {
     max-width: 554px;
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
-    color: var(--text-soft);
+    color: var(--text-secondary);
+  }
+
+  .contact-thanks__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
   }
 
   /* ---------- «Інші способи» ---------- */
   .contact-aside {
     position: sticky;
     top: calc(var(--space-120) + var(--space-24));
-    flex: 0 0 440px;
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
+    gap: var(--space-40);
     padding: var(--space-32);
+  }
+
+  .contact-aside__title {
+    color: var(--text-primary);
   }
 
   .contact-aside__item {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-8);
-    padding-top: var(--space-24);
-    border-top: 1px solid var(--rule);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--border-subtle);
   }
 
   /* Body/L */
   .contact-aside__value {
     font-size: var(--text-body-l);
     line-height: var(--text-body-l--line-height);
-    color: var(--fg);
+    color: var(--text-primary);
     overflow-wrap: anywhere;
   }
-  /* Email і соцмережі — Title/20 (крупніше, рішення Яни 26.11.2026); решта значень — Body/L */
-  a.contact-aside__value,
-  .contact-aside .contact-link {
-    font-weight: var(--text-title-16--font-weight); /* SemiBold, як інші посилання; Title/20 — Bold */
-    font-size: var(--text-title-20);
-    line-height: var(--text-title-20--line-height);
-  }
+
+  /* Email — Heading/H5 */
   a.contact-aside__value {
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h5--font-weight);
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
     text-decoration: none;
+    border-radius: var(--radius-4);
   }
   @media (hover: hover) {
     a.contact-aside__value:hover {
-      text-decoration: underline;
+      color: var(--text-accent);
     }
   }
   a.contact-aside__value:focus-visible {
-    text-decoration: underline;
+    color: var(--text-accent);
+  }
+
+  .contact-aside__muted {
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-secondary);
   }
 
   .contact-aside__email {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-12);
-    padding-block: var(--space-8);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+
+  /* «Скопіювати» — підкреслене посилання Body M, третій рівень тексту */
+  .contact-aside__copy {
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-4);
+    background: none;
+    color: var(--text-tertiary);
+    font: inherit;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .contact-aside__copy:hover {
+      color: var(--text-primary);
+    }
+  }
+  .contact-aside__copy:focus-visible {
+    color: var(--text-primary);
   }
 
   .contact-aside__social {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-12) var(--space-24);
+    flex-direction: column;
+    align-items: flex-start;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* ---------- Посилання зі стрілкою в колі (як «Дивитися кейс» у відгуках) ---------- */
+  /* ---------- Посилання акцентом зі стрілкою в колі (як «Калькулятор вартості» на першому екрані) ---------- */
   .contact-link {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-12);
-    font-weight: var(--text-title-16--font-weight);
-    font-size: var(--text-title-16);
-    line-height: var(--text-title-16--line-height);
-    color: var(--fg);
-    text-decoration: none;
+    gap: var(--space-8);
+    padding: var(--space-4);
     border-radius: var(--radius-full);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
   }
 
-  .contact-link__icon img {
-    display: block;
-    transition: transform var(--dur-btn) var(--ease-out-in);
+  .contact-link__icon {
+    flex: none;
+    transition: translate var(--dur-btn) var(--ease-out-in);
   }
 
   @media (hover: hover) {
-    .contact-link:hover .contact-link__icon img {
-      transform: rotate(45deg);
+    .contact-link:hover .contact-link__icon {
+      translate: var(--space-4) 0;
     }
   }
-  .contact-link:focus-visible .contact-link__icon img {
-    transform: rotate(45deg);
+  .contact-link:focus-visible .contact-link__icon {
+    translate: var(--space-4) 0;
   }
 
   /* ---------- Планшет: «Інші способи» під формою ---------- */
   @media (max-width: 1100px) {
     .contact__body {
-      flex-direction: column;
-      align-items: stretch;
+      grid-template-columns: minmax(0, 1fr);
     }
     .contact-aside {
       position: static;
-      flex: none;
     }
   }
 
@@ -507,21 +646,9 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
       gap: var(--space-40);
       padding-block: var(--space-56);
     }
-    .contact__title {
-      font-size: var(--text-h2-mobile);
-      line-height: var(--text-h2-mobile--line-height);
-    }
-    .contact__lead {
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
-    }
-    .contact__card {
-      padding: var(--space-24);
-      border-radius: var(--radius-24);
-    }
+    .contact__card,
     .contact-aside {
       padding: var(--space-24);
-      border-radius: var(--radius-24);
     }
     .contact-form {
       gap: var(--space-40);
@@ -529,19 +656,13 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
     .contact-form__fields {
       grid-template-columns: minmax(0, 1fr);
     }
-    .contact-form__title,
-    .contact-aside__title,
-    .contact-thanks__title {
-      font-size: var(--text-h4-mobile);
-      line-height: var(--text-h4-mobile--line-height);
-    }
     .contact-form :global(.pill) {
       white-space: normal;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .contact-link__icon img {
+    .contact-link__icon {
       transition: none;
     }
   }

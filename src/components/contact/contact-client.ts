@@ -15,6 +15,7 @@ interface Texts {
   errConsent: string;
   errFileSize: string;
   errFileType: string;
+  errMessageLong: string;
   fileChosen: string;
   failed: string;
   subject: string;
@@ -72,6 +73,17 @@ export function initContact(root: HTMLElement) {
   const nameOk = () => !!field('name').value.trim();
   const emailOk = () => EMAIL_RE.test(field('email').value.trim());
   const consentOk = () => field('consent').checked;
+
+  // повідомлення: межа з лічильника під полем (data-field-count); попередження — щойно текст став задовгим
+  const message = field('message');
+  const messageMax = Number(message.closest('.field')?.querySelector<HTMLElement>('[data-field-count]')?.dataset.fieldCount || 0);
+  const messageOk = () => !messageMax || message.value.length <= messageMax;
+  let messageWasOk = true;
+  message.addEventListener('input', () => {
+    const ok = messageOk();
+    if (ok !== messageWasOk) setError(message, ok ? '' : t.errMessageLong);
+    messageWasOk = ok;
+  });
 
   // помилка зникає, щойно поле виправлено
   field('name').addEventListener('input', () => nameOk() && setError(field('name'), ''));
@@ -159,7 +171,8 @@ export function initContact(root: HTMLElement) {
     setError(field('name'), nameOk() ? '' : t.errName);
     setError(field('email'), emailOk() ? '' : t.errEmail);
     setError(field('consent'), consentOk() ? '' : t.errConsent);
-    const firstBad = !nameOk() ? field('name') : !emailOk() ? field('email') : fileError ? fileInput : !consentOk() ? field('consent') : null;
+    setError(message, messageOk() ? '' : t.errMessageLong);
+    const firstBad = !nameOk() ? field('name') : !emailOk() ? field('email') : !messageOk() ? message : fileError ? fileInput : !consentOk() ? field('consent') : null;
     firstBad?.focus();
     return !firstBad;
   }

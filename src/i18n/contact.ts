@@ -20,6 +20,10 @@ export const contactInfo = {
   endpoint: 'api/contact-request.php',
   /** Найбільший файл у вкладенні, МБ */
   maxFileMb: 10,
+  /** Найбільша довжина повідомлення, символів (так само обрізає public/api/contact-request.php) */
+  messageMax: 1500,
+  /** Запис на дзвінок (календар). Поки порожній — кнопки «Записатися на дзвінок, не чекаючи» в подяці немає */
+  callUrl: '',
   fileAccept: '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png',
 };
 
@@ -28,10 +32,13 @@ export interface ContactText {
   hero: {
     crumbs: [string, string];
     crumbsLabel: string;
-    title: string;
+    /** Заголовок у два рядки: перший — зліва, другий — праворуч (новий макет 14.12.2026) */
+    title: [string, string];
+    /** Праворуч над заголовком */
+    response: string;
     lead: string;
-    /** Речення з посиланням на калькулятор після опису: «{before} <a>{link}</a>{after}» */
-    calc: { before: string; link: string; after: string };
+    /** Рядок під описом: питання і посилання на калькулятор */
+    calc: { question: string; link: string };
   };
   form: {
     eyebrow: string;
@@ -45,6 +52,10 @@ export interface ContactText {
     budget: { title: string; hint: string; options: { value: string; label: string }[] };
     message: string;
     messagePlaceholder: string;
+    /** Під полем повідомлення: межа довжини (поруч лічильник «0 / 1500») */
+    messageHint: string;
+    /** Дія в картці файлу («+ Додати файл»), далі — file: що можна додати і обмеження (новий макет 14.12.2026) */
+    fileAction: string;
     file: string;
     fileChosen: string;
     fileRemove: string;
@@ -58,12 +69,18 @@ export interface ContactText {
     errConsent: string;
     errFileSize: string;
     errFileType: string;
+    /** Повідомлення довше за contactInfo.messageMax */
+    errMessageLong: string;
+    /** Над заголовком збою (Label) і кнопка «Спробувати ще раз» — новий макет «Стани форми» 14.12.2026 */
+    failedEyebrow: string;
+    retry: string;
     failedTitle: string;
     /** {email} — посилання на лист із заповненим текстом */
     failed: string;
     subject: string;
   };
-  thanks: { title: string; text: string; works: string };
+  /** eyebrow — над заголовком (Label акцентом); call — кнопка, показується, коли заповнено contactInfo.callUrl */
+  thanks: { eyebrow: string; title: string; text: string; call: string; works: string };
   aside: {
     title: string;
     email: string;
@@ -80,6 +97,8 @@ export interface ContactText {
   };
   next: { eyebrow: string; title: string; lead: string; items: { title: string; text: string }[] };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  /** «Заклик до дії» внизу сторінки (Figma 67:38305, 14.12.2026): message — кнопка калькулятора, call — кнопка робіт */
+  cta: { title: string; text: string[]; message: string; call: string };
 }
 
 const uk: ContactText = {
@@ -90,13 +109,14 @@ const uk: ContactText = {
   hero: {
     crumbs: ['Головна', 'Контакти'],
     crumbsLabel: 'Хлібні крихти',
-    title: 'Обговоримо ваш проєкт',
+    title: ['Обговоримо', 'ваш проєкт'],
+    response: 'Відповідь — 2 робочі дні',
     lead: 'Розкажіть про проєкт у формі нижче. Ми прочитаємо особисто і відповімо протягом двох робочих днів.',
-    calc: { before: 'Хочете спершу дізнатися ціну — є ', link: 'калькулятор', after: '.' },
+    calc: { question: 'Хочете спершу дізнатися ціну?', link: 'Калькулятор вартості' },
   },
   form: {
     eyebrow: 'Написати нам',
-    title: 'Кілька питань, щоб почати',
+    title: 'Розкажіть про проєкт',
     lead: 'Обов’язкові лише ім’я та email. Решта допоможе нам підготуватися до розмови.',
     interest: {
       title: 'Мене цікавить',
@@ -127,7 +147,9 @@ const uk: ContactText = {
     },
     message: 'Повідомлення',
     messagePlaceholder: 'Розкажіть про проєкт: що ви робите, для кого, що вже є і що хочете змінити',
-    file: `Додати файл: бриф, презентація або приклади, які вам подобаються. PDF, JPG, PNG, до 10${N}МБ.`,
+    messageHint: `До 1500${N}символів.`,
+    fileAction: '+ Додати файл',
+    file: `Бриф, презентація або приклади, які вам подобаються. PDF, JPG, PNG, до 10${N}МБ.`,
     fileChosen: 'Файл: {name} ({size})',
     fileRemove: 'Прибрати файл',
     consent: 'Я погоджуюсь, що студія збереже мої дані, щоб відповісти на запит.',
@@ -140,11 +162,16 @@ const uk: ContactText = {
     errConsent: 'Поставте позначку, щоб ми могли зберегти ваші дані й відповісти.',
     errFileSize: `Файл більший за 10${N}МБ. Оберіть менший або додайте посилання в повідомлення.`,
     errFileType: 'Підходять лише PDF, JPG і PNG.',
+    errMessageLong: `Перевищено допустиму кількість символів. Скоротіть, будь ласка, текст до 1500${N}символів.`,
+    failedEyebrow: 'Запит не надіслався',
+    retry: 'Спробувати ще раз',
     failedTitle: 'Не вдалося надіслати запит',
     failed: 'Ваші відповіді збереглися. Спробуйте ще раз або напишіть нам на {email}.',
     subject: 'Запит із сайту: {name}',
   },
   thanks: {
+    eyebrow: 'Запит надіслано',
+    call: 'Записатися на дзвінок, не чекаючи',
     title: 'Дякуємо, {name}! Запит у нас.',
     text: 'Ми прочитаємо його і відповімо протягом двох робочих днів на {email}. Якщо лист не прийде, перевірте папку «Спам».',
     works: 'Подивитися наші роботи',
@@ -173,6 +200,12 @@ const uk: ContactText = {
       { title: 'Пропозиція', text: 'Що зробимо, скільки це коштує і скільки часу займе. Рішення за вами.' },
     ],
   },
+  cta: {
+    title: 'Не знаєте, з чого почати?',
+    text: ['Дайте відповідь на кілька питань у калькуляторі, і ви побачите орієнтовну вартість і з чого вона складається. Без реєстрації та зобов’язань.'],
+    message: 'Калькулятор вартості',
+    call: 'Дивитися роботи',
+  },
   faq: {
     eyebrow: 'FAQ',
     title: 'Часті питання',
@@ -194,13 +227,14 @@ const fr: ContactText = {
   hero: {
     crumbs: ['Accueil', 'Contact'],
     crumbsLabel: 'Fil d’Ariane',
-    title: 'Parlons de votre projet',
+    title: [`Parlons${N}de`, 'votre projet'],
+    response: `Réponse sous 2${N}jours ouvrés`, // TODO: перевірити
     lead: `Parlez-nous de votre projet dans le formulaire ci-dessous. Nous le lirons personnellement et vous répondrons sous deux jours${N}ouvrés.`,
-    calc: { before: `Vous voulez d’abord connaître le prix${N}? Essayez le `, link: 'calculateur', after: '.' },
+    calc: { question: `Vous voulez d’abord connaître le prix${N}?`, link: 'Calculateur de prix' }, // TODO: перевірити
   },
   form: {
     eyebrow: 'Nous écrire',
-    title: 'Quelques questions pour bien démarrer',
+    title: 'Parlez-nous de votre projet', // TODO: перевірити (новий макет 14.12.2026)
     lead: 'Seuls le nom et l’e-mail sont obligatoires. Le reste nous aide à préparer notre échange.',
     interest: {
       title: 'Ce qui m’intéresse',
@@ -231,7 +265,9 @@ const fr: ContactText = {
     },
     message: 'Message',
     messagePlaceholder: `Parlez-nous de votre projet${N}: ce que vous faites, pour qui, ce qui existe déjà et ce que vous voulez changer`,
-    file: `Ajouter un fichier${N}: brief, présentation ou exemples qui vous plaisent. PDF, JPG, PNG, 10${N}Mo maximum.`,
+    messageHint: `1${N}500${N}caractères maximum.`, // TODO: перевірити
+    fileAction: '+ Ajouter un fichier',
+    file: `Brief, présentation ou exemples qui vous plaisent. PDF, JPG, PNG, 10${N}Mo maximum.`,
     fileChosen: `Fichier${N}: {name} ({size})`,
     fileRemove: 'Retirer le fichier',
     consent: 'J’accepte que le studio conserve mes données pour répondre à ma demande.',
@@ -244,11 +280,16 @@ const fr: ContactText = {
     errConsent: 'Cochez la case pour que nous puissions conserver vos données et vous répondre.',
     errFileSize: `Le fichier dépasse 10${N}Mo. Choisissez-en un plus léger ou ajoutez un lien dans le message.`,
     errFileType: 'Seuls les fichiers PDF, JPG et PNG sont acceptés.',
+    errMessageLong: `Le nombre de caractères autorisé est dépassé. Merci de raccourcir le texte à 1${N}500${N}caractères.`, // TODO: перевірити
+    failedEyebrow: 'Demande non envoyée', // TODO: перевірити
+    retry: 'Réessayer',
     failedTitle: 'La demande n’a pas pu être envoyée',
     failed: 'Vos réponses sont conservées. Réessayez ou écrivez-nous à {email}.',
     subject: `Demande depuis le site${N}: {name}`,
   },
   thanks: {
+    eyebrow: 'Demande envoyée', // TODO: перевірити
+    call: 'Réserver un appel sans attendre', // TODO: перевірити
     title: `Merci, {name}${N}! Nous avons bien reçu votre demande.`,
     text: `Nous la lirons et vous répondrons sous deux jours ouvrés à {email}. Si vous ne recevez rien, vérifiez vos courriers indésirables.`,
     works: 'Voir nos réalisations',
@@ -277,6 +318,13 @@ const fr: ContactText = {
       { title: 'Proposition', text: 'Ce que nous ferons, combien cela coûte et combien de temps cela prendra. La décision vous appartient.' },
     ],
   },
+  // TODO: перевірити тексти «Заклику до дії» (новий макет 14.12.2026)
+  cta: {
+    title: `Vous ne savez pas par où commencer${N}?`,
+    text: ['Répondez à quelques questions dans le calculateur et découvrez un prix indicatif et ce qui le compose. Sans inscription ni engagement.'],
+    message: 'Calculateur de prix',
+    call: 'Voir les réalisations',
+  },
   faq: {
     eyebrow: 'FAQ',
     title: 'Questions fréquentes',
@@ -298,13 +346,14 @@ const en: ContactText = {
   hero: {
     crumbs: ['Home', 'Contact'],
     crumbsLabel: 'Breadcrumbs',
-    title: 'Let’s talk about your project',
+    title: ['Let’s talk about', 'your project'],
+    response: 'Reply within 2 business days', // TODO: перевірити
     lead: 'Tell us about your project in the form below. We’ll read it personally and reply within two business days.',
-    calc: { before: 'Want to know the price first? Try the ', link: 'calculator', after: '.' },
+    calc: { question: 'Want to know the price first?', link: 'Pricing calculator' }, // TODO: перевірити
   },
   form: {
     eyebrow: 'Write to us',
-    title: 'A few questions to get started',
+    title: 'Tell us about your project', // TODO: перевірити (новий макет 14.12.2026)
     lead: 'Only your name and email are required. The rest helps us prepare for the conversation.',
     interest: {
       title: 'I’m interested in',
@@ -335,7 +384,9 @@ const en: ContactText = {
     },
     message: 'Message',
     messagePlaceholder: 'Tell us about your project: what you do, who it’s for, what already exists and what you want to change',
-    file: `Add a file: a brief, a presentation or examples you like. PDF, JPG, PNG, up to 10${N}MB.`,
+    messageHint: `Up to 1,500${N}characters.`, // TODO: перевірити
+    fileAction: '+ Add a file',
+    file: `A brief, a presentation or examples you like. PDF, JPG, PNG, up to 10${N}MB.`,
     fileChosen: 'File: {name} ({size})',
     fileRemove: 'Remove file',
     consent: 'I agree that the studio may store my data to reply to my request.',
@@ -348,11 +399,16 @@ const en: ContactText = {
     errConsent: 'Tick the box so we can store your data and reply.',
     errFileSize: `The file is larger than 10${N}MB. Choose a smaller one or add a link in the message.`,
     errFileType: 'Only PDF, JPG and PNG files are accepted.',
+    errMessageLong: `The character limit has been exceeded. Please shorten the text to 1,500${N}characters.`, // TODO: перевірити
+    failedEyebrow: 'Request not sent', // TODO: перевірити
+    retry: 'Try again',
     failedTitle: 'We couldn’t send your request',
     failed: 'Your answers are saved. Try again or write to us at {email}.',
     subject: 'Website request: {name}',
   },
   thanks: {
+    eyebrow: 'Request sent', // TODO: перевірити
+    call: 'Book a call without waiting', // TODO: перевірити
     title: 'Thank you, {name}! We’ve got your request.',
     text: 'We’ll read it and reply within two business days to {email}. If our email doesn’t arrive, check your spam folder.',
     works: 'See our work',
@@ -380,6 +436,13 @@ const en: ContactText = {
       { title: '30-minute call', text: 'Free. We ask about your task, your clients and your preferred timeline.' },
       { title: 'Proposal', text: 'What we’ll do, what it costs and how long it takes. The decision is yours.' },
     ],
+  },
+  // TODO: перевірити тексти «Заклику до дії» (новий макет 14.12.2026)
+  cta: {
+    title: 'Not sure where to start?',
+    text: ['Answer a few questions in the calculator and see an estimated price and what it’s made of. No sign-up, no commitment.'],
+    message: 'Pricing calculator',
+    call: 'See our work',
   },
   faq: {
     eyebrow: 'FAQ',

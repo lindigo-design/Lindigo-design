@@ -1,7 +1,10 @@
 ---
 /**
- * Блок «03 Що буде далі» сторінки «Контакти» (Figma 450:5825): заголовок блоку і три картки з номером,
- * назвою (H5) і текстом (Body/M). Картки — як «Що входить» у калькуляторі, лише три в ряд.
+ * Блок «03 Що буде далі» сторінки «Контакти». Новий дизайн 14.12.2026: Figma «Lindigo design new site»,
+ * темна 12:9352, світла 12:9651 (раніше — «UI дизайн» 450:5825).
+ * Заголовок блоку як на «Послугах»: мітка над великим заголовком Display L акцентом, лінія знизу.
+ * Нижче вступ (H3 і Body XL), вирівняний по другій колонці кроків, і три кроки в ряд: лінія зверху, великий номер (H1, акцент),
+ * назва (H3) і текст (Body M).
  */
 import { keepLastWords, type Locale } from '../../i18n/ui';
 import { contactText } from '../../i18n/contact';
@@ -16,122 +19,157 @@ const t = contactText[locale].next;
 
 <section class="next" aria-labelledby="next-title">
   <header class="next__head">
-    <p class="next__eyebrow">{t.eyebrow}</p>
-    <h2 class="next__title" id="next-title">{t.title}</h2>
-    <p class="next__lead">{keepLastWords(t.lead)}</p>
+    <!-- у макеті мітка повторює великий заголовок: скрінрідеру досить одного -->
+    <p class="next__eyebrow" aria-hidden="true">{t.eyebrow}</p>
+    <h2 class="next__title" id="next-title">{t.eyebrow}</h2>
   </header>
-  <ol class="next__cards">
-    {
-      t.items.map((item, i) => (
-        <li class="next__card">
-          <span class="next__num">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="next__name">{item.title}</h3>
-          <p class="next__text">{keepLastWords(item.text)}</p>
-        </li>
-      ))
-    }
-  </ol>
+
+  <div class="next__main">
+    <div class="next__intro">
+      <h3 class="next__intro-title">{t.title}</h3>
+      <p class="next__lead">{keepLastWords(t.lead)}</p>
+    </div>
+
+    <ol class="next__steps">
+      {
+        t.items.map((item, i) => (
+          <li class="next__step">
+            <span class="next__num" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="next__name">{item.title}</h3>
+            <p class="next__text">{keepLastWords(item.text)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
 </section>
 
 <style>
   .next {
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
+    gap: var(--space-96);
     padding: var(--space-120) var(--gutter);
-    background: var(--section-bg);
+    background: var(--bg-page);
+    color: var(--text-primary);
   }
 
+  /* Заголовок блоку: мітка над великим заголовком, лінія знизу */
   .next__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
   }
 
   .next__eyebrow {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--accent-text);
+    color: var(--text-tertiary);
   }
 
   .next__title {
     font-family: var(--font-display);
-    font-weight: var(--text-h2--font-weight);
-    font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .next__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+  }
+
+  /* Вступ по сітці кроків: починається з другої колонки й займає другу і третю */
+  .next__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    padding-left: calc((100% - 2 * var(--space-32)) / 3 + var(--space-32));
+  }
+
+  .next__intro-title,
+  .next__name {
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
   }
 
   .next__lead {
-    font-size: var(--text-body-l);
-    line-height: var(--text-body-l--line-height);
+    color: var(--text-secondary);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
   }
 
-  .next__cards {
+  .next__steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-16);
+    gap: var(--space-32);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .next__card {
+  .next__step {
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
-    padding: var(--space-32);
-    border: 1px solid var(--choice-border);
-    border-radius: var(--radius-32);
-    background: var(--choice-bg);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-strong);
   }
 
   .next__num {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
-    color: var(--accent-text);
-  }
-
-  .next__name {
     font-family: var(--font-display);
-    font-weight: var(--text-h5--font-weight);
-    font-size: var(--text-h5);
-    line-height: var(--text-h5--line-height);
+    font-weight: var(--text-h1--font-weight);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+    color: var(--text-accent);
   }
 
   .next__text {
+    color: var(--text-secondary);
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
   }
 
+  /* ---------- Планшет: вступ без відступу, кроки один під одним ---------- */
   @media (max-width: 1100px) {
-    .next__cards {
-      grid-template-columns: minmax(0, 1fr);
+    .next__intro {
+      padding-left: 0;
     }
   }
 
+  @media (max-width: 900px) {
+    .next__steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-40);
+    }
+  }
+
+  /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .next {
-      gap: var(--space-40);
+      gap: var(--space-48);
       padding-block: var(--space-56);
     }
-    .next__title {
-      font-size: var(--text-h2-mobile);
-      line-height: var(--text-h2-mobile--line-height);
-    }
-    .next__lead {
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
-    }
-    .next__card {
-      padding: var(--space-24);
-      border-radius: var(--radius-24);
+    .next__head {
+      padding-bottom: var(--space-24);
     }
   }
 </style>
