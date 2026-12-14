@@ -48,7 +48,7 @@ export const ui = {
         // Перший екран у новому дизайні (Figma 14.12.2026): два рядки й лічильник. TODO relecture FR
         titleMain: 'Design UI/UX',
         titleSub: 'et prototypage',
-        counter: '01 / 05 services',
+        counter: 'Services web · Applications · Sites', // TODO relecture FR
         lead: 'Nous concevons des applications web, des applications mobiles et des sites web complexes. Nous aidons les utilisateurs à trouver rapidement ce dont ils ont besoin et à accomplir leurs tâches sans étapes inutiles.',
         tags: ['Recherche UX', 'Design UI', 'Prototypage', 'Applications web', 'Applications mobiles'],
         // Біжучі рядки під першим екраном (Figma «02б Дві стрічки»): перший — послуги (tags), другий — сфери
@@ -428,7 +428,7 @@ export const ui = {
         // TODO proofread EN
         titleMain: 'UI/UX design',
         titleSub: 'and prototyping',
-        counter: '01 / 05 services',
+        counter: 'Web services · Apps · Websites', // TODO proofread EN
         lead: 'We design web applications, mobile apps, and complex websites. We help users find what they need quickly and complete tasks without unnecessary steps.',
         tags: ['UX Research', 'UI Design', 'Prototyping', 'Web Applications', 'Mobile Apps'],
         tagsLabel: 'What we do',
@@ -794,7 +794,7 @@ export const ui = {
         title: `UI/UX дизайн застосунків і${NBSP}вебплатформ`,
         titleMain: 'UI/UX дизайн',
         titleSub: 'і прототипування',
-        counter: '01 / 05 напрямів',
+        counter: 'Вебсервіси · Застосунки · Сайти',
         lead: 'Проєктуємо вебсервіси, мобільні застосунки та складні сайти. Робимо так, щоб людина швидко знаходила потрібне і виконувала дію без зайвих кроків.',
         tags: ['UX-дослідження', 'UI-дизайн', 'Прототипування', 'Вебсервіси', 'Застосунки'],
         tagsLabel: 'Що робимо',
