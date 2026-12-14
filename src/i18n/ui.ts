@@ -367,7 +367,7 @@ export const ui = {
     menu: {
       label: 'Menu',
       close: 'Fermer le menu',
-      nav: ['Réalisations', 'Services', 'Studio', 'Contact'],
+      nav: ['Réalisations', 'Services', 'Studio', 'Blog', 'Contact'],
       contactTitle: 'Nous joindre',
       call: 'Réserver un appel',
       message: 'Envoyer un message',
@@ -736,7 +736,7 @@ export const ui = {
     menu: {
       label: 'Menu',
       close: 'Close menu',
-      nav: ['Work', 'Services', 'Studio', 'Contact'],
+      nav: ['Work', 'Services', 'Studio', 'Blog', 'Contact'],
       contactTitle: 'Get in touch',
       call: 'Book a call',
       message: 'Send a message',
@@ -1094,7 +1094,7 @@ export const ui = {
     menu: {
       label: 'Меню',
       close: 'Закрити меню',
-      nav: ['Роботи', 'Послуги', 'Студія', 'Контакт'],
+      nav: ['Роботи', 'Послуги', 'Студія', 'Блог', 'Контакт'],
       contactTitle: 'Зв’язок',
       call: 'Записатися на дзвінок',
       message: 'Надіслати повідомлення',
@@ -1138,7 +1138,7 @@ export const ui = {
 export type UI = (typeof ui)[Locale];
 
 /** Адреси пунктів меню: однакові для всіх мов, лише з мовним префіксом */
-export const menuPaths = ['/realisations/', '/services/', '/studio/', '/contact/'] as const;
+export const menuPaths = ['/realisations/', '/services/', '/studio/', '/blog/', '/contact/'] as const;
 
 /**
  * Сторінки напрямів (Figma «Варіант 2», блок «Напрями»). Сайти й магазини ведуть на одну сторінку (план, розділ 3).

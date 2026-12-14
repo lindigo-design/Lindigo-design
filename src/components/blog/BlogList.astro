@@ -1,0 +1,271 @@
+---
+/**
+ * Сторінка блогу, блоки 02 і 03 (Figma «Блог · Editorial · Dark» 83:46338, світла 83:45957; 14.12.2026).
+ * 02 Головна стаття: на --bg-surface фото 664 × 560 і текст поруч — «Нова стаття · рубрика · хвилини» (Label),
+ * назва (H2), опис (Body L), «Читати статтю» (ArrowLink).
+ * 03 Статті: рубрики-пігулки (aria-pressed), сітка по три картки (BlogCard), «Показати ще статті».
+ *
+ * Фільтр: без JavaScript видно всі статті. Скрипт ховає статті інших рубрик і показує перші PAGE штук;
+ * «Показати ще» відкриває наступні й ховається, коли показано все. Для порожньої рубрики — повідомлення.
+ */
+import { Image } from 'astro:assets';
+import ArrowLink from '../ArrowLink.astro';
+import Button from '../Button.astro';
+import BlogCard from './BlogCard.astro';
+import { blogArticles, blogCategories, blogPath } from '../../data/blog';
+import { blogText } from '../../i18n/blog';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = blogText[locale];
+const [featured, ...rest] = blogArticles;
+const f = t.articles[featured.slug];
+const featuredMeta = [t.newLabel, t.categories[featured.category], t.minutes.replace('{n}', String(featured.minutes))].join(' · ');
+/** Скільки статей показувати до «Показати ще» */
+const PAGE = 6;
+const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key: c, label: t.categories[c] }))];
+---
+
+<section class="bf" aria-labelledby="bf-title">
+  <div class="bf__media">
+    <Image src={featured.cover} alt="" widths={[700, 1000, 1400]} sizes="(max-width: 1100px) 100vw, 664px" loading="eager" />
+  </div>
+  <div class="bf__text">
+    <div class="bf__head">
+      <p class="bf__meta type-label">{featuredMeta}</p>
+      <h2 class="bf__title type-h2" id="bf-title">{f.title}</h2>
+    </div>
+    <p class="bf__lead type-body-l">{keepLastWords(f.excerpt)}</p>
+    <ArrowLink href={localePath(locale, blogPath(featured.slug))}>{t.read}</ArrowLink>
+  </div>
+</section>
+
+<section class="bl" aria-label={t.filterLabel} data-blog-list data-page={PAGE}>
+  <div class="bl__chips" role="group" aria-label={t.filterLabel}>
+    {
+      chips.map((c) => (
+        <button class="bl__chip" type="button" aria-pressed={c.key === 'all' ? 'true' : 'false'} data-filter={c.key}>
+          {c.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <ul class="bl__grid" role="list">
+    {
+      rest.map((a) => (
+        <li class="bl__item" data-category={a.category}>
+          <BlogCard locale={locale} article={a} />
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="bl__empty type-body-l" data-empty hidden>{t.empty}</p>
+
+  <div class="bl__more" data-more hidden>
+    <Button variant="secondary" arrow={false}>{t.more}</Button>
+  </div>
+</section>
+
+<style>
+  /* ---------- 02 Головна стаття ---------- */
+  .bf {
+    display: flex;
+    align-items: center;
+    gap: var(--space-64);
+    padding: var(--space-120) var(--gutter);
+    background: var(--bg-surface);
+  }
+  .bf__media {
+    flex: 0 1 664px;
+    aspect-ratio: var(--aspect-blog-featured);
+    overflow: hidden;
+    border-radius: var(--radius-12);
+  }
+  .bf__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .bf__text {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-24);
+  }
+  .bf__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+  .bf__meta {
+    margin: 0;
+    color: var(--text-tertiary);
+  }
+  .bf__title {
+    margin: 0;
+    color: var(--text-heading);
+  }
+  .bf__lead {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  /* ---------- 03 Статті ---------- */
+  .bl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+    padding: var(--space-120) var(--gutter);
+  }
+
+  .bl__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+  }
+  .bl__chip {
+    padding: var(--space-12) var(--space-24);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-btn) var(--ease-out-in),
+      border-color var(--dur-btn) var(--ease-out-in),
+      color var(--dur-btn) var(--ease-out-in);
+  }
+  .bl__chip:hover,
+  .bl__chip:focus-visible {
+    border-color: var(--text-primary);
+  }
+  .bl__chip[aria-pressed='true'] {
+    border-color: var(--text-primary);
+    background: var(--text-primary);
+    color: var(--bg-page);
+  }
+
+  .bl__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-64) var(--space-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bl__item[hidden] {
+    display: none;
+  }
+
+  .bl__empty {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+  .bl__empty[hidden],
+  .bl__more[hidden] {
+    display: none;
+  }
+
+  .bl__more {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ---------- Планшет ---------- */
+  @media (max-width: 1100px) {
+    .bf {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-40);
+    }
+    .bf__media {
+      flex: none;
+    }
+    .bl__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-48) var(--space-24);
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .bf,
+    .bl {
+      padding-block: var(--space-56);
+    }
+    .bf {
+      gap: var(--space-24);
+    }
+    .bl {
+      gap: var(--space-32);
+    }
+    .bl__chips {
+      gap: var(--space-8);
+    }
+    .bl__chip {
+      padding: var(--space-8) var(--space-16);
+    }
+    .bl__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-40);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bl__chip {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-blog-list]').forEach((list) => {
+    const page = Number(list.dataset.page) || 6;
+    const chips = Array.from(list.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const items = Array.from(list.querySelectorAll<HTMLElement>('[data-category]')).filter((el) => el.tagName === 'LI');
+    const empty = list.querySelector<HTMLElement>('[data-empty]')!;
+    const more = list.querySelector<HTMLElement>('[data-more]')!;
+    let key = 'all';
+    let limit = page;
+
+    const render = () => {
+      const matching = items.filter((el) => key === 'all' || el.dataset.category === key);
+      items.forEach((el) => (el.hidden = true));
+      matching.slice(0, limit).forEach((el) => (el.hidden = false));
+      empty.hidden = matching.length > 0;
+      more.hidden = matching.length <= limit;
+    };
+
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        key = chip.dataset.filter ?? 'all';
+        limit = page;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        render();
+      }),
+    );
+
+    more.querySelector('button')?.addEventListener('click', () => {
+      // фокус переходить на першу щойно показану статтю
+      const before = items.filter((el) => !el.hidden).length;
+      limit += page;
+      render();
+      items.filter((el) => !el.hidden)[before]?.querySelector<HTMLAnchorElement>('a')?.focus();
+    });
+
+    render();
+  });
+</script>
