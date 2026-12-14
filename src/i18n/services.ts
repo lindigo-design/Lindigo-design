@@ -16,7 +16,12 @@ export interface ServicesText {
   hero: { crumbs: [string, string]; title: string; counter: string; lead: string };
   situations: {
     eyebrow: string;
+    /** Великий заголовок блоку (Display L) */
+    heading: string;
+    /** Гасло над вступом (H3) */
     title: string;
+    /** Мітка над карткою рішення */
+    solutionLabel: string;
     lead: string;
     /** Підпис списку для скрінрідера */
     listLabel: string;
@@ -59,7 +64,9 @@ const uk: ServicesText = {
   },
   situations: {
     eyebrow: 'Підбір',
+    heading: 'Ваша ситуація',
     title: 'Почніть з вашої ситуації',
+    solutionLabel: 'Можливе рішення',
     lead: 'Не завжди очевидно, яка саме послуга потрібна бізнесу. Оберіть ситуацію, яка вам найближча, щоб побачити можливе рішення.',
     listLabel: 'Ситуації',
     link: 'Дивитися напрям',
@@ -265,7 +272,9 @@ const en: ServicesText = {
   },
   situations: {
     eyebrow: 'Find your solution',
+    heading: 'Your situation', // TODO: перевірити
     title: 'Start with your situation',
+    solutionLabel: 'Possible solution', // TODO: перевірити
     lead: 'It is not always clear which service your business needs. Choose the situation that best describes yours to discover a possible solution.',
     listLabel: 'Situations',
     link: 'Explore this service',
@@ -468,7 +477,9 @@ const fr: ServicesText = {
   },
   situations: {
     eyebrow: 'Trouver une solution',
+    heading: 'Votre situation', // TODO: перевірити
     title: 'Partons de votre situation',
+    solutionLabel: 'Solution possible', // TODO: перевірити
     lead: 'Il n’est pas toujours évident de savoir de quel service votre entreprise a besoin. Choisissez la situation qui vous correspond le mieux pour découvrir une solution possible.',
     listLabel: 'Situations',
     link: 'Découvrir le service',
