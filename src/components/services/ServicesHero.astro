@@ -5,7 +5,8 @@
  * Фон: фото маків на 20 % над кольором сторінки (однакове в обох темах).
  * Зверху: хлібні крихти й місце студії «Нормандія · Франція» (Label), заголовок Display XL великими літерами,
  * поруч рукописний напис (Script M, акцент; декор, однаковий для всіх мов).
- * Нижче: опис Body XL і одна кнопка. Вільне місце — під кнопкою (у макеті екран 982 заввишки, вміст угорі).
+ * Знизу: опис Body L під пунктиром і дві кнопки — «Обговорити проєкт» і «Розрахувати вартість» (оновлення 14.12.2026,
+ * Figma «Hero · оновлено · Послуги» 96:49275). Будова — як у першому екрані послуги: заголовок посередині вільного місця, низ притиснутий.
  * Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
  */
 import { Image } from 'astro:assets';
@@ -24,6 +25,7 @@ interface Props {
     counter: string;
     lead: string;
     primary: string;
+    secondary: string;
   };
   /** Рукописний напис після заголовка (декор) */
   script?: string;
@@ -57,21 +59,23 @@ const { locale, content: t, script } = Astro.props;
 
   <div class="svh__intro">
     <p class="svh__lead">{keepLastWords(t.lead)}</p>
-    <Button href={localePath(locale, '/contact/')} variant="primary">{t.primary}</Button>
+    <div class="svh__actions">
+      <Button href={localePath(locale, '/contact/')} variant="primary">{t.primary}</Button>
+      <Button href={localePath(locale, '/calculator/')} variant="secondary">{t.secondary}</Button>
+    </div>
   </div>
 </section>
 
 <style>
-  /* Згори — шапка (лежить поверх: 28 + 77) і ще 96 до хлібних крихт, разом 200; знизу 128. */
+  /* Як перший екран послуги: згори 104 (шапка лежить поверх), знизу 56; заголовок — посередині вільного місця */
   .svh {
     position: relative;
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--space-96);
     min-height: 100vh;
     min-height: 100svh;
-    padding: calc(var(--space-120) + var(--space-80)) var(--gutter) var(--space-128);
+    padding: calc(var(--space-96) + var(--space-8)) var(--gutter) var(--space-56);
     overflow: hidden;
     background: var(--bg-page);
     color: var(--text-primary);
@@ -98,9 +102,10 @@ const { locale, content: t, script } = Astro.props;
 
   /* ---------- Заголовок ---------- */
   .svh__head {
+    margin-block: auto;
     display: flex;
     flex-direction: column;
-    gap: var(--space-40);
+    gap: var(--space-16);
   }
 
   .svh__meta {
@@ -185,25 +190,38 @@ const { locale, content: t, script } = Astro.props;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-40);
+    gap: var(--space-32);
   }
 
-  /* у макеті опис 905 завширшки */
+  /* Пунктир над описом; опис 598 завширшки (Figma 96:49275) */
   .svh__lead {
-    max-width: 905px;
-    color: var(--text-primary);
+    max-width: 598px;
+    padding-top: var(--space-20);
+    border-top: 1px dashed var(--border-strong);
+    color: var(--text-secondary);
     font-family: var(--font-body);
-    font-weight: var(--text-body-xl--font-weight);
-    font-size: var(--text-body-xl);
-    line-height: var(--text-body-xl--line-height);
-    letter-spacing: var(--text-body-xl--letter-spacing);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
+  }
+
+  .svh__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-20);
   }
 
   /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
     .svh {
-      gap: var(--space-64);
-      padding-top: calc(var(--space-120) + var(--space-40));
+      padding-top: var(--space-128);
+    }
+    .svh__intro {
+      margin-top: var(--space-48);
+    }
+    .svh__lead {
+      max-width: none;
     }
     /* «SERVICES» в один рядок між полями (≈ 6,9 em) */
     .svh__title {
@@ -214,7 +232,6 @@ const { locale, content: t, script } = Astro.props;
   /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .svh {
-      gap: var(--space-48);
       padding-top: var(--space-120);
       padding-bottom: var(--space-96); /* плаваюча панель браузера на iPhone лежить поверх низу екрана */
     }
@@ -228,9 +245,14 @@ const { locale, content: t, script } = Astro.props;
     .svh__head {
       gap: var(--space-24);
     }
+    /* кнопки на всю ширину екрана, між ними 12 */
     .svh__intro {
       align-items: stretch;
-      gap: var(--space-32);
+    }
+    .svh__actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-12);
     }
   }
 </style>
