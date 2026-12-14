@@ -11,6 +11,9 @@ const N = ' '; // нерозривний пробіл
 /** Порядок напрямів: як directionPaths у ui.ts (UI/UX, сайти, магазини, брендинг, фото) */
 export type DirectionKey = 'uiux' | 'sites' | 'shop' | 'branding' | 'photo';
 
+/** Обкладинки «Вибраних проєктів»: картинки — у ServicesProjects.astro */
+export type ProjectSlug = 'datatixx' | 'frelia' | 'luigi-contessi' | 'marishami';
+
 export interface ServicesText {
   meta: { title: string; description: string };
   hero: { crumbs: [string, string]; title: string; counter: string; lead: string };
@@ -30,7 +33,7 @@ export interface ServicesText {
     /** Поки немає тексту рішення: показуємо назву напряму і цей рядок */
     pending: string;
   };
-  projects: { eyebrow: string; title: string; all: string; items: { slug: 'datatixx' | 'frelia'; caption: string }[] };
+  projects: { eyebrow: string; title: string; all: string; items: { slug: ProjectSlug; caption: string }[] };
   directions: {
     eyebrow: string;
     title: string;
@@ -124,6 +127,8 @@ const uk: ServicesText = {
     items: [
       { slug: 'datatixx', caption: 'DataTixx — сайт' },
       { slug: 'frelia', caption: 'Frelia — застосунок і брендинг' },
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi — персональний сайт з e-commerce' },
+      { slug: 'marishami', caption: 'Marishami — салон краси в Каннах' },
     ],
   },
   directions: {
@@ -329,6 +334,8 @@ const en: ServicesText = {
     items: [
       { slug: 'datatixx', caption: 'DataTixx — website' },
       { slug: 'frelia', caption: 'Frelia — app and branding' },
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi — personal website with e-commerce' },
+      { slug: 'marishami', caption: 'Marishami — beauty salon in Cannes' },
     ],
   },
   directions: {
@@ -534,6 +541,8 @@ const fr: ServicesText = {
     items: [
       { slug: 'datatixx', caption: 'DataTixx — site web' },
       { slug: 'frelia', caption: 'Frelia — application et branding' },
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi — site personnel avec espace e-commerce' },
+      { slug: 'marishami', caption: 'Marishami — institut de beauté à Cannes' },
     ],
   },
   directions: {
