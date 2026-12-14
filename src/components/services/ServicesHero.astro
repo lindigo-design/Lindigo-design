@@ -185,6 +185,13 @@ const { locale, content: t, script } = Astro.props;
     white-space: nowrap;
   }
 
+  /* Великі екрани (ширші за макет 1512): знизу на 96 більше, щоб низ не прилипав до краю (рішення власниці 15.12.2026) */
+  @media (min-width: 1513px) {
+    .svh {
+      padding-bottom: calc(var(--space-56) + var(--space-96));
+    }
+  }
+
   /* ---------- Опис і кнопка ---------- */
   .svh__intro {
     display: flex;

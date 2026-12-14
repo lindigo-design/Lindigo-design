@@ -194,6 +194,13 @@ const fitPhone: Record<Locale, number> = { uk: 9, en: 5.2, fr: 9.4 }; // fr і u
     white-space: nowrap;
   }
 
+  /* Великі екрани (ширші за макет 1512): знизу на 96 більше, щоб низ не прилипав до краю (рішення власниці 15.12.2026) */
+  @media (min-width: 1513px) {
+    .ch {
+      padding-bottom: calc(var(--space-56) + var(--space-96));
+    }
+  }
+
   /* ---------- Низ: опис під пунктиром і кнопки ---------- */
   .ch__intro {
     display: flex;
