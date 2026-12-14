@@ -23,6 +23,8 @@ interface Props {
   error?: string;
   required?: boolean;
   disabled?: boolean;
+  /** Підпис лише для скрінрідерів, а на місці підказки в полі — той самий текст (новий макет «Контактів», 14.12.2026) */
+  hideLabel?: boolean;
   /** Помилку показує скрипт (перевірка форми в браузері): під полем — порожній прихований абзац для тексту помилки */
   liveError?: boolean;
 }
@@ -40,6 +42,7 @@ const {
   required = false,
   disabled = false,
   liveError = false,
+  hideLabel = false,
   inputmode,
 } = Astro.props;
 
@@ -49,7 +52,7 @@ const describedBy = [hintId, error ? errorId : undefined].filter(Boolean).join('
 const common = {
   id,
   name,
-  placeholder,
+  placeholder: placeholder ?? (hideLabel ? label : undefined),
   autocomplete,
   inputmode,
   required,
@@ -61,7 +64,7 @@ const common = {
 ---
 
 <div class:list={['field', { 'field--error': error, 'field--disabled': disabled }]}>
-  <label class="field__label" for={id}>{label}</label>
+  <label class:list={['field__label', { 'visually-hidden': hideLabel }]} for={id}>{label}</label>
   {type === 'textarea' ? <textarea {...common} rows="5">{value}</textarea> : <input {...common} type={type} value={value} />}
   {hint && <p class="field__hint" id={hintId}>{hint}</p>}
   {error && <p class="field__error" id={errorId}>{error}</p>}

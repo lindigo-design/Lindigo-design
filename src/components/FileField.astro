@@ -18,6 +18,8 @@ interface Props {
   name?: string;
   /** Текст у картці: що можна додати і обмеження */
   label: string;
+  /** Дія перед текстом («+ Додати файл», новий макет «Контактів» 14.12.2026): тоді без скріпки */
+  action?: string;
   accept?: string;
   /** Текст кнопки, що прибирає обраний файл */
   removeLabel: string;
@@ -25,17 +27,24 @@ interface Props {
   liveError?: boolean;
 }
 
-const { id, name = id, label, accept, removeLabel, disabled = false, liveError = false } = Astro.props;
+const { id, name = id, label, action, accept, removeLabel, disabled = false, liveError = false } = Astro.props;
 const errorId = `${id}-error`;
 ---
 
 <div class:list={['file-field', { 'file-field--disabled': disabled }]} data-file-field>
   <div class="file-field__drop">
-    <span class="file-field__icon" aria-hidden="true">
-      <img src={clipDark.src} width={clipDark.width} height={clipDark.height} alt="" data-theme-only="dark" />
-      <img src={clipLight.src} width={clipLight.width} height={clipLight.height} alt="" data-theme-only="light" />
-    </span>
-    <label class="file-field__label" for={id}>{label}</label>
+    {
+      !action && (
+        <span class="file-field__icon" aria-hidden="true">
+          <img src={clipDark.src} width={clipDark.width} height={clipDark.height} alt="" data-theme-only="dark" />
+          <img src={clipLight.src} width={clipLight.width} height={clipLight.height} alt="" data-theme-only="light" />
+        </span>
+      )
+    }
+    <label class="file-field__label" for={id}>
+      {action && <span class="file-field__action">{action}</span>}
+      <span class="file-field__text">{label}</span>
+    </label>
     <input class="file-field__input" type="file" id={id} name={name} accept={accept} disabled={disabled} />
   </div>
   <p class="file-field__chosen" data-file-chosen hidden>
@@ -79,6 +88,22 @@ const errorId = `${id}-error`;
     font-size: var(--text-body-s);
     line-height: var(--text-body-s--line-height);
     color: var(--text-muted);
+  }
+
+  /* «+ Додати файл» — Button M, колір тексту; поруч текст займає решту рядка */
+  .file-field__label:has(.file-field__action) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-4) var(--space-16);
+  }
+  .file-field__action {
+    flex: none;
+    font-weight: var(--text-button-m--font-weight);
+    color: var(--text-primary);
+  }
+  .file-field__label:has(.file-field__action) .file-field__text {
+    flex: 1 1 260px;
   }
 
   .file-field__input {

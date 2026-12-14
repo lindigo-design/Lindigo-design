@@ -48,6 +48,8 @@ export interface ContactText {
     budget: { title: string; hint: string; options: { value: string; label: string }[] };
     message: string;
     messagePlaceholder: string;
+    /** Дія в картці файлу («+ Додати файл»), далі — file: що можна додати і обмеження (новий макет 14.12.2026) */
+    fileAction: string;
     file: string;
     fileChosen: string;
     fileRemove: string;
@@ -100,7 +102,7 @@ const uk: ContactText = {
   },
   form: {
     eyebrow: 'Написати нам',
-    title: 'Кілька питань, щоб почати',
+    title: 'Розкажіть про проєкт',
     lead: 'Обов’язкові лише ім’я та email. Решта допоможе нам підготуватися до розмови.',
     interest: {
       title: 'Мене цікавить',
@@ -131,7 +133,8 @@ const uk: ContactText = {
     },
     message: 'Повідомлення',
     messagePlaceholder: 'Розкажіть про проєкт: що ви робите, для кого, що вже є і що хочете змінити',
-    file: `Додати файл: бриф, презентація або приклади, які вам подобаються. PDF, JPG, PNG, до 10${N}МБ.`,
+    fileAction: '+ Додати файл',
+    file: `Бриф, презентація або приклади, які вам подобаються. PDF, JPG, PNG, до 10${N}МБ.`,
     fileChosen: 'Файл: {name} ({size})',
     fileRemove: 'Прибрати файл',
     consent: 'Я погоджуюсь, що студія збереже мої дані, щоб відповісти на запит.',
@@ -205,7 +208,7 @@ const fr: ContactText = {
   },
   form: {
     eyebrow: 'Nous écrire',
-    title: 'Quelques questions pour bien démarrer',
+    title: 'Parlez-nous de votre projet', // TODO: перевірити (новий макет 14.12.2026)
     lead: 'Seuls le nom et l’e-mail sont obligatoires. Le reste nous aide à préparer notre échange.',
     interest: {
       title: 'Ce qui m’intéresse',
@@ -236,7 +239,8 @@ const fr: ContactText = {
     },
     message: 'Message',
     messagePlaceholder: `Parlez-nous de votre projet${N}: ce que vous faites, pour qui, ce qui existe déjà et ce que vous voulez changer`,
-    file: `Ajouter un fichier${N}: brief, présentation ou exemples qui vous plaisent. PDF, JPG, PNG, 10${N}Mo maximum.`,
+    fileAction: '+ Ajouter un fichier',
+    file: `Brief, présentation ou exemples qui vous plaisent. PDF, JPG, PNG, 10${N}Mo maximum.`,
     fileChosen: `Fichier${N}: {name} ({size})`,
     fileRemove: 'Retirer le fichier',
     consent: 'J’accepte que le studio conserve mes données pour répondre à ma demande.',
@@ -310,7 +314,7 @@ const en: ContactText = {
   },
   form: {
     eyebrow: 'Write to us',
-    title: 'A few questions to get started',
+    title: 'Tell us about your project', // TODO: перевірити (новий макет 14.12.2026)
     lead: 'Only your name and email are required. The rest helps us prepare for the conversation.',
     interest: {
       title: 'I’m interested in',
@@ -341,7 +345,8 @@ const en: ContactText = {
     },
     message: 'Message',
     messagePlaceholder: 'Tell us about your project: what you do, who it’s for, what already exists and what you want to change',
-    file: `Add a file: a brief, a presentation or examples you like. PDF, JPG, PNG, up to 10${N}MB.`,
+    fileAction: '+ Add a file',
+    file: `A brief, a presentation or examples you like. PDF, JPG, PNG, up to 10${N}MB.`,
     fileChosen: 'File: {name} ({size})',
     fileRemove: 'Remove file',
     consent: 'I agree that the studio may store my data to reply to my request.',
