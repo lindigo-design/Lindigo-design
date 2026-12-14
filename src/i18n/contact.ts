@@ -39,6 +39,8 @@ export interface ContactText {
     lead: string;
     /** Рядок під описом: питання і посилання на калькулятор */
     calc: { question: string; link: string };
+    /** Головна кнопка першого екрана: веде до форми (Figma «Hero · оновлено · Контакти», 14.12.2026) */
+    tell: string;
   };
   form: {
     eyebrow: string;
@@ -113,6 +115,7 @@ const uk: ContactText = {
     response: 'Відповідь — 2 робочі дні',
     lead: 'Розкажіть про проєкт у формі нижче. Ми прочитаємо особисто і відповімо протягом двох робочих днів.',
     calc: { question: 'Хочете спершу дізнатися ціну?', link: 'Калькулятор вартості' },
+    tell: 'Розповісти про проєкт',
   },
   form: {
     eyebrow: 'Написати нам',
@@ -231,6 +234,7 @@ const fr: ContactText = {
     response: `Réponse sous 2${N}jours ouvrés`, // TODO: перевірити
     lead: `Parlez-nous de votre projet dans le formulaire ci-dessous. Nous le lirons personnellement et vous répondrons sous deux jours${N}ouvrés.`,
     calc: { question: `Vous voulez d’abord connaître le prix${N}?`, link: 'Calculateur de prix' }, // TODO: перевірити
+    tell: 'Présenter votre projet', // TODO relecture FR
   },
   form: {
     eyebrow: 'Nous écrire',
@@ -350,6 +354,7 @@ const en: ContactText = {
     response: 'Reply within 2 business days', // TODO: перевірити
     lead: 'Tell us about your project in the form below. We’ll read it personally and reply within two business days.',
     calc: { question: 'Want to know the price first?', link: 'Pricing calculator' }, // TODO: перевірити
+    tell: 'Tell us about your project', // TODO proofread EN
   },
   form: {
     eyebrow: 'Write to us',
