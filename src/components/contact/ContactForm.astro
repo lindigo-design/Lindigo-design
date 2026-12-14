@@ -656,8 +656,24 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
     .contact-form__fields {
       grid-template-columns: minmax(0, 1fr);
     }
+    /* чіпи — сітка у дві колонки однакової ширини: текст по центру, довгий переноситься всередині плитки */
+    .contact-form :global(.pills) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
     .contact-form :global(.pill) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-12) var(--space-16);
+      border-radius: var(--radius-12);
       white-space: normal;
+      text-align: center;
+    }
+    /* непарна остання плитка («Ще не знаю» в бюджеті) — на всю ширину */
+    .contact-form :global(.pill:last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
     }
     /* на телефоні кнопки на всю ширину */
     .contact-form__submit :global(.btn),
