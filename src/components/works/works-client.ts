@@ -3,11 +3,19 @@
  * Стан: вибрані типи й сфери. Усередині меню — «або», між меню — «і»; порожньо — показано все.
  * У меню вибір чернетковий: «Показати N» застосовує, закриття без нього повертає застосований вибір.
  * Стан пишеться в адресу (?type=sites,shops&sphere=health); посилання з data-filter-link застосовують фільтр без перезавантаження.
+ * Телефон (до 640): меню немає, «Фільтри» відкриває шторку (<dialog>) з обома групами; вибране показано чипами
+ * з хрестиком під панеллю.
  */
+import { titleCase, type TitleLocale } from '../../i18n/title-case';
+
 type MenuId = 'type' | 'sphere';
+type Plural = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 interface Texts {
   show: string;
-  result: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+  result: Plural;
+  count: Plural;
+  showSheet: Plural;
+  remove: string;
   locale: string;
 }
 
@@ -38,7 +46,16 @@ export function initWorksCatalog() {
     return okType && okSphere;
   };
   const countFor = (sel: Record<MenuId, Set<string>>) => cards.filter((c) => matches(c, sel)).length;
-  const resultText = (n: number) => (texts.result[plural.select(n)] ?? texts.result.other).replace('{n}', String(n));
+  const pl = (forms: Plural, n: number) => (forms[plural.select(n)] ?? forms.other).replace('{n}', String(n));
+  const resultText = (n: number) => pl(texts.result, n);
+  const countEl = root.querySelector<HTMLElement>('[data-count]');
+  const selectedEl = root.querySelector<HTMLElement>('[data-selected]');
+  const totalBadge = root.querySelector<HTMLElement>('[data-badge-total]');
+  const openFirst = root.querySelector<HTMLElement>('[data-open-first]');
+  const phone = matchMedia('(max-width: 640px)');
+  /** Назва пункту фільтра для чипа */
+  const optionName = (id: MenuId, value: string) =>
+    boxes(id).find((b) => b.value === value)?.closest('label')?.querySelector('.wc__name')?.textContent?.trim() ?? value;
 
   /** Чернетка меню id разом із застосованим вибором іншого меню */
   const draft = (id: MenuId) => ({ ...applied, [id]: checked(id) }) as Record<MenuId, Set<string>>;
@@ -61,6 +78,14 @@ export function initWorksCatalog() {
     }
     for (const m of modules) m.hidden = !m.querySelector('[data-card]:not([hidden])');
     if (result) result.textContent = resultText(shown);
+    if (countEl) countEl.textContent = pl(texts.count, shown);
+    const totalSelected = applied.type.size + applied.sphere.size;
+    if (totalBadge) {
+      totalBadge.hidden = totalSelected === 0;
+      totalBadge.textContent = String(totalSelected);
+    }
+    openFirst?.classList.toggle('has-selection', totalSelected > 0);
+    renderTags();
     if (empty) empty.hidden = shown > 0;
 
     for (const id of MENUS) {
@@ -92,6 +117,88 @@ export function initWorksCatalog() {
       applied[id] = new Set(values);
       syncBoxes(id);
     }
+  }
+
+  // ---------- Телефон: вибрані фільтри чипами ----------
+  function renderTags() {
+    if (!selectedEl) return;
+    selectedEl.replaceChildren(
+      ...MENUS.flatMap((id) =>
+        [...applied[id]].map((value) => {
+          const name = optionName(id, value);
+          const tag = document.createElement('button');
+          tag.type = 'button';
+          tag.className = 'wc__tag';
+          tag.dataset.group = id;
+          tag.dataset.value = value;
+          tag.setAttribute('aria-label', texts.remove.replace('{name}', name));
+          tag.innerHTML =
+            '<span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+          tag.querySelector('span')!.textContent = name;
+          return tag;
+        }),
+      ),
+    );
+  }
+
+  selectedEl?.addEventListener('click', (e) => {
+    const tag = (e.target as Element).closest<HTMLElement>('.wc__tag');
+    if (!tag) return;
+    const next = (tag.nextElementSibling || tag.previousElementSibling) as HTMLElement | null;
+    const nextKey = next ? `${next.dataset.group}:${next.dataset.value}` : '';
+    applied[tag.dataset.group as MenuId].delete(tag.dataset.value || '');
+    MENUS.forEach(syncBoxes);
+    render();
+    writeUrl();
+    // фокус — на сусідній чип або на кнопку «Фільтри»
+    const target = [...selectedEl.querySelectorAll<HTMLElement>('.wc__tag')].find((t) => `${t.dataset.group}:${t.dataset.value}` === nextKey);
+    (target || openFirst)?.focus();
+  });
+
+  // ---------- Телефон: шторка ----------
+  const sheet = root.querySelector<HTMLDialogElement>('[data-sheet]');
+  const sheetBoxes = (id: MenuId) => [...(sheet?.querySelectorAll<HTMLInputElement>(`input[data-group="${id}"]`) ?? [])];
+  const sheetSel = () =>
+    Object.fromEntries(MENUS.map((id) => [id, new Set(sheetBoxes(id).filter((b) => b.checked).map((b) => b.value))])) as Record<MenuId, Set<string>>;
+  const tc = (s: string) => titleCase(s, texts.locale as TitleLocale);
+
+  function updateSheet() {
+    const label = sheet?.querySelector<HTMLElement>('.wc__sheet-apply .btn__label');
+    if (label) label.textContent = tc(pl(texts.showSheet, countFor(sheetSel())));
+  }
+
+  function openSheet() {
+    if (!sheet) return;
+    close();
+    MENUS.forEach((id) => sheetBoxes(id).forEach((b) => (b.checked = applied[id].has(b.value))));
+    updateSheet();
+    sheet.showModal();
+    sheet.querySelector<HTMLElement>('.wc__sheet-body')?.scrollTo(0, 0);
+  }
+
+  if (sheet) {
+    sheet.addEventListener('change', updateSheet);
+    sheet.querySelector('[data-sheet-close]')?.addEventListener('click', () => sheet.close());
+    // клік по затемненню (поза вмістом шторки) закриває
+    sheet.addEventListener('click', (e) => {
+      if (e.target === sheet) sheet.close();
+    });
+    sheet.querySelector('.wc__sheet-reset')?.addEventListener('click', () => {
+      MENUS.forEach((id) => sheetBoxes(id).forEach((b) => (b.checked = false)));
+      updateSheet();
+    });
+    sheet.querySelector('.wc__sheet-apply')?.addEventListener('click', () => {
+      const sel = sheetSel();
+      MENUS.forEach((id) => (applied[id] = sel[id]));
+      MENUS.forEach(syncBoxes);
+      sheet.close();
+      render();
+      writeUrl();
+    });
+    sheet.addEventListener('close', () => openFirst?.focus());
+    phone.addEventListener('change', () => {
+      if (!phone.matches && sheet.open) sheet.close();
+    });
   }
 
   // ---------- Відкриття й закриття меню ----------
@@ -137,7 +244,11 @@ export function initWorksCatalog() {
     });
   }
 
-  root.querySelector('[data-open-first]')?.addEventListener('click', () => (open === 'type' ? close() : show('type')));
+  openFirst?.addEventListener('click', () => {
+    if (phone.matches && sheet) openSheet();
+    else if (open === 'type') close();
+    else show('type');
+  });
 
   document.addEventListener('click', (e) => {
     if (open && !menu(open).contains(e.target as Node) && !(e.target as Element).closest?.('[data-open-first]')) close();

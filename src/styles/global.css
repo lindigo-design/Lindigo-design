@@ -295,6 +295,7 @@
   --aspect-works-app-main: 548 / 496; /* 5 колонок, «Застосунки» */
   --aspect-works-app-wide: 780 / 496; /* 7 колонок, «Застосунки» */
   --aspect-works-thumb: 320 / 180; /* 3 колонки, малі картки «Застосунків» */
+  --aspect-works-phone: 4 / 3; /* усі картки «Робіт» на телефоні — вищі за планшетні */
   --aspect-works-featured: 664 / 856; /* великий проєкт DataTixx на всю висоту ряду */
   --aspect-blog-photo: 664 / 746; /* фото статті, блок «Блог» */
   --aspect-blog-card: 434 / 244; /* обкладинка статті в сітці блогу й «Читайте також» (Figma 83:46653) */
@@ -369,11 +370,12 @@
     --text-body-xl: 1.25rem; /* 20px */
     --text-body-xl--line-height: 140%;
     --text-display-xl: 3rem; /* 48px */
-    --text-display-xl--line-height: 100%;
+    /* заголовки h1 на телефоні — з трохи більшим інтерліньяжем, щоб великі літери не злипалися (рішення власниці, 14.12.2026) */
+    --text-display-xl--line-height: 110%;
     --text-display-l: 2.5rem; /* 40px */
-    --text-display-l--line-height: 100%;
+    --text-display-l--line-height: 110%;
     --text-h1: 2.25rem; /* 36px */
-    --text-h1--line-height: 111.1111%;
+    --text-h1--line-height: 120%;
     --text-h2: 1.75rem; /* 28px */
     --text-h2--line-height: 128.5714%;
     --text-h3: 1.5rem; /* 24px */

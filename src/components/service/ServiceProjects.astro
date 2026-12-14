@@ -603,6 +603,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .card {
       gap: var(--space-12);
     }
+    /* на телефоні кнопка «Дивитися кейс» на всю ширину */
+    .feature__about :global(.btn) {
+      align-self: stretch;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

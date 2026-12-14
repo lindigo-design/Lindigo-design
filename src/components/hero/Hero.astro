@@ -22,6 +22,9 @@ const { locale } = Astro.props;
 const t = ui[locale].hero;
 // Другий рядок може мати «|»: там він ділиться на два на планшеті й телефоні
 const line2 = t.title[1].split('|');
+// Ширина найдовших рядків заголовка в em (рядок 1; рядок 2 без відступу), з невеликим запасом.
+// На планшеті й телефоні заголовок зменшується, щоб найдовший рядок вміщався між полями.
+const titleFit: Record<Locale, [number, number]> = { fr: [5.4, 8.5], uk: [6.7, 6.45], en: [6.25, 4.6] };
 const bgWidths = [768, 1280, 1920, 2752];
 ---
 
@@ -52,7 +55,7 @@ const bgWidths = [768, 1280, 1920, 2752];
     <div class="hero__shade"></div>
   </div>
 
-  <div class="hero__head">
+  <div class="hero__head" style={`--fit-1: ${titleFit[locale][0]}; --fit-2: ${titleFit[locale][1]}`}>
     <div class="hero__meta">
       <p>{t.studio}</p>
       <p>{t.place}</p>
@@ -332,8 +335,19 @@ const bgWidths = [768, 1280, 1920, 2752];
     .hero {
       padding-top: var(--space-128);
     }
+    .hero__head {
+      --indent: var(--space-64);
+      container-type: inline-size;
+    }
+    .hero__title {
+      font-size: min(
+        var(--text-display-xl),
+        calc(100cqi / var(--fit-1)),
+        calc((100cqi - var(--indent)) / var(--fit-2))
+      );
+    }
     .hero__line--indent {
-      padding-left: var(--space-64);
+      padding-left: var(--indent);
     }
     .hero__br {
       display: inline;
@@ -369,11 +383,22 @@ const bgWidths = [768, 1280, 1920, 2752];
     :global(:root[data-theme='light']) .hero__shade {
       background: color-mix(in srgb, var(--bg-page) 55%, transparent);
     }
-    .hero__line--indent {
-      padding-left: var(--space-32);
+    .hero__head {
+      --indent: var(--space-32);
+    }
+    /* рядки не наїжджають один на одного: інтерліньяж — з токена (правило власниці для h1 на телефоні, 14.12.2026) */
+    .hero__line {
+      margin-bottom: 0;
+    }
+    /* «always» — під останнім словом, правим краєм по ньому, щоб не виходило за край екрана */
+    .hero__title {
+      padding-bottom: var(--space-24);
     }
     .hero__script {
-      bottom: var(--space-16);
+      top: calc(100% - var(--space-24));
+      right: 0;
+      bottom: auto;
+      left: auto;
       margin-left: 0;
     }
     .hero__sub {
@@ -387,9 +412,14 @@ const bgWidths = [768, 1280, 1920, 2752];
     .hero__tagline {
       text-align: left;
     }
+    /* кнопки на всю ширину екрана, між ними 12 (Figma, телефон 390) */
+    .hero__intro {
+      align-items: stretch;
+    }
     .hero__actions {
       flex-direction: column;
       align-items: stretch;
+      gap: var(--space-12);
     }
     .hero__bottom > :global(.work-card) {
       width: 100%;

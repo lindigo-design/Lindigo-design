@@ -185,5 +185,10 @@ const { locale, content: t } = Astro.props;
       gap: var(--space-32);
       padding-block: var(--space-56);
     }
+    /* фото вертикальне — на телефоні показуємо його у власній пропорції, як на комп'ютері */
+    .wb__photo :global(img) {
+      aspect-ratio: var(--aspect-blog-photo);
+      object-position: 50% 0;
+    }
   }
 </style>
