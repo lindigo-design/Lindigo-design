@@ -113,11 +113,11 @@ export const blogText: Record<Locale, BlogText> = {
         title: 'Comment préparer la refonte de votre site',
         excerpt: 'Ce qu’il faut réunir avant le premier rendez-vous, les questions à vous poser avec votre équipe et comment savoir si votre site doit vraiment changer.',
       },
-      'prix-site-web': { title: 'De quoi se compose le prix d’un site', excerpt: 'Pages, textes, langues, développement : ce qui influence le tarif et comment ne pas payer pour le superflu.' },
+      'prix-site-web': { title: 'De quoi se compose le prix d’un site', excerpt: 'Pages, textes, langues, développement\u00A0: ce qui influence le tarif et comment ne pas payer pour le superflu.' },
       logobook: { title: 'Qu’est-ce qu’un logobook et à quoi sert-il pour une petite entreprise', excerpt: 'Des règles pour le logo qui protègent votre marque des modifications improvisées.' },
-      'shopify-ou-code': { title: 'Shopify ou code sur mesure : que choisir pour votre boutique', excerpt: 'Nous comparons la rapidité de lancement, le coût et la liberté de modification.' },
+      'shopify-ou-code': { title: 'Shopify ou code sur mesure\u00A0: que choisir pour votre boutique', excerpt: 'Nous comparons la rapidité de lancement, le coût et la liberté de modification.' },
       'preparer-shooting-photo': { title: 'Comment préparer une séance photo pour votre marque', excerpt: 'Quoi apporter, comment s’habiller et quoi convenir avec le photographe à l’avance.' },
-      'difference-ux-ui': { title: 'Quelle différence entre UX et UI', excerpt: 'En termes simples : comment fonctionne un produit et à quoi il ressemble.' },
+      'difference-ux-ui': { title: 'Quelle différence entre UX et UI', excerpt: 'En termes simples\u00A0: comment fonctionne un produit et à quoi il ressemble.' },
       'refonte-logo': { title: 'Quand faut-il moderniser son logo', excerpt: 'Quelques signes que votre logo ne correspond plus à ce qu’est devenue votre entreprise.' },
     },
     article: {
@@ -206,7 +206,7 @@ export const redesignArticleText: Record<Locale, RedesignArticleText> = {
   // TODO relecture FR
   fr: {
     lead: 'Une refonte, ce n’est pas seulement un nouveau look. C’est l’occasion de rendre votre site clair pour vos clients. Voici ce qu’il vaut la peine de préparer pour que le travail avance plus vite et que le résultat soit plus proche de vos besoins.',
-    caption: { label: 'Premier rendez-vous', text: 'Faire connaissance : objectifs, public, exemples.' },
+    caption: { label: 'Premier rendez-vous', text: 'Faire connaissance\u00A0: objectifs, public, exemples.' },
     goal: {
       title: 'Commencez par l’objectif',
       text: `Écrivez en une phrase pourquoi vous avez besoin d’un nouveau site. Par exemple${NBSP}: «${NBSP}Pour que les clients réservent en ligne au lieu d’appeler${NBSP}». L’objectif aide à décider quoi garder et quoi supprimer.`,
@@ -224,13 +224,13 @@ export const redesignArticleText: Record<Locale, RedesignArticleText> = {
     },
     quote: { text: `«${NBSP}Un bon brief épargne des semaines de corrections.${NBSP}»`, script: 'simple & clear' },
     checklist: {
-      tip: 'Conseil : rassemblez vos exemples dans un seul dossier ou document pour ne rien perdre avant le rendez-vous.',
+      tip: 'Conseil\u00A0: rassemblez vos exemples dans un seul dossier ou document pour ne rien perdre avant le rendez-vous.',
       label: 'Check-list',
       title: ['Quoi apporter', 'au premier', 'rendez-vous'],
       materials: { title: 'Les éléments', text: `Logo, photos, textes, prix. Même si certains sont dépassés, mieux vaut tout montrer${NBSP}: nous déciderons ensemble quoi mettre à jour.` },
-      examples: { title: 'Les exemples', text: 'Les sites que vous aimez et ceux que vous n’aimez pas. Expliquez pourquoi : cela en dit plus sur vos goûts que n’importe quel discours.' },
+      examples: { title: 'Les exemples', text: 'Les sites que vous aimez et ceux que vous n’aimez pas. Expliquez pourquoi\u00A0: cela en dit plus sur vos goûts que n’importe quel discours.' },
     },
-    related: { title: 'Sites web clés en main', text: `De la structure à la mise en ligne : design, textes, développement et nom de domaine. À partir de 1${NBSP}900${NBSP}€.` },
+    related: { title: 'Sites web clés en main', text: `De la structure à la mise en ligne\u00A0: design, textes, développement et nom de domaine. À partir de 1${NBSP}900${NBSP}€.` },
   },
   // TODO proofread EN
   en: {

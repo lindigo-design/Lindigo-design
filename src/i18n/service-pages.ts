@@ -132,13 +132,13 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO relecture FR
     fr: {
-      meta: { title: 'Sites web clés en main : landing pages, sites vitrines, sites d’entreprise — Lindigo Design Studio' },
+      meta: { title: 'Sites web clés en main\u00A0: landing pages, sites vitrines, sites d’entreprise — Lindigo Design Studio' },
       hero: {
         crumb: 'Sites web clés en main',
         titleMain: 'Sites web',
         titleSub: 'clés en main',
         counter: '02 / 05 services',
-        lead: 'Nous créons votre site de la structure à la mise en ligne : design, textes, développement et nom de domaine. Vous recevez un site prêt à l’emploi, facile à mettre à jour vous-même.',
+        lead: 'Nous créons votre site de la structure à la mise en ligne\u00A0: design, textes, développement et nom de domaine. Vous recevez un site prêt à l’emploi, facile à mettre à jour vous-même.',
         tags: ['Landing pages', 'Sites vitrines', 'Sites d’entreprise', 'Rédaction', 'Développement'],
       },
       audience: {
@@ -188,7 +188,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
           },
           {
             title: 'Site vitrine',
-            for: 'Pour les petites entreprises : services, réalisations, présentation et contacts.',
+            for: 'Pour les petites entreprises\u00A0: services, réalisations, présentation et contacts.',
             price: eur('3 800'),
             items: [`Jusqu’à 5${NBSP}pages`, 'Design pour ordinateur et mobile', 'Formulaire de contact et carte', 'Développement, nom de domaine et statistiques', 'Guide pour mettre à jour le site vous-même', `3${NBSP}séries de modifications à chaque étape`],
             action: 'Discuter d’un site vitrine',
@@ -204,7 +204,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         note: 'Le prix de départ couvre les prestations indiquées dans chaque carte. Les pages, langues et textes supplémentaires font l’objet d’un devis distinct, validé avant le début des travaux.',
         banner: {
           title: `Besoin d’une boutique en ligne${NBSP}?`,
-          text: 'Pour vendre vos produits en ligne, nous proposons une prestation distincte : catalogue, panier, paiement et livraison.',
+          text: 'Pour vendre vos produits en ligne, nous proposons une prestation distincte\u00A0: catalogue, panier, paiement et livraison.',
           action: 'Boutiques en ligne',
         },
       },
@@ -212,7 +212,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         title: 'Questions sur les sites web',
         items: [
           { q: `Pourrai-je modifier le site moi-même${NBSP}?`, a: 'Oui. Après la mise en ligne, nous vous montrons comment modifier les textes et les photos et ajouter des pages. Aucune compétence en programmation n’est nécessaire.' },
-          { q: `Sur quelle plateforme créez-vous les sites${NBSP}?`, a: 'Nous choisissons la plateforme selon le projet : un site rapide et facile à mettre à jour pour vous. Nous vous expliquons notre choix après avoir découvert votre projet.' },
+          { q: `Sur quelle plateforme créez-vous les sites${NBSP}?`, a: 'Nous choisissons la plateforme selon le projet\u00A0: un site rapide et facile à mettre à jour pour vous. Nous vous expliquons notre choix après avoir découvert votre projet.' },
           { q: `De quoi avez-vous besoin pour commencer${NBSP}?`, a: 'Parlez-nous de votre activité, de vos clients et de ce que le site doit accomplir. Si vous avez un logo, des photos, des textes ou des exemples de sites que vous aimez, envoyez-les-nous. Sinon, nous commencerons par en discuter.' },
           { q: `Peut-on commander uniquement le design${NBSP}?`, a: 'Oui. Nous pouvons réaliser les maquettes du site dans Figma, et votre équipe se charge du développement. Le périmètre et le prix sont convenus séparément.' },
           { q: `Qui rédige les textes du site${NBSP}?`, a: 'Nous pouvons rédiger les textes à partir de vos documents et d’un échange avec vous, ou retravailler les vôtres. Ce qui est inclus dans le prix est indiqué dans la carte de chaque prestation.' },
@@ -436,7 +436,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         ownGroup: 'Autres projets',
         feature: {
           what: 'Une boutique de pneus, de pièces et d’équipements pour tout-terrain, motos et 4×4.',
-          did: 'Design de la boutique en ligne : catalogue, recherche par véhicule, panier',
+          did: 'Design de la boutique en ligne\u00A0: catalogue, recherche par véhicule, panier',
           industry: 'Auto et tout-terrain',
         },
         cards: [
@@ -449,7 +449,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         steps: [
           { title: 'Découverte', text: 'Nous vous interrogeons sur vos produits, vos acheteurs et la livraison. Nous regardons comment vendent vos concurrents.', result: 'Plan de la boutique.' },
           { title: 'Catalogue', text: 'Nous concevons les catégories, les filtres et la fiche produit pour que l’acheteur trouve vite ce qu’il cherche.', result: 'Structure du catalogue et schémas des pages.' },
-          { title: 'Panier et paiement', text: 'Nous simplifions la commande : moins de champs, une livraison et un paiement clairs.', result: 'Parcours d’achat du panier au paiement.' },
+          { title: 'Panier et paiement', text: 'Nous simplifions la commande\u00A0: moins de champs, une livraison et un paiement clairs.', result: 'Parcours d’achat du panier au paiement.' },
           { title: 'Design', text: 'Nous habillons la boutique aux couleurs de votre marque, pour ordinateur et mobile.', result: 'Maquettes des pages clés dans Figma.' },
           { title: 'Développement', text: 'Nous configurons la boutique, connectons le paiement et la livraison, ajoutons les produits.', result: 'Boutique fonctionnelle sur une adresse de test.' },
           { title: 'Mise en ligne', text: 'Nous publions la boutique et vous montrons comment ajouter des produits et traiter les commandes.', result: 'Boutique en ligne et petit guide d’utilisation.' },
@@ -467,14 +467,14 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
           },
           {
             title: 'Boutique sur mesure',
-            for: 'Pour des besoins particuliers : catalogue atypique, intégrations, logique spécifique.',
+            for: 'Pour des besoins particuliers\u00A0: catalogue atypique, intégrations, logique spécifique.',
             price: eur('8 900'),
             items: ['Catalogue et filtres adaptés à vos produits', 'Panier, paiement et livraison', 'Espace client', 'Design pour ordinateur et mobile', 'Développement et connexion du nom de domaine', `3${NBSP}séries de modifications à chaque étape`],
             action: 'Discuter d’une boutique',
           },
           {
             title: 'Photos produits',
-            for: 'Prestation complémentaire : des photos homogènes pour tout le catalogue.',
+            for: 'Prestation complémentaire\u00A0: des photos homogènes pour tout le catalogue.',
             price: eur('650'),
             items: ['Une demi-journée de prise de vue', 'Produits sur un fond identique', 'Retouche et recadrage pour le site', 'Formats pour le catalogue et les réseaux sociaux', 'Sélection des meilleures images', 'Fichiers pour le web et l’impression'],
             action: 'Discuter d’une séance photo',
@@ -483,14 +483,14 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         note: 'Le prix de départ couvre les prestations indiquées dans chaque carte. Les produits supplémentaires, les langues et la reprise d’une ancienne boutique font l’objet d’un devis distinct, validé avant le début des travaux.',
         banner: {
           title: `Besoin d’un site classique${NBSP}?`,
-          text: 'Si vous ne prévoyez pas de vendre en ligne, nous proposons une prestation distincte : landing page, site vitrine ou site d’entreprise.',
+          text: 'Si vous ne prévoyez pas de vendre en ligne, nous proposons une prestation distincte\u00A0: landing page, site vitrine ou site d’entreprise.',
           action: 'Sites web clés en main',
         },
       },
       faq: {
         title: 'Questions sur les boutiques',
         items: [
-          { q: `Shopify ou code sur mesure : que choisir${NBSP}?`, a: 'Shopify convient à la plupart des boutiques : il se lance plus vite et se met facilement à jour soi-même. Le code sur mesure est utile si votre catalogue est particulier ou si vous avez des intégrations complexes.' },
+          { q: `Shopify ou code sur mesure\u00A0: que choisir${NBSP}?`, a: 'Shopify convient à la plupart des boutiques\u00A0: il se lance plus vite et se met facilement à jour soi-même. Le code sur mesure est utile si votre catalogue est particulier ou si vous avez des intégrations complexes.' },
           { q: `Peut-on reprendre les produits d’une ancienne boutique${NBSP}?`, a: 'Oui. Nous reprenons les produits, les catégories et les photos depuis votre ancienne boutique ou un tableur. Le volume est estimé séparément avant le début des travaux.' },
           { q: `Qui ajoute les produits à la boutique${NBSP}?`, a: 'Nous ajoutons les premiers produits, puis nous vous montrons comment le faire vous-même. Si vous en avez beaucoup, nous pouvons les importer depuis un tableur.' },
           { q: `Quels moyens de paiement peut-on proposer${NBSP}?`, a: 'Cartes bancaires, Apple Pay et Google Pay, PayPal et d’autres services pris en charge par la plateforme choisie. Nous les sélectionnons selon votre pays et vos clients.' },
@@ -690,7 +690,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO relecture FR
     fr: {
-      meta: { title: 'Identité de marque et logos : logobook, charte graphique, brandbook — Lindigo Design Studio' },
+      meta: { title: 'Identité de marque et logos\u00A0: logobook, charte graphique, brandbook — Lindigo Design Studio' },
       hero: {
         crumb: 'Identité de marque et logos',
         titleMain: 'Branding',
@@ -719,7 +719,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
           industry: 'Finance et analyse',
         },
         cards: [
-          { meta: 'Fleurs et cadeaux · Logobook', text: 'L’identité d’une boutique de fleurs : logo, couleurs, emballages et cartes pour les bouquets.' },
+          { meta: 'Fleurs et cadeaux · Logobook', text: 'L’identité d’une boutique de fleurs\u00A0: logo, couleurs, emballages et cartes pour les bouquets.' },
           { meta: 'Restaurants et cafés · Logo', text: 'Logo et emballages pour un café et une torréfaction.' },
         ],
       },
@@ -727,11 +727,11 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         title: 'De l’idée au logobook',
         steps: [
           { title: 'Découverte', text: 'Nous vous interrogeons sur votre activité, vos clients et le caractère de votre marque. Nous étudions vos concurrents.', result: 'Brief et courte analyse du marché.' },
-          { title: 'Moodboard', text: 'Nous rassemblons l’ambiance de la marque : couleurs, typographies, images. Nous choisissons ensemble une direction.', result: 'Moodboard et direction validée.' },
+          { title: 'Moodboard', text: 'Nous rassemblons l’ambiance de la marque\u00A0: couleurs, typographies, images. Nous choisissons ensemble une direction.', result: 'Moodboard et direction validée.' },
           { title: 'Logo', text: 'Nous dessinons plusieurs pistes de logo et finalisons celle que vous choisissez.', result: 'Logo en plusieurs versions.' },
           { title: 'Couleurs et typographies', text: 'Nous choisissons une palette et des typographies qui s’accordent au logo et se lisent bien.', result: 'Palette et paire de typographies.' },
           { title: 'Supports', text: 'Nous montrons le style sur les cartes de visite, l’emballage, le site et les réseaux sociaux.', result: 'Maquettes des supports.' },
-          { title: 'Logobook', text: 'Nous rassemblons les règles : marges, taille minimale, couleurs et ce qu’il ne faut pas faire.', result: 'Logobook et fichiers du logo pour l’impression et l’écran.' },
+          { title: 'Logobook', text: 'Nous rassemblons les règles\u00A0: marges, taille minimale, couleurs et ce qu’il ne faut pas faire.', result: 'Logobook et fichiers du logo pour l’impression et l’écran.' },
         ],
       },
       pricing: {
@@ -769,7 +769,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
       faq: {
         title: 'Questions sur le branding',
         items: [
-          { q: `Quelle différence entre un logobook et un brandbook${NBSP}?`, a: 'Le logobook rassemble les règles du logo : versions, marges, couleurs. Le brandbook couvre toute la marque : typographies, graphisme, supports, ton de communication.' },
+          { q: `Quelle différence entre un logobook et un brandbook${NBSP}?`, a: 'Le logobook rassemble les règles du logo\u00A0: versions, marges, couleurs. Le brandbook couvre toute la marque\u00A0: typographies, graphisme, supports, ton de communication.' },
           { q: `Combien de propositions de logo verrai-je${NBSP}?`, a: 'Nous présentons d’abord plusieurs pistes, puis finalisons celle que vous choisissez. Le nombre de propositions et de séries de modifications est indiqué dans la carte de chaque prestation.' },
           { q: `À qui appartiennent les droits sur le logo${NBSP}?`, a: 'Après paiement, les droits d’utilisation du logo et de l’identité visuelle vous sont cédés. Les conditions de cession sont précisées dans le contrat.' },
           { q: `Peut-on moderniser un ancien logo plutôt que d’en créer un nouveau${NBSP}?`, a: 'Oui. Si vos clients reconnaissent déjà votre signe, nous gardons l’essentiel et modernisons la forme, les couleurs ou la typographie.' },
@@ -994,7 +994,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         clientGroup: 'Séances clients',
         ownGroup: 'Autres séances',
         feature: {
-          what: 'Du contenu pour une marque personnelle : voitures, style, voyages.',
+          what: 'Du contenu pour une marque personnelle\u00A0: voitures, style, voyages.',
           did: 'Prise de vue, retouche, photos pour le site et les réseaux sociaux',
           industry: 'Lifestyle',
         },
@@ -1007,7 +1007,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
       stages: {
         title: 'De l’idée aux photos finales',
         steps: [
-          { title: 'Objectif', text: 'Nous définissons où seront utilisées les photos : site, boutique, réseaux sociaux ou publicité.', result: 'Liste des plans et formats.' },
+          { title: 'Objectif', text: 'Nous définissons où seront utilisées les photos\u00A0: site, boutique, réseaux sociaux ou publicité.', result: 'Liste des plans et formats.' },
           { title: 'Moodboard', text: 'Nous rassemblons des exemples de lumière, de couleurs et d’ambiance. Nous validons le style.', result: 'Moodboard de la séance.' },
           { title: 'Préparation', text: 'Nous choisissons le lieu, les accessoires, les tenues et le déroulé de la journée.', result: 'Plan de la séance.' },
           { title: 'Prise de vue', text: 'Nous suivons le plan et essayons plusieurs variantes de chaque image.', result: 'Images à sélectionner.' },
@@ -1050,7 +1050,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
       faq: {
         title: 'Questions sur les séances photo',
         items: [
-          { q: `Faut-il un studio pour la séance${NBSP}?`, a: 'Non. Nous photographions là où c’est le mieux pour votre marque : dans vos locaux, en extérieur ou dans un studio loué. La location est convenue séparément.' },
+          { q: `Faut-il un studio pour la séance${NBSP}?`, a: 'Non. Nous photographions là où c’est le mieux pour votre marque\u00A0: dans vos locaux, en extérieur ou dans un studio loué. La location est convenue séparément.' },
           { q: `Combien de photos vais-je recevoir${NBSP}?`, a: 'Cela dépend de la durée de la séance et de la liste des plans. Nous convenons du volume avant la séance, et après la sélection vous recevez toutes les photos validées, retouchées.' },
           { q: `Réalisez-vous aussi des vidéos${NBSP}?`, a: 'Oui, nous pouvons tourner de courtes vidéos pour le site et les réseaux sociaux en même temps que les photos. Elles font l’objet d’un devis distinct.' },
           { q: `Peut-on photographier des produits sans mannequin${NBSP}?`, a: 'Oui. Nous photographions les produits sur un fond identique pour le catalogue, ou en situation pour montrer leur usage.' },

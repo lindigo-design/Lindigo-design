@@ -153,7 +153,7 @@ export const worksText: Record<Locale, WorksText> = {
       branding: {
         label: 'Branding et logos',
         title: 'Chaque marque a son histoire.',
-        text: 'Du logo au logobook : tout pour que la marque reste cohérente et sûre d’elle partout.',
+        text: 'Du logo au logobook\u00A0: tout pour que la marque reste cohérente et sûre d’elle partout.',
         link: 'Toutes les marques',
       },
       sites: {
