@@ -1,13 +1,15 @@
 ---
 /**
- * «Як ми працюємо» (Figma 413:6111): чотири етапи, у кожного три вкладки з коротким текстом і картинка праворуч.
- * Вкладки — role="tablist": клік, стрілки ← →, Home/End. Активна — повний колір і підкреслення Orchid 2 px;
- * наведення й фокус з клавіатури — повний колір і підкреслення (як в активної).
- * Без JS видно першу вкладку кожного етапу.
+ * «Процес» / «Як ми працюємо» (новий дизайн: Figma «Lindigo design new site», «Послуги», 05 Як ми працюємо:
+ * темна 12:7479, світла 12:8062; 14.12.2026).
+ * Заголовок блоку: мітка, Display L (акцент) і лінія знизу; вступ (гасло H3 і Body XL) праворуч.
+ * Чотири картки етапів (--bg-surface, рамка, радіус 16, поля 64): номер H1 (акцент) і «Етап 01 / 04», назва H2,
+ * опис Body L, під лінією — що відбувається на етапі (Label, через «·»). Фото 560 × 360 по черзі праворуч і ліворуч.
+ * Опис — перший пункт етапу, рядок під лінією — назви всіх пунктів (як у макеті; повні тексти пунктів лишаються в services.ts).
+ * Картки накладаються одна на одну на комп'ютері й телефоні (рішення Яни 26.11.2026, спільний stackCards).
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import ServicesHead from './ServicesHead.astro';
 import stage1 from '../../assets/services/overview/stage-1.jpg';
 import stage2 from '../../assets/services/overview/stage-2.webp';
 import stage3 from '../../assets/services/overview/stage-3.jpg';
@@ -27,125 +29,165 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const total = pad(t.items.length);
 ---
 
-<section class="sv-stages" aria-labelledby="sv-stages-title" data-stages>
-  <ServicesHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} id="sv-stages-title" />
+<section class="sv-stages" aria-labelledby="sv-stages-title">
+  <div class="sv-stages__head">
+    <p class="sv-stages__eyebrow">{t.eyebrow}</p>
+    <h2 class="sv-stages__title" id="sv-stages-title">{t.heading}</h2>
+  </div>
 
-  <ol class="sv-stages__list">
-    {
-      t.items.map((stage, s) => (
-        <li class="sv-stage" style={`--n: ${s}`}>
-          <div class="sv-stage__text">
-            <p class="sv-stage__counter">{t.counter.replace('{n}', pad(s + 1)).replace('{total}', total)}</p>
-            <h3 class="sv-stage__title">
-              <span class="sv-stage__dot" aria-hidden="true" />
-              {stage.title}
-            </h3>
-            <div class="sv-stage__tabs" role="tablist" aria-label={stage.title}>
-              {stage.tabs.map((tab, i) => (
-                <button
-                  class="sv-tab"
-                  type="button"
-                  role="tab"
-                  id={`stage-${s}-tab-${i}`}
-                  aria-controls={`stage-${s}-panel-${i}`}
-                  aria-selected={i === 0 ? 'true' : 'false'}
-                  tabindex={i === 0 ? 0 : -1}
-                >
-                  {tab.title}
-                </button>
-              ))}
+  <div class="sv-stages__main">
+    <div class="sv-stages__intro">
+      <p class="sv-stages__slogan">{t.title}</p>
+      <p class="sv-stages__lead">{keepLastWords(t.lead)}</p>
+    </div>
+
+    <ol class="sv-stages__list">
+      {
+        t.items.map((stage, s) => (
+          <li class:list={['sv-stage', { 'sv-stage--flip': s % 2 === 1 }]} style={`--n: ${s}`}>
+            <div class="sv-stage__text">
+              <p class="sv-stage__num">
+                <span class="sv-stage__big" aria-hidden="true">{pad(s + 1)}</span>
+                <span class="sv-stage__counter">{t.counter.replace('{n}', pad(s + 1)).replace('{total}', total)}</span>
+              </p>
+              <h3 class="sv-stage__title">{stage.title}</h3>
+              <p class="sv-stage__desc">{keepLastWords(stage.tabs[0].text)}</p>
+              <ul class="sv-stage__steps">
+                {stage.tabs.map((tab) => <li>{tab.title}</li>)}
+              </ul>
             </div>
-            {/* усі описи в одній клітинці сітки: висота — за найдовшим, тож при перемиканні вкладок нічого не зсувається */}
-            <div class="sv-stage__panels">
-              {stage.tabs.map((tab, i) => (
-                <p
-                  class:list={['sv-stage__panel', { 'is-draft': tab.draft }]}
-                  role="tabpanel"
-                  id={`stage-${s}-panel-${i}`}
-                  aria-labelledby={`stage-${s}-tab-${i}`}
-                  hidden={i !== 0}
-                >
-                  {keepLastWords(tab.text)}
-                </p>
-              ))}
-            </div>
-          </div>
-          {/* етап 2 — анімація (webp з кадрами): віддаємо як є, без перетворення, інакше лишився б один кадр */}
-          {!images[s] ? null : s === 1 ? (
-            <img class="sv-stage__img" src={images[s]!.src} width={images[s]!.width} height={images[s]!.height} alt="" loading="lazy" decoding="async" />
-          ) : (
-            <Image class="sv-stage__img" src={images[s]!} alt="" widths={[560, 1120]} sizes="(max-width: 1100px) 100vw, 560px" loading="lazy" />
-          )}
-        </li>
-      ))
-    }
-  </ol>
+            {/* етап 2 — анімація (webp з кадрами): віддаємо як є, без перетворення, інакше лишився б один кадр */}
+            {!images[s] ? null : s === 1 ? (
+              <img class="sv-stage__img" src={images[s]!.src} width={images[s]!.width} height={images[s]!.height} alt="" loading="lazy" decoding="async" />
+            ) : (
+              <Image class="sv-stage__img" src={images[s]!} alt="" widths={[560, 1120]} sizes="(max-width: 1100px) 100vw, 560px" loading="lazy" />
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
 </section>
 
 <style>
   .sv-stages {
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
+    gap: var(--space-96);
     padding: var(--space-120) var(--gutter);
-    background: var(--section-bg);
+  }
+
+  /* Заголовок блоку: мітка над великим заголовком, лінія знизу */
+  .sv-stages__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .sv-stages__eyebrow,
+  .sv-stage__counter,
+  .sv-stage__steps {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .sv-stages__title {
+    font-family: var(--font-display);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .sv-stages__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+  }
+
+  /* Вступ: праворуч, 896 px завширшки (у Figma відступ зліва 456) */
+  .sv-stages__intro {
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    max-width: 896px;
+  }
+
+  .sv-stages__slogan {
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    color: var(--text-heading);
+  }
+
+  .sv-stages__lead {
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+    color: var(--text-secondary);
   }
 
   .sv-stages__list {
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
+    gap: var(--space-32);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Етап — картка, як напрями (Figma 26.11.2026): відступ 32, між текстом і картинкою 48, радіус 32.
-     Текст по центру картинки, як у макеті; місце під опис зарезервоване, тож при перемиканні вкладок нічого не зсувається */
+  /* Етап — картка: поля 64, між текстом і фото 48, текст по центру фото */
   .sv-stage {
     position: relative;
     display: flex;
     align-items: center;
     gap: var(--space-48);
-    padding: var(--space-32);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-32);
-    background: var(--card-bg);
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
+    padding: var(--space-64);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-16);
+    background: var(--bg-surface);
+  }
+
+  /* парні етапи (02, 04): фото ліворуч */
+  .sv-stage--flip {
+    flex-direction: row-reverse;
   }
 
   /* Комп'ютер: картки накладаються одна на одну (рішення Яни 26.11.2026). Кожна прилипає під шапкою
-     трохи нижче за попередню (на 16 × номер), наступна насувається зверху; фон непрозорий —
-     колір картки поверх фону секції, щоб нижня картка не просвічувала */
+     трохи нижче за попередню (на 16 × номер), наступна насувається зверху */
   @media (min-width: 1101px) {
     .sv-stage {
       position: sticky;
       top: calc(var(--space-120) + var(--n, 0) * var(--space-16));
-      background: linear-gradient(var(--card-bg), var(--card-bg)), var(--section-bg);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
     }
   }
 
-  /* Телефон: так само накладаються (клас is-stacked ставить скрипт, він же рахує top кожної картки:
-     висока картка прилипає низом до краю екрана, щоб її було видно цілу) */
+  /* Телефон: так само накладаються (клас is-stacked і top ставить скрипт) */
   @media (max-width: 640px) {
     .sv-stages__list.is-stacked .sv-stage {
       position: sticky;
-      background: linear-gradient(var(--card-bg), var(--card-bg)), var(--section-bg);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
     }
   }
 
-  /* накрита картка — ледь фіолетова й темніша, як на головній (--cover від 0 до 1 задає скрипт) */
+  /* накрита картка — темніша, з відтінком акценту (--cover від 0 до 1 задає скрипт) */
   .sv-stage::after {
     content: '';
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    background: color-mix(in srgb, var(--section-bg) 85%, var(--accent-text));
+    background: color-mix(in srgb, var(--bg-page) 85%, var(--text-accent));
     opacity: calc(var(--cover, 0) * 0.8);
     pointer-events: none;
   }
@@ -159,164 +201,105 @@ const total = pad(t.items.length);
     gap: var(--space-24);
   }
 
-  .sv-stage__counter {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
-    color: var(--text-muted);
+  /* Великий номер і «Етап 01 / 04»: низи по одній лінії */
+  .sv-stage__num {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-24);
+  }
+
+  .sv-stage__big {
+    font-family: var(--font-display);
+    font-weight: var(--text-h1--font-weight);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+    color: var(--text-accent);
   }
 
   .sv-stage__title {
-    display: flex;
-    align-items: center;
-    gap: var(--space-20);
     font-family: var(--font-display);
-    font-weight: var(--text-h3--font-weight);
-    font-size: var(--text-h3);
-    line-height: var(--text-h3--line-height);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+    color: var(--text-heading);
   }
 
-  /* Крапка Orchid зі світінням (Figma «Крапка» 16 px) */
-  .sv-stage__dot {
-    flex-shrink: 0;
-    width: var(--space-16);
-    height: var(--space-16);
-    border-radius: 50%;
-    background: var(--accent-text);
-    box-shadow: 0 0 var(--space-16) var(--accent-text);
-  }
-
-  .sv-stage__tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8) var(--space-32);
-  }
-
-  .sv-tab {
-    position: relative;
-    padding: 0 0 var(--space-8);
-    border: 0;
-    background: none;
-    color: var(--text-muted);
-    font: inherit;
-    font-weight: var(--text-title-18--font-weight);
-    font-size: var(--text-title-18);
-    line-height: var(--text-title-18--line-height);
-    cursor: pointer;
-    transition: color var(--dur-btn) var(--ease-out-in);
-  }
-
-  /* Підкреслення: 2 px Orchid; з'являється в активної, при наведенні й фокусі */
-  .sv-tab::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 2px;
-    background: var(--accent-text);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur-btn) var(--ease-out-in);
-  }
-
-  .sv-tab[aria-selected='true'] {
-    color: var(--fg);
-  }
-  .sv-tab[aria-selected='true']::after {
-    transform: none;
-  }
-  @media (hover: hover) {
-    .sv-tab:hover {
-      color: var(--fg);
-    }
-    .sv-tab:hover::after {
-      transform: none;
-    }
-  }
-  .sv-tab:focus-visible {
-    color: var(--fg);
-  }
-  .sv-tab:focus-visible::after {
-    transform: none;
-  }
-
-  .sv-stage__panel {
-    max-width: 600px;
+  .sv-stage__desc {
+    font-weight: var(--text-body-l--font-weight);
     font-size: var(--text-body-l);
     line-height: var(--text-body-l--line-height);
-  }
-  .sv-stage__panels {
-    display: grid;
-  }
-  .sv-stage__panels .sv-stage__panel {
-    grid-area: 1 / 1;
-  }
-  /* прихований опис займає місце, але невидимий і недоступний скрінрідеру */
-  .sv-stage__panels .sv-stage__panel[hidden] {
-    display: block;
-    visibility: hidden;
+    letter-spacing: var(--text-body-l--letter-spacing);
+    color: var(--text-secondary);
   }
 
-  .sv-stage__panel.is-draft {
-    color: var(--text-muted);
-    font-style: italic;
+  /* Що відбувається на етапі: в один рядок через «·», лінія згори */
+  .sv-stage__steps {
+    align-self: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) 0;
+    margin: 0;
+    padding: var(--space-16) 0 0;
+    border-top: 1px solid var(--border-subtle);
+    list-style: none;
+    color: var(--text-secondary);
+  }
+  .sv-stage__steps li:not(:last-child)::after {
+    content: '·';
+    padding-inline: var(--space-8);
   }
 
   .sv-stage :global(.sv-stage__img) {
     flex-shrink: 0;
-    width: min(560px, 41%);
+    width: min(560px, 45%);
     height: auto;
     aspect-ratio: var(--aspect-stage-photo);
     object-fit: cover;
-    border-radius: var(--radius-16);
+    border-radius: var(--radius-8);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .sv-tab,
-    .sv-tab::after {
-      transition: none;
-    }
-  }
-
+  /* ---------- Планшет: фото над текстом ---------- */
   @media (max-width: 1100px) {
-    .sv-stage {
-      flex-direction: column;
+    .sv-stages {
+      gap: var(--space-64);
+    }
+    .sv-stages__intro {
+      align-self: stretch;
+      max-width: none;
+    }
+    .sv-stage,
+    .sv-stage--flip {
+      flex-direction: column-reverse;
       align-items: stretch;
       gap: var(--space-32);
+      padding: var(--space-40);
     }
     .sv-stage :global(.sv-stage__img) {
       width: 100%;
     }
   }
 
+  /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .sv-stages {
-      gap: var(--space-40);
+      gap: var(--space-48);
       padding-block: var(--space-56);
+    }
+    .sv-stages__main {
+      gap: var(--space-40);
     }
     .sv-stages__list {
       gap: var(--space-16);
     }
-    .sv-stage {
+    .sv-stage,
+    .sv-stage--flip {
+      gap: var(--space-24);
       padding: var(--space-24);
-      border-radius: var(--radius-24);
     }
-    .sv-stage__title {
-      gap: var(--space-12);
-      font-size: var(--text-h2-mobile);
-      line-height: var(--text-h2-mobile--line-height);
-    }
-    .sv-stage__tabs {
-      gap: var(--space-8) var(--space-20);
-    }
-    .sv-tab {
-      font-size: var(--text-title-16);
-      line-height: var(--text-title-16--line-height);
-    }
-    .sv-stage__panel {
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
+    .sv-stage__text {
+      gap: var(--space-16);
     }
   }
 </style>
@@ -325,34 +308,10 @@ const total = pad(t.items.length);
   import { stackCards } from '../../scripts/stack-cards';
 
   /* Стос етапів: на комп'ютері й телефоні картки накладаються одна на одну */
-  document.querySelectorAll<HTMLElement>('[data-stages] .sv-stages__list').forEach((list) => {
-    stackCards(list, Array.from(list.querySelectorAll<HTMLElement>('.sv-stage')), {
+  document.querySelectorAll<HTMLElement>('.sv-stages__list').forEach((list) => {
+    stackCards(list, Array.from(list.querySelectorAll<HTMLElement>(':scope > .sv-stage')), {
       cover: '(min-width: 1101px), (max-width: 640px)',
       phone: '(max-width: 640px)',
-    });
-  });
-
-  document.querySelectorAll<HTMLElement>('[data-stages] [role="tablist"]').forEach((list) => {
-    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const select = (i: number, focus = false) => {
-      tabs.forEach((tab, k) => {
-        const on = k === i;
-        tab.setAttribute('aria-selected', String(on));
-        tab.tabIndex = on ? 0 : -1;
-        const panel = document.getElementById(tab.getAttribute('aria-controls') || '');
-        if (panel) panel.hidden = !on;
-      });
-      if (focus) tabs[i].focus();
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(i));
-      tab.addEventListener('keydown', (e) => {
-        const n = tabs.length;
-        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
-        if (to === undefined) return;
-        e.preventDefault();
-        select((to + n) % n, true);
-      });
     });
   });
 </script>

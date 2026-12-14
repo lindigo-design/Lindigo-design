@@ -46,6 +46,9 @@ export interface ServicesText {
   };
   stages: {
     eyebrow: string;
+    /** Великий заголовок блоку (Display L) */
+    heading: string;
+    /** Гасло над вступом (H3) */
     title: string;
     lead: string;
     /** «Етап {n} / {total}» */
@@ -205,6 +208,7 @@ const uk: ServicesText = {
   },
   stages: {
     eyebrow: 'Як ми працюємо',
+    heading: 'Процес',
     title: 'Від першої розмови до запуску',
     lead: 'Для кожного проєкту визначаємо необхідні етапи, строки та результати роботи. Ви заздалегідь знаєте, як буде організована співпраця та коли потрібна ваша участь.',
     counter: 'Етап {n} / {total}',
@@ -413,6 +417,7 @@ const en: ServicesText = {
   },
   stages: {
     eyebrow: 'How we work',
+    heading: 'Process', // TODO: перевірити
     title: 'From the first conversation to launch',
     lead: 'For each project, we define the necessary stages, timelines and deliverables. You know in advance how we will work together and when your input is needed.',
     counter: 'Stage {n} / {total}',
@@ -621,6 +626,7 @@ const fr: ServicesText = {
   },
   stages: {
     eyebrow: 'Notre méthode de travail',
+    heading: 'Processus', // TODO: перевірити
     title: 'Du premier échange au lancement',
     lead: 'Pour chaque projet, nous définissons les étapes nécessaires, les délais et les livrables. Vous savez à l’avance comment la collaboration sera organisée et à quels moments votre participation sera nécessaire.',
     counter: 'Étape {n} / {total}',
