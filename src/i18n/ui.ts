@@ -1144,7 +1144,7 @@ export const menuPaths = ['/realisations/', '/services/', '/studio/', '/contact/
  * Сторінки напрямів (Figma «Варіант 2», блок «Напрями»). Сайти й магазини ведуть на одну сторінку (план, розділ 3).
  * Адреси попередні: сторінок послуг ще немає.
  */
-export const directionPaths = ['/services/ui-ux/', '/services/sites/', '/services/sites/', '/services/branding/', '/services/photo/'] as const;
+export const directionPaths = ['/services/ui-ux/', '/services/sites/', '/services/shops/', '/services/branding/', '/services/photo/'] as const;
 
 /** Нерозривний пробіл між двома останніми словами: на рядку не лишається одне слово */
 export const keepLastWords = (text: string) => text.replace(/ (\S+)$/, '\u00A0$1');

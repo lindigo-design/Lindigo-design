@@ -14,7 +14,7 @@ import Button from '../Button.astro';
 import HeroPaint from '../HeroPaint.astro';
 import WorkCard from '../WorkCard.astro';
 import bg from '../../assets/backgrounds/service-roses.jpg';
-import { featuredWorks } from '../../data/featured';
+import { featuredWorks, type FeaturedWork } from '../../data/featured';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -36,9 +36,11 @@ interface Props {
   script?: string;
   /** Куди веде друга кнопка (якір блоку робіт на цій сторінці) */
   worksHref: string;
+  /** Роботи для картки «Остання робота»; без них — як на головній */
+  works?: FeaturedWork[];
 }
 
-const { locale, content: t, script, worksHref } = Astro.props;
+const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.props;
 ---
 
 <section class="sh" aria-labelledby="sh-title">
@@ -77,7 +79,7 @@ const { locale, content: t, script, worksHref } = Astro.props;
       </div>
     </div>
 
-    <WorkCard locale={locale} works={featuredWorks} />
+    <WorkCard locale={locale} works={works} />
   </div>
 </section>
 
