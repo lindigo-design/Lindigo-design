@@ -11,12 +11,20 @@ const N = ' '; // нерозривний пробіл
 /** Порядок напрямів: як directionPaths у ui.ts (UI/UX, сайти, магазини, брендинг, фото) */
 export type DirectionKey = 'uiux' | 'sites' | 'shop' | 'branding' | 'photo';
 
+/** Обкладинки «Вибраних проєктів»: картинки — у ServicesProjects.astro */
+export type ProjectSlug = 'datatixx' | 'frelia' | 'luigi-contessi' | 'marishami';
+
 export interface ServicesText {
   meta: { title: string; description: string };
   hero: { crumbs: [string, string]; title: string; lead: string };
   situations: {
     eyebrow: string;
+    /** Великий заголовок блоку (Display L) */
+    heading: string;
+    /** Гасло над вступом (H3) */
     title: string;
+    /** Мітка над карткою рішення */
+    solutionLabel: string;
     lead: string;
     /** Підпис списку для скрінрідера */
     listLabel: string;
@@ -25,9 +33,12 @@ export interface ServicesText {
     /** Поки немає тексту рішення: показуємо назву напряму і цей рядок */
     pending: string;
   };
-  projects: { eyebrow: string; title: string; all: string; items: { slug: 'datatixx' | 'frelia'; caption: string }[] };
+  projects: { eyebrow: string; title: string; all: string; items: { slug: ProjectSlug; caption: string }[] };
   directions: {
     eyebrow: string;
+    /** Великий заголовок блоку (Display L) */
+    heading: string;
+    /** Гасло над вступом (H3) */
     title: string;
     lead: string;
     includes: string;
@@ -35,6 +46,9 @@ export interface ServicesText {
   };
   stages: {
     eyebrow: string;
+    /** Великий заголовок блоку (Display L) */
+    heading: string;
+    /** Гасло над вступом (H3) */
     title: string;
     lead: string;
     /** «Етап {n} / {total}» */
@@ -52,13 +66,15 @@ const uk: ServicesText = {
   },
   hero: {
     crumbs: ['Головна', 'Послуги'],
-    // фраза замість «Послуги» (рішення Яни 26.11.2026); «Послуги» лишається в хлібних крихтах і назві сторінки
-    title: 'Надаємо форму вашим ідеям',
+    // новий макет (Figma 14.12.2026): знову «Послуги», поруч рукописне «what we do»
+    title: 'Послуги',
     lead: 'Допомагаємо бізнесу створювати нові продукти, розвивати наявні та будувати впізнаваний бренд. Поєднуємо брендинг, дизайн, технології та візуальний контент відповідно до ваших бізнес-завдань.',
   },
   situations: {
     eyebrow: 'Підбір',
+    heading: 'Ваша ситуація',
     title: 'Почніть з вашої ситуації',
+    solutionLabel: 'Можливе рішення',
     lead: 'Не завжди очевидно, яка саме послуга потрібна бізнесу. Оберіть ситуацію, яка вам найближча, щоб побачити можливе рішення.',
     listLabel: 'Ситуації',
     link: 'Дивитися напрям',
@@ -116,10 +132,13 @@ const uk: ServicesText = {
     items: [
       { slug: 'datatixx', caption: 'DataTixx — сайт' },
       { slug: 'frelia', caption: 'Frelia — застосунок і брендинг' },
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi — персональний сайт з e-commerce' },
+      { slug: 'marishami', caption: 'Marishami — салон краси в Каннах' },
     ],
   },
   directions: {
     eyebrow: 'Напрями',
+    heading: 'Напрями',
     title: 'Дизайн і технології для бізнесу',
     lead: 'Кожну послугу можна замовити окремо або поєднати з іншими залежно від потреб вашого бізнесу.',
     includes: 'Що входить',
@@ -188,6 +207,7 @@ const uk: ServicesText = {
   },
   stages: {
     eyebrow: 'Як ми працюємо',
+    heading: 'Процес',
     title: 'Від першої розмови до запуску',
     lead: 'Для кожного проєкту визначаємо необхідні етапи, строки та результати роботи. Ви заздалегідь знаєте, як буде організована співпраця та коли потрібна ваша участь.',
     counter: 'Етап {n} / {total}',
@@ -258,12 +278,14 @@ const en: ServicesText = {
   },
   hero: {
     crumbs: ['Home', 'Services'],
-    title: 'We give shape to your ideas',
+    title: 'Services',
     lead: 'We help businesses create new products, develop existing ones and build a recognisable brand. We combine branding, design, technology and visual content to meet your business needs.',
   },
   situations: {
     eyebrow: 'Find your solution',
+    heading: 'Your situation', // TODO: перевірити
     title: 'Start with your situation',
+    solutionLabel: 'Possible solution', // TODO: перевірити
     lead: 'It is not always clear which service your business needs. Choose the situation that best describes yours to discover a possible solution.',
     listLabel: 'Situations',
     link: 'Explore this service',
@@ -318,10 +340,13 @@ const en: ServicesText = {
     items: [
       { slug: 'datatixx', caption: 'DataTixx — website' },
       { slug: 'frelia', caption: 'Frelia — app and branding' },
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi — personal website with e-commerce' },
+      { slug: 'marishami', caption: 'Marishami — beauty salon in Cannes' },
     ],
   },
   directions: {
     eyebrow: 'Areas of expertise',
+    heading: 'Expertise', // TODO: перевірити
     title: 'Design and technology for business',
     lead: 'Each service can be commissioned separately or combined with others, depending on your business needs.',
     includes: 'What’s included',
@@ -390,6 +415,7 @@ const en: ServicesText = {
   },
   stages: {
     eyebrow: 'How we work',
+    heading: 'Process', // TODO: перевірити
     title: 'From the first conversation to launch',
     lead: 'For each project, we define the necessary stages, timelines and deliverables. You know in advance how we will work together and when your input is needed.',
     counter: 'Stage {n} / {total}',
@@ -460,12 +486,14 @@ const fr: ServicesText = {
   },
   hero: {
     crumbs: ['Accueil', 'Services'],
-    title: 'Nous donnons forme à vos idées',
+    title: 'Services',
     lead: 'Nous aidons les entreprises à créer de nouveaux produits, à faire évoluer ceux qui existent déjà et à construire une marque reconnaissable. Nous associons branding, design, technologie et contenu visuel pour répondre à vos besoins.',
   },
   situations: {
     eyebrow: 'Trouver une solution',
+    heading: 'Votre situation', // TODO: перевірити
     title: 'Partons de votre situation',
+    solutionLabel: 'Solution possible', // TODO: перевірити
     lead: 'Il n’est pas toujours évident de savoir de quel service votre entreprise a besoin. Choisissez la situation qui vous correspond le mieux pour découvrir une solution possible.',
     listLabel: 'Situations',
     link: 'Découvrir le service',
@@ -520,10 +548,13 @@ const fr: ServicesText = {
     items: [
       { slug: 'datatixx', caption: 'DataTixx — site web' },
       { slug: 'frelia', caption: 'Frelia — application et branding' },
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi — site personnel avec espace e-commerce' },
+      { slug: 'marishami', caption: 'Marishami — institut de beauté à Cannes' },
     ],
   },
   directions: {
     eyebrow: 'Domaines d’expertise',
+    heading: 'Expertises', // TODO: перевірити
     title: 'Design et technologies pour les entreprises',
     lead: 'Chaque prestation peut être commandée séparément ou associée à d’autres, selon les besoins de votre entreprise.',
     includes: 'Ce qui est inclus',
@@ -592,6 +623,7 @@ const fr: ServicesText = {
   },
   stages: {
     eyebrow: 'Notre méthode de travail',
+    heading: 'Processus', // TODO: перевірити
     title: 'Du premier échange au lancement',
     lead: 'Pour chaque projet, nous définissons les étapes nécessaires, les délais et les livrables. Vous savez à l’avance comment la collaboration sera organisée et à quels moments votre participation sera nécessaire.',
     counter: 'Étape {n} / {total}',

@@ -1,0 +1,236 @@
+---
+/**
+ * Перший екран сторінки «Послуги», новий дизайн (Figma «Lindigo design new site», «Послуги»,
+ * 01 Hero: темна 12:7209, світла 20:33863; 14.12.2026).
+ * Фон: фото маків на 20 % над кольором сторінки (однакове в обох темах).
+ * Зверху: хлібні крихти й місце студії «Нормандія · Франція» (Label), заголовок Display XL великими літерами,
+ * поруч рукописний напис (Script M, акцент; декор, однаковий для всіх мов).
+ * Нижче: опис Body XL і одна кнопка. Вільне місце — під кнопкою (у макеті екран 982 заввишки, вміст угорі).
+ * Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
+ */
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import HeroPaint from '../HeroPaint.astro';
+import bg from '../../assets/backgrounds/services-poppies.jpg';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  content: {
+    crumbs: string[];
+    crumbsLabel: string;
+    title: string;
+    /** Підпис праворуч над заголовком («Нормандія · Франція») */
+    counter: string;
+    lead: string;
+    primary: string;
+  };
+  /** Рукописний напис після заголовка (декор) */
+  script?: string;
+}
+
+const { locale, content: t, script } = Astro.props;
+---
+
+<section class="svh" aria-labelledby="svh-title">
+  <div class="svh__bg" aria-hidden="true">
+    <Image src={bg} alt="" widths={[768, 1280, 1530]} sizes="100vw" loading="eager" fetchpriority="high" />
+  </div>
+  <HeroPaint />
+
+  <div class="svh__head">
+    <div class="svh__meta">
+      <nav class="svh__crumbs" aria-label={t.crumbsLabel}>
+        <ol>
+          <li><a href={localePath(locale, '/')}>{t.crumbs[0]}</a></li>
+          <li aria-current="page">{t.crumbs[1]}</li>
+        </ol>
+      </nav>
+      <p class="svh__counter">{t.counter}</p>
+    </div>
+
+    <div class="svh__row">
+      <h1 class="svh__title" id="svh-title">{t.title}</h1>
+      {script && <span class="svh__script" aria-hidden="true">{script}</span>}
+    </div>
+  </div>
+
+  <div class="svh__intro">
+    <p class="svh__lead">{keepLastWords(t.lead)}</p>
+    <Button href={localePath(locale, '/contact/')} variant="primary">{t.primary}</Button>
+  </div>
+</section>
+
+<style>
+  /* Згори — шапка (лежить поверх: 28 + 77) і ще 96 до хлібних крихт, разом 200; знизу 128. */
+  .svh {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-96);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--space-120) + var(--space-80)) var(--gutter) var(--space-128);
+    overflow: hidden;
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .svh__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .svh__bg :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0.2;
+    /* Як у Figma: фільтри картинки «Експозиція −0.23», «Насиченість −0.24» */
+    filter: brightness(0.65) saturate(0.76);
+  }
+
+  /* ---------- Заголовок ---------- */
+  .svh__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .svh__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .svh__crumbs ol,
+  .svh__counter {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .svh__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .svh__crumbs li:not(:last-child)::after {
+    content: '/';
+    padding-inline: var(--space-4);
+  }
+
+  .svh__crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .svh__crumbs a:hover {
+      color: var(--text-accent);
+    }
+  }
+  .svh__crumbs a:focus-visible {
+    color: var(--text-accent);
+  }
+
+  .svh__counter {
+    flex-shrink: 0;
+  }
+
+  /* Заголовок і напис: низи по одній лінії, проміжок 8 */
+  .svh__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-8);
+  }
+
+  .svh__title {
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-xl--font-weight);
+    font-size: var(--text-display-xl);
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--text-display-xl--letter-spacing);
+    text-transform: uppercase;
+    text-wrap: nowrap;
+  }
+
+  .svh__script {
+    color: var(--text-accent);
+    font-family: var(--font-script);
+    font-weight: var(--text-script-m--font-weight);
+    font-size: var(--text-script-m);
+    line-height: var(--text-script-m--line-height);
+    letter-spacing: var(--text-script-m--letter-spacing);
+    white-space: nowrap;
+  }
+
+  /* ---------- Опис і кнопка ---------- */
+  .svh__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-40);
+  }
+
+  /* у макеті опис 905 завширшки */
+  .svh__lead {
+    max-width: 905px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+  }
+
+  /* ---------- Планшет ---------- */
+  @media (max-width: 1100px) {
+    .svh {
+      gap: var(--space-64);
+      padding-top: calc(var(--space-120) + var(--space-40));
+    }
+    /* «SERVICES» в один рядок між полями (≈ 6,9 em) */
+    .svh__title {
+      font-size: min(var(--text-display-xl), calc((100vw - 2 * var(--gutter)) / 7.4));
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .svh {
+      gap: var(--space-48);
+      padding-top: var(--space-120);
+      padding-bottom: var(--space-96); /* плаваюча панель браузера на iPhone лежить поверх низу екрана */
+    }
+    /* хлібних крихт на телефоні немає (правило власниці 24.11.2026) */
+    .svh__crumbs {
+      display: none;
+    }
+    .svh__meta {
+      justify-content: flex-end;
+    }
+    .svh__head {
+      gap: var(--space-24);
+    }
+    .svh__intro {
+      align-items: stretch;
+      gap: var(--space-32);
+    }
+  }
+</style>

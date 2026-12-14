@@ -1,17 +1,18 @@
 ---
 /**
- * «Почніть з вашої ситуації» (Figma 413:5915): ліворуч 8 ситуацій, праворуч картка рішення для обраної.
- * Розмітка — вкладки (role="tablist", вертикальні): клік, Enter/Пробіл або стрілки ↑ ↓ міняють картку.
- * Без JS видно першу ситуацію і її картку.
- * Телефон (до 640 px): акордеон — картка рішення розкривається під обраною ситуацією (aria-expanded замість вкладок).
+ * «Ваша ситуація» (новий дизайн: Figma «Lindigo design new site», «Послуги», 02 Підбір за ситуацією:
+ * темна 12:7235, світла 12:7866; 14.12.2026).
+ * Заголовок блоку: мітка, Display L (акцент) і лінія знизу; вступ (гасло H3 і Body XL) зліва, завширшки як список ситуацій.
+ * Ліворуч 8 ситуацій (номер Label + Body L, лінія згори), праворуч рішення для обраної:
+ * фото, мітка «Можливе рішення», назва H3, опис Body M і посилання зі стрілкою в колі.
+ * Розмітка — вкладки (role="tablist", вертикальні): клік, Enter/Пробіл або стрілки ↑ ↓ міняють рішення.
+ * Без JS видно першу ситуацію і її рішення.
+ * Телефон (до 640 px): акордеон — рішення розкривається під обраною ситуацією (aria-expanded замість вкладок).
  * «Дивитися напрям» — плавна прокрутка до цього напряму на сторінці (якорі #uiux, #sites, #shops, #branding, #content).
- * Неактивна ситуація — приглушена (--text-muted, а не 35 % з макета: так контраст тексту не нижчий за 4,5);
- * наведення й фокус — повний колір і стрілка, як в активної.
+ * Обрана ситуація — акцентна (лінія, номер і текст); наведення й фокус — текст акцентний, як в обраної.
  */
 import { Image } from 'astro:assets';
-import ServicesHead from './ServicesHead.astro';
-import arrowDark from '../../assets/works/all-dark.svg';
-import arrowLight from '../../assets/works/all-light.svg';
+import ArrowCircle from '../../assets/icons/arrow-circle.svg';
 import situationSites from '../../assets/services/overview/situation-sites.jpg';
 import { directionAnchors, directionImages } from '../../data/services';
 import { keepLastWords, type Locale } from '../../i18n/ui';
@@ -28,270 +29,300 @@ const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section class="situations" aria-labelledby="situations-title" data-situations>
-  <ServicesHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} id="situations-title" />
+  <div class="situations__head">
+    <p class="situations__eyebrow">{t.eyebrow}</p>
+    <h2 class="situations__title" id="situations-title">{t.heading}</h2>
+  </div>
 
-  <div class="situations__body">
-    <div class="situations__list" role="tablist" aria-orientation="vertical" aria-label={t.listLabel}>
-      {
-        t.items.map((item, i) => (
-          <button
-            class="situation"
-            type="button"
-            role="tab"
-            id={`situation-tab-${i}`}
-            aria-controls={`situation-panel-${i}`}
-            aria-selected={i === 0 ? 'true' : 'false'}
-            tabindex={i === 0 ? 0 : -1}
-          >
-            <span class="situation__num" aria-hidden="true">{pad(i + 1)}</span>
-            <span class="situation__title">{keepLastWords(item.title)}</span>
-            <span class="situation__arrow" aria-hidden="true">
-              <img src={arrowDark.src} width="36" height="36" alt="" data-theme-only="dark" />
-              <img src={arrowLight.src} width="36" height="36" alt="" data-theme-only="light" />
-            </span>
-          </button>
-        ))
-      }
+  <div class="situations__main">
+    <div class="situations__intro">
+      <p class="situations__slogan">{t.title}</p>
+      <p class="situations__lead">{keepLastWords(t.lead)}</p>
     </div>
 
-    {
-      t.items.map((item, i) => {
-        const dir = directions[item.direction];
-        const image = i === 0 ? situationSites : directionImages[item.direction];
-        return (
-          <div class="solution" role="tabpanel" id={`situation-panel-${i}`} aria-labelledby={`situation-tab-${i}`} hidden={i !== 0}>
-            <Image class="solution__img" src={image} alt="" widths={[496, 992]} sizes="(max-width: 1100px) 100vw, 496px" loading="lazy" />
-            <h3 class="solution__title">{item.solution?.title ?? dir.title}</h3>
-            <p class:list={['solution__text', { 'is-pending': !item.solution }]}>{keepLastWords(item.solution?.text ?? t.pending)}</p>
-            <a class="solution__link" href={`#${directionAnchors[item.direction]}`} data-scroll>
-              {t.link}
-              <span class="solution__link-icon" aria-hidden="true">
-                <img src={arrowDark.src} width="36" height="36" alt="" data-theme-only="dark" />
-                <img src={arrowLight.src} width="36" height="36" alt="" data-theme-only="light" />
-              </span>
-            </a>
-          </div>
-        );
-      })
-    }
+    <div class="situations__body">
+      <div class="situations__list" role="tablist" aria-orientation="vertical" aria-label={t.listLabel}>
+        {
+          t.items.map((item, i) => (
+            <button
+              class="situation"
+              type="button"
+              role="tab"
+              id={`situation-tab-${i}`}
+              aria-controls={`situation-panel-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              <span class="situation__num" aria-hidden="true">{pad(i + 1)}</span>
+              <span class="situation__title">{keepLastWords(item.title)}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        t.items.map((item, i) => {
+          const dir = directions[item.direction];
+          const image = i === 0 ? situationSites : directionImages[item.direction];
+          return (
+            <div class="solution" role="tabpanel" id={`situation-panel-${i}`} aria-labelledby={`situation-tab-${i}`} hidden={i !== 0}>
+              <Image class="solution__img" src={image} alt="" widths={[548, 1096]} sizes="(max-width: 1100px) 100vw, 42vw" loading="lazy" />
+              <p class="solution__label">{t.solutionLabel}</p>
+              <h3 class="solution__title">{item.solution?.title ?? dir.title}</h3>
+              <p class:list={['solution__text', { 'is-pending': !item.solution }]}>{keepLastWords(item.solution?.text ?? t.pending)}</p>
+              <a class="solution__link" href={`#${directionAnchors[item.direction]}`} data-scroll>
+                <span>{t.link}</span>
+                <ArrowCircle class="solution__arrow" width="36" height="36" aria-hidden="true" />
+              </a>
+            </div>
+          );
+        })
+      }
+    </div>
   </div>
 </section>
 
 <style>
   .situations {
-    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
+    gap: var(--space-96);
     padding: var(--space-120) var(--gutter);
-    background: var(--section-bg);
   }
 
-  .situations__body {
+  /* Заголовок блоку: мітка над великим заголовком, лінія знизу */
+  .situations__head {
     display: flex;
-    align-items: stretch;
-    gap: var(--space-80);
+    flex-direction: column;
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .situations__eyebrow,
+  .situation__num,
+  .solution__label {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .situations__title {
+    font-family: var(--font-display);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  /* Та сама сітка, що й у списку з рішенням: вступ стоїть у першій колонці й має ширину списку (побажання власниці 14.12.2026) */
+  .situations__main {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-48);
+  }
+
+  .situations__intro {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .situations__slogan,
+  .solution__title {
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    color: var(--text-heading);
+  }
+
+  .situations__lead {
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+    color: var(--text-secondary);
+  }
+
+  /* Сітка: список і рішення в пропорції макета (756 : 548 ≈ 7 : 5) зі сталим проміжком 48.
+     Колонки ростуть разом, тож на широких екранах рішення не відʼїжджає від списку (зауваження власниці 14.12.2026). */
+  .situations__body {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: var(--space-48);
   }
 
   .situations__list {
-    flex: 1 1 0;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    border-top: 1px solid var(--rule);
   }
 
-  /* Ситуація: номер, текст (H5), стрілка в колі в активної */
+  /* Ситуація: номер (Label) і текст (Body L), лінія згори */
   .situation {
     display: flex;
-    align-items: flex-start;
-    gap: var(--space-24);
+    align-items: center;
+    gap: var(--space-32);
     width: 100%;
-    padding: var(--space-20) 0;
+    padding: var(--space-24) 0;
     border: 0;
-    border-bottom: 1px solid var(--rule);
+    border-top: 1px solid var(--border-strong);
     background: none;
-    color: var(--text-muted);
+    color: var(--text-primary);
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: color var(--dur-btn) var(--ease-out-in);
+    transition:
+      color var(--dur-btn) var(--ease-out-in),
+      border-color var(--dur-btn) var(--ease-out-in);
   }
 
   .situation__num {
     flex-shrink: 0;
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
+    transition: color var(--dur-btn) var(--ease-out-in);
   }
 
   .situation__title {
     flex: 1 1 0;
-    font-family: var(--font-display);
-    color: var(--text-heading);
-    font-weight: var(--text-h5--font-weight);
-    font-size: var(--text-h5);
-    line-height: var(--text-h5--line-height);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
   }
 
-  .situation__arrow {
-    flex-shrink: 0;
-    opacity: 0;
-    transition:
-      opacity var(--dur-btn) var(--ease-out-in),
-      transform var(--dur-btn) var(--ease-out-in);
-  }
-  /* стрілка «↗» з «Усі проєкти», повернута на 45° — «→», як у макеті */
-  .situation__arrow img {
-    display: block;
-    transform: rotate(45deg);
-  }
-
+  /* Обрана: лінія, номер і текст акцентні */
   .situation[aria-selected='true'],
   .situation[aria-expanded='true'] {
-    color: var(--fg);
+    border-top-color: var(--border-focus);
+    color: var(--text-accent);
   }
   .situation[aria-selected='true'] .situation__num,
   .situation[aria-expanded='true'] .situation__num {
-    color: var(--accent-text);
-  }
-  .situation[aria-selected='true'] .situation__arrow,
-  .situation[aria-expanded='true'] .situation__arrow {
-    opacity: 1;
+    color: var(--text-accent);
   }
 
-  /* Наведення і фокус з клавіатури: те саме, що в активної */
+  /* Наведення і фокус з клавіатури: текст акцентний, як в обраної */
   @media (hover: hover) {
     .situation:hover {
-      color: var(--fg);
-    }
-    .situation:hover .situation__arrow {
-      opacity: 1;
+      color: var(--text-accent);
     }
   }
   .situation:focus-visible {
-    color: var(--fg);
-  }
-  .situation:focus-visible .situation__arrow {
-    opacity: 1;
+    color: var(--text-accent);
   }
 
-  /* Картка рішення: 560 px, фото, назва (H4), опис, посилання */
+  /* Рішення: фото 548 × 360, мітка, назва H3, опис, посилання */
   .solution {
-    flex-shrink: 0;
-    width: min(560px, 40%);
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-20);
-    padding: var(--space-32);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-32);
-    background: var(--card-bg);
+    align-items: flex-start;
+    gap: var(--space-24);
   }
   .solution[hidden] {
     display: none;
   }
 
   .solution :global(.solution__img) {
-    flex: 1 1 auto;
     width: 100%;
-    min-height: 0;
-    height: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-solution);
     object-fit: cover;
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-16);
-  }
-
-  .solution__title {
-    font-family: var(--font-display);
-    font-weight: var(--text-h4--font-weight);
-    font-size: var(--text-h4);
-    line-height: var(--text-h4--line-height);
+    border-radius: var(--radius-8);
   }
 
   .solution__text {
+    font-weight: var(--text-body-m--font-weight);
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-body-m--letter-spacing);
+    color: var(--text-secondary);
   }
   .solution__text.is-pending {
-    color: var(--text-muted);
+    color: var(--text-tertiary);
     font-style: italic;
   }
 
   .solution__link {
     display: inline-flex;
     align-items: center;
-    align-self: flex-start;
-    gap: var(--space-12);
-    font-weight: var(--text-title-16--font-weight);
-    font-size: var(--text-title-16);
-    line-height: var(--text-title-16--line-height);
-    text-decoration: none;
+    gap: var(--space-8);
+    padding: var(--space-4);
     border-radius: var(--radius-full);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
   }
-  .solution__link-icon img {
-    display: block;
-    transition: transform var(--dur-btn) var(--ease-out-in);
+  .solution__arrow {
+    flex: none;
+    transition: translate var(--dur-btn) var(--ease-out-in);
   }
   @media (hover: hover) {
-    .solution__link:hover .solution__link-icon img {
-      transform: rotate(45deg);
+    .solution__link:hover .solution__arrow {
+      translate: var(--space-4) 0;
     }
   }
-  .solution__link:focus-visible .solution__link-icon img {
-    transform: rotate(45deg);
+  .solution__link:focus-visible .solution__arrow {
+    translate: var(--space-4) 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .situation,
-    .situation__arrow,
-    .solution__link-icon img {
+    .situation__num,
+    .solution__arrow {
       transition: none;
     }
   }
 
-  /* Телефон, акордеон: картка — одразу під своєю ситуацією */
+  /* Телефон, акордеон: рішення — одразу під своєю ситуацією */
   .situations__list .solution {
-    margin-block: 0 var(--space-20);
+    padding-bottom: var(--space-24);
   }
 
-  /* Планшет: картка під списком */
+  /* ---------- Планшет: рішення під списком ---------- */
   @media (max-width: 1100px) {
+    .situations {
+      gap: var(--space-64);
+    }
+    .situations__main,
     .situations__body {
-      flex-direction: column;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .situations__body {
       gap: var(--space-40);
     }
-    .solution {
-      width: 100%;
-    }
     .solution :global(.solution__img) {
-      height: auto;
       aspect-ratio: var(--aspect-photo-wide);
     }
   }
 
+  /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .situations {
-      gap: var(--space-40);
+      gap: var(--space-48);
       padding-block: var(--space-56);
+    }
+    .situations__main {
+      gap: var(--space-40);
     }
     .situation {
       gap: var(--space-16);
       padding: var(--space-16) 0;
     }
-    /* розкрита ситуація і її картка — одне ціле: лінії між ними немає */
-    .situation[aria-expanded='true'] {
-      border-bottom-color: transparent;
-    }
-    .situation__title {
-      font-size: var(--text-title-18);
-      line-height: var(--text-title-18--line-height);
-    }
-    .solution {
-      padding: var(--space-20);
-      border-radius: var(--radius-24);
+    .solution :global(.solution__img) {
+      aspect-ratio: var(--aspect-solution);
     }
   }
 </style>
