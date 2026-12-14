@@ -37,6 +37,7 @@ const texts = {
   errConsent: f.errConsent,
   errFileSize: f.errFileSize,
   errFileType: f.errFileType,
+  errMessageLong: f.errMessageLong,
   fileChosen: f.fileChosen,
   failed: f.failed,
   subject: f.subject,
@@ -93,7 +94,7 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
           <Pills name="budget" options={f.budget.options} class="contact-form__pills" />
         </fieldset>
 
-        <Field id="contact-message" name="message" type="textarea" label={f.message} placeholder={f.messagePlaceholder} maxlength={contactInfo.messageMax} hideLabel />
+        <Field id="contact-message" name="message" type="textarea" label={f.message} placeholder={f.messagePlaceholder} hint={f.messageHint} counter={contactInfo.messageMax} liveError hideLabel />
 
         <FileField id="contact-file" name="attachment" label={keepLastWords(f.file)} action={f.fileAction} accept={contactInfo.fileAccept} removeLabel={f.fileRemove} liveError />
 
@@ -361,6 +362,10 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
   }
   .contact-form :global(.field--error .field__control) {
     border-color: var(--danger);
+  }
+  .contact-form :global(.field__hint),
+  .contact-form :global(.field__count:not(.field__count--over)) {
+    color: var(--text-tertiary);
   }
 
   /* Файл: пунктир border-strong, радіус 12, тло картки */

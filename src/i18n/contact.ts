@@ -50,6 +50,8 @@ export interface ContactText {
     budget: { title: string; hint: string; options: { value: string; label: string }[] };
     message: string;
     messagePlaceholder: string;
+    /** Під полем повідомлення: межа довжини (поруч лічильник «0 / 1500») */
+    messageHint: string;
     /** Дія в картці файлу («+ Додати файл»), далі — file: що можна додати і обмеження (новий макет 14.12.2026) */
     fileAction: string;
     file: string;
@@ -65,6 +67,8 @@ export interface ContactText {
     errConsent: string;
     errFileSize: string;
     errFileType: string;
+    /** Повідомлення довше за contactInfo.messageMax */
+    errMessageLong: string;
     failedTitle: string;
     /** {email} — посилання на лист із заповненим текстом */
     failed: string;
@@ -135,6 +139,7 @@ const uk: ContactText = {
     },
     message: 'Повідомлення',
     messagePlaceholder: 'Розкажіть про проєкт: що ви робите, для кого, що вже є і що хочете змінити',
+    messageHint: `До 1500${N}символів.`,
     fileAction: '+ Додати файл',
     file: `Бриф, презентація або приклади, які вам подобаються. PDF, JPG, PNG, до 10${N}МБ.`,
     fileChosen: 'Файл: {name} ({size})',
@@ -149,6 +154,7 @@ const uk: ContactText = {
     errConsent: 'Поставте позначку, щоб ми могли зберегти ваші дані й відповісти.',
     errFileSize: `Файл більший за 10${N}МБ. Оберіть менший або додайте посилання в повідомлення.`,
     errFileType: 'Підходять лише PDF, JPG і PNG.',
+    errMessageLong: `Перевищено допустиму кількість символів. Скоротіть, будь ласка, текст до 1500${N}символів.`,
     failedTitle: 'Не вдалося надіслати запит',
     failed: 'Ваші відповіді збереглися. Спробуйте ще раз або напишіть нам на {email}.',
     subject: 'Запит із сайту: {name}',
@@ -241,6 +247,7 @@ const fr: ContactText = {
     },
     message: 'Message',
     messagePlaceholder: `Parlez-nous de votre projet${N}: ce que vous faites, pour qui, ce qui existe déjà et ce que vous voulez changer`,
+    messageHint: `1${N}500${N}caractères maximum.`, // TODO: перевірити
     fileAction: '+ Ajouter un fichier',
     file: `Brief, présentation ou exemples qui vous plaisent. PDF, JPG, PNG, 10${N}Mo maximum.`,
     fileChosen: `Fichier${N}: {name} ({size})`,
@@ -255,6 +262,7 @@ const fr: ContactText = {
     errConsent: 'Cochez la case pour que nous puissions conserver vos données et vous répondre.',
     errFileSize: `Le fichier dépasse 10${N}Mo. Choisissez-en un plus léger ou ajoutez un lien dans le message.`,
     errFileType: 'Seuls les fichiers PDF, JPG et PNG sont acceptés.',
+    errMessageLong: `Le nombre de caractères autorisé est dépassé. Merci de raccourcir le texte à 1${N}500${N}caractères.`, // TODO: перевірити
     failedTitle: 'La demande n’a pas pu être envoyée',
     failed: 'Vos réponses sont conservées. Réessayez ou écrivez-nous à {email}.',
     subject: `Demande depuis le site${N}: {name}`,
@@ -347,6 +355,7 @@ const en: ContactText = {
     },
     message: 'Message',
     messagePlaceholder: 'Tell us about your project: what you do, who it’s for, what already exists and what you want to change',
+    messageHint: `Up to 1,500${N}characters.`, // TODO: перевірити
     fileAction: '+ Add a file',
     file: `A brief, a presentation or examples you like. PDF, JPG, PNG, up to 10${N}MB.`,
     fileChosen: 'File: {name} ({size})',
@@ -361,6 +370,7 @@ const en: ContactText = {
     errConsent: 'Tick the box so we can store your data and reply.',
     errFileSize: `The file is larger than 10${N}MB. Choose a smaller one or add a link in the message.`,
     errFileType: 'Only PDF, JPG and PNG files are accepted.',
+    errMessageLong: `The character limit has been exceeded. Please shorten the text to 1,500${N}characters.`, // TODO: перевірити
     failedTitle: 'We couldn’t send your request',
     failed: 'Your answers are saved. Try again or write to us at {email}.',
     subject: 'Website request: {name}',

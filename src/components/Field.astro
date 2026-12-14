@@ -27,6 +27,8 @@ interface Props {
   hideLabel?: boolean;
   /** Найбільша кількість символів */
   maxlength?: number;
+  /** Лічильник символів під полем («0 / 1500») з цією межею; довший текст — червоний лічильник, помилку показує скрипт сторінки */
+  counter?: number;
   /** Помилку показує скрипт (перевірка форми в браузері): під полем — порожній прихований абзац для тексту помилки */
   liveError?: boolean;
 }
@@ -46,6 +48,7 @@ const {
   liveError = false,
   hideLabel = false,
   maxlength,
+  counter,
   inputmode,
 } = Astro.props;
 
@@ -70,10 +73,40 @@ const common = {
 <div class:list={['field', { 'field--error': error, 'field--disabled': disabled }]}>
   <label class:list={['field__label', { 'visually-hidden': hideLabel }]} for={id}>{label}</label>
   {type === 'textarea' ? <textarea {...common} rows="5">{value}</textarea> : <input {...common} type={type} value={value} />}
-  {hint && <p class="field__hint" id={hintId}>{hint}</p>}
+  {
+    counter ? (
+      <div class="field__meta">
+        {hint && <p class="field__hint" id={hintId}>{hint}</p>}
+        <p class="field__count" data-field-count={counter} aria-hidden="true">
+          0 / {counter}
+        </p>
+      </div>
+    ) : (
+      hint && <p class="field__hint" id={hintId}>{hint}</p>
+    )
+  }
   {error && <p class="field__error" id={errorId}>{error}</p>}
-  {!error && liveError && <p class="field__error" id={errorId} data-field-error hidden />}
+  {!error && liveError && <p class="field__error" id={errorId} data-field-error hidden aria-live={counter ? 'polite' : undefined} />}
 </div>
+
+<script>
+  // Лічильник символів: «320 / 1500» у форматі мови сторінки; понад межу — колір danger
+  document.querySelectorAll<HTMLElement>('[data-field-count]').forEach((count) => {
+    const input = count.closest('.field')?.querySelector<HTMLInputElement | HTMLTextAreaElement>('.field__control');
+    if (!input) return;
+    const max = Number(count.dataset.fieldCount);
+    const lang = document.documentElement.lang;
+    // українською чотиризначні числа без пробілу («1500»), як у підказці; французькою «1 500», англійською «1,500»
+    const fmt = (n: number) => n.toLocaleString(lang, { useGrouping: lang === 'uk' ? 'min2' : true } as Intl.NumberFormatOptions);
+    const update = () => {
+      const n = input.value.length;
+      count.textContent = `${fmt(n)} / ${fmt(max)}`;
+      count.classList.toggle('field__count--over', n > max);
+    };
+    input.addEventListener('input', update);
+    update();
+  });
+</script>
 
 <style>
   .field {
@@ -156,6 +189,27 @@ const common = {
 
   .field__hint {
     color: var(--text-muted);
+  }
+
+  /* Підказка й лічильник в одному рядку: лічильник праворуч */
+  .field__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-16);
+  }
+
+  .field__count {
+    flex: none;
+    margin: 0 0 0 auto;
+    font-family: var(--font-body);
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+  .field__count--over {
+    color: var(--danger);
   }
 
   .field__error {
