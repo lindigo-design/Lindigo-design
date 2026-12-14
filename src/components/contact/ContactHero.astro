@@ -10,7 +10,7 @@
  */
 import { Image } from 'astro:assets';
 import HeroPaint from '../HeroPaint.astro';
-import ArrowCircle from '../../assets/icons/arrow-circle.svg';
+import Button from '../Button.astro';
 import bg from '../../assets/backgrounds/contact-ranunculus.jpg';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 import type { ContactText } from '../../i18n/contact';
@@ -26,7 +26,7 @@ const { locale, content: t } = Astro.props;
  * На телефоні рядки можуть переноситися, тож там рахуємо за найдовшим словом.
  */
 const fit: Record<Locale, number> = { uk: 8.6, en: 10.7, fr: 8.8 };
-const fitPhone: Record<Locale, number> = { uk: 8.8, en: 5.2, fr: 7.9 };
+const fitPhone: Record<Locale, number> = { uk: 9, en: 5.2, fr: 9.4 }; // fr і uk — за найдовшим рядком, щоб заголовок ліг у два рядки
 ---
 
 <section class="ch" aria-labelledby="ch-title" style={`--fit: ${fit[locale]}; --fit-phone: ${fitPhone[locale]}`}>
@@ -59,10 +59,7 @@ const fitPhone: Record<Locale, number> = { uk: 8.8, en: 5.2, fr: 7.9 };
     <p class="ch__lead">{keepLastWords(t.lead)}</p>
     <p class="ch__calc">
       <span>{t.calc.question}</span>
-      <a class="ch__link" href={localePath(locale, '/calculator/')}>
-        <span>{t.calc.link}</span>
-        <ArrowCircle class="ch__arrow" width="36" height="36" aria-hidden="true" />
-      </a>
+      <Button href={localePath(locale, '/calculator/')} variant="secondary" arrow>{t.calc.link}</Button>
     </p>
   </div>
 </section>
@@ -227,36 +224,6 @@ const fitPhone: Record<Locale, number> = { uk: 8.8, en: 5.2, fr: 7.9 };
     line-height: var(--text-body-l--line-height);
   }
 
-  .ch__link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-8);
-    padding: var(--space-4);
-    border-radius: var(--radius-full);
-    font-weight: var(--text-button-m--font-weight);
-    font-size: var(--text-body-m);
-    line-height: var(--text-body-m--line-height);
-    color: var(--text-accent);
-    text-decoration: none;
-  }
-  .ch__arrow {
-    flex: none;
-    transition: translate var(--dur-btn) var(--ease-out-in);
-  }
-  @media (hover: hover) {
-    .ch__link:hover .ch__arrow {
-      translate: var(--space-4) 0;
-    }
-  }
-  .ch__link:focus-visible .ch__arrow {
-    translate: var(--space-4) 0;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ch__arrow {
-      transition: none;
-    }
-  }
-
   /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
     .ch {
@@ -291,6 +258,13 @@ const fitPhone: Record<Locale, number> = { uk: 8.8, en: 5.2, fr: 7.9 };
     }
     .ch__line {
       white-space: normal;
+    }
+    /* кнопка калькулятора — на всю ширину, під питанням */
+    .ch__calc {
+      align-self: stretch;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-16);
     }
   }
 </style>
