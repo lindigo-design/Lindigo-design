@@ -31,7 +31,8 @@ export interface CalcIncludedItem {
 
 export interface CalcTexts {
   meta: { title: string; description: string };
-  hero: { crumbs: [string, string]; crumbsLabel: string; title: string; lead: string };
+  /** title — два рядки: перший зліва, другий праворуч (новий макет 14.12.2026); counter — праворуч над заголовком («Сайти · магазини · бренди», рішення власниці 14.12.2026) */
+  hero: { crumbs: [string, string]; crumbsLabel: string; title: [string, string]; counter: string; lead: string };
   steps: [string, string, string, string, string, string];
   stepsLabel: string;
   /** «Крок {n} · {name}» */
@@ -118,7 +119,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
     hero: {
       crumbs: ['Головна', 'Калькулятор'],
       crumbsLabel: 'Хлібні крихти',
-      title: 'Скільки коштує ваш проєкт?',
+      title: ['Скільки коштує', 'ваш проєкт?'],
+      counter: 'Сайти · магазини · бренди',
       lead: 'Оберіть, що потрібно, і дайте відповідь на кілька питань. Ви одразу побачите орієнтовну вартість і з чого вона складається. Точну ціну назвемо після короткої розмови.',
     },
     steps: ['Напрям', 'Параметри', 'Доповнення', 'Про проєкт', 'Темп', 'Контакти'],
@@ -464,7 +466,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       yes: 'Так',
       no: 'Ні',
       callLink: 'Обрати час для дзвінка',
-      submit: 'Надіслати повідомлення',
+      submit: 'Отримати точну оцінку',
       sending: 'Надсилаємо…',
       note: 'Кожен запит ми переглядаємо особисто і відповідаємо протягом двох робочих днів.',
       privacy: `Політика${N}конфіденційності`,
@@ -496,7 +498,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
     hero: {
       crumbs: ['Accueil', 'Calculateur'],
       crumbsLabel: 'Fil d’Ariane',
-      title: `Combien coûte votre projet${N}?`,
+      title: ['Combien coûte', `votre projet${N}?`],
+      counter: 'Sites · boutiques · marques', // TODO: перевірити
       lead: 'Choisissez ce dont vous avez besoin et répondez à quelques questions. Vous verrez tout de suite le coût estimé et ce qui le compose. Nous vous donnerons le prix exact après un court échange.',
     },
     steps: ['Domaine', 'Paramètres', 'Options', 'Votre projet', 'Rythme', 'Contact'],
@@ -842,7 +845,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       yes: 'Oui',
       no: 'Non',
       callLink: 'Choisir un créneau',
-      submit: 'Envoyer le message',
+      submit: 'Recevoir l’estimation précise', // TODO: перевірити переклад
       sending: 'Envoi…',
       note: 'Nous lisons chaque demande personnellement et répondons sous deux jours ouvrés.',
       privacy: `Politique de${N}confidentialité`,
@@ -874,7 +877,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
     hero: {
       crumbs: ['Home', 'Calculator'],
       crumbsLabel: 'Breadcrumbs',
-      title: 'How much does your project cost?',
+      title: ['How much does', 'your project cost?'],
+      counter: 'Websites · online shops · brands', // TODO: перевірити
       lead: 'Choose what you need and answer a few questions. You’ll see the estimated cost right away, and what it’s made of. We’ll give you the exact price after a short call.',
     },
     steps: ['Service', 'Details', 'Extras', 'Your project', 'Pace', 'Contact'],
@@ -1220,7 +1224,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       yes: 'Yes',
       no: 'No',
       callLink: 'Pick a time for a call',
-      submit: 'Send message',
+      submit: 'Get the exact quote', // TODO: check translation
       sending: 'Sending…',
       note: 'We review every request personally and reply within two working days.',
       privacy: `Privacy${N}policy`,

@@ -392,7 +392,8 @@ export function initCalculator(root: HTMLElement) {
     box.hidden = !serviceId;
     if (!serviceId || !service) return;
     const key = serviceId === 'sites' && scopeOf(service, answers) === 'design' ? 'sites-design' : serviceId;
-    box.querySelector<HTMLElement>('[data-incl-title]')!.textContent = tc(t.included.titles[serviceId]);
+    // Figma 12:6096: мітка «Що входить» над назвою напряму («Сайт під ключ»)
+    box.querySelector<HTMLElement>('[data-incl-title]')!.textContent = tc(t.services[serviceId].title);
     const items = t.included.items[key] ?? [];
     box.querySelectorAll<HTMLElement>('[data-incl-item]').forEach((card, i) => {
       const it = items[i];

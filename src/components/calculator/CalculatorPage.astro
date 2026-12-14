@@ -1,15 +1,15 @@
 ---
 /**
- * Сторінка «Калькулятор вартості» (Figma «Калькулятор — UI dark (1512)» 353:2854, light 353:3564).
- * Блоки: короткий перший екран (хлібні крихти, заголовок Display, опис), калькулятор, «Що входить», футер.
- * Фон першого екрана — той самий, що на сторінці послуги (dark-vertical / світлий градієнт).
+ * Сторінка «Калькулятор вартості». Новий дизайн 14.12.2026: Figma «Lindigo design new site», «Калькулятор · Editorial»
+ * (темна 12:5735, світла 12:6188); раніше — «Калькулятор — UI dark (1512)» 353:2854.
+ * Блоки: перший екран (CalcHero), калькулятор, «Що входить», футер.
  */
 import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Menu from '../Menu.astro';
 import Footer from '../Footer.astro';
 import Calculator from './Calculator.astro';
-import PageHero from '../PageHero.astro';
+import CalcHero from './CalcHero.astro';
 import { calcUi } from '../../i18n/calculator';
 import type { Locale } from '../../i18n/ui';
 
@@ -26,7 +26,7 @@ const path = '/calculator/';
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main>
-    <PageHero locale={locale} crumbs={t.hero.crumbs} crumbsLabel={t.hero.crumbsLabel} title={t.hero.title} lead={t.hero.lead} />
+    <CalcHero locale={locale} content={t.hero} />
 
     <Calculator locale={locale} />
   </main>
