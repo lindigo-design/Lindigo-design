@@ -37,7 +37,7 @@ const path = '/services/ui-ux/';
     <ServiceAudience content={t.audience} />
     <ServiceProjects locale={locale} id="projects" />
     <Process locale={locale} content={t.stages} photo={stagesPhoto} />
-    <ServicePricing locale={locale} content={t.pricing} calcHref={`${localePath(locale, '/calculator/')}?service=uiux`} />
+    <ServicePricing locale={locale} content={t.pricing} bannerHref={localePath(locale, '/services/sites/')} />
     <Faq locale={locale} content={t.faq} />
     <Cta locale={locale} content={t.cta} />
   </main>

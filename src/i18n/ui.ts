@@ -120,7 +120,8 @@ export const ui = {
       },
       pricing: {
         eyebrow: 'Tarifs',
-        title: `Combien coûte un design UI/UX${NBSP}?`,
+        // TODO: вичитати (Figma 12:4300: «Скільки коштує»)
+        title: 'Combien ça coûte',
         lead: 'Le tarif dépend du nombre d’écrans, de la complexité des fonctionnalités et de l’étendue des recherches. Voici ce qui est inclus dans le prix de départ de chaque prestation.',
         includedLabel: `Inclus dans le prix de départ${NBSP}:`,
         from: 'À partir de',
@@ -130,7 +131,7 @@ export const ui = {
             title: 'Prototype d’un parcours clé',
             for: 'Pour valider une idée avant le développement ou la présenter à des investisseurs.',
             price: `3${NBSP}200${NBSP}€`,
-            items: ['Un parcours utilisateur principal, par exemple l’inscription ou la commande', `Jusqu’à 10${NBSP}écrans`, 'Analyse succincte du public cible et des concurrents', 'Wireframes et design visuel adapté à votre marque', 'Prototype interactif, à explorer et à tester', `3${NBSP}séries de modifications`],
+            items: ['Un parcours utilisateur principal, par exemple l’inscription ou la commande', `Jusqu’à 10${NBSP}écrans`, 'Analyse succincte du public cible et des concurrents', 'Wireframes et design visuel adapté à votre marque', 'Prototype interactif dans Figma, à explorer et à tester', `3${NBSP}séries de modifications`],
             action: 'Discuter d’un prototype',
           },
           {
@@ -150,8 +151,16 @@ export const ui = {
         ],
         notes: [
           'Le prix de départ couvre les prestations indiquées dans chaque carte. Les écrans supplémentaires et les modifications hors du périmètre convenu font l’objet d’un devis distinct, validé avant le début des travaux concernés.',
+          // TODO: вичитати (новий текст з Figma 12:4300)
+          `Vous ne savez pas quelle formule vous convient${NBSP}? Parlez-nous de votre projet. Après un court échange, nous définirons le périmètre nécessaire et préparerons une proposition.`,
         ],
-        // банер калькулятора під картками → /calculator/?service=uiux (тексти Яни, 24.11.2026)
+        // «Сайти під ключ» під цінами (Figma 12:4300; раніше банер у «Коли потрібен», рішення Яни 24.11.2026)
+        banner: {
+          title: `Besoin d’une landing page ou d’un site vitrine${NBSP}?`,
+          text: 'Pour les petits sites, nous proposons une prestation distincte, de la conception au développement et à la mise en ligne.',
+          action: 'Sites web clés en main',
+        },
+        // банер калькулятора → /calculator/?service=uiux (тексти Яни, 24.11.2026); у новому макеті його немає, не показується
         calcBanner: {
           title: `Vous ne savez pas quelle formule choisir${NBSP}?`,
           text: 'Répondez à quelques questions et voyez tout de suite le budget estimé de votre projet.',
@@ -488,7 +497,7 @@ export const ui = {
       },
       pricing: {
         eyebrow: 'Pricing',
-        title: 'How Much Does UI/UX Design Cost?',
+        title: 'How much it costs', // TODO: вичитати
         lead: 'The price depends on the number of screens, feature complexity and scope of research. Here’s what’s included in the starting price for each service.',
         includedLabel: 'Included in the starting price:',
         from: 'From',
@@ -498,7 +507,7 @@ export const ui = {
             title: 'Key User Flow Prototype',
             for: 'To validate an idea before development or present it to investors.',
             price: '€3,200',
-            items: ['One core user flow, such as registration or checkout', 'Up to 10 screens', 'Brief analysis of the target audience and competitors', 'Wireframes and visual design aligned with your brand', 'An interactive prototype you can explore and test', '3 rounds of revisions'],
+            items: ['One core user flow, such as registration or checkout', 'Up to 10 screens', 'Brief analysis of the target audience and competitors', 'Wireframes and visual design aligned with your brand', 'An interactive prototype in Figma you can explore and test', '3 rounds of revisions'],
             action: 'Discuss a Prototype',
           },
           {
@@ -518,8 +527,14 @@ export const ui = {
         ],
         notes: [
           'The starting price covers the work listed in each card. Additional screens and changes outside the agreed scope are priced separately and approved before the work begins.',
+          'Not sure which option is right for you? Tell us about your project. After a short call, we’ll define the scope of work and prepare a proposal.', // TODO: вичитати
         ],
-        // ЧЕРНЕТКА перекладу — на вичитку
+        banner: {
+          title: 'Need a Landing Page or a Simple Business Website?',
+          text: 'We offer a separate service for smaller websites — from design through development to launch.',
+          action: 'Complete Website Solutions',
+        },
+        // ЧЕРНЕТКА перекладу — на вичитку; не показується (у новому макеті немає)
         calcBanner: {
           title: 'Not sure which package to choose?',
           text: 'Answer a few questions and see the estimated budget for your project right away.',
@@ -846,7 +861,7 @@ export const ui = {
       },
       pricing: {
         eyebrow: 'Вартість',
-        title: 'Скільки коштує UI/UX дизайн',
+        title: 'Скільки коштує',
         lead: 'Вартість залежить від кількості екранів, складності функцій та обсягу досліджень. Нижче показано, що входить у стартову ціну кожної послуги.',
         includedLabel: 'Що входить у стартову ціну',
         from: 'від',
@@ -856,7 +871,7 @@ export const ui = {
             title: 'Прототип ключового сценарію',
             for: 'Щоб перевірити ідею до початку розробки або представити її інвесторам.',
             price: `3${NBSP}200${NBSP}€`,
-            items: ['Один основний сценарій — наприклад, реєстрація або оформлення замовлення', `До 10${NBSP}екранів`, 'Короткий аналіз цільової аудиторії та конкурентів', 'Схеми екранів і візуальний дизайн у стилі вашого бренду', 'Інтерактивний прототип, який можна переглянути та протестувати', `3${NBSP}раунди правок`],
+            items: ['Один основний сценарій — наприклад, реєстрація або оформлення замовлення', `До 10${NBSP}екранів`, 'Короткий аналіз цільової аудиторії та конкурентів', 'Схеми екранів і візуальний дизайн у стилі вашого бренду', 'Інтерактивний прототип у Figma, який можна переглянути та протестувати', `3${NBSP}раунди правок`],
             action: 'Обговорити прототип',
           },
           {
@@ -876,8 +891,14 @@ export const ui = {
         ],
         notes: [
           'Стартова ціна охоплює роботи, перелічені в картці. Додаткові екрани та зміни поза погодженим обсягом оцінюємо окремо й узгоджуємо до початку роботи.',
+          'Не впевнені, який формат вам підходить? Розкажіть про свій проєкт. Після короткої розмови ми визначимо необхідний обсяг робіт і підготуємо пропозицію.',
         ],
-        // ЧЕРНЕТКА перекладу — на вичитку
+        banner: {
+          title: 'Потрібен лендинг або сайт-візитівка?',
+          text: 'Для невеликих сайтів у нас є окрема послуга — від дизайну до розробки та запуску.',
+          action: 'Сайти під ключ',
+        },
+        // не показується (у новому макеті немає)
         calcBanner: {
           title: 'Не знаєте, який пакет обрати?',
           text: 'Дайте відповідь на кілька питань і одразу побачите орієнтовний бюджет свого проєкту.',
