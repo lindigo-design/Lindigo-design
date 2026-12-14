@@ -21,6 +21,14 @@ export interface WorksText {
     show: string;
     /** «Показано {n} проєктів» за формою множини */
     result: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+    /** Телефон: коротко «{n} проєктів» поруч із кнопкою «Фільтри» */
+    count: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+    /** Телефон, шторка: «Показати {n} проєктів» */
+    showSheet: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+    /** Телефон, шторка: підпис кнопки-хрестика */
+    close: string;
+    /** Телефон: підпис хрестика на вибраному фільтрі, {name} — назва */
+    remove: string;
     empty: string;
     emptyReset: string;
   };
@@ -54,6 +62,10 @@ export const worksText: Record<Locale, WorksText> = {
       reset: 'Скинути',
       show: 'Показати {n}',
       result: { one: 'Показано {n} проєкт', few: 'Показано {n} проєкти', many: 'Показано {n} проєктів', other: 'Показано {n} проєкту' },
+      count: { one: '{n} проєкт', few: '{n} проєкти', many: '{n} проєктів', other: '{n} проєкту' },
+      showSheet: { one: 'Показати {n} проєкт', few: 'Показати {n} проєкти', many: 'Показати {n} проєктів', other: 'Показати {n} проєкту' },
+      close: 'Закрити фільтри',
+      remove: 'Прибрати фільтр «{name}»',
       empty: 'Таких проєктів поки немає. Спробуйте інший тип роботи або сферу.',
       emptyReset: 'Показати всі роботи',
     },
@@ -128,6 +140,11 @@ export const worksText: Record<Locale, WorksText> = {
       reset: 'Réinitialiser',
       show: 'Afficher {n}',
       result: { one: '{n} projet affiché', other: '{n} projets affichés' },
+      // TODO relecture FR : count, showSheet, close, remove
+      count: { one: '{n}\u00A0projet', other: '{n}\u00A0projets' },
+      showSheet: { one: 'Afficher {n}\u00A0projet', other: 'Afficher {n}\u00A0projets' },
+      close: 'Fermer les filtres',
+      remove: 'Retirer le filtre «\u00A0{name}\u00A0»',
       empty: 'Pas encore de projet de ce type. Essayez un autre type ou un autre secteur.',
       emptyReset: 'Voir toutes les réalisations',
     },
@@ -202,6 +219,11 @@ export const worksText: Record<Locale, WorksText> = {
       reset: 'Reset',
       show: 'Show {n}',
       result: { one: 'Showing {n} project', other: 'Showing {n} projects' },
+      // TODO proofread EN: count, showSheet, close, remove
+      count: { one: '{n} project', other: '{n} projects' },
+      showSheet: { one: 'Show {n} project', other: 'Show {n} projects' },
+      close: 'Close filters',
+      remove: 'Remove filter “{name}”',
       empty: 'No projects like this yet. Try another type of work or industry.',
       emptyReset: 'Show all work',
     },

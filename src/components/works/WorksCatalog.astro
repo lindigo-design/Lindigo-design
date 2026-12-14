@@ -48,7 +48,9 @@ const sizes: Record<WorkCard['size'], string> = {
   thumb: '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 320px',
 };
 
-const texts = { show: f.show, result: f.result, locale };
+const count = (n: number) => (f.count[plural.select(n)] ?? f.count.other).replace('{n}', String(n));
+const showSheet = (n: number) => (f.showSheet[plural.select(n)] ?? f.showSheet.other).replace('{n}', String(n));
+const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.showSheet, remove: f.remove, locale };
 ---
 
 <section class="wc" id="works-catalog" aria-label={f.label} data-works-catalog data-texts={JSON.stringify(texts)}>
@@ -58,6 +60,7 @@ const texts = { show: f.show, result: f.result, locale };
         <path d="M3 5H17M6 10H14M8.5 15H11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
       </svg>
       <span>{f.label}</span>
+      <span class="wc__badge wc__badge--total" data-badge-total hidden></span>
     </button>
 
     {
@@ -95,7 +98,51 @@ const texts = { show: f.show, result: f.result, locale };
     }
 
     <p class="wc__result" aria-live="polite" data-result>{result(total)}</p>
+    <p class="wc__result-short" aria-live="polite" data-count>{count(total)}</p>
+    <div class="wc__selected" data-selected></div>
   </div>
+
+  <!-- Телефон: фільтри в шторці знизу (Figma «Фільтри · телефон · шторка відкрита» 94:48879) -->
+  <dialog class="wc__sheet" aria-labelledby="wc-sheet-title" data-sheet>
+    <div class="wc__sheet-inner">
+      <span class="wc__sheet-handle" aria-hidden="true"></span>
+      <div class="wc__sheet-head">
+        <h2 class="wc__sheet-title" id="wc-sheet-title">{f.label}</h2>
+        <button class="wc__sheet-close" type="button" aria-label={f.close} data-sheet-close>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="wc__sheet-body">
+        {
+          menus.map((m) => (
+            <fieldset class="wc__sheet-group">
+              <legend class="wc__sheet-legend">{m.label}</legend>
+              <ul class="wc__options wc__sheet-options">
+                {m.options.map((o) => (
+                  <li>
+                    <label class:list={['wc__option', { 'is-empty': o.count === 0 }]}>
+                      <input class="wc__check" type="checkbox" name={`sheet-${m.id}`} value={o.key} data-group={m.id} disabled={o.count === 0} />
+                      <svg class="wc__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M6 10.5l2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="wc__name">{o.name}</span>
+                      <span class="wc__count">{o.count}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </fieldset>
+          ))
+        }
+      </div>
+      <div class="wc__sheet-actions">
+        <Button arrow class="wc__sheet-apply">{showSheet(total)}</Button>
+        <Button variant="secondary" class="wc__sheet-reset">{f.reset}</Button>
+      </div>
+    </div>
+  </dialog>
 
   <div class="wc__modules">
     {
@@ -400,6 +447,183 @@ const texts = { show: f.show, result: f.result, locale };
     font-size: var(--text-button-m);
     line-height: var(--text-button-m--line-height);
     cursor: pointer;
+  }
+
+  /* ---------- Телефон: короткий підсумок, вибрані фільтри й шторка (Figma 94:48850, 94:48858, 94:48879) ---------- */
+  .wc__result-short,
+  .wc__selected,
+  .wc__badge--total {
+    display: none;
+  }
+
+  .wc__result-short {
+    margin: 0 0 0 auto;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Вибраний фільтр: чип з хрестиком, натискання прибирає фільтр */
+  .wc__selected :global(.wc__tag) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-12) var(--space-8) var(--space-16);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+  .wc__selected :global(.wc__tag svg) {
+    flex: none;
+  }
+  @media (hover: hover) {
+    .wc__selected :global(.wc__tag:hover) {
+      border-color: var(--text-accent);
+    }
+  }
+
+  /* Шторка: знизу на всю ширину, заокруглена згори, над затемненням 60 % */
+  .wc__sheet {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - var(--space-80));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-16) var(--radius-16) 0 0;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+  .wc__sheet[open] {
+    display: flex;
+    animation: wc-sheet-in 0.4s var(--ease-out-in);
+  }
+  .wc__sheet::backdrop {
+    background: color-mix(in srgb, var(--graphite-950) 60%, transparent);
+  }
+  :global(html:has(.wc__sheet[open])) {
+    overflow: hidden;
+  }
+  @keyframes wc-sheet-in {
+    from {
+      translate: 0 100%;
+    }
+  }
+
+  .wc__sheet-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 0;
+    padding-top: var(--space-12);
+  }
+
+  .wc__sheet-handle {
+    flex: none;
+    width: var(--space-40);
+    height: var(--space-4);
+    border-radius: var(--radius-4);
+    background: var(--border-strong);
+  }
+
+  .wc__sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    padding: var(--space-20) var(--space-20) var(--space-16);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .wc__sheet-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: var(--text-h5--font-weight);
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
+    letter-spacing: var(--text-h5--letter-spacing);
+  }
+
+  /* хрестик 24, зона натискання 40 */
+  .wc__sheet-close {
+    display: inline-flex;
+    margin: calc(var(--space-8) * -1);
+    padding: var(--space-8);
+    border: 0;
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--icon-primary);
+    cursor: pointer;
+  }
+
+  .wc__sheet-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    align-self: stretch;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-24) var(--space-20);
+  }
+
+  .wc__sheet-group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .wc__sheet-legend {
+    margin-bottom: var(--space-8);
+    padding: 0;
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .wc__sheet-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .wc__sheet-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    align-self: stretch;
+    padding: var(--space-16) var(--space-20) var(--space-32);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .wc__sheet-actions :global(.btn) {
+    width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wc__sheet[open] {
+      animation: none;
+    }
   }
 
   /* ---------- Модулі ---------- */
@@ -731,17 +955,28 @@ const texts = { show: f.show, result: f.result, locale };
     .wc__bar {
       gap: var(--space-8);
     }
+    /* на телефоні меню «Тип роботи» і «Сфера» немає: усе в шторці за кнопкою «Фільтри» */
+    .wc__bar {
+      row-gap: var(--space-16);
+    }
+    .wc__menu,
     .wc__result {
+      display: none;
+    }
+    .wc__result-short {
+      display: block;
+    }
+    .wc__badge--total:not([hidden]) {
+      display: inline-flex;
+    }
+    .wc__chip.has-selection {
+      border-color: var(--text-accent);
+    }
+    .wc__selected:not(:empty) {
+      display: flex;
       flex-basis: 100%;
-      margin-left: 0;
-    }
-    .wc__menu {
-      position: static;
-    }
-    /* меню — під панеллю на всю ширину */
-    .wc__panel {
-      top: calc(100% + var(--space-8));
-      width: 100%;
+      flex-wrap: wrap;
+      gap: var(--space-8);
     }
     .wc__card {
       --span: 2;
