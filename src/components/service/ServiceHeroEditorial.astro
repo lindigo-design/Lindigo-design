@@ -303,9 +303,14 @@ const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.p
       gap: var(--space-8) var(--space-16);
       padding-left: var(--space-32);
     }
+    /* кнопки на всю ширину екрана, між ними 12 (Figma, телефон 390) */
+    .sh__intro {
+      align-items: stretch;
+    }
     .sh__actions {
       flex-direction: column;
       align-items: stretch;
+      gap: var(--space-12);
     }
     .sh__bottom > :global(.work-card) {
       width: 100%;

@@ -387,9 +387,14 @@ const bgWidths = [768, 1280, 1920, 2752];
     .hero__tagline {
       text-align: left;
     }
+    /* кнопки на всю ширину екрана, між ними 12 (Figma, телефон 390) */
+    .hero__intro {
+      align-items: stretch;
+    }
     .hero__actions {
       flex-direction: column;
       align-items: stretch;
+      gap: var(--space-12);
     }
     .hero__bottom > :global(.work-card) {
       width: 100%;
