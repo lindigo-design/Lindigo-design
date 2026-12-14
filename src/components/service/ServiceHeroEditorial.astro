@@ -1,0 +1,308 @@
+---
+/**
+ * Перший екран сторінки послуги, новий дизайн (Figma «Lindigo design new site», «Послуга: UI/UX · Editorial», 01 Hero послуги:
+ * темна 12:3941, світла 20:34017; 14.12.2026).
+ * Фон: фото ранункулюсів на 40 % над кольором сторінки (однакове в обох темах).
+ * Зверху: хлібні крихти й лічильник напрямів (Label), заголовок Display XL великими літерами,
+ * другий рядок — H2 з відступом 160 і рукописним написом (Script M, акцент; декор, однаковий для всіх мов).
+ * Знизу: опис під пунктиром, дві кнопки; праворуч остання робота (спільний WorkCard).
+ * Будова й поведінка на вужчих екранах — як у першому екрані головної (hero/Hero.astro).
+ * Фарба від мишки — спільний HeroPaint (на перших екранах усіх сторінок, крім головної).
+ */
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import HeroPaint from '../HeroPaint.astro';
+import WorkCard from '../WorkCard.astro';
+import bg from '../../assets/backgrounds/service-roses.jpg';
+import { featuredWorks } from '../../data/featured';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  content: {
+    crumbs: string[];
+    crumbsLabel: string;
+    /** Перший рядок заголовка (великими літерами) */
+    titleMain: string;
+    /** Другий рядок (H2) */
+    titleSub: string;
+    /** «01 / 05 напрямів» праворуч над заголовком */
+    counter: string;
+    lead: string;
+    primary: string;
+    secondary: string;
+  };
+  /** Рукописний напис після другого рядка (декор) */
+  script?: string;
+  /** Куди веде друга кнопка (якір блоку робіт на цій сторінці) */
+  worksHref: string;
+}
+
+const { locale, content: t, script, worksHref } = Astro.props;
+---
+
+<section class="sh" aria-labelledby="sh-title">
+  <div class="sh__bg" aria-hidden="true">
+    <Image src={bg} alt="" widths={[768, 1280, 1530]} sizes="100vw" loading="eager" fetchpriority="high" />
+  </div>
+  <HeroPaint />
+
+  <div class="sh__head">
+    <div class="sh__meta">
+      <nav class="sh__crumbs" aria-label={t.crumbsLabel}>
+        <ol>
+          <li><a href={localePath(locale, '/services/')}>{t.crumbs[0]}</a></li>
+          <li aria-current="page">{t.crumbs[1]}</li>
+        </ol>
+      </nav>
+      <p class="sh__counter">{t.counter}</p>
+    </div>
+
+    <!-- Для читачів екрана заголовок — обидва рядки; видимий другий рядок — окремо, без Title Case -->
+    <h1 class="sh__title" id="sh-title">
+      {t.titleMain}<span class="visually-hidden"> {t.titleSub}</span>
+    </h1>
+    <p class="sh__sub" aria-hidden="true">
+      <span>{t.titleSub}</span>
+      {script && <span class="sh__script">{script}</span>}
+    </p>
+  </div>
+
+  <div class="sh__bottom">
+    <div class="sh__intro">
+      <p class="sh__lead">{keepLastWords(t.lead)}</p>
+      <div class="sh__actions">
+        <Button href={localePath(locale, '/contact/')} variant="primary">{t.primary}</Button>
+        <Button href={worksHref} variant="secondary">{t.secondary}</Button>
+      </div>
+    </div>
+
+    <WorkCard locale={locale} works={featuredWorks} />
+  </div>
+</section>
+
+<style>
+  /* Згори — місце під шапку (вона лежить поверх), знизу 128, боки — поля блоків.
+     Заголовок і низ розходяться: вільне місце ділиться над заголовком і над низом (justify-between у макеті). */
+  .sh {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: var(--space-128) var(--gutter);
+    overflow: hidden;
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .sh__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .sh__bg :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0.4;
+    /* Як у Figma: фільтри картинки «Експозиція −0.23», «Насиченість −0.15» (у світлій −0.06) */
+    filter: brightness(0.65) saturate(0.85);
+  }
+  :global(:root[data-theme='light']) .sh__bg :global(img) {
+    filter: brightness(0.65) saturate(0.94);
+  }
+
+  /* ---------- Заголовок ---------- */
+  .sh__head {
+    margin-block: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sh__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+  }
+
+  .sh__crumbs ol,
+  .sh__counter {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .sh__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* риска в кінці пункту, щоб при переносі не починала новий рядок */
+  .sh__crumbs li:not(:last-child)::after {
+    content: '/';
+    padding-inline: var(--space-4);
+  }
+
+  .sh__crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .sh__crumbs a:hover {
+      color: var(--text-accent);
+    }
+  }
+  .sh__crumbs a:focus-visible {
+    color: var(--text-accent);
+  }
+
+  .sh__counter {
+    flex-shrink: 0;
+  }
+
+  .sh__title {
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-xl--font-weight);
+    font-size: var(--text-display-xl);
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--text-display-xl--letter-spacing);
+    text-transform: uppercase;
+    text-wrap: nowrap;
+  }
+
+  /* Другий рядок: H2 з відступом 160, поруч рукописний напис (низи по одній лінії) */
+  .sh__sub {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-32);
+    padding-left: var(--space-160);
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .sh__script {
+    color: var(--text-accent);
+    font-family: var(--font-script);
+    font-weight: var(--text-script-m--font-weight);
+    font-size: var(--text-script-m);
+    line-height: var(--text-script-m--line-height);
+    letter-spacing: var(--text-script-m--letter-spacing);
+    white-space: nowrap;
+  }
+
+  /* Ноутбуки вужчі за 1512: заголовок зменшується разом з екраном (128 — на 1512) */
+  @media (min-width: 1101px) and (max-width: 1511px) {
+    .sh__title {
+      font-size: calc(var(--text-display-xl) * 100vw / 1512px);
+    }
+  }
+
+  /* ---------- Низ: опис, кнопки, остання робота ---------- */
+  .sh__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-48);
+  }
+
+  .sh__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-32);
+  }
+
+  /* Пунктир над описом; опис не ширший за 548 (Figma 14.12.2026), кнопки можуть бути ширшими */
+  .sh__lead {
+    max-width: 548px;
+    padding-top: var(--space-20);
+    border-top: 1px dashed var(--border-strong);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
+  }
+
+  .sh__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-20);
+  }
+
+  .sh__bottom > :global(.work-card) {
+    flex-shrink: 0;
+  }
+
+  /* ---------- Планшет ---------- */
+  @media (max-width: 1100px) {
+    /* заголовок в один рядок на всю ширину між полями: найдовший («UI/UX ДИЗАЙН») ≈ 8,8 em, з запасом на смугу прокрутки */
+    .sh__title {
+      font-size: min(var(--text-display-xl), calc((100vw - 2 * var(--gutter)) / 9.2));
+    }
+    .sh__sub {
+      flex-wrap: wrap;
+      padding-left: var(--space-64);
+    }
+    .sh__bottom {
+      flex-direction: column;
+      align-items: stretch;
+      margin-top: var(--space-48);
+    }
+    .sh__lead {
+      max-width: none;
+    }
+    .sh__bottom > :global(.work-card) {
+      width: min(100%, 480px);
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .sh {
+      padding-top: var(--space-120);
+      padding-bottom: var(--space-96); /* плаваюча панель браузера на iPhone лежить поверх низу екрана */
+    }
+    /* хлібних крихт на телефоні немає (правило власниці 24.11.2026) */
+    .sh__crumbs {
+      display: none;
+    }
+    .sh__meta {
+      justify-content: flex-end;
+      padding-bottom: var(--space-24);
+    }
+    .sh__sub {
+      gap: var(--space-8) var(--space-16);
+      padding-left: var(--space-32);
+    }
+    .sh__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .sh__bottom > :global(.work-card) {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,31 +1,26 @@
 ---
 /**
- * Блок «03 Наші проєкти» сторінки UI/UX (Figma 231:3409 темна, 240:4306 світла).
- * Заголовок, фільтр за сферою (кнопки-чипи з лічильником), група «Клієнтські проєкти» з великою карткою
- * і група «Власні проєкти та концепти» — дві колонки, права зсунута вниз на 120 px.
+ * Блок «04 Проєкти» сторінки UI/UX (Figma «Lindigo design new site»: темна 12:4039, світла 12:4790).
+ * Мітка й великий заголовок (Display L) над лінією; вступ праворуч (H3 + Body XL); фільтр-вкладки за сферою;
+ * «Клієнтські проєкти» — велике фото й опис поруч (що це, що зробили, сфера, кнопка «Дивитися кейс»);
+ * «Власні проєкти та концепти» — по три в ряд: фото, номер, назва (H4), сфера · платформа, опис;
+ * унизу посилання «Більше проєктів». Фон — фон сторінки.
  *
- * Фільтр: кнопки з aria-pressed; скрипт ховає картки іншої сфери й групу, де нічого не лишилось,
- * і заново розкладає видимі картки по двох колонках. Без JavaScript видно всі проєкти.
- * Лічильники рахуються з даних (src/data/uiux-projects.ts), а не беруться з макета.
+ * Фільтр: кнопки з aria-pressed; скрипт ховає проєкти іншої сфери й групу, де нічого не лишилось.
+ * Без JavaScript видно всі проєкти. Лічильники рахуються з даних (src/data/uiux-projects.ts).
  *
- * Картка — посилання на сторінку проєкту (уся картка клікабельна через назву). Наведення й фокус
- * з клавіатури однакові: фото трохи збільшується, стрілка в колі повертається.
- *
- * Фон: темна — плями світіння з макета (--glow-projects, 24.11.2026); світла — directions-light
- * 50 % Multiply унизу блоку (Breath, як «Напрями»).
+ * Картка власного проєкту — посилання (уся картка клікабельна через назву). Наведення й фокус
+ * з клавіатури однакові: фото трохи збільшується, назва — акцентним кольором.
  */
 import { Image } from 'astro:assets';
-import Breath from '../Breath.astro';
 import Button from '../Button.astro';
-import bgLight from '../../assets/backgrounds/directions-light.jpg';
-import arrowDark from '../../assets/hero/arrow-card.svg';
-import arrowLight from '../../assets/services/ui-ux/arrow-card-light.svg';
+import ArrowCircle from '../../assets/icons/arrow-circle.svg';
 import { filterCategories, projectTitle, uiuxProjects } from '../../data/uiux-projects';
 import { keepLastWords, localePath, ui, type Locale } from '../../i18n/ui';
 
 interface Props {
   locale: Locale;
-  /** id секції — для якоря «Переглянути роботи» з першого екрана */
+  /** id секції — для якоря «Дивитися роботи» з першого екрана */
   id: string;
 }
 
@@ -39,610 +34,465 @@ const filters = [
   ...filterCategories.map((c) => ({ key: c, label: t.categories[c], n: count(c) })),
 ];
 const caseHref = (slug: string) => localePath(locale, `/realisations/${slug}/`);
+const pad = (n: number) => String(n).padStart(2, '0');
 const dt = t.texts.datatixx;
 ---
 
 <section class="projects" id={id} aria-labelledby="projects-title" data-projects>
-  <Breath variant="directions" lightImage={bgLight} />
-
   <header class="projects__head">
     <p class="projects__eyebrow">{t.eyebrow}</p>
-    <h2 class="projects__title" id="projects-title">
-      {t.title.map((line) => <span>{line} </span>)}
-    </h2>
-    <p class="projects__lead">{keepLastWords(t.lead)}</p>
+    <h2 class="projects__title" id="projects-title">{t.heading}</h2>
   </header>
 
-  <div class="projects__catalog">
+  <div class="projects__body">
+    <div class="projects__intro">
+      <p class="projects__slogan">{t.title.join(' ')}</p>
+      <p class="projects__lead">{keepLastWords(t.lead)}</p>
+    </div>
+
     <div class="projects__filters" role="group" aria-label={t.filterLabel}>
       {
         filters.map((f) => (
-          <button class="chip" type="button" aria-pressed={f.key === 'all' ? 'true' : 'false'} data-filter={f.key}>
-            <span class="chip__label">{f.label}</span>
-            <span class="chip__count">{f.n}</span>
+          <button class="tab" type="button" aria-pressed={f.key === 'all' ? 'true' : 'false'} data-filter={f.key}>
+            <span class="tab__label">{f.label}</span>
+            <span class="tab__count">({f.n})</span>
           </button>
         ))
       }
     </div>
 
-    <div class="projects__groups">
-      <div class="projects__group" data-group>
-        <h3 class="projects__group-title">{t.clientGroup}</h3>
-        {
-          client.map((p) => (
-            <article class="big-card" data-category={p.category} data-card>
-              <div class="big-card__media">
-                <Image src={p.cover} alt="" widths={[800, 1300, 1800, 2600]} sizes="(max-width: 1100px) 100vw, 85vw" loading="lazy" />
-                <span class="big-card__btn" aria-hidden="true">{t.viewCase}</span>
-              </div>
-              <div class="big-card__about">
-                <div class="big-card__rule" />
-                <div class="big-card__facts">
-                  <h4 class="big-card__name">
-                    <a class="big-card__link" href={caseHref(p.slug)}>
-                      {projectTitle(p, locale)}
-                      <span class="visually-hidden">: {t.viewCase}</span>
-                    </a>
-                  </h4>
-                  <dl class="big-card__list">
-                    <div class="big-card__fact big-card__fact--what">
-                      <dt>{t.whatLabel}</dt>
-                      <dd>{keepLastWords(dt.what)}</dd>
-                    </div>
-                    <div class="big-card__fact big-card__fact--did">
-                      <dt>{t.didLabel}</dt>
-                      <dd>{keepLastWords(dt.did)}</dd>
-                    </div>
-                    <div class="big-card__fact big-card__fact--industry">
-                      <dt>{t.industryLabel}</dt>
-                      <dd>{t.categories[p.category]}</dd>
-                    </div>
-                  </dl>
+    <div class="projects__group" data-group>
+      <h3 class="projects__group-title">{t.clientGroup}</h3>
+      {
+        client.map((p) => (
+          <article class="feature" data-category={p.category} data-card>
+            <div class="feature__media">
+              <Image src={p.cover} alt="" widths={[800, 1300, 1800]} sizes="(max-width: 1100px) 100vw, 60vw" loading="lazy" />
+            </div>
+            <div class="feature__about">
+              <h4 class="feature__name">{projectTitle(p, locale)}</h4>
+              <dl class="feature__facts">
+                <div class="feature__fact">
+                  <dt>{t.whatLabel}</dt>
+                  <dd>{keepLastWords(dt.what)}</dd>
                 </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <div class="projects__group" data-group>
-        <h3 class="projects__group-title">{t.ownGroup}</h3>
-        <div class="projects__cols" data-cols>
-          {[0, 1].map((col) => (
-          <ul class:list={['projects__col', { 'projects__col--right': col === 1 }]} data-col>
-          {
-            own.filter((_, i) => i % 2 === col).map((p) => (
-              <li class="card" data-category={p.category} data-card>
-                <div class="card__media">
-                  <Image src={p.cover} alt="" widths={[640, 960, 1240]} sizes="(max-width: 760px) 100vw, 44vw" loading="lazy" />
+                <div class="feature__fact">
+                  <dt>{t.didLabel}</dt>
+                  <dd>{keepLastWords(dt.did)}</dd>
                 </div>
-                <div class="card__about">
-                  <div class="card__top">
-                    <div class="card__heading">
-                      <h4 class="card__name">
-                        <a class="card__link" href={caseHref(p.slug)}>
-                          {projectTitle(p, locale)}
-                          <span class="visually-hidden">: {t.viewCase}</span>
-                        </a>
-                      </h4>
-                      <p class="card__meta">
-                        {t.categories[p.category]} · {t.platforms[p.platform]}
-                      </p>
-                    </div>
-                    <span class="card__arrow" aria-hidden="true">
-                      <img src={arrowDark.src} width="20" height="20" alt="" data-theme-only="dark" />
-                      <img src={arrowLight.src} width="20" height="20" alt="" data-theme-only="light" />
-                    </span>
-                  </div>
-                  <p class="card__text">{keepLastWords(t.texts[p.slug as keyof typeof t.texts] as string)}</p>
+                <div class="feature__fact">
+                  <dt>{t.industryLabel}</dt>
+                  <dd>{t.categories[p.category]}</dd>
                 </div>
-              </li>
-            ))
-          }
-          </ul>
-          ))}
-        </div>
-      </div>
+              </dl>
+              <Button href={caseHref(p.slug)} variant="secondary" arrow>{t.viewCase}</Button>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </div>
 
-  <div class="projects__more">
-    <Button href={localePath(locale, '/realisations/')} variant="secondary">{t.more}</Button>
+  <div class="projects__own">
+  <div class="projects__group" data-group>
+    <h3 class="projects__group-title">{t.ownGroup}</h3>
+    <ul class="projects__grid" data-reveal-each data-reveal-at="0.9">
+      {
+        own.map((p, i) => (
+          <li class="card" data-category={p.category} data-card>
+            <div class="card__media">
+              <Image src={p.cover} alt="" widths={[480, 720, 960]} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 30vw" loading="lazy" />
+            </div>
+            <p class="card__num" aria-hidden="true">
+              {pad(i + 1)} / {pad(own.length)}
+            </p>
+            <h4 class="card__name">
+              <a class="card__link" href={caseHref(p.slug)}>
+                {projectTitle(p, locale)}
+              </a>
+            </h4>
+            <p class="card__meta">
+              {t.categories[p.category]} · {t.platforms[p.platform]}
+            </p>
+            <p class="card__text">{keepLastWords(t.texts[p.slug as keyof typeof t.texts] as string)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+    <a class="projects__more" href={localePath(locale, '/realisations/')}>
+      <span>{t.more}</span>
+      <ArrowCircle class="projects__more-arrow" width="36" height="36" aria-hidden="true" />
+    </a>
   </div>
 </section>
 
 <style>
   .projects {
-    position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
+    gap: var(--space-96);
     padding: var(--space-120) var(--gutter);
-    background: var(--section-bg);
-    overflow: clip;
-    scroll-margin-top: 0;
   }
 
-  /* Темна тема: плями світіння з макета замість фонової картинки (рішення Яни 24.11.2026) */
-  :global(:root:not([data-theme='light'])) .projects {
-    background: var(--glow-projects), var(--section-bg);
-  }
-
-  /* ---------- Заголовок ---------- */
+  /* ---------- Заголовок блоку: мітка, великий заголовок, лінія ---------- */
   .projects__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
   }
 
   .projects__eyebrow,
   .projects__group-title,
-  .card__meta,
-  .big-card__fact dt {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
+  .card__num,
+  .feature__fact dt {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--accent-text);
+    color: var(--text-tertiary);
   }
 
   .projects__title {
     font-family: var(--font-display);
-    font-weight: var(--text-h2--font-weight);
-    font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-accent);
   }
 
-  .projects__title span {
-    display: block;
+  .projects__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+  }
+
+  /* ---------- Вступ: праворуч, 896 px завширшки ---------- */
+  .projects__intro {
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    max-width: 896px;
+  }
+
+  .projects__slogan {
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    color: var(--text-heading);
   }
 
   .projects__lead {
-    font-size: var(--text-body-l);
-    line-height: var(--text-body-l--line-height);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+    color: var(--text-secondary);
   }
 
-  /* ---------- Каталог: фільтр і групи ---------- */
-  .projects__catalog {
+  /* ---------- Фільтр: вкладки з лінією згори ---------- */
+  .projects__filters {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--space-24);
+  }
+
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-12) 0 0;
+    border: 0;
+    border-top: 1px solid var(--border-strong);
+    background: none;
+    font: inherit;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    text-align: left;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition:
+      color var(--dur-btn) var(--ease-out-in),
+      border-color var(--dur-btn) var(--ease-out-in);
+  }
+
+  .tab__label {
+    font-weight: var(--text-button-m--font-weight);
+  }
+
+  .tab:hover,
+  .tab:focus-visible {
+    color: var(--text-primary);
+    border-top-color: var(--text-primary);
+  }
+
+  .tab[aria-pressed='true'] {
+    border-top-color: var(--border-focus);
+  }
+  .tab[aria-pressed='true'] .tab__label {
+    color: var(--text-accent);
+  }
+
+  /* ---------- Групи ---------- */
+  .projects__group {
     display: flex;
     flex-direction: column;
     gap: var(--space-32);
   }
 
-  .projects__filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8);
-  }
-
-  /* Чип фільтра: обводка, радіус Full; вибраний — залитий кольором тексту */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-8);
-    padding: var(--space-8) var(--space-16);
-    border: 1px solid var(--fg);
-    border-radius: var(--radius-full);
-    background: transparent;
-    color: var(--fg);
-    font: inherit;
-    cursor: pointer;
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
-  }
-
-  .chip__label {
-    font-size: var(--text-body-m);
-    line-height: var(--text-body-m--line-height);
-  }
-
-  .chip__count {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
-  }
-
-  .chip[aria-pressed='true'] {
-    background: var(--selected-bg);
-    color: var(--bg);
-  }
-
-  @media (hover: hover) {
-    .chip[aria-pressed='false']:hover {
-      background: var(--ring-press);
-    }
-  }
-  .chip[aria-pressed='false']:focus-visible {
-    background: var(--ring-press);
-  }
-
-  /* між групами 80 (Figma, 24.11.2026) */
-  .projects__groups {
+  .projects__own {
     display: flex;
     flex-direction: column;
-    gap: var(--space-80);
+    gap: var(--space-32);
   }
 
-  .projects__group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-20);
-  }
-
-  .projects__group[hidden],
-  [data-card][hidden] {
+  .projects__group[hidden] {
     display: none;
   }
 
-  /* ---------- Велика картка (клієнтський проєкт) ---------- */
-  .big-card {
-    position: relative;
+  /* ---------- Клієнтський кейс: фото й опис поруч ---------- */
+  .feature {
     display: flex;
-    flex-direction: column;
-    padding: var(--space-32);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-32);
-    background: var(--card-bg);
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
+    align-items: flex-end;
+    gap: var(--space-48);
   }
 
-  .big-card__media {
-    position: relative;
-    height: 606px;
+  .feature[hidden] {
+    display: none;
+  }
+
+  .feature__media {
+    flex: 2 1 0;
+    aspect-ratio: var(--aspect-case-feature);
     overflow: hidden;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-24);
+    border-radius: var(--radius-8);
   }
 
-  .big-card__media :global(img),
+  .feature__media :global(img),
   .card__media :global(img) {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s var(--ease-out-in);
   }
 
-  /* «Дивитися кейс» на фото: обводка й текст світлі в обох темах (фото темне) */
-  .big-card__btn {
-    position: absolute;
-    right: var(--space-32);
-    bottom: var(--space-32);
-    padding: var(--space-16) var(--space-28);
-    border: 1px solid var(--beige-50);
-    border-radius: var(--radius-full);
-    color: var(--beige-50);
-    font-weight: var(--text-button-m--font-weight);
-    font-size: var(--text-button-m);
-    line-height: var(--text-button-m--line-height);
-    white-space: nowrap;
-    transition: background-color 0.2s ease;
-  }
-
-  .big-card__about {
+  .feature__about {
+    flex: 1 1 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
-    padding-top: var(--space-24);
-  }
-
-  .big-card__rule {
-    height: 1px;
-    background: var(--fg);
-  }
-
-  .big-card__facts {
-    display: flex;
     align-items: flex-start;
-    gap: var(--space-40);
+    gap: var(--space-24);
   }
 
-  .big-card__name {
-    flex: 1 1 0;
+  .feature__name {
     margin: 0;
-    min-width: 0;
     font-family: var(--font-display);
-    font-weight: var(--text-h4--font-weight);
-    font-size: var(--text-h4);
-    line-height: var(--text-h4--line-height);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    color: var(--text-heading);
   }
 
-  .big-card__list {
-    display: flex;
-    gap: var(--space-40);
-    margin: 0;
-  }
-
-  .big-card__fact {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .big-card__fact--what {
-    width: 360px;
-  }
-  .big-card__fact--did {
-    width: 240px;
-  }
-  .big-card__fact--industry {
-    width: 160px;
-  }
-
-  .big-card__fact dd {
-    margin: 0;
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-  }
-
-  /* ---------- Картки власних проєктів: дві колонки, права нижче на 120 ---------- */
-  .projects__cols {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-24);
-  }
-
-  .projects__col {
-    flex: 1 1 0;
-    min-width: 0;
+  .feature__facts {
     display: flex;
     flex-direction: column;
     gap: var(--space-24);
+    width: 100%;
+    margin: 0;
+  }
+
+  .feature__fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .feature__fact dd {
+    margin: 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-secondary);
+  }
+
+  /* ---------- Власні проєкти: по три в ряд ---------- */
+  .projects__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-48) var(--space-24);
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .projects__col--right {
-    padding-top: var(--space-120);
-  }
-
-  .projects__col:empty {
-    display: none;
-  }
-
-  /* Поява під час прокрутки (як на cbwebsitedesign.co.uk): картка повільно виїжджає знизу,
-     трохи збільшується й проявляється, коли доходить до екрана. Права колонка — із затримкою 0,15 с
-     (--col ставить скрипт). Сховані з першого показу (клас js на <html> ставить Base.astro до малювання),
-     is-visible ставить скрипт; без JS і з «зменшити рух» картки видно одразу. */
-  @media (prefers-reduced-motion: no-preference) {
-  :global(html.js) .projects__cols .card {
-    opacity: 0;
-    translate: 0 var(--space-96);
-    scale: 0.96;
-    transition:
-      opacity 1s var(--ease-out-in),
-      translate 1s var(--ease-out-in),
-      scale 1s var(--ease-out-in);
-    transition-delay: calc(var(--col, 0) * 0.15s);
-  }
-
-  :global(html.js) .projects__cols .card.is-visible {
-    opacity: 1;
-    translate: none;
-    scale: none;
-  }
   }
 
   .card {
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: var(--space-32); /* Figma, 24.11.2026 (було 24) */
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-32);
-    background: var(--card-bg);
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
+    gap: var(--space-16);
   }
 
-  /* 440 px (у макеті 360): Яна попросила вище, щоб менше обрізалось (23.11.2026) */
+  .card[hidden] {
+    display: none;
+  }
+
   .card__media {
-    height: 440px;
+    aspect-ratio: var(--aspect-project-thumb);
     overflow: hidden;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-24);
+    border-radius: var(--radius-8);
   }
 
-  .card__about {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-16);
-    padding-top: var(--space-24);
-  }
-
-  .card__top {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-16);
-  }
-
-  .card__heading {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
+  .card__media :global(img) {
+    transition: scale calc(var(--dur-btn) * 2) var(--ease-out-in);
   }
 
   .card__name {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--text-h5--font-weight);
-    font-size: var(--text-h5);
-    line-height: var(--text-h5--line-height);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+    color: var(--text-heading);
+    transition: color var(--dur-btn) var(--ease-out-in);
   }
 
-  .card__text {
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-  }
-
-  /* Стрілка в колі 48: світла стрілка в темній темі, темна — у світлій (обидві з макета) */
-  .card__arrow {
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--fg);
-    border-radius: 50%;
-    background: var(--ring-press);
-  }
-
-  .card__arrow img {
-    transition: transform var(--dur-btn) var(--ease-out-in);
-  }
-
-  /* Уся картка — посилання: псевдоелемент назви накриває картку */
-  .card__link,
-  .big-card__link {
+  /* уся картка клікабельна через назву */
+  .card__link {
     color: inherit;
     text-decoration: none;
   }
-
-  .card__link::after,
-  .big-card__link::after {
+  .card__link::after {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: inherit;
+  }
+  .card__link:focus-visible {
+    outline: none;
+  }
+  .card:has(.card__link:focus-visible) {
+    outline: 2px solid var(--border-focus);
+    outline-offset: var(--space-8);
+    border-radius: var(--radius-8);
   }
 
-  /* Контур фокусу — загальний (:focus-visible у global.css) на назві-посиланні; не прибираємо */
-
-  /* Наведення і фокус: фото трохи більшає, стрілка повертається, кнопка на фото підсвічується */
-  @media (hover: hover) {
-    .card:hover .card__media :global(img),
-    .big-card:hover .big-card__media :global(img) {
-      transform: scale(1.03);
-    }
-    .card:hover .card__arrow img {
-      transform: rotate(45deg);
-    }
-    .big-card:hover .big-card__btn {
-      background: color-mix(in srgb, var(--beige-50) 10%, transparent);
-    }
+  .card:hover .card__media :global(img),
+  .card:focus-within .card__media :global(img) {
+    scale: 1.04;
   }
-  .card:has(.card__link:focus-visible) .card__media :global(img),
-  .big-card:has(.big-card__link:focus-visible) .big-card__media :global(img) {
-    transform: scale(1.03);
-  }
-  .card:has(.card__link:focus-visible) .card__arrow img {
-    transform: rotate(45deg);
-  }
-  .big-card:has(.big-card__link:focus-visible) .big-card__btn {
-    background: color-mix(in srgb, var(--beige-50) 10%, transparent);
+  .card:hover .card__name,
+  .card:focus-within .card__name {
+    color: var(--text-accent);
   }
 
+  .card__meta,
+  .card__text {
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+  .card__meta {
+    color: var(--text-tertiary);
+  }
+  .card__text {
+    color: var(--text-secondary);
+  }
+
+  /* ---------- «Більше проєктів» ---------- */
   .projects__more {
-    display: flex;
-    justify-content: center;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4);
+    border-radius: var(--radius-full);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
   }
 
-  /* ---------- Вужчі екрани ---------- */
+  .projects__more-arrow {
+    flex: none;
+    transition: translate var(--dur-btn) var(--ease-out-in);
+  }
+
+  .projects__more:hover .projects__more-arrow,
+  .projects__more:focus-visible .projects__more-arrow {
+    translate: var(--space-4) 0;
+  }
+
+  /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
-    .big-card__media {
-      height: 420px;
+    .projects {
+      gap: var(--space-64);
     }
-    /* планшет: фото карток горизонтальні, 16:10 (рішення Яни 23.11.2026) */
-    .card__media {
-      height: auto;
-      aspect-ratio: var(--aspect-photo-wide);
+    .projects__intro {
+      align-self: stretch;
+      max-width: none;
     }
-    .big-card__facts {
+    .projects__filters {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--space-16);
+    }
+    .feature {
       flex-direction: column;
-      gap: var(--space-24);
+      align-items: stretch;
+      gap: var(--space-32);
     }
-    .big-card__list {
-      flex-wrap: wrap;
-      gap: var(--space-24) var(--space-40);
+    .feature__media,
+    .feature__about {
+      flex: none;
     }
-    .big-card__fact--what,
-    .big-card__fact--did,
-    .big-card__fact--industry {
-      width: auto;
-      flex: 1 1 200px;
+    .projects__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 760px) {
-    /* одна колонка: скрипт переносить усі картки в ліву, щоб порядок був 1, 2, 3… */
-    .projects__col--right {
-      padding-top: 0;
-    }
-    .card__media {
-      height: auto;
-      aspect-ratio: var(--aspect-photo-wide);
-    }
-    .big-card__media {
-      height: auto;
-      aspect-ratio: var(--aspect-photo-wide);
-    }
-    .big-card__btn {
-      right: var(--space-16);
-      bottom: var(--space-16);
-      padding: var(--space-8) var(--space-20);
-    }
-  }
-
-  /* Телефон */
+  /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .projects {
-      gap: var(--space-24);
-      padding: var(--space-56) var(--space-20);
+      gap: var(--space-40);
+      padding-block: var(--space-56);
     }
-    .projects__title {
-      font-size: var(--text-h2-mobile);
-      line-height: var(--text-h2-mobile--line-height);
+    .projects__head {
+      gap: var(--space-16);
+      padding-bottom: var(--space-24);
     }
-    .projects__lead {
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
-    }
-    /* Фільтри одним рядком, гортаються вбік (рішення Яни 26.11.2026): замість 4 рядків — один.
-       Смуга від краю до краю екрана (поля 20 стають внутрішнім відступом), край обрізає останню пігулку —
-       видно, що є ще. Запас 8 згори й знизу — щоб прокрутка не обрізала контур фокусу */
-    .projects__filters {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-20));
-      padding: var(--space-8) var(--space-20);
-      scroll-padding-inline: var(--space-20);
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .projects__filters::-webkit-scrollbar {
-      display: none;
-    }
-    .chip {
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .projects__groups {
+    .projects__body {
       gap: var(--space-40);
     }
-    .big-card,
-    .card {
-      padding: var(--space-16);
-      border-radius: var(--radius-24);
-    }
-    .big-card__media,
-    .card__media {
-      border-radius: var(--radius-16);
-    }
-    .projects__cols,
-    .projects__col {
+    .projects__intro {
       gap: var(--space-16);
     }
+    .projects__filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-16);
+    }
+    .projects__group {
+      gap: var(--space-24);
+    }
+    .projects__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-40);
+    }
+    .card {
+      gap: var(--space-12);
+    }
   }
-
 
   @media (prefers-reduced-motion: reduce) {
     .projects * {
@@ -652,77 +502,28 @@ const dt = t.texts.datatixx;
 </style>
 
 <script>
+  import '../../scripts/reveal-row';
+
   document.querySelectorAll<HTMLElement>('[data-projects]').forEach((section) => {
     const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-filter]'));
     const groups = Array.from(section.querySelectorAll<HTMLElement>('[data-group]'));
 
-    // Колонки власних проєктів: картки в початковому порядку (ліва — 1, 3, 5; права — 2, 4, 6)
-    const cols = section.querySelector<HTMLElement>('[data-cols]');
-    const colEls = cols ? Array.from(cols.querySelectorAll<HTMLElement>('[data-col]')) : [];
-    const ownCards = colEls.length
-      ? [0, 1, 2].flatMap((row) => colEls.map((c) => c.children[row] as HTMLElement | undefined)).filter((c): c is HTMLElement => !!c)
-      : [];
-    const oneColumn = window.matchMedia('(max-width: 760px)');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let filter = 'all';
-
-    // Розкладка: видимі картки по черзі в ліву й праву колонку (на вузькому екрані — усі в ліву)
-    const layout = () => {
-      if (!cols) return;
-      let n = 0;
-      ownCards.forEach((card) => {
-        const show = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !show;
-        const col = !show || oneColumn.matches ? 0 : n % 2;
-        if (show) n += 1;
-        colEls[col].append(card);
-        // права колонка з'являється трохи пізніше за ліву
-        card.style.setProperty('--col', String(col));
-      });
-    };
-    oneColumn.addEventListener('change', layout);
-
-    // Поява під час прокрутки (без «зменшити рух»)
-    // Картка з'являється, щойно її верх піднявся вище за 90 % висоти екрана — і тоді, коли сторінку
-    // перескочили (End, якір): картки, що вже вище екрана, теж стають видимими
-    if (cols && !reduceMotion.matches) {
-      let pending = 0;
-      const reveal = () => {
-        pending = 0;
-        const line = window.innerHeight * 0.9;
-        let left = 0;
-        ownCards.forEach((c) => {
-          if (c.classList.contains('is-visible')) return;
-          if (c.getBoundingClientRect().top < line) c.classList.add('is-visible');
-          else left += 1;
-        });
-        if (!left) window.removeEventListener('scroll', onScroll);
-      };
-      const onScroll = () => {
-        if (!pending) pending = requestAnimationFrame(reveal);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      reveal();
-    }
-
     const apply = (key: string) => {
-      filter = key;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
       groups.forEach((group) => {
         const cards = Array.from(group.querySelectorAll<HTMLElement>('[data-card]'));
-        if (!group.querySelector('[data-cols]')) {
-          cards.forEach((card) => (card.hidden = !(key === 'all' || card.dataset.category === key)));
-        }
-        const visible = cards.filter((c) => key === 'all' || c.dataset.category === key).length;
+        let visible = 0;
+        cards.forEach((card) => {
+          const show = key === 'all' || card.dataset.category === key;
+          card.hidden = !show;
+          // після фільтра картки показуємо одразу, без повторної появи
+          card.classList.add('is-visible');
+          if (show) visible += 1;
+        });
         group.hidden = visible === 0;
       });
-      layout();
-      // після фільтра картки показуємо одразу, без повторної появи
-      ownCards.forEach((c) => c.classList.add('is-visible'));
     };
 
     buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
-    document.fonts?.ready.then(layout);
-    layout();
   });
 </script>

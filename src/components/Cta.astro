@@ -4,9 +4,11 @@
  * Заголовок Display L великими літерами у три рядки з фото-«пігулками» 240 × 96 (рядки:
  * «слово + фото», «фото + слова», «слово + фото»), під ним підпис Body L і дві кнопки по центру.
  * Пігулки мають розмір від шрифту (1em × 2.5em), тож масштабуються разом із заголовком.
+ * Перше фото можна замінити (photo, photoPosition): на сторінці UI/UX — тюльпан (Figma 12:4472).
  * Кнопки — як і раніше: головна «Обговорити проєкт» (повідомлення), друга — дзвінок (рішення Яни 24.11.2026).
  */
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import ranunculus from '../assets/cta/ranunculus.jpg';
 import stationery from '../assets/cta/stationery.jpg';
 import bouquet from '../assets/cta/bouquet.jpg';
@@ -20,9 +22,13 @@ interface Props {
    * text — масив: кожен елемент з нового рядка. call і message — підписи кнопок.
    */
   content?: { title: string; text: string[]; call: string; message: string };
+  /** Фото першої пігулки замість ранункулуса */
+  photo?: ImageMetadata;
+  /** Яку частину фото показати в пігулці (object-position) */
+  photoPosition?: string;
 }
 
-const { locale, content } = Astro.props;
+const { locale, content, photo, photoPosition } = Astro.props;
 const t = ui[locale].cta;
 const menu = ui[locale].menu;
 const lines = content ? content.text : [t.text];
@@ -40,7 +46,7 @@ const [row1, row2, row3] = [words.slice(0, firstCount).join(' '), words.slice(fi
   <h2 class="cta__title" id="cta-title">
     <span class="cta__row">
       <span>{row1}</span>
-      <span class="cta__pill" aria-hidden="true"><Image src={ranunculus} alt="" widths={[240, 480, 720]} sizes="240px" loading="lazy" /></span>
+      <span class="cta__pill" aria-hidden="true" style={photoPosition ? `--pill-pos: ${photoPosition}` : undefined}><Image src={photo ?? ranunculus} alt="" widths={[240, 480, 720]} sizes="240px" loading="lazy" /></span>
     </span>
     {' '}
     <span class="cta__row">
@@ -111,6 +117,7 @@ const [row1, row2, row3] = [words.slice(0, firstCount).join(' '), words.slice(fi
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: var(--pill-pos, 50% 50%);
   }
 
   .cta__bottom {

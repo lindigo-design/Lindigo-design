@@ -4,7 +4,7 @@
  * Рівна смуга з лінією знизу (--border-subtle). Прилипає вгорі (рішення власниці 13.12.2026): над першим екраном
  * прозора, як у макеті; щойно сторінку прокрутили — фон кольору теми з розмиттям, відступи менші, лінії немає.
  * Логотип зліва; справа з проміжком 40: мова, перемикач теми, «Записатися на дзвінок» (текстом, UI/Nav)
- * і «Меню» (підпис Label + дві лінії 28 px).
+ * і «Меню» (підпис UI/Nav + дві лінії 28 px).
  *  - від 720 px: усе;
  *  - 600–719 px: без посилання на дзвінок (воно є в меню);
  *  - до 599 px: лише логотип і «Меню», мова й тема — у меню.
@@ -177,13 +177,12 @@ const menuLabel = ui[locale].menu.label;
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* «Меню»: UI/Nav (Unbounded Medium 16/24), як решта шапки, без великих літер (Figma «Header», 14.12.2026) */
   .header__burger-label {
-    font-family: var(--font-body);
-    font-weight: var(--text-label--font-weight);
-    font-size: var(--text-label);
-    line-height: var(--text-label--line-height);
-    letter-spacing: var(--text-label--letter-spacing);
-    text-transform: uppercase;
+    font-family: var(--font-display);
+    font-weight: var(--text-nav--font-weight);
+    font-size: var(--text-nav);
+    line-height: var(--text-nav--line-height);
   }
 
   .header__burger-icon {

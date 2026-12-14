@@ -9,7 +9,7 @@ import greenthumbhub from '../assets/services/ui-ux/greenthumbhub.jpg';
 import smart from '../assets/services/ui-ux/smart.jpg';
 
 /**
- * Проєкти блоку «03 Наші проєкти» сторінки UI/UX (Figma «UI дизайн», 231:3409).
+ * Проєкти блоку «Проєкти» сторінки UI/UX (Figma «Lindigo design new site», 12:4039).
  * Тексти (опис, «що зробили») — у ui[locale].uiux.projects.texts за slug.
  * Обкладинки — цілі зображення (картки вищі, ніж у макеті), показуються з object-fit: cover.
  * Сфера — ключ ui[locale].uiux.projects.categories; фільтр показує лише сфери з переліку filterCategories.
@@ -31,16 +31,16 @@ export interface UiuxProject {
 export const projectTitle = (p: UiuxProject, locale: Locale) => (typeof p.title === 'string' ? p.title : p.title[locale]);
 
 /** Порядок кнопок фільтра (Figma) */
-export const filterCategories: UiuxCategory[] = ['finance', 'education', 'ecommerce', 'health', 'home'];
+export const filterCategories: UiuxCategory[] = ['finance', 'education', 'ecommerce', 'health'];
 
-/** Порядок — як у перекладі: ліва колонка 1, 3, 5, права (зі зсувом) 2, 4, 6 */
+/** Порядок — як у Figma «Lindigo design new site» (12:4039): клієнтський, далі власні по три в ряд */
 export const uiuxProjects: UiuxProject[] = [
   { slug: 'datatixx', title: 'DataTixx', category: 'finance', platform: 'web', cover: datatixx, client: true },
   { slug: 'frelia', title: 'Frelia', category: 'health', platform: 'app', cover: frelia },
-  { slug: 'solvia', title: 'Solvia', category: 'health', platform: 'web', cover: solvia },
   { slug: 'atlasona', title: 'Atlasona', category: 'ecommerce', platform: 'app', cover: atlasona },
+  { slug: 'greenthumbhub', title: 'GreenThumbHub', category: 'home', platform: 'web', cover: greenthumbhub },
+  { slug: 'solvia', title: 'Solvia', category: 'health', platform: 'web', cover: solvia },
   // Назва перекладена (рішення Яни 24.11.2026)
   { slug: 'stary-lev', title: { uk: 'Видавництво Старого Лева', en: 'The Old Lion Publishing House', fr: 'The Old Lion Publishing House' }, category: 'education', platform: 'app', cover: staryLev },
-  { slug: 'greenthumbhub', title: 'GreenThumbHub', category: 'home', platform: 'web', cover: greenthumbhub },
   { slug: 'smart', title: 'SMART', category: 'education', platform: 'web', cover: smart },
 ];

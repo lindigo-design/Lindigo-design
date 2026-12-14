@@ -1,16 +1,14 @@
 ---
 /**
- * Блок «05 Скільки коштує» сторінки послуги (Figma 231:3696 темна, 243:1100 світла).
- * Три картки цін: назва (H4) і для кого, ціна «від … € HT» (H3), лінія, що входить у стартову ціну,
- * кнопка внизу на всю ширину. Під картками — пояснення й дрібний текст про податки; далі банер
- * калькулятора з головною кнопкою (ServiceBanner). Банер «Сайти під ключ» — у блоці «Коли потрібен…».
- * Картки суцільні, кожна свого кольору: --plan-1-bg … --plan-3-bg (Figma, 24.11.2026).
- * Фон: темна — --section-bg без картинки; світла — --bg і directions-light 20 % на весь блок.
+ * Блок «06 Скільки коштує» сторінки послуги (Figma «Lindigo design new site»: темна 12:4300, світла 12:4923).
+ * Мітка й великий заголовок (Display L) над лінією; вступ праворуч (Body XL). «Від 3 200 €» праворуч від
+ * заголовка, як у Figma, не показуємо (рішення власниці 14.12.2026).
+ * Три картки цін (--bg-surface, радіус 16): номер, назва (H4) і для кого, ціна «від … € HT» (H1),
+ * що входить у стартову ціну, кнопка внизу на всю ширину. Рядки карток вирівняні між собою (subgrid).
+ * Під картками — три примітки в колонки, далі «Сайти під ключ»: назва, текст і посилання зі стрілкою.
  */
-import { Image } from 'astro:assets';
 import Button from '../Button.astro';
-import ServiceBanner from './ServiceBanner.astro';
-import bgLight from '../../assets/backgrounds/directions-light.jpg';
+import ArrowCircle from '../../assets/icons/arrow-circle.svg';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -24,34 +22,37 @@ interface Props {
     tax: string;
     plans: { title: string; for: string; price: string; items: string[]; action: string }[];
     notes: string[];
-    /** Банер калькулятора під картками (такий самий, як банер «Сайти під ключ») */
-    calcBanner?: { title: string; text: string; action: string };
+    /** Інший шлях для невеликих сайтів («Сайти під ключ») */
+    banner?: { title: string; text: string; action: string };
     small: string;
   };
-  /** Калькулятор з обраним напрямом (напр. /calculator/?service=uiux) */
-  calcHref?: string;
+  /** Куди веде «Сайти під ключ» */
+  bannerHref?: string;
 }
 
-const { locale, content: t, calcHref } = Astro.props;
+const { locale, content: t, bannerHref } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section class="pricing" aria-labelledby="pricing-title">
-  <div class="pricing__bg" aria-hidden="true" data-theme-only="light">
-    <Image src={bgLight} alt="" widths={[960, 1600, 2048, 2752]} sizes="100vw" loading="lazy" />
-  </div>
-
   <header class="pricing__head">
-    <p class="pricing__eyebrow">{t.eyebrow}</p>
-    <h2 class="pricing__title" id="pricing-title">{t.title}</h2>
-    <p class="pricing__lead">{keepLastWords(t.lead)}</p>
+    <div class="pricing__name">
+      <p class="pricing__eyebrow">{t.eyebrow}</p>
+      <h2 class="pricing__title" id="pricing-title">{t.title}</h2>
+    </div>
   </header>
 
   <div class="pricing__body">
-    <ul class="pricing__plans" data-reveal-row data-reveal-at="0.75">
-      {
-        t.plans.map((plan) => (
-          <li class="plan">
-            <div class="plan__content">
+    <p class="pricing__lead">{keepLastWords(t.lead)}</p>
+
+    <div class="pricing__offer">
+      <ul class="pricing__plans" data-reveal-row data-reveal-at="0.75">
+        {
+          t.plans.map((plan, i) => (
+            <li class="plan">
+              <p class="plan__num" aria-hidden="true">
+                {pad(i + 1)} / {pad(t.plans.length)}
+              </p>
               <div class="plan__head">
                 <h3 class="plan__title">{plan.title}</h3>
                 <p class="plan__for">{keepLastWords(plan.for)}</p>
@@ -61,259 +62,329 @@ const { locale, content: t, calcHref } = Astro.props;
                 <span class="plan__amount">{plan.price}</span>
                 <span class="plan__tax">{t.tax}</span>
               </p>
-              <div class="plan__rule" />
               <div class="plan__included">
                 <p class="plan__label">{t.includedLabel}</p>
                 <ul class="plan__items">
                   {plan.items.map((item) => <li>{keepLastWords(item)}</li>)}
                 </ul>
               </div>
-            </div>
-            <Button href={localePath(locale, '/contact/')} variant="secondary" class="plan__action">
-              {plan.action}
-            </Button>
-          </li>
-        ))
-      }
-    </ul>
+              <Button href={localePath(locale, '/contact/')} variant="secondary" class="plan__action">
+                {plan.action}
+              </Button>
+            </li>
+          ))
+        }
+      </ul>
 
-    <div class="pricing__notes">
-      {t.notes.map((note) => <p>{keepLastWords(note)}</p>)}
-      <p class="pricing__small">{keepLastWords(t.small)}</p>
+      <div class="pricing__notes">
+        {t.notes.map((note) => <p>{keepLastWords(note)}</p>)}
+        <p>{keepLastWords(t.small)}</p>
+      </div>
+
+      {
+        t.banner && bannerHref && (
+          <div class="pricing__sites">
+            <div class="pricing__sites-text">
+              <h3 class="pricing__sites-title">{t.banner.title}</h3>
+              <p class="pricing__sites-lead">{keepLastWords(t.banner.text)}</p>
+            </div>
+            <a class="pricing__sites-link" href={bannerHref}>
+              <span>{t.banner.action}</span>
+              <ArrowCircle class="pricing__sites-arrow" width="36" height="36" aria-hidden="true" />
+            </a>
+          </div>
+        )
+      }
     </div>
   </div>
-
-  <!-- Банер калькулятора під картками (рішення Яни 24.11.2026) -->
-  {calcHref && t.calcBanner && <ServiceBanner id="pricing-calc-title" content={t.calcBanner} href={calcHref} align="center" />}
 </section>
 
 <style>
   .pricing {
-    position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
+    gap: var(--space-96);
     padding: var(--space-120) var(--gutter);
-    background: var(--section-bg);
-    overflow: hidden;
   }
 
-  /* Світла тема: фон на beige-50 (--bg), картинка 20 % на весь блок */
-  :global(:root[data-theme='light']) .pricing {
-    background: var(--bg);
-  }
-
-  .pricing__bg {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  .pricing__bg :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.2;
-  }
-
+  /* ---------- Заголовок блоку ---------- */
   .pricing__head {
     display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .pricing__name {
+    display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    gap: var(--space-24);
+    min-width: 0;
   }
 
   .pricing__eyebrow,
+  .plan__num,
   .plan__tax,
   .plan__label {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--accent-text);
+    color: var(--text-tertiary);
   }
 
   .pricing__title {
     font-family: var(--font-display);
-    font-weight: var(--text-h2--font-weight);
-    font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-accent);
   }
 
-  .pricing__lead {
-    font-size: var(--text-body-l);
-    line-height: var(--text-body-l--line-height);
-  }
-
-  /* між картками й поясненням під ними 40 (рішення Яни 24.11.2026; у макеті 24) */
   .pricing__body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-40);
+    gap: var(--space-48);
   }
 
-  /* Поява карток коротша за типову: 1 с, кожна наступна на 0,2 с пізніше,
-     запуск, коли верх ряду на 75 % екрана (рішення Яни 24.11.2026) */
+  .pricing__lead {
+    align-self: flex-end;
+    max-width: 896px;
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+    color: var(--text-secondary);
+  }
+
+  .pricing__offer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+
+  /* ---------- Картки: рядки (номер, назва, ціна, список, кнопка) вирівняні між картками ---------- */
   .pricing__plans {
-    --reveal-duration: 1s;
-    --reveal-stagger: 0.2s;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-24);
+    grid-template-rows: repeat(5, auto);
+    column-gap: var(--space-24);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Картка ціни: суцільна, радіус 32, поля 32; кнопка притиснута донизу */
   .plan {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-32);
+    grid-row: span 5;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-24);
     padding: var(--space-32);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-32);
-    background: var(--plan-1-bg);
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
+    border-radius: var(--radius-16);
+    background: var(--bg-surface);
   }
 
-  .plan:nth-child(2) {
-    background: var(--plan-2-bg);
-  }
-
-  .plan:nth-child(3) {
-    background: var(--plan-3-bg);
-  }
-
-  .plan__content {
-    flex: 1 1 auto;
+  .plan__head {
     display: flex;
     flex-direction: column;
     gap: var(--space-24);
   }
 
-  /* Назва й «для кого» однакової висоти в усіх картках: 124 px на макеті */
-  .plan__head {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-    min-height: 124px;
-  }
-
   .plan__title {
+    margin: 0;
     font-family: var(--font-display);
     font-weight: var(--text-h4--font-weight);
     font-size: var(--text-h4);
     line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+    color: var(--text-heading);
   }
 
-  .plan__for {
+  .plan__for,
+  .plan__from,
+  .plan__items,
+  .pricing__notes,
+  .pricing__sites-lead {
+    font-weight: var(--text-body-m--font-weight);
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
+    color: var(--text-secondary);
   }
 
   .plan__price {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--space-8);
-  }
-
-  .plan__from {
-    font-size: var(--text-body-l);
-    line-height: var(--text-body-l--line-height);
+    gap: var(--space-12);
   }
 
   .plan__amount {
     font-family: var(--font-display);
-    font-weight: var(--text-h3--font-weight);
-    font-size: var(--text-h3);
-    line-height: var(--text-h3--line-height);
+    font-weight: var(--text-h1--font-weight);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
     white-space: nowrap;
-  }
-
-  .plan__rule {
-    height: 1px;
-    background: var(--fg);
+    color: var(--text-accent);
   }
 
   .plan__included {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
+    gap: var(--space-12);
+    padding-bottom: var(--space-40);
   }
 
   .plan__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plan__items li {
+    padding: var(--space-12) 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* кнопка внизу картки на всю ширину */
+  .plan :global(.plan__action) {
+    align-self: end;
+    width: 100%;
+    /* на вузькій картці довгий текст переноситься, а не вилазить за край */
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* ---------- Примітки: три колонки ---------- */
+  .pricing__notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-32);
+    padding-top: var(--space-32);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* ---------- «Сайти під ключ» ---------- */
+  .pricing__sites {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding-top: var(--space-32);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .pricing__sites-text {
     display: flex;
     flex-direction: column;
     gap: var(--space-8);
+  }
+
+  .pricing__sites-title {
     margin: 0;
-    padding-left: var(--space-20);
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+    color: var(--text-heading);
   }
 
-  .plan :global(.plan__action) {
-    width: 100%;
-  }
-
-  /* Пояснення під картками: не ширше 760 px, щоб читалось за 2–3 рядки (рішення Яни 24.11.2026) */
-  .pricing__notes {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12);
-    max-width: 760px;
+  .pricing__sites-link {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4);
+    border-radius: var(--radius-full);
+    font-weight: var(--text-button-m--font-weight);
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
   }
 
-  /* Юридична примітка про TVA: Body/S, приглушений колір */
-  .pricing__notes .pricing__small {
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-    color: var(--text-muted);
+  .pricing__sites-arrow {
+    flex: none;
+    transition: translate var(--dur-btn) var(--ease-out-in);
   }
 
+  .pricing__sites-link:hover .pricing__sites-arrow,
+  .pricing__sites-link:focus-visible .pricing__sites-arrow {
+    translate: var(--space-4) 0;
+  }
+
+  /* ---------- Планшет: картки одна під одною ---------- */
   @media (max-width: 1100px) {
-    .pricing__plans {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .plan__head {
-      min-height: 0;
-    }
-  }
-
-  /* Телефон */
-  @media (max-width: 640px) {
     .pricing {
-      gap: var(--space-24);
-      padding: var(--space-56) var(--space-20);
-    }
-    .pricing__title {
-      font-size: var(--text-h2-mobile);
-      line-height: var(--text-h2-mobile--line-height);
+      gap: var(--space-64);
     }
     .pricing__lead {
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
+      align-self: stretch;
+      max-width: none;
+    }
+    .pricing__plans {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      row-gap: var(--space-24);
     }
     .plan {
-      gap: var(--space-24);
-      padding: var(--space-24);
-      border-radius: var(--radius-24);
+      grid-row: auto;
+      grid-template-rows: none;
     }
-    .plan__title {
-      font-size: var(--text-h4-mobile);
-      line-height: var(--text-h4-mobile--line-height);
+    .pricing__notes {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .pricing {
+      gap: var(--space-40);
+      padding-block: var(--space-56);
+    }
+    .pricing__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-16);
+      padding-bottom: var(--space-24);
+    }
+    .pricing__name {
+      gap: var(--space-16);
+    }
+    .pricing__body {
+      gap: var(--space-32);
+    }
+    .plan {
+      row-gap: var(--space-20);
+      padding: var(--space-24);
+    }
+    .plan__head {
+      gap: var(--space-12);
+    }
+    .plan__included {
+      padding-bottom: var(--space-16);
+    }
+    .pricing__sites {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-16);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pricing__sites-arrow {
+      transition: none;
     }
   }
 </style>
 
 <script>
-  // Картки цін з'являються по черзі зліва направо (спільний ефект, стилі в global.css)
   import '../../scripts/reveal-row';
 </script>

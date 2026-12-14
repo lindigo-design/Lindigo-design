@@ -42,9 +42,13 @@ export const ui = {
         title: 'Design UI/UX d’applications et de plateformes web — Lindigo Design Studio',
       },
       hero: {
-        crumbs: ['Services', 'Design UI/UX d’applications et de plateformes web'],
+        crumbs: ['Services', 'Design UI/UX et prototypage'],
         crumbsLabel: 'Fil d’Ariane',
         title: `Design UI/UX d’applications et de plateformes${NBSP}web`,
+        // Перший екран у новому дизайні (Figma 14.12.2026): два рядки й лічильник. TODO relecture FR
+        titleMain: 'Design UI/UX',
+        titleSub: 'et prototypage',
+        counter: '01 / 05 services',
         lead: 'Nous concevons des applications web, des applications mobiles et des sites web complexes. Nous aidons les utilisateurs à trouver rapidement ce dont ils ont besoin et à accomplir leurs tâches sans étapes inutiles.',
         tags: ['Recherche UX', 'Design UI', 'Prototypage', 'Applications web', 'Applications mobiles'],
         // Біжучі рядки під першим екраном (Figma «02б Дві стрічки»): перший — послуги (tags), другий — сфери
@@ -57,22 +61,19 @@ export const ui = {
       },
       audience: {
         eyebrow: `Pour qui${NBSP}?`,
-        title: `Quand avez-vous besoin d’un design UI/UX${NBSP}?`,
+        // TODO: вичитати (Figma 12:4017: «Коли потрібен»)
+        title: 'Quand en avez-\u2060vous besoin', // \u2060 — без переносу після дефіса
         lead: 'Pas besoin d’un cahier des charges finalisé. Il suffit de savoir quel problème votre produit doit résoudre.',
         items: [
           { title: 'Nouveau produit', text: `Vous avez une idée d’application mobile ou web${NBSP}? Nous vous aidons à définir les fonctionnalités essentielles et à visualiser son fonctionnement avant le développement.` },
           { title: 'Refonte d’un produit', text: `Vos utilisateurs se perdent dans la navigation ou ne trouvent pas les fonctionnalités recherchées${NBSP}? Nous identifions les points de difficulté et proposons des améliorations.` },
           { title: 'Prototype de présentation', text: `Vous souhaitez présenter une idée à votre équipe, à vos partenaires ou à des investisseurs${NBSP}? Nous créons un prototype interactif qu’ils pourront explorer et tester.` },
         ],
-        // банер «Сайти під ключ» у кінці блоку (рішення Яни 24.11.2026)
-        banner: {
-          title: `Besoin d’une landing page ou d’un site vitrine${NBSP}?`,
-          text: 'Pour les petits sites, nous proposons une prestation distincte, de la conception au développement et à la mise en ligne.',
-          action: 'Sites web clés en main',
-        },
       },
       projects: {
         eyebrow: 'Nos réalisations',
+        // великий заголовок блоку (Figma 12:4039: «Проєкти»)
+        heading: 'Projets',
         title: ['Des défis complexes.', 'Des solutions claires.'],
         lead: 'Nous transformons les processus complexes en interfaces intuitives et les idées d’entreprise en produits agréables à utiliser.',
         // назва групи фільтрів для читачів екрана — з назви шару Figma «Фільтр за сферою». ЧЕРНЕТКА
@@ -102,6 +103,8 @@ export const ui = {
       },
       stages: {
         eyebrow: 'Étapes et livrables',
+        // великий заголовок блоку (Figma 12:4230: «Етапи») — TODO: вичитати
+        heading: 'Étapes',
         title: 'De la recherche au design final',
         lead: 'Chaque étape aboutit à un livrable concret. Vous savez ce qui a été réalisé et ce qui vient ensuite.',
         resultLabel: 'Livrable',
@@ -109,15 +112,16 @@ export const ui = {
           { title: 'Recherche UX', text: 'Nous étudions votre public cible, vos concurrents et les objectifs du produit. Nous identifions les besoins des utilisateurs et les difficultés qu’ils pourraient rencontrer.', result: 'Résultats de la recherche et recommandations.' },
           { title: 'Parcours utilisateurs et structure', text: 'Nous définissons les pages et les fonctionnalités nécessaires. Nous concevons le parcours de l’utilisateur, du premier écran jusqu’à l’action souhaitée.', result: 'Arborescence du site et parcours utilisateurs.' },
           { title: 'Wireframes', text: 'Nous créons des schémas d’écrans sans habillage graphique superflu. Nous vérifions l’emplacement des informations, des boutons et des éléments de navigation.', result: 'Wireframes en noir et blanc des écrans clés.' },
-          { title: 'Design UI', text: 'Nous choisissons les couleurs, les typographies et les composants, puis concevons les écrans. Nous créons une identité visuelle cohérente pour l’interface.', result: 'Maquettes graphiques.' },
+          { title: 'Design UI', text: 'Nous choisissons les couleurs, les typographies et les composants, puis concevons les écrans. Nous créons une identité visuelle cohérente pour l’interface.', result: 'Maquettes graphiques dans Figma.' },
           { title: 'Prototype et vérification', text: 'Nous réalisons un prototype interactif. Nous vérifions la logique de navigation et la clarté des actions principales, puis corrigeons les problèmes identifiés.', result: 'Prototype interactif et maquettes finales.' },
-          { title: 'Transmission aux développeurs', text: 'Nous préparons les fichiers de design, les composants et les explications nécessaires à l’équipe de développement.', result: 'Fichiers de design organisés pour la mise en œuvre.' },
+          { title: 'Transmission aux développeurs', text: 'Nous préparons les fichiers de design, les composants et les explications nécessaires à l’équipe de développement.', result: 'Projet Figma organisé pour la mise en œuvre.' },
         ],
         action: 'Discuter de votre projet',
       },
       pricing: {
         eyebrow: 'Tarifs',
-        title: `Combien coûte un design UI/UX${NBSP}?`,
+        // TODO: вичитати (Figma 12:4300: «Скільки коштує»)
+        title: 'Combien ça coûte',
         lead: 'Le tarif dépend du nombre d’écrans, de la complexité des fonctionnalités et de l’étendue des recherches. Voici ce qui est inclus dans le prix de départ de chaque prestation.',
         includedLabel: `Inclus dans le prix de départ${NBSP}:`,
         from: 'À partir de',
@@ -127,7 +131,7 @@ export const ui = {
             title: 'Prototype d’un parcours clé',
             for: 'Pour valider une idée avant le développement ou la présenter à des investisseurs.',
             price: `3${NBSP}200${NBSP}€`,
-            items: ['Un parcours utilisateur principal, par exemple l’inscription ou la commande', `Jusqu’à 10${NBSP}écrans`, 'Analyse succincte du public cible et des concurrents', 'Wireframes et design visuel adapté à votre marque', 'Prototype interactif, à explorer et à tester', `3${NBSP}séries de modifications`],
+            items: ['Un parcours utilisateur principal, par exemple l’inscription ou la commande', `Jusqu’à 10${NBSP}écrans`, 'Analyse succincte du public cible et des concurrents', 'Wireframes et design visuel adapté à votre marque', 'Prototype interactif dans Figma, à explorer et à tester', `3${NBSP}séries de modifications`],
             action: 'Discuter d’un prototype',
           },
           {
@@ -147,8 +151,16 @@ export const ui = {
         ],
         notes: [
           'Le prix de départ couvre les prestations indiquées dans chaque carte. Les écrans supplémentaires et les modifications hors du périmètre convenu font l’objet d’un devis distinct, validé avant le début des travaux concernés.',
+          // TODO: вичитати (новий текст з Figma 12:4300)
+          `Vous ne savez pas quelle formule vous convient${NBSP}? Parlez-nous de votre projet. Après un court échange, nous définirons le périmètre nécessaire et préparerons une proposition.`,
         ],
-        // банер калькулятора під картками → /calculator/?service=uiux (тексти Яни, 24.11.2026)
+        // «Сайти під ключ» під цінами (Figma 12:4300; раніше банер у «Коли потрібен», рішення Яни 24.11.2026)
+        banner: {
+          title: `Besoin d’une landing page ou d’un site vitrine${NBSP}?`,
+          text: 'Pour les petits sites, nous proposons une prestation distincte, de la conception au développement et à la mise en ligne.',
+          action: 'Sites web clés en main',
+        },
+        // банер калькулятора → /calculator/?service=uiux (тексти Яни, 24.11.2026); у новому макеті його немає, не показується
         calcBanner: {
           title: `Vous ne savez pas quelle formule choisir${NBSP}?`,
           text: 'Répondez à quelques questions et voyez tout de suite le budget estimé de votre projet.',
@@ -158,7 +170,7 @@ export const ui = {
       },
       faq: {
         eyebrow: 'FAQ',
-        title: 'Questions sur le design UI/UX',
+        title: 'Questions sur l’UI/UX', // TODO: вичитати (Figma 12:4406: «Питання про UI/UX»)
         items: [
           { q: `Quelle est la différence entre UX et UI${NBSP}?`, a: `L’UX concerne le fonctionnement du produit${NBSP}: où se trouvent les fonctionnalités et à quel point elles sont faciles à utiliser. L’UI concerne l’apparence des écrans${NBSP}: couleurs, boutons, typographies et autres éléments. Ensemble, ils constituent l’interface.` },
           { q: `Développez-vous également des applications${NBSP}?`, a: 'Nous réalisons le design UX/UI et les prototypes d’applications web et mobiles. Le développement informatique fait l’objet d’un accord séparé.' },
@@ -410,9 +422,13 @@ export const ui = {
         title: 'UI/UX Design for Apps and Web Platforms — Lindigo Design Studio',
       },
       hero: {
-        crumbs: ['Services', 'UI/UX Design for Apps and Web Platforms'],
+        crumbs: ['Services', 'UI/UX design and prototyping'],
         crumbsLabel: 'Breadcrumbs',
         title: `UI/UX Design for${NBSP}Apps and Web${NBSP}Platforms`,
+        // TODO proofread EN
+        titleMain: 'UI/UX design',
+        titleSub: 'and prototyping',
+        counter: '01 / 05 services',
         lead: 'We design web applications, mobile apps, and complex websites. We help users find what they need quickly and complete tasks without unnecessary steps.',
         tags: ['UX Research', 'UI Design', 'Prototyping', 'Web Applications', 'Mobile Apps'],
         tagsLabel: 'What we do',
@@ -424,22 +440,18 @@ export const ui = {
       },
       audience: {
         eyebrow: 'Who it’s for',
-        title: 'When Do You Need UI/UX Design?',
+        // TODO: вичитати (Figma 12:4017: «Коли потрібен»)
+        title: 'When you need it',
         lead: 'You don’t need a finished technical brief. It’s enough to know what problem your product needs to solve.',
         items: [
           { title: 'New Product', text: 'Have an idea for an app or web application? We’ll help you define the core features and show how everything will work before development begins.' },
           { title: 'Product Redesign', text: 'Are users getting lost in the navigation or struggling to find key features? We’ll identify where they run into difficulties and suggest improvements.' },
           { title: 'Presentation Prototype', text: 'Need to present an idea to your team, partners, or investors? We’ll create an interactive prototype they can explore and test.' },
         ],
-        // банер «Сайти під ключ» у кінці блоку (рішення Яни 24.11.2026)
-        banner: {
-          title: 'Need a Landing Page or a Simple Business Website?',
-          text: 'We offer a separate service for smaller websites — from design through development to launch.',
-          action: 'Complete Website Solutions',
-        },
       },
       projects: {
         eyebrow: 'Our work',
+        heading: 'Projects',
         title: ['Complex Challenges.', 'Clear Solutions.'],
         lead: 'We turn complex processes into intuitive interfaces and business ideas into products that are a pleasure to use.',
         // назва групи фільтрів для читачів екрана — з назви шару Figma «Фільтр за сферою». ЧЕРНЕТКА
@@ -469,6 +481,7 @@ export const ui = {
       },
       stages: {
         eyebrow: 'Stages & deliverables',
+        heading: 'Stages', // TODO: вичитати
         title: 'From Research to Final Design',
         lead: 'Every stage has a clear deliverable. You’ll know what’s been completed and what comes next.',
         resultLabel: 'Deliverable',
@@ -476,15 +489,15 @@ export const ui = {
           { title: 'UX Research', text: 'We study your audience, competitors and product goals. We identify what users need and where they might encounter difficulties.', result: 'Research findings and recommendations.' },
           { title: 'User Flows & Structure', text: 'We define the necessary pages and features. We map the user’s journey from the first screen to their intended action.', result: 'Sitemap and user flows.' },
           { title: 'Wireframes', text: 'We create screen layouts without unnecessary visual styling. We check how information, buttons and navigation are arranged.', result: 'Black-and-white wireframes of key screens.' },
-          { title: 'UI Design', text: 'We choose colours, typography and components, and design the screens. We establish a consistent visual language for the interface.', result: 'Design mockups.' },
+          { title: 'UI Design', text: 'We choose colours, typography and components, and design the screens. We establish a consistent visual language for the interface.', result: 'Design mockups in Figma.' },
           { title: 'Prototyping & Testing', text: 'We build an interactive prototype. We check navigation logic and whether key actions are easy to understand, then address the issues we find.', result: 'Interactive prototype and final designs.' },
-          { title: 'Developer Handoff', text: 'We prepare design files, components and the necessary explanations for developers.', result: 'Organised design files ready for implementation.' },
+          { title: 'Developer Handoff', text: 'We prepare design files, components and the necessary explanations for developers.', result: 'An organised Figma project ready for implementation.' },
         ],
         action: 'Discuss Your Project',
       },
       pricing: {
         eyebrow: 'Pricing',
-        title: 'How Much Does UI/UX Design Cost?',
+        title: 'How much it costs', // TODO: вичитати
         lead: 'The price depends on the number of screens, feature complexity and scope of research. Here’s what’s included in the starting price for each service.',
         includedLabel: 'Included in the starting price:',
         from: 'From',
@@ -494,7 +507,7 @@ export const ui = {
             title: 'Key User Flow Prototype',
             for: 'To validate an idea before development or present it to investors.',
             price: '€3,200',
-            items: ['One core user flow, such as registration or checkout', 'Up to 10 screens', 'Brief analysis of the target audience and competitors', 'Wireframes and visual design aligned with your brand', 'An interactive prototype you can explore and test', '3 rounds of revisions'],
+            items: ['One core user flow, such as registration or checkout', 'Up to 10 screens', 'Brief analysis of the target audience and competitors', 'Wireframes and visual design aligned with your brand', 'An interactive prototype in Figma you can explore and test', '3 rounds of revisions'],
             action: 'Discuss a Prototype',
           },
           {
@@ -514,8 +527,14 @@ export const ui = {
         ],
         notes: [
           'The starting price covers the work listed in each card. Additional screens and changes outside the agreed scope are priced separately and approved before the work begins.',
+          'Not sure which option is right for you? Tell us about your project. After a short call, we’ll define the scope of work and prepare a proposal.', // TODO: вичитати
         ],
-        // ЧЕРНЕТКА перекладу — на вичитку
+        banner: {
+          title: 'Need a Landing Page or a Simple Business Website?',
+          text: 'We offer a separate service for smaller websites — from design through development to launch.',
+          action: 'Complete Website Solutions',
+        },
+        // ЧЕРНЕТКА перекладу — на вичитку; не показується (у новому макеті немає)
         calcBanner: {
           title: 'Not sure which package to choose?',
           text: 'Answer a few questions and see the estimated budget for your project right away.',
@@ -525,7 +544,7 @@ export const ui = {
       },
       faq: {
         eyebrow: 'FAQ',
-        title: 'Questions About UI/UX Design',
+        title: 'Questions About UI/UX', // TODO: вичитати
         items: [
           { q: 'What’s the difference between UX and UI?', a: 'UX is how a product works: where users find features and how easy they are to use. UI is how the screens look: colours, buttons, typography and other elements. Together, they shape the interface.' },
           { q: 'Do you also develop apps?', a: 'We create UX/UI designs and prototypes for web applications and mobile apps. Software development is agreed separately.' },
@@ -770,36 +789,34 @@ export const ui = {
         title: 'UI/UX дизайн застосунків і вебплатформ — Lindigo Design Studio',
       },
       hero: {
-        crumbs: ['Послуги', 'UI/UX дизайн застосунків і вебплатформ'],
+        crumbs: ['Послуги', 'UI/UX дизайн і прототипування'],
         crumbsLabel: 'Хлібні крихти',
         title: `UI/UX дизайн застосунків і${NBSP}вебплатформ`,
+        titleMain: 'UI/UX дизайн',
+        titleSub: 'і прототипування',
+        counter: '01 / 05 напрямів',
         lead: 'Проєктуємо вебсервіси, мобільні застосунки та складні сайти. Робимо так, щоб людина швидко знаходила потрібне і виконувала дію без зайвих кроків.',
         tags: ['UX-дослідження', 'UI-дизайн', 'Прототипування', 'Вебсервіси', 'Застосунки'],
         tagsLabel: 'Що робимо',
         industries: ['Здоров’я й добробут', 'Дім і природа', 'Стартапи', 'Фінанси й аналітика', 'Освіта й культура', 'E-commerce'],
         industriesLabel: 'Сфери',
         primary: 'Обговорити проєкт',
-        secondary: 'Переглянути роботи',
+        secondary: 'Дивитися роботи',
         cardLabel: 'Проєкт з UI/UX',
       },
       audience: {
         eyebrow: 'Для кого',
-        title: 'Коли потрібен UI/UX дизайн',
+        title: 'Коли потрібен',
         lead: 'Не обов’язково мати готове технічне завдання. Достатньо розуміти, яку проблему має вирішити продукт.',
         items: [
           { title: 'Новий продукт', text: 'Маєте ідею застосунку чи вебсервісу? Допоможемо визначити основні функції та показати, як усе працюватиме, ще до розробки.' },
           { title: 'Оновлення продукту', text: 'Користувачі плутаються в меню або не знаходять потрібні функції? Перевіримо, де виникають труднощі, і запропонуємо зміни.' },
           { title: 'Прототип для презентації', text: 'Потрібно показати ідею команді, партнерам чи інвесторам? Створимо інтерактивний прототип, який можна відкрити й протестувати.' },
         ],
-        // банер «Сайти під ключ» у кінці блоку (рішення Яни 24.11.2026)
-        banner: {
-          title: 'Потрібен лендинг або сайт-візитівка?',
-          text: 'Для невеликих сайтів у нас є окрема послуга — від дизайну до розробки та запуску.',
-          action: 'Сайти під ключ',
-        },
       },
       projects: {
         eyebrow: 'Роботи',
+        heading: 'Проєкти',
         title: ['Складні завдання.', 'Зрозумілі рішення.'],
         lead: 'Перетворюємо складні процеси на зручні інтерфейси, а бізнес-ідеї — на продукти, якими приємно користуватися.',
         filterLabel: 'Фільтр за сферою',
@@ -828,6 +845,7 @@ export const ui = {
       },
       stages: {
         eyebrow: 'Етапи і результат',
+        heading: 'Етапи',
         title: 'Від дослідження до готового дизайну',
         lead: 'Кожен етап має свій результат. Ви бачите, що вже зроблено і що буде далі.',
         resultLabel: 'Результат',
@@ -835,15 +853,15 @@ export const ui = {
           { title: 'UX-дослідження', text: 'Вивчаємо вашу аудиторію, конкурентів і завдання продукту. З’ясовуємо, що людям потрібно та які труднощі можуть виникнути.', result: 'Висновки дослідження та рекомендації.' },
           { title: 'Сценарії та структура', text: 'Визначаємо, які сторінки й функції потрібні. Продумуємо шлях користувача від першого екрана до потрібної дії.', result: 'Карта сторінок і сценарії користування.' },
           { title: 'Схеми екранів', text: 'Створюємо схеми екранів без зайвого оформлення. Перевіряємо розташування інформації, кнопок і переходів.', result: 'Чорно-білі схеми ключових екранів.' },
-          { title: 'UI-дизайн', text: 'Підбираємо кольори, шрифти, компоненти та оформлюємо екрани. Створюємо єдиний візуальний стиль інтерфейсу.', result: 'Дизайн-макети.' },
+          { title: 'UI-дизайн', text: 'Підбираємо кольори, шрифти, компоненти та оформлюємо екрани. Створюємо єдиний візуальний стиль інтерфейсу.', result: 'Дизайн-макети у Figma.' },
           { title: 'Прототип і перевірка', text: 'Збираємо інтерактивний прототип. Перевіряємо логіку переходів і зрозумілість основних дій, виправляємо знайдені проблеми.', result: 'Інтерактивний прототип і фінальні макети.' },
-          { title: 'Передача в розробку', text: 'Готуємо дизайн-файли, компоненти та необхідні пояснення для розробників.', result: 'Організовані дизайн-файли для реалізації.' },
+          { title: 'Передача в розробку', text: 'Готуємо дизайн-файли, компоненти та необхідні пояснення для розробників.', result: 'Організований Figma-проєкт для реалізації.' },
         ],
-        action: 'Обговорити проєкт',
+        action: 'Обговорити завдання',
       },
       pricing: {
         eyebrow: 'Вартість',
-        title: 'Скільки коштує UI/UX дизайн',
+        title: 'Скільки коштує',
         lead: 'Вартість залежить від кількості екранів, складності функцій та обсягу досліджень. Нижче показано, що входить у стартову ціну кожної послуги.',
         includedLabel: 'Що входить у стартову ціну',
         from: 'від',
@@ -853,7 +871,7 @@ export const ui = {
             title: 'Прототип ключового сценарію',
             for: 'Щоб перевірити ідею до початку розробки або представити її інвесторам.',
             price: `3${NBSP}200${NBSP}€`,
-            items: ['Один основний сценарій — наприклад, реєстрація або оформлення замовлення', `До 10${NBSP}екранів`, 'Короткий аналіз цільової аудиторії та конкурентів', 'Схеми екранів і візуальний дизайн у стилі вашого бренду', 'Інтерактивний прототип, який можна переглянути та протестувати', `3${NBSP}раунди правок`],
+            items: ['Один основний сценарій — наприклад, реєстрація або оформлення замовлення', `До 10${NBSP}екранів`, 'Короткий аналіз цільової аудиторії та конкурентів', 'Схеми екранів і візуальний дизайн у стилі вашого бренду', 'Інтерактивний прототип у Figma, який можна переглянути та протестувати', `3${NBSP}раунди правок`],
             action: 'Обговорити прототип',
           },
           {
@@ -873,8 +891,14 @@ export const ui = {
         ],
         notes: [
           'Стартова ціна охоплює роботи, перелічені в картці. Додаткові екрани та зміни поза погодженим обсягом оцінюємо окремо й узгоджуємо до початку роботи.',
+          'Не впевнені, який формат вам підходить? Розкажіть про свій проєкт. Після короткої розмови ми визначимо необхідний обсяг робіт і підготуємо пропозицію.',
         ],
-        // ЧЕРНЕТКА перекладу — на вичитку
+        banner: {
+          title: 'Потрібен лендинг або сайт-візитівка?',
+          text: 'Для невеликих сайтів у нас є окрема послуга — від дизайну до розробки та запуску.',
+          action: 'Сайти під ключ',
+        },
+        // не показується (у новому макеті немає)
         calcBanner: {
           title: 'Не знаєте, який пакет обрати?',
           text: 'Дайте відповідь на кілька питань і одразу побачите орієнтовний бюджет свого проєкту.',
@@ -884,7 +908,7 @@ export const ui = {
       },
       faq: {
         eyebrow: 'FAQ',
-        title: 'Питання про UI/UX дизайн',
+        title: 'Питання про UI/UX',
         items: [
           { q: 'Чим UX відрізняється від UI?', a: 'UX — це те, як працює продукт: де знаходяться потрібні функції та наскільки легко ними користуватися. UI — це те, як виглядають екрани: кольори, кнопки, шрифти та інші елементи. Разом вони формують інтерфейс.' },
           { q: 'Ви також розробляєте застосунки?', a: 'Ми створюємо UX/UI дизайн і прототипи вебсервісів та мобільних застосунків. Програмна розробка узгоджується окремо.' },
@@ -1104,7 +1128,7 @@ export const ui = {
       lead: `Ваш бізнес має власну історію та цілі. Ми вивчаємо їх та створюємо сайти, інтерфейси та бренди, які відповідають вашим${NBSP}задачам.`,
       leadWidth: '665px',
       primary: 'Обговорити проєкт',
-      secondary: 'Переглянути роботи',
+      secondary: 'Дивитися роботи',
       latest: 'Остання робота',
       openCase: 'Відкрити кейс',
     },
