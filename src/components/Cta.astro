@@ -6,6 +6,7 @@
  * Пігулки мають розмір від шрифту (1em × 2.5em), тож масштабуються разом із заголовком.
  * Перше фото можна замінити (photo, photoPosition): на сторінці UI/UX — тюльпан (Figma 12:4472).
  * Кнопки — як і раніше: головна «Обговорити проєкт» (повідомлення), друга — дзвінок (рішення Яни 24.11.2026).
+ * Інша сторінка може дати свої адреси кнопок (links): на «Контактах» — калькулятор і роботи (Figma 67:38305).
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -26,9 +27,13 @@ interface Props {
   photo?: ImageMetadata;
   /** Яку частину фото показати в пігулці (object-position) */
   photoPosition?: string;
+  /** Адреси кнопок (шлях без мови, напр. '/calculator/'); без них — повідомлення і дзвінок на «Контактах» */
+  links?: { message: string; call: string };
+  /** Підпис у колонку 760 (довгий текст одним абзацом, як на «Контактах») */
+  narrow?: boolean;
 }
 
-const { locale, content, photo, photoPosition } = Astro.props;
+const { locale, content, photo, photoPosition, links, narrow = false } = Astro.props;
 const t = ui[locale].cta;
 const menu = ui[locale].menu;
 const lines = content ? content.text : [t.text];
@@ -61,10 +66,10 @@ const [row1, row2, row3] = [words.slice(0, firstCount).join(' '), words.slice(fi
   </h2>
 
   <div class="cta__bottom">
-    <p class="cta__lead">{lines.map((line, i) => <>{i > 0 && <br />}{keepLastWords(line)}</>)}</p>
+    <p class:list={['cta__lead', { 'cta__lead--narrow': narrow }]}>{lines.map((line, i) => <>{i > 0 && <br />}{keepLastWords(line)}</>)}</p>
     <div class="cta__actions">
-      <Button href={localePath(locale, '/contact/#message')} variant="primary">{content?.message ?? t.message}</Button>
-      <Button href={localePath(locale, '/contact/')} variant="secondary">{content?.call ?? menu.call}</Button>
+      <Button href={localePath(locale, links?.message ?? '/contact/#message')} variant="primary">{content?.message ?? t.message}</Button>
+      <Button href={localePath(locale, links?.call ?? '/contact/')} variant="secondary">{content?.call ?? menu.call}</Button>
     </div>
   </div>
 </section>
@@ -133,6 +138,9 @@ const [row1, row2, row3] = [words.slice(0, firstCount).join(' '), words.slice(fi
     font-weight: var(--text-body-l--font-weight);
     font-size: var(--text-body-l);
     line-height: var(--text-body-l--line-height);
+  }
+  .cta__lead--narrow {
+    max-width: 760px;
   }
 
   .cta__actions {

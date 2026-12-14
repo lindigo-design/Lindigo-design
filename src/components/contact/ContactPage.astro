@@ -2,7 +2,8 @@
 /**
  * Сторінка «Контакти» (/contact/). Figma «UI дизайн»: «Контакти — UI (темна)» 450:5297, «(світла)» 453:6272.
  * Блоки: перший екран (ContactHero, новий дизайн 14.12.2026: Figma «Lindigo design new site» 12:9176 / 20:33917), форма і «Інші способи», «Що буде після запиту»,
- * дві біжучі стрічки (спільний ServiceMarquee з текстами сторінки UI/UX), відгуки, FAQ (спільний Faq з текстами сторінки), футер.
+ * дві біжучі стрічки (спільний ServiceMarquee з текстами сторінки UI/UX), відгуки, FAQ (спільний Faq з текстами сторінки),
+ * «Заклик до дії» (спільний Cta: кнопки на калькулятор і роботи, Figma 67:38305), футер.
  * «02б Стани форми» з макета — це подяка й помилки на місці форми (ContactForm), окремим блоком не показуються.
  * Тексти — src/i18n/contact.ts.
  */
@@ -12,6 +13,8 @@ import Menu from '../Menu.astro';
 import Footer from '../Footer.astro';
 import Reviews from '../Reviews.astro';
 import Faq from '../Faq.astro';
+import Cta from '../Cta.astro';
+import ctaTulip from '../../assets/process/tulips-bg.jpg';
 import ServiceMarquee from '../service/ServiceMarquee.astro';
 import ContactHero from './ContactHero.astro';
 import ContactForm from './ContactForm.astro';
@@ -39,6 +42,7 @@ const path = '/contact/';
     <ServiceMarquee services={tags.tags} servicesLabel={tags.tagsLabel} industries={tags.industries} industriesLabel={tags.industriesLabel} />
     <Reviews locale={locale} background={false} />
     <Faq locale={locale} content={t.faq} />
+    <Cta locale={locale} content={t.cta} links={{ message: '/calculator/', call: '/realisations/' }} photo={ctaTulip} photoPosition="50% 9%" narrow />
   </main>
   <Footer locale={locale} path={path} />
 </Base>

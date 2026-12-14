@@ -97,6 +97,8 @@ export interface ContactText {
   };
   next: { eyebrow: string; title: string; lead: string; items: { title: string; text: string }[] };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  /** «Заклик до дії» внизу сторінки (Figma 67:38305, 14.12.2026): message — кнопка калькулятора, call — кнопка робіт */
+  cta: { title: string; text: string[]; message: string; call: string };
 }
 
 const uk: ContactText = {
@@ -197,6 +199,12 @@ const uk: ContactText = {
       { title: 'Дзвінок 30 хвилин', text: 'Безкоштовно. Розпитуємо про задачу, ваших клієнтів і бажані строки.' },
       { title: 'Пропозиція', text: 'Що зробимо, скільки це коштує і скільки часу займе. Рішення за вами.' },
     ],
+  },
+  cta: {
+    title: 'Не знаєте, з чого почати?',
+    text: ['Дайте відповідь на кілька питань у калькуляторі, і ви побачите орієнтовну вартість і з чого вона складається. Без реєстрації та зобов’язань.'],
+    message: 'Калькулятор вартості',
+    call: 'Дивитися роботи',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -310,6 +318,13 @@ const fr: ContactText = {
       { title: 'Proposition', text: 'Ce que nous ferons, combien cela coûte et combien de temps cela prendra. La décision vous appartient.' },
     ],
   },
+  // TODO: перевірити тексти «Заклику до дії» (новий макет 14.12.2026)
+  cta: {
+    title: `Vous ne savez pas par où commencer${N}?`,
+    text: ['Répondez à quelques questions dans le calculateur et découvrez un prix indicatif et ce qui le compose. Sans inscription ni engagement.'],
+    message: 'Calculateur de prix',
+    call: 'Voir les réalisations',
+  },
   faq: {
     eyebrow: 'FAQ',
     title: 'Questions fréquentes',
@@ -421,6 +436,13 @@ const en: ContactText = {
       { title: '30-minute call', text: 'Free. We ask about your task, your clients and your preferred timeline.' },
       { title: 'Proposal', text: 'What we’ll do, what it costs and how long it takes. The decision is yours.' },
     ],
+  },
+  // TODO: перевірити тексти «Заклику до дії» (новий макет 14.12.2026)
+  cta: {
+    title: 'Not sure where to start?',
+    text: ['Answer a few questions in the calculator and see an estimated price and what it’s made of. No sign-up, no commitment.'],
+    message: 'Pricing calculator',
+    call: 'See our work',
   },
   faq: {
     eyebrow: 'FAQ',
