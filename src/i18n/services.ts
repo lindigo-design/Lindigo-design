@@ -36,6 +36,9 @@ export interface ServicesText {
   projects: { eyebrow: string; title: string; all: string; items: { slug: ProjectSlug; caption: string }[] };
   directions: {
     eyebrow: string;
+    /** Великий заголовок блоку (Display L) */
+    heading: string;
+    /** Гасло над вступом (H3) */
     title: string;
     lead: string;
     includes: string;
@@ -133,6 +136,7 @@ const uk: ServicesText = {
   },
   directions: {
     eyebrow: 'Напрями',
+    heading: 'Напрями',
     title: 'Дизайн і технології для бізнесу',
     lead: 'Кожну послугу можна замовити окремо або поєднати з іншими залежно від потреб вашого бізнесу.',
     includes: 'Що входить',
@@ -340,6 +344,7 @@ const en: ServicesText = {
   },
   directions: {
     eyebrow: 'Areas of expertise',
+    heading: 'Expertise', // TODO: перевірити
     title: 'Design and technology for business',
     lead: 'Each service can be commissioned separately or combined with others, depending on your business needs.',
     includes: 'What’s included',
@@ -547,6 +552,7 @@ const fr: ServicesText = {
   },
   directions: {
     eyebrow: 'Domaines d’expertise',
+    heading: 'Expertises', // TODO: перевірити
     title: 'Design et technologies pour les entreprises',
     lead: 'Chaque prestation peut être commandée séparément ou associée à d’autres, selon les besoins de votre entreprise.',
     includes: 'Ce qui est inclus',

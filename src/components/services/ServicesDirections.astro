@@ -1,17 +1,19 @@
 ---
 /**
- * «Напрями» (Figma 413:5980, «05 Напрями (sticky)»): п'ять напрямів один під одним.
- * Ліворуч (480 px) номер, назва (H3) і кнопка «Детальніше» — прилипають під шапкою, поки прокручується права колонка:
- * опис (Body/L), фото проєкту з підписом і «Що входить» (назва Title/18 + опис Body/M, лінії між пунктами).
+ * «Напрями» (новий дизайн: Figma «Lindigo design new site», «Послуги», 04 Напрями: темна 12:7323, світла 12:7921; 14.12.2026).
+ * Заголовок блоку: мітка, Display L (акцент) і лінія знизу; вступ (гасло H3 і Body L) праворуч.
+ * П'ять карток один під одним (--bg-surface, рамка, радіус 16, поля 64).
+ * Ліворуч (392 px): рукописне слово (Script M, акцент, праворуч; декор, однаковий для всіх мов), «01 / 05», назва H3
+ * і посилання «Детальніше» зі стрілкою в колі — прилипають під шапкою, поки прокручується права колонка.
+ * Праворуч: опис Body L, фото проєкту з підписом і «Що входить» — пункти у дві колонки (назва SemiBold + опис, лінія згори).
  * Посилання «Детальніше» — на сторінку напряму (поки що там заглушка, крім UI/UX).
- * Кожен напрям — на картці, як картки напрямів на головній (Directions.astro): --card-bg, рамка, радіус 32 (рішення Яни, 25.11.2026).
+ * Телефон: картки накладаються одна на одну, як на головній (спільний stackCards).
  */
 import { Image } from 'astro:assets';
-import Button from '../Button.astro';
-import ServicesHead from './ServicesHead.astro';
+import ArrowCircle from '../../assets/icons/arrow-circle.svg';
 import { directionAnchors, directionImages, directionKeys, directionPath } from '../../data/services';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
-import type { ServicesText } from '../../i18n/services';
+import type { DirectionKey, ServicesText } from '../../i18n/services';
 
 interface Props {
   locale: Locale;
@@ -20,125 +22,218 @@ interface Props {
 
 const { locale, content: t } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, '0');
+const total = pad(directionKeys.length);
+/** Рукописні слова над назвою напряму (декор із макета) */
+const scripts: Record<DirectionKey, string> = { uiux: 'clear', sites: 'ready', shop: 'selling', branding: 'memorable', photo: 'alive' };
 ---
 
 <section class="sv-dirs" id="directions" aria-labelledby="sv-dirs-title">
-  <ServicesHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} id="sv-dirs-title" />
+  <div class="sv-dirs__head">
+    <p class="sv-dirs__eyebrow">{t.eyebrow}</p>
+    <h2 class="sv-dirs__title" id="sv-dirs-title">{t.heading}</h2>
+  </div>
 
-  <ol class="sv-dirs__list">
-    {
-      directionKeys.map((key, i) => {
-        const d = t.items[key];
-        return (
-          <li class="sv-dir" id={directionAnchors[key]}>
-            <div class="sv-dir__side">
-              <p class="sv-dir__num" aria-hidden="true">{pad(i + 1)}</p>
-              <h3 class="sv-dir__title">{d.title}</h3>
-              <Button href={localePath(locale, directionPath(key))} variant="secondary">{d.more}</Button>
-            </div>
-            <div class="sv-dir__main">
-              <p class="sv-dir__text">{keepLastWords(d.text)}</p>
-              <figure class="sv-dir__figure">
-                <Image class="sv-dir__img" src={directionImages[key]} alt="" widths={[792, 1584]} sizes="(max-width: 1100px) 100vw, 52vw" loading="lazy" />
-                <figcaption class="sv-dir__caption">{d.caption}</figcaption>
-              </figure>
-              <div class="sv-dir__includes">
-                <p class="sv-dir__label">{t.includes}</p>
-                <dl class="sv-dir__points">
-                  {d.points.map((p) => (
-                    <div class="sv-dir__point">
-                      <dt>{p.title}</dt>
-                      <dd>{keepLastWords(p.text)}</dd>
-                    </div>
-                  ))}
-                </dl>
+  <div class="sv-dirs__main">
+    <div class="sv-dirs__intro">
+      <p class="sv-dirs__slogan">{t.title}</p>
+      <p class="sv-dirs__lead">{keepLastWords(t.lead)}</p>
+    </div>
+
+    <ol class="sv-dirs__list">
+      {
+        directionKeys.map((key, i) => {
+          const d = t.items[key];
+          return (
+            <li class="sv-dir" id={directionAnchors[key]}>
+              <div class="sv-dir__side">
+                <p class="sv-dir__script" aria-hidden="true">{scripts[key]}</p>
+                <p class="sv-dir__num" aria-hidden="true">{pad(i + 1)} / {total}</p>
+                <h3 class="sv-dir__title">{d.title}</h3>
+                <a class="sv-dir__more" href={localePath(locale, directionPath(key))}>
+                  <span>{d.more}</span>
+                  <ArrowCircle class="sv-dir__arrow" width="36" height="36" aria-hidden="true" />
+                </a>
               </div>
-            </div>
-          </li>
-        );
-      })
-    }
-  </ol>
+              <div class="sv-dir__body">
+                <p class="sv-dir__text">{keepLastWords(d.text)}</p>
+                <figure class="sv-dir__figure">
+                  <Image class="sv-dir__img" src={directionImages[key]} alt="" widths={[768, 1536]} sizes="(max-width: 1100px) 100vw, 52vw" loading="lazy" />
+                  <figcaption class="sv-dir__caption">{d.caption}</figcaption>
+                </figure>
+                <div class="sv-dir__includes">
+                  <p class="sv-dir__label">{t.includes}</p>
+                  <dl class="sv-dir__points">
+                    {d.points.map((p) => (
+                      <div class="sv-dir__point">
+                        <dt>{p.title}</dt>
+                        <dd>{keepLastWords(p.text)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
 </section>
 
 <style>
   .sv-dirs {
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
+    gap: var(--space-96);
     padding: var(--space-120) var(--gutter);
-    background: var(--section-bg);
+  }
+
+  /* Заголовок блоку: мітка над великим заголовком, лінія знизу */
+  .sv-dirs__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .sv-dirs__eyebrow,
+  .sv-dir__num,
+  .sv-dir__label {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .sv-dirs__title {
+    font-family: var(--font-display);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .sv-dirs__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+  }
+
+  /* Вступ: праворуч, 896 px завширшки (у Figma відступ зліва 456) */
+  .sv-dirs__intro {
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    max-width: 896px;
+  }
+
+  .sv-dirs__slogan,
+  .sv-dir__title {
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    color: var(--text-heading);
+  }
+
+  .sv-dirs__lead,
+  .sv-dir__text {
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
+    color: var(--text-secondary);
   }
 
   .sv-dirs__list {
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
+    gap: var(--space-32);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .sv-dir {
-    /* якір з картки ситуації: зупинка нижче шапки */
+    /* якір з «Ваша ситуація»: зупинка нижче шапки */
     scroll-margin-top: var(--space-96);
     position: relative;
     display: flex;
     align-items: flex-start;
-    gap: var(--space-80);
-    padding: var(--space-48);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-32);
-    background: var(--card-bg);
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
+    gap: var(--space-64);
+    padding: var(--space-64);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-16);
+    background: var(--bg-surface);
   }
 
-  /* Ліва колонка прилипає під шапкою (шапка 82 + 16 згори + запас) */
+  /* Ліва колонка прилипає під шапкою */
   .sv-dir__side {
     position: sticky;
     top: var(--space-120);
     flex-shrink: 0;
-    width: min(480px, 36%);
+    width: min(392px, 34%);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-24);
   }
 
-  .sv-dir__num {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
-    color: var(--accent-text);
+  .sv-dir__script {
+    align-self: stretch;
+    text-align: right;
+    color: var(--text-accent);
+    font-family: var(--font-script);
+    font-weight: var(--text-script-m--font-weight);
+    font-size: var(--text-script-m);
+    line-height: var(--text-script-m--line-height);
+    letter-spacing: var(--text-script-m--letter-spacing);
   }
 
-  .sv-dir__title {
-    font-family: var(--font-display);
-    font-weight: var(--text-h3--font-weight);
-    font-size: var(--text-h3);
-    line-height: var(--text-h3--line-height);
+  .sv-dir__more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4);
+    border-radius: var(--radius-full);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
+  }
+  .sv-dir__arrow {
+    flex: none;
+    transition: translate var(--dur-btn) var(--ease-out-in);
+  }
+  @media (hover: hover) {
+    .sv-dir__more:hover .sv-dir__arrow {
+      translate: var(--space-4) 0;
+    }
+  }
+  .sv-dir__more:focus-visible .sv-dir__arrow {
+    translate: var(--space-4) 0;
   }
 
-  .sv-dir__main {
+  .sv-dir__body {
     flex: 1 1 0;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
-  }
-
-  .sv-dir__text {
-    font-size: var(--text-body-l);
-    line-height: var(--text-body-l--line-height);
+    gap: var(--space-32);
   }
 
   .sv-dir__figure {
     display: flex;
     flex-direction: column;
-    gap: var(--space-16);
+    gap: var(--space-32);
     margin: 0;
   }
 
@@ -147,13 +242,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     height: auto;
     aspect-ratio: var(--aspect-direction-photo);
     object-fit: cover;
-    border-radius: var(--radius-16);
+    border-radius: var(--radius-8);
   }
 
   .sv-dir__caption {
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-    color: var(--text-muted);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-tertiary);
   }
 
   .sv-dir__includes {
@@ -162,49 +258,53 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: var(--space-16);
   }
 
-  .sv-dir__label {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
-    text-transform: uppercase;
-    color: var(--accent-text);
-  }
-
+  /* «Що входить»: дві колонки, лінія над кожним пунктом */
   .sv-dir__points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16) var(--space-32);
     margin: 0;
   }
 
   .sv-dir__point {
     display: flex;
-    gap: var(--space-24);
-    padding-block: var(--space-20);
-    border-top: 1px solid var(--rule);
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
   }
 
   .sv-dir__point dt {
-    flex-shrink: 0;
-    width: 240px;
-    font-weight: var(--text-title-18--font-weight);
-    font-size: var(--text-title-18);
-    line-height: var(--text-title-18--line-height);
+    font-weight: var(--text-button-m--font-weight);
+    color: var(--text-primary);
   }
 
   .sv-dir__point dd {
-    flex: 1 1 0;
     margin: 0;
-    font-size: var(--text-body-m);
-    line-height: var(--text-body-m--line-height);
-    color: var(--text-muted);
+    color: var(--text-secondary);
   }
 
-  /* Планшет і телефон: одна колонка, без прилипання */
+  @media (prefers-reduced-motion: reduce) {
+    .sv-dir__arrow {
+      transition: none;
+    }
+  }
+
+  /* ---------- Планшет: одна колонка, без прилипання ---------- */
   @media (max-width: 1100px) {
+    .sv-dirs {
+      gap: var(--space-64);
+    }
+    .sv-dirs__intro {
+      align-self: stretch;
+      max-width: none;
+    }
     .sv-dir {
       flex-direction: column;
       gap: var(--space-32);
-      padding: var(--space-32);
+      padding: var(--space-40);
     }
     .sv-dir__side {
       position: static;
@@ -212,10 +312,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
   }
 
+  /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .sv-dirs {
-      gap: var(--space-40);
+      gap: var(--space-48);
       padding-block: var(--space-56);
+    }
+    .sv-dirs__main {
+      gap: var(--space-40);
     }
     .sv-dirs__list {
       gap: var(--space-16);
@@ -223,49 +327,30 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .sv-dir {
       gap: var(--space-24);
       padding: var(--space-24);
-      border-radius: var(--radius-24);
     }
-    .sv-dir__title {
-      font-size: var(--text-h2-mobile);
-      line-height: var(--text-h2-mobile--line-height);
+    .sv-dir__side {
+      gap: var(--space-16);
     }
-    .sv-dir__text {
-      font-size: var(--text-body-m);
-      line-height: var(--text-body-m--line-height);
+    .sv-dir__body,
+    .sv-dir__figure {
+      gap: var(--space-24);
     }
-    .sv-dir__point {
-      flex-direction: column;
-      gap: var(--space-4);
-      padding-block: var(--space-16);
-    }
-    .sv-dir__point dt {
-      width: auto;
-    }
-    /* кнопки всіх напрямів однієї довжини — на ширину картки; довгий текст переноситься, а не вилазить за край */
-    .sv-dir__side :global(.btn) {
-      align-self: stretch;
-      height: auto;
-      min-height: var(--space-56);
-      padding-block: var(--space-12);
-      white-space: normal;
-      text-align: center;
+    .sv-dir__points {
+      grid-template-columns: minmax(0, 1fr);
     }
     /* картки накладаються одна на одну, як на головній (клас is-stacked і top ставить скрипт) */
     .sv-dirs__list.is-stacked .sv-dir {
       position: sticky;
-      background: linear-gradient(var(--card-bg), var(--card-bg)), var(--section-bg);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
     }
   }
 
-  /* накрита картка — ледь фіолетова й темніша (--cover від 0 до 1 задає скрипт) */
+  /* накрита картка — темніша, з відтінком акценту (--cover від 0 до 1 задає скрипт) */
   .sv-dir::after {
     content: '';
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    background: color-mix(in srgb, var(--section-bg) 85%, var(--accent-text));
+    background: color-mix(in srgb, var(--bg-page) 85%, var(--text-accent));
     opacity: calc(var(--cover, 0) * 0.8);
     pointer-events: none;
   }
