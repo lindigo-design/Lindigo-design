@@ -2,8 +2,8 @@ import { palette, roles, lightValue, spaces, radii, aspects, textStyles } from '
 
 /**
  * Токени дизайн-системи — CSS-змінні з `src/styles/global.css`.
- * Джерело правди — Figma «Lindigo design studio site» (змінні «Кольори», «Шрифти», «Відступи і радіуси»,
- * текстові стилі Heading, Body, Title, Label). Перемикач «Тема» на панелі показує ролі у світлій темі.
+ * Джерело правди — Figma «Lindigo design new site», сторінка Design System (палітра milk / burgundy / graphite / plum,
+ * ролі Color · Dark і Color · Light, стилі Display, Heading, Body, UI, Script). Перемикач «Тема» на панелі показує ролі у світлій темі.
  */
 export default {
   title: 'Токени',
@@ -22,7 +22,7 @@ const caption = (t, ...lines) =>
 export const Palette = {
   name: 'Кольори: палітра',
   render: () =>
-    el(`<p class="sb-note">Палітра названа за іменами кольорів і не міняється з темою.</p>
+    el(`<p class="sb-note">Палітра названа за іменами кольорів і не міняється з темою. Red 300 / 700 — колір помилки, у Figma його ще немає.</p>
       <div class="sb-grid">${palette
         .map((t) => `<figure class="sb-swatch"><span class="sb-swatch__color" style="background: var(${t.name})"></span>${caption(t, t.value)}</figure>`)
         .join('')}</div>`),
@@ -40,12 +40,16 @@ export const Roles = {
         .join('')}</div>`),
 };
 
-/** Unbounded — заголовки, Martian Mono — підписи, Mulish — решта */
+/** Unbounded — Display, Heading, кнопки й навігація; Rockidate — Script; Martian Mono — старі мітки Label M/S; Mulish — решта */
 function family(name) {
-  if (/^(h\d|display|menu|quote)/.test(name)) return 'var(--font-display)';
-  if (/^label/.test(name)) return 'var(--font-mono)';
+  if (/^(h\d|display|button-l|nav)/.test(name)) return 'var(--font-display)';
+  if (/^script/.test(name)) return 'var(--font-script)';
+  if (/^label-/.test(name)) return 'var(--font-mono)';
   return 'var(--font-body)';
 }
+
+/** Rockidate має тільки латиницю */
+const sample = (name) => (/^script/.test(name) ? 'Lindigo Design' : 'Lindigo Design — студія дизайну');
 
 export const Typography = {
   name: 'Типографіка',
@@ -64,7 +68,7 @@ export const Typography = {
           const v = `--text-${s.name}`;
           return `<div class="sb-type">
             <div class="sb-type__meta"><code>${v}</code><span>${meta}</span></div>
-            <p style="margin: 0; font-family: ${family(s.name)}; font-size: var(${v}); line-height: var(${v}--line-height); font-weight: var(${v}--font-weight); letter-spacing: var(${v}--letter-spacing)">Lindigo Design — студія дизайну</p>
+            <p style="margin: 0; font-family: ${family(s.name)}; font-size: var(${v}); line-height: var(${v}--line-height); font-weight: var(${v}--font-weight); letter-spacing: var(${v}--letter-spacing)">${sample(s.name)}</p>
           </div>`;
         })
         .join('')}</div>`),

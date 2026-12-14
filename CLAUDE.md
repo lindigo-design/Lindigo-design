@@ -41,35 +41,37 @@
 
 Усі токени — CSS-змінні в `src/styles/global.css`: `:root` — темна тема, `:root[data-theme='light']` — світла. Повний перелік зі значеннями й ролями — у скілі `lindigo-tokens` (`.claude/skills/lindigo-tokens/SKILL.md`).
 
-Джерело правди — файл Figma «Lindigo design studio site» (змінні «Кольори», «Шрифти», «Відступи і радіуси» та текстові стилі Heading, Body, Title, Label). Якщо код і Figma розходяться — спитати, не виправляти самостійно.
+Джерело правди — файл Figma «Lindigo design new site», сторінка Design System (палітра Primitives, ролі Color · Dark і Color · Light, текстові стилі Display, Heading, Body, UI, Script для Desktop, Tablet і Mobile). Якщо код і Figma розходяться — спитати, не виправляти самостійно.
 
 ### Кольори
 
-- **Палітра** названа за іменами кольорів: `--indigo-950`, `--indigo-850`, `--indigo-800`, `--indigo-600`, `--beige-50`, `--cream-50`, `--gold`, `--orchid`, `--orchid-deep`, `--orange`, `--muted-dark`, `--muted-light`, `--muted-deep`, `--night`, `--grey-supplement`, `--card-accent-light`, `--orchid-dark`, `--blush-50` та ін.
-- **Ролі** міняються з темою: `--bg`, `--fg`, `--text-soft`, `--text-muted`, `--accent-text`, `--section-bg`, `--card-bg`, `--rule`, `--btn-primary-bg`, `--danger` та ін.
+- **Палітра** (не міняється з темою): `--milk-50/100/200`, `--burgundy-100/500/600/700/900/950`, `--graphite-500/700/900/950`, `--plum-800`. Колір помилки — `--red-300` (темна тема) і `--red-700` (світла): у Figma його ще немає.
+- **Ролі** міняються з темою: `--bg-page`, `--bg-surface`, `--bg-overlay`, `--text-primary`, `--text-heading`, `--text-secondary`, `--text-tertiary`, `--text-accent`, `--text-on-action`, `--border-subtle`, `--border-strong`, `--border-focus`, `--action-primary` (`-hover`, `-pressed`, `-gradient`), `--action-secondary-bg`, `--action-secondary-border`, `--action-secondary-hover`, `--icon-primary`, `--danger`.
+- Старі ролі (`--bg`, `--fg`, `--text-muted`, `--accent-text`, `--card-bg`, `--rule`…) — лише посилання на нові для ще не перенесених блоків. У нових блоках їх не беремо.
 - У компонентах беремо ролі; палітру напряму — тільки якщо колір однаковий в обох темах. Кожен колір перевіряти в обох темах; контраст тексту не нижче 4,5.
 
 ### Типографіка
 
-- Стилі тексту — токени `--text-<стиль>` з частинами `--line-height`, `--font-weight`, `--letter-spacing` і готові класи `.type-<стиль>`.
-- Десктоп: `h1`, `display`, `h2`, `h3`, `h3-s`, `h4`, `h5`, `h6`, `body-xl`, `body-lead`, `body-l`, `body-m`, `body-s`, `title-24`, `title-16`, `button-m`, `button-s`, `label-m`, `label-s`.
-- Телефон: `h1-mobile`, `h2-mobile`, `h4-mobile`, `menu-mobile`, `quote-mobile`, `title-20`, `title-18`, `label-xs`.
+- Шрифти: Unbounded (`--font-display`) — Display, Heading, кнопки й навігація; Mulish (`--font-body`) — текст, мітки й підписи; Rockidate (`--font-script`) — рукописні акценти, тільки латиницею. Martian Mono (`--font-mono`) лишився тільки в старих мітках (перемикач мов, стрілки слайдера).
+- Стилі тексту — токени `--text-<стиль>` з частинами `--line-height`, `--font-weight`, `--letter-spacing` і готові класи `.type-<стиль>`. На планшеті (до 1100 px) і телефоні (до 640 px) ті самі змінні мають менші значення.
+- Нова система: `display-xl`, `display-l`, `h1`–`h5`, `script-xl`, `script-m`, `body-xl`, `body-l`, `body-m`, `body-s`, `button-l`, `button-m`, `nav`, `label`, `caption`.
+- Старі стилі, поки є в неперенесених блоках: `display`, `body-lead`, `title-16`, `label-m`, `label-s`, `h1-mobile`, `h2-mobile`, `h4-mobile`, `title-18`.
 - Розмір шрифту в rem (1rem = 16px, у коментарі — px), інтервал між рядками у відсотках. Виняток: `body` має `line-height: 1.6` без одиниць.
 
 ### Відступи
 
-- Шкала `--space-*` за змінними Figma `Space/*`: 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 120.
+- Шкала `--space-*` за змінними Figma `Space/*`: 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 120, 128, 160.
 - Бічні поля блоків — тільки `padding-inline: var(--gutter)`. На телефоні (до 640 px) `--gutter` = 20 (`--space-20`).
 - Блок зверху й знизу: 120 на десктопі, 56 на телефоні (до 640 px). Без винятків, крім одного: у блоку «Заклик до дії» (`Cta.astro`) згори 56 (рішення власниці, 24.11.2026).
 
 ### Радіуси
 
-- `--radius-8`, `--radius-12`, `--radius-16`, `--radius-20`, `--radius-24`, `--radius-28`, `--radius-32`, `--radius-48`, `--radius-full` (999).
-- Кнопки й `.ring-hover` — `--radius-full` для всього сайту (рішення власниці, 20.11.2026).
+- `--radius-4`, `--radius-8`, `--radius-12`, `--radius-16`, `--radius-full` (999) — шкала нової системи (xs, sm, md, lg, full).
+- Кнопки й поля форми — `--radius-12` (рішення власниці, 13.12.2026); `.ring-hover`, теги й перемикачі — `--radius-full`.
 
 ### Пропорції
 
-- `aspect-ratio` тільки через `--aspect-*`, назва за роллю картинки: `--aspect-case-cover`, `--aspect-work-card`, `--aspect-about-photo`, `--aspect-principles-photo`, `--aspect-review-photo`, `--aspect-photo-wide`, `--aspect-process-jelly`.
+- `aspect-ratio` тільки через `--aspect-*`, назва за роллю картинки: `--aspect-work-card`, `--aspect-about-photo`, `--aspect-principles-photo`, `--aspect-review-photo`, `--aspect-photo-wide`, `--aspect-case-slide`, `--aspect-case-wide`, `--aspect-case-next` та ін. (повний перелік — у `global.css`).
 
 ## Компоненти
 
@@ -106,7 +108,7 @@
 - На телефоні (до 640 px) хлібні крихти не показуємо: `display: none` у мобільних стилях блоку (рішення власниці, 24.11.2026). На планшеті й комп'ютері вони лишаються.
 - **Тільки токени.** Кольори, розміри тексту, відступи, радіуси й пропорції беруться тільки зі змінних системи. Числа й кольори напряму (`24px`, `#fff`, `rgba(…)`, `aspect-ratio: 4 / 3`) у стилях компонентів не вписуємо.
   - Відступи — тільки зі шкали `--space-*`. Значення поза шкалою не використовуємо; нові змінні додаємо тільки з дозволу.
-  - Дозволені винятки: `0`, `50%` для кіл, `1px` для ліній і закруглених кінців, `inherit`, пропорція логотипа, кольори декоративних плям світіння в `Breath.astro`.
+  - Дозволені винятки: `0`, `50%` для кіл, `1px` для ліній і закруглених кінців, `inherit`, пропорція логотипа.
   - Старі компоненти ще мають відступи й розміри тексту, вписані числами. Їх переводимо на змінні окремим завданням, так щоб вигляд не змінився.
 - Розміри шрифтів тільки цілі числа (у px, з яких рахується rem).
 - У текстах не повинно бути рядків з одним словом. Для цього використовуй нерозривні пробіли. Дотримуйся французької типографіки.
