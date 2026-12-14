@@ -1,0 +1,245 @@
+---
+/**
+ * Кейс Fleurs de Matisa (/realisations/fleurs-de-matisa/). Figma «Lindigo design new site»:
+ * «Кейс Fleurs de Matisa · Editorial · Dark» 12:42542, «· Light» 12:42892 (14.12.2026).
+ * Блоки: перший екран, обкладинка, «Про проєкт», мудборд, «Концепт» (ідеї + сітка знака), «Логотип», «Колір»,
+ * «Типографіка», «Графічний елемент», фото на всю ширину, «Застосування», «Підсумок», «Наступний проєкт»,
+ * коротка форма, футер. Слайди однакові в обох темах. Тексти — src/i18n/cases/fleurs-de-matisa.ts.
+ */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Header from '../Header.astro';
+import Menu from '../Menu.astro';
+import Footer from '../Footer.astro';
+import CaseHero from './CaseHero.astro';
+import CaseAbout from './CaseAbout.astro';
+import CaseSection from './CaseSection.astro';
+import CaseSlides from './CaseSlides.astro';
+import CaseNext from './CaseNext.astro';
+import CaseForm from './CaseForm.astro';
+import { fleursDeMatisa } from '../../i18n/cases/fleurs-de-matisa';
+import { keepLastWords, type Locale } from '../../i18n/ui';
+import cover from '../../assets/cases/fleurs-de-matisa/cover.jpg';
+import moodboard from '../../assets/cases/fleurs-de-matisa/moodboard.jpg';
+import markGrid from '../../assets/cases/fleurs-de-matisa/mark-grid.jpg';
+import logoVersions from '../../assets/cases/fleurs-de-matisa/logo-versions.jpg';
+import logoGrid from '../../assets/cases/fleurs-de-matisa/logo-grid.jpg';
+import logoColors from '../../assets/cases/fleurs-de-matisa/logo-colors.jpg';
+import palette from '../../assets/cases/fleurs-de-matisa/palette.jpg';
+import fonts from '../../assets/cases/fleurs-de-matisa/fonts.jpg';
+import fontsInUse from '../../assets/cases/fleurs-de-matisa/fonts-in-use.jpg';
+import pattern from '../../assets/cases/fleurs-de-matisa/pattern.jpg';
+import patternLettering from '../../assets/cases/fleurs-de-matisa/pattern-lettering.jpg';
+import wide from '../../assets/cases/fleurs-de-matisa/wide.jpg';
+import packaging from '../../assets/cases/fleurs-de-matisa/packaging.jpg';
+import badge from '../../assets/cases/fleurs-de-matisa/badge.jpg';
+import cards from '../../assets/cases/fleurs-de-matisa/business-cards.jpg';
+import paper from '../../assets/cases/fleurs-de-matisa/paper-ribbons.jpg';
+import apron from '../../assets/cases/fleurs-de-matisa/apron.jpg';
+import badgePhoto from '../../assets/cases/fleurs-de-matisa/badge-photo.jpg';
+import tag from '../../assets/cases/fleurs-de-matisa/tag.jpg';
+import tagBouquet from '../../assets/cases/fleurs-de-matisa/tag-bouquet.jpg';
+import stories from '../../assets/cases/fleurs-de-matisa/stories.jpg';
+import instagram from '../../assets/cases/fleurs-de-matisa/instagram.jpg';
+import marishamiCover from '../../assets/cases/marishami-cover.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = fleursDeMatisa[locale];
+const path = '/realisations/fleurs-de-matisa/';
+/** Ширина рядків заголовка в em (другий — з відступом 1.25 em), виміряно в браузері */
+const fit = 7.9;
+const fitPhone = 5.2;
+const u = t.usage.slides;
+---
+
+<Base locale={locale} title={t.meta.title} description={t.meta.description} path={path}>
+  <Header locale={locale} path={path} />
+  <Menu locale={locale} path={path} />
+  <main>
+    <CaseHero locale={locale} content={t.hero} fit={fit} fitPhone={fitPhone} />
+
+    <div class="kp-media">
+      <Image class="kp-media__img" src={cover} alt={t.alt.cover} widths={[768, 1352, 2048]} sizes="(max-width: 1512px) 94vw, 1352px" loading="eager" />
+    </div>
+
+    <CaseAbout id="kp-about" content={t.about} />
+
+    <div class="kp-media">
+      <Image class="kp-media__img" src={moodboard} alt={t.alt.moodboard} widths={[768, 1352, 2048]} sizes="(max-width: 1512px) 94vw, 1352px" />
+    </div>
+
+    <CaseSection id="kp-concept" content={t.concept}>
+      <ol class="kp-ideas">
+        {
+          t.concept.ideas.map((idea, i) => (
+            <li class="kp-idea">
+              <span class="kp-idea__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="kp-idea__title">{idea.title}</h3>
+              <p class="kp-idea__text">{keepLastWords(idea.text)}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="kp-ideas-slide">
+        <CaseSlides slides={[{ src: markGrid, alt: t.concept.slide }]} />
+      </div>
+    </CaseSection>
+
+    <CaseSection id="kp-logo" content={t.logo}>
+      <CaseSlides
+        slides={[
+          { src: logoVersions, alt: t.logo.slides.versions },
+          { src: logoGrid, alt: t.logo.slides.grid, caption: true },
+          { src: logoColors, alt: t.logo.slides.colors, caption: true },
+        ]}
+      />
+    </CaseSection>
+
+    <CaseSection id="kp-color" content={t.color}>
+      <CaseSlides slides={[{ src: palette, alt: t.color.slide }]} />
+    </CaseSection>
+
+    <CaseSection id="kp-type" content={t.type}>
+      <CaseSlides
+        slides={[
+          { src: fonts, alt: t.type.slides.fonts, caption: true },
+          { src: fontsInUse, alt: t.type.slides.inUse, caption: true },
+        ]}
+      />
+    </CaseSection>
+
+    <CaseSection id="kp-pattern" content={t.pattern}>
+      <CaseSlides
+        slides={[
+          { src: pattern, alt: t.pattern.slides.pattern, caption: true },
+          { src: patternLettering, alt: t.pattern.slides.lettering, caption: true },
+        ]}
+      />
+    </CaseSection>
+
+    <div class="kp-wide">
+      <Image class="kp-wide__img" src={wide} alt={t.alt.wide} widths={[768, 1512, 2752]} sizes="100vw" />
+    </div>
+
+    <CaseSection id="kp-usage" content={t.usage}>
+      <CaseSlides
+        slides={[
+          { src: packaging, alt: u.packaging },
+          { src: badge, alt: u.badge, caption: true },
+          { src: cards, alt: u.cards, caption: true },
+          { src: paper, alt: u.paper, caption: true },
+          { src: apron, alt: u.apron, caption: true },
+          { src: badgePhoto, alt: u.badgePhoto, caption: true },
+          { src: tag, alt: u.tag, caption: true },
+          { src: tagBouquet, alt: u.tagBouquet, caption: true },
+          { src: stories, alt: u.stories, caption: true },
+          { src: instagram, alt: u.instagram },
+        ]}
+      />
+    </CaseSection>
+
+    <CaseAbout id="kp-result" content={t.result} />
+
+    <CaseNext locale={locale} content={t.next} href="/realisations/marishami/" cover={marishamiCover} />
+
+    <CaseForm locale={locale} content={t.form} source="Fleurs de Matisa" />
+  </main>
+  <Footer locale={locale} path={path} />
+</Base>
+
+<style>
+  /* Великі фото без заголовка (обкладинка, мудборд): на ширину сітки, радіус 8 */
+  .kp-media {
+    padding-inline: var(--gutter);
+    background: var(--bg-page);
+  }
+
+  .kp-media :global(.kp-media__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-case-slide);
+    object-fit: cover;
+    border-radius: var(--radius-8);
+  }
+
+  /* Фото на всю ширину екрана */
+  .kp-wide :global(.kp-wide__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-case-wide);
+    object-fit: cover;
+  }
+
+  /* ---------- Ідеї знака: п'ять колонок, лінія згори, номер H1 акцентом, назва H4, текст Body S ---------- */
+  .kp-ideas {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kp-idea {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .kp-idea__num {
+    font-family: var(--font-display);
+    font-weight: var(--text-h1--font-weight);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+    color: var(--text-accent);
+  }
+
+  .kp-idea__title {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+
+  .kp-idea__text {
+    color: var(--text-secondary);
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+  }
+
+  /* від ідей до сітки знака — як між розділами, 96 */
+  .kp-ideas-slide {
+    margin-top: calc(var(--space-96) - var(--space-48));
+  }
+
+  @media (max-width: 1100px) {
+    .kp-ideas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-40) var(--space-24);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kp-ideas {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-32);
+    }
+    .kp-ideas-slide {
+      margin-top: calc(var(--space-40) - var(--space-32));
+    }
+  }
+</style>

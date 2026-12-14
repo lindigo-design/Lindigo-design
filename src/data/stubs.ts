@@ -12,6 +12,7 @@ export const stubPaths: string[] = [
     ...directionPaths.filter((p) => p !== '/services/ui-ux/'), // сторінка UI/UX готова: src/pages/services/ui-ux.astro
     ...featuredWorks.map((w) => `/realisations/${w.slug}/`),
     ...uiuxProjects.map((p) => `/realisations/${p.slug}/`),
+    '/realisations/marishami/', // «Наступний проєкт» у кейсі Fleurs de Matisa
     '/mentions-legales/',
     '/confidentialite/',
   ]),

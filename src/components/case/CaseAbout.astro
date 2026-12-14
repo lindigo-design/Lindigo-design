@@ -1,0 +1,106 @@
+---
+/**
+ * Текстовий блок кейса «Про проєкт» / «Підсумок» (Figma «Кейс … · Editorial», 03 і 13; 14.12.2026).
+ * Ліворуч мітка (Label), праворуч з відступом 456: заголовок H2, абзац Body XL і, якщо є, примітка
+ * з лінією згори (Label + Body M).
+ */
+import { keepLastWords } from '../../i18n/ui';
+
+interface Props {
+  id: string;
+  content: { label: string; title: string; text: string; note?: { label: string; text: string } };
+}
+
+const { id, content: t } = Astro.props;
+---
+
+<section class="ka" aria-labelledby={`${id}-title`}>
+  <p class="ka__label">{t.label}</p>
+  <div class="ka__body">
+    <h2 class="ka__title" id={`${id}-title`}>{t.title}</h2>
+    <p class="ka__text">{keepLastWords(t.text)}</p>
+    {
+      t.note && (
+        <div class="ka__note">
+          <p class="ka__label">{t.note.label}</p>
+          <p class="ka__note-text">{keepLastWords(t.note.text)}</p>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  /* Дві колонки: мітка (424) і текст (896), між ними 32 */
+  .ka {
+    display: grid;
+    grid-template-columns: minmax(0, 424fr) minmax(0, 896fr);
+    gap: var(--space-32);
+    padding: var(--space-120) var(--gutter);
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .ka__label {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .ka__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .ka__title {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .ka__text {
+    color: var(--text-secondary);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+  }
+
+  .ka__note {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .ka__note-text {
+    color: var(--text-secondary);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  @media (max-width: 1100px) {
+    .ka {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-24);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ka {
+      padding-block: var(--space-56);
+    }
+    .ka__body {
+      gap: var(--space-24);
+    }
+  }
+</style>
