@@ -4,6 +4,8 @@
  * обкладинка 315 × 197 зліва, справа підпис (Label), назва (H4), лічильник «01 / 02» і лінія 160 px.
  * Якщо робіт більше однієї, картка гортається сама. Наведення і фокус: обкладинка трохи збільшується,
  * під назвою з'являється лінія.
+ * Варіант «стаття» (footer): у першому екрані блогу — «Нова стаття», назва H5 у колонці 200, замість лічильника —
+ * час читання, лінія 200 з акцентом 80 (Figma «Hero · оновлено · Блог» 99:51577, 14.12.2026).
  */
 import { Image } from 'astro:assets';
 import type { FeaturedWork } from '../data/featured';
@@ -16,9 +18,11 @@ interface Props {
   interval?: number;
   /** Підпис над назвою; без нього — «Остання робота» (напр. «Проєкт з UI/UX» на сторінці послуги) */
   label?: string;
+  /** Текст замість лічильника «01 / 02» (напр. «5 хв читання»); вмикає варіант «стаття» */
+  footer?: string;
 }
 
-const { locale, works, interval = 6, label } = Astro.props;
+const { locale, works, interval = 6, label, footer } = Astro.props;
 const t = ui[locale].hero;
 const eyebrow = label ?? t.latest;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -26,7 +30,7 @@ const total = works.length;
 ---
 
 <section
-  class="work-card"
+  class:list={['work-card', { 'work-card--article': footer }]}
   aria-roledescription="carousel"
   aria-label={eyebrow}
   data-work-card
@@ -42,7 +46,7 @@ const total = works.length;
         aria-label={`${pad(i + 1)} / ${pad(total)}`}
         hidden={i !== 0}
       >
-        <a class="work-card__link" href={localePath(locale, `/realisations/${work.slug}/`)}>
+        <a class="work-card__link" href={work.href ?? localePath(locale, `/realisations/${work.slug}/`)}>
           <div class="work-card__cover">
             <Image
               src={work.cover}
@@ -55,18 +59,25 @@ const total = works.length;
           </div>
           <div class="work-card__text">
             <p class="work-card__eyebrow">{eyebrow}</p>
-            <h2 class="work-card__title">{work.title}</h2>
+            {/* назва статті — звичайним реченням, як у макеті (Title Case лише для назв робіт) */}
+            <h2 class="work-card__title">{footer ? <span data-keep-case>{work.title}</span> : work.title}</h2>
           </div>
-          <span class="visually-hidden">{t.openCase}</span>
+          {!footer && <span class="visually-hidden">{t.openCase}</span>}
         </a>
       </article>
     ))
   }
 
   <div class="work-card__footer">
-    <p class="work-card__counter" aria-live="polite">
-      <span data-current>01</span> / {pad(total)}
-    </p>
+    {
+      footer ? (
+        <p class="work-card__counter">{footer}</p>
+      ) : (
+        <p class="work-card__counter" aria-live="polite">
+          <span data-current>01</span> / {pad(total)}
+        </p>
+      )
+    }
     <div class="work-card__track">
       <div class="work-card__progress" data-progress style={`--step: ${1 / total}`}></div>
     </div>
@@ -210,6 +221,24 @@ const total = works.length;
     animation-play-state: paused;
   }
 
+  /* Варіант «стаття»: колонка тексту 200, назва H5, лінія 200 з акцентом 80 */
+  .work-card--article .work-card__text {
+    width: 200px;
+    min-width: 0;
+  }
+  .work-card--article .work-card__title {
+    font-weight: var(--text-h5--font-weight);
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
+    letter-spacing: var(--text-h5--letter-spacing);
+  }
+  .work-card--article .work-card__track {
+    width: 200px;
+  }
+  .work-card--article .work-card__progress {
+    width: 40%;
+  }
+
   /* Планшет і телефон: обкладинка на всю ширину, підпис і лічильник під нею */
   @media (max-width: 1100px) {
     .work-card__link {
@@ -226,6 +255,10 @@ const total = works.length;
     .work-card__footer {
       position: static;
       padding-top: var(--space-16);
+    }
+    .work-card--article .work-card__text,
+    .work-card--article .work-card__track {
+      width: auto;
     }
   }
 

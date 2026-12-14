@@ -15,7 +15,7 @@ import WorksCatalog from './WorksCatalog.astro';
 import WorksBlog from './WorksBlog.astro';
 import WorksInstagram from './WorksInstagram.astro';
 import { worksText } from '../../i18n/works';
-import type { Locale } from '../../i18n/ui';
+import { localePath, ui, type Locale } from '../../i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -30,7 +30,14 @@ const path = '/realisations/';
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main>
-    <WorksHero locale={locale} content={t.hero} />
+    <WorksHero
+      locale={locale}
+      content={t.hero}
+      actions={[
+        { label: ui[locale].cta.message, href: localePath(locale, '/contact/') },
+        { label: ui[locale].heroCalc, href: localePath(locale, '/calculator/') },
+      ]}
+    />
     <WorksCatalog locale={locale} content={t} />
     <WorksBlog locale={locale} content={t.blog} />
     <WorksInstagram content={t.instagram} />
