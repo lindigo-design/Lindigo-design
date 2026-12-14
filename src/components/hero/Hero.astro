@@ -20,6 +20,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale].hero;
+// Другий рядок може мати «|»: там він ділиться на два на планшеті й телефоні
+const line2 = t.title[1].split('|');
 const bgWidths = [768, 1280, 1920, 2752];
 ---
 
@@ -58,7 +60,7 @@ const bgWidths = [768, 1280, 1920, 2752];
 
     <h1 class="hero__title">
       <span class="hero__line">{t.title[0]}</span>
-      <span class="hero__line hero__line--indent">{t.title[1]}<span class="hero__script" data-script aria-hidden="true">always</span></span>
+      <span class="hero__line hero__line--indent">{line2.slice(0, -1).map((w) => <>{w}<span class="hero__gap"> </span><br class="hero__br" /></>)}<span class="hero__last">{line2.at(-1)}<span class="hero__script" data-script aria-hidden="true">always</span></span></span>
       <span class="visually-hidden"> {t.tagline}</span>
     </h1>
 
@@ -211,6 +213,24 @@ const bgWidths = [768, 1280, 1920, 2752];
     padding-left: var(--space-96);
   }
 
+  /* «|» у другому рядку — місце, де на планшеті й телефоні рядок ділиться на два (англійське «comes|first.») */
+  .hero__br {
+    display: none;
+  }
+
+  /* «always» прив'язане до останнього слова, а не до найширшого рядка */
+  .hero__last {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Англійський другий рядок «comes first.» довший за інші мови: менший відступ, щоб «always» не виходило за край */
+  @media (min-width: 1101px) {
+    :global(html[lang='en']) .hero__line--indent {
+      padding-left: var(--space-48);
+    }
+  }
+
   /* «always»: Rockidate, 70 %, стоїть одразу за другим рядком і трохи заходить на нього.
      Темна тема — колір акценту, світла — молочний (Figma) */
   .hero__script {
@@ -308,6 +328,12 @@ const bgWidths = [768, 1280, 1920, 2752];
   @media (max-width: 1100px) {
     .hero__line--indent {
       padding-left: var(--space-64);
+    }
+    .hero__br {
+      display: inline;
+    }
+    .hero__gap {
+      display: none;
     }
     .hero__script {
       bottom: var(--space-24);
