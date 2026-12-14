@@ -22,6 +22,8 @@ export const contactInfo = {
   maxFileMb: 10,
   /** Найбільша довжина повідомлення, символів (так само обрізає public/api/contact-request.php) */
   messageMax: 1500,
+  /** Запис на дзвінок (календар). Поки порожній — кнопки «Записатися на дзвінок, не чекаючи» в подяці немає */
+  callUrl: '',
   fileAccept: '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png',
 };
 
@@ -69,12 +71,16 @@ export interface ContactText {
     errFileType: string;
     /** Повідомлення довше за contactInfo.messageMax */
     errMessageLong: string;
+    /** Над заголовком збою (Label) і кнопка «Спробувати ще раз» — новий макет «Стани форми» 14.12.2026 */
+    failedEyebrow: string;
+    retry: string;
     failedTitle: string;
     /** {email} — посилання на лист із заповненим текстом */
     failed: string;
     subject: string;
   };
-  thanks: { title: string; text: string; works: string };
+  /** eyebrow — над заголовком (Label акцентом); call — кнопка, показується, коли заповнено contactInfo.callUrl */
+  thanks: { eyebrow: string; title: string; text: string; call: string; works: string };
   aside: {
     title: string;
     email: string;
@@ -155,11 +161,15 @@ const uk: ContactText = {
     errFileSize: `Файл більший за 10${N}МБ. Оберіть менший або додайте посилання в повідомлення.`,
     errFileType: 'Підходять лише PDF, JPG і PNG.',
     errMessageLong: `Перевищено допустиму кількість символів. Скоротіть, будь ласка, текст до 1500${N}символів.`,
+    failedEyebrow: 'Запит не надіслався',
+    retry: 'Спробувати ще раз',
     failedTitle: 'Не вдалося надіслати запит',
     failed: 'Ваші відповіді збереглися. Спробуйте ще раз або напишіть нам на {email}.',
     subject: 'Запит із сайту: {name}',
   },
   thanks: {
+    eyebrow: 'Запит надіслано',
+    call: 'Записатися на дзвінок, не чекаючи',
     title: 'Дякуємо, {name}! Запит у нас.',
     text: 'Ми прочитаємо його і відповімо протягом двох робочих днів на {email}. Якщо лист не прийде, перевірте папку «Спам».',
     works: 'Подивитися наші роботи',
@@ -263,11 +273,15 @@ const fr: ContactText = {
     errFileSize: `Le fichier dépasse 10${N}Mo. Choisissez-en un plus léger ou ajoutez un lien dans le message.`,
     errFileType: 'Seuls les fichiers PDF, JPG et PNG sont acceptés.',
     errMessageLong: `Le nombre de caractères autorisé est dépassé. Merci de raccourcir le texte à 1${N}500${N}caractères.`, // TODO: перевірити
+    failedEyebrow: 'Demande non envoyée', // TODO: перевірити
+    retry: 'Réessayer',
     failedTitle: 'La demande n’a pas pu être envoyée',
     failed: 'Vos réponses sont conservées. Réessayez ou écrivez-nous à {email}.',
     subject: `Demande depuis le site${N}: {name}`,
   },
   thanks: {
+    eyebrow: 'Demande envoyée', // TODO: перевірити
+    call: 'Réserver un appel sans attendre', // TODO: перевірити
     title: `Merci, {name}${N}! Nous avons bien reçu votre demande.`,
     text: `Nous la lirons et vous répondrons sous deux jours ouvrés à {email}. Si vous ne recevez rien, vérifiez vos courriers indésirables.`,
     works: 'Voir nos réalisations',
@@ -371,11 +385,15 @@ const en: ContactText = {
     errFileSize: `The file is larger than 10${N}MB. Choose a smaller one or add a link in the message.`,
     errFileType: 'Only PDF, JPG and PNG files are accepted.',
     errMessageLong: `The character limit has been exceeded. Please shorten the text to 1,500${N}characters.`, // TODO: перевірити
+    failedEyebrow: 'Request not sent', // TODO: перевірити
+    retry: 'Try again',
     failedTitle: 'We couldn’t send your request',
     failed: 'Your answers are saved. Try again or write to us at {email}.',
     subject: 'Website request: {name}',
   },
   thanks: {
+    eyebrow: 'Request sent', // TODO: перевірити
+    call: 'Book a call without waiting', // TODO: перевірити
     title: 'Thank you, {name}! We’ve got your request.',
     text: 'We’ll read it and reply within two business days to {email}. If our email doesn’t arrive, check your spam folder.',
     works: 'See our work',
