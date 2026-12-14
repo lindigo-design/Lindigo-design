@@ -13,7 +13,7 @@ export type DirectionKey = 'uiux' | 'sites' | 'shop' | 'branding' | 'photo';
 
 export interface ServicesText {
   meta: { title: string; description: string };
-  hero: { crumbs: [string, string]; title: string; lead: string };
+  hero: { crumbs: [string, string]; title: string; counter: string; lead: string };
   situations: {
     eyebrow: string;
     title: string;
@@ -52,8 +52,9 @@ const uk: ServicesText = {
   },
   hero: {
     crumbs: ['Головна', 'Послуги'],
-    // фраза замість «Послуги» (рішення Яни 26.11.2026); «Послуги» лишається в хлібних крихтах і назві сторінки
-    title: 'Надаємо форму вашим ідеям',
+    // новий макет (Figma 14.12.2026): знову «Послуги», поруч рукописне «what we do»
+    title: 'Послуги',
+    counter: '05 напрямів',
     lead: 'Допомагаємо бізнесу створювати нові продукти, розвивати наявні та будувати впізнаваний бренд. Поєднуємо брендинг, дизайн, технології та візуальний контент відповідно до ваших бізнес-завдань.',
   },
   situations: {
@@ -258,7 +259,8 @@ const en: ServicesText = {
   },
   hero: {
     crumbs: ['Home', 'Services'],
-    title: 'We give shape to your ideas',
+    title: 'Services',
+    counter: '05 services', // TODO: перевірити
     lead: 'We help businesses create new products, develop existing ones and build a recognisable brand. We combine branding, design, technology and visual content to meet your business needs.',
   },
   situations: {
@@ -460,7 +462,8 @@ const fr: ServicesText = {
   },
   hero: {
     crumbs: ['Accueil', 'Services'],
-    title: 'Nous donnons forme à vos idées',
+    title: 'Services',
+    counter: '05 services', // TODO: перевірити
     lead: 'Nous aidons les entreprises à créer de nouveaux produits, à faire évoluer ceux qui existent déjà et à construire une marque reconnaissable. Nous associons branding, design, technologie et contenu visuel pour répondre à vos besoins.',
   },
   situations: {
