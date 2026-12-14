@@ -1,0 +1,195 @@
+---
+/**
+ * Сторінки послуг «Сайти під ключ», «Інтернет-магазини», «Брендинг і логотипи», «Фото й контент»
+ * (Figma «Lindigo design new site», 14.12.2026: темні 80:40928, 80:42640, 80:43738, 80:44836; світлі — поруч).
+ * Будова та сама, що й у сторінки UI/UX (UiuxPage): перший екран, біжучі рядки, «Коли потрібен», «Проєкти»,
+ * «Етапи і результат», «Скільки коштує», FAQ, «Заклик до дії», футер. Різняться тексти (src/i18n/service-pages.ts),
+ * проєкти й фото — вони задані нижче для кожної послуги. Спільні підписи — з ui[locale].uiux.
+ */
+import type { ImageMetadata } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Header from '../Header.astro';
+import Menu from '../Menu.astro';
+import Process from '../Process.astro';
+import Faq from '../Faq.astro';
+import Cta from '../Cta.astro';
+import Footer from '../Footer.astro';
+import ServiceHeroEditorial from './ServiceHeroEditorial.astro';
+import ServiceMarquee from './ServiceMarquee.astro';
+import ServiceAudience from './ServiceAudience.astro';
+import ServiceProjects, { type ProjectsContent } from './ServiceProjects.astro';
+import ServicePricing from './ServicePricing.astro';
+import ctaTulip from '../../assets/process/tulips-bg.jpg';
+import datatixx from '../../assets/services/ui-ux/datatixx.jpg';
+import luigiSite from '../../assets/works/covers/luigi-contessi.jpg';
+import haulOffroad from '../../assets/works/covers/haul-offroad.jpg';
+import atlasona from '../../assets/works/covers/atlasona.jpg';
+import staryLev from '../../assets/works/covers/stary-lev.jpg';
+import fleurs from '../../assets/works/covers/fleurs-de-matisa.jpg';
+import coeurDeCafe from '../../assets/works/covers/coeur-de-cafe.jpg';
+import luigiPhoto from '../../assets/services/photo/luigi-contessi.jpg';
+import flowerShop from '../../assets/services/photo/flower-shop.jpg';
+import fashionWeek from '../../assets/services/photo/fashion-week.jpg';
+import eventDecor from '../../assets/services/photo/event-decor.jpg';
+import photoStages from '../../assets/services/photo/stages.jpg';
+import { allWorks, workTitle } from '../../data/works';
+import { servicePagesText, type ServicePageKey } from '../../i18n/service-pages';
+import { localePath, ui, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  service: ServicePageKey;
+}
+
+const { locale, service } = Astro.props;
+const t = servicePagesText[service][locale];
+const base = ui[locale].uiux;
+
+/** Проєкт у картці: назва з каталогу «Роботи» (там і перекладені назви) і шлях кейсу */
+const work = (slug: string) => {
+  const w = allWorks.find((x) => x.slug === slug);
+  return { title: w ? workTitle(w, locale) : slug, href: localePath(locale, `/realisations/${slug}/`) };
+};
+
+interface Setup {
+  path: string;
+  /** Рукописне слово біля заголовка (декор, однакове для всіх мов) */
+  script: string;
+  /** Робота в картці першого екрана */
+  hero: { slug: string; cover: ImageMetadata };
+  feature: { slug: string; cover: ImageMetadata };
+  /** Картки «Інші проєкти» в порядку макета; slug — є кейс, без нього — картка без посилання */
+  cards: { slug?: string; cover: ImageMetadata }[];
+  layout: 'wide' | 'tall';
+  stagesPhoto: ImageMetadata;
+  /** «Більше проєктів» — каталог робіт із фільтром за типом */
+  moreType?: string;
+  /** Посилання банера під цінами */
+  bannerPath: string;
+}
+
+const setups: Record<ServicePageKey, Setup> = {
+  sites: {
+    path: '/services/sites/',
+    script: 'ready',
+    hero: { slug: 'luigi-contessi', cover: luigiSite },
+    feature: { slug: 'datatixx', cover: datatixx },
+    cards: [
+      { slug: 'luigi-contessi', cover: luigiSite },
+      { slug: 'haul-offroad', cover: haulOffroad },
+    ],
+    layout: 'wide',
+    stagesPhoto: luigiSite,
+    moreType: 'sites',
+    bannerPath: '/services/shops/',
+  },
+  shops: {
+    path: '/services/shops/',
+    script: 'selling',
+    hero: { slug: 'haul-offroad', cover: haulOffroad },
+    feature: { slug: 'haul-offroad', cover: haulOffroad },
+    cards: [
+      { slug: 'atlasona', cover: atlasona },
+      { slug: 'stary-lev', cover: staryLev },
+    ],
+    layout: 'wide',
+    stagesPhoto: haulOffroad,
+    moreType: 'shops',
+    bannerPath: '/services/sites/',
+  },
+  branding: {
+    path: '/services/branding/',
+    script: 'memorable',
+    hero: { slug: 'fleurs-de-matisa', cover: fleurs },
+    feature: { slug: 'datatixx', cover: datatixx },
+    cards: [
+      { slug: 'fleurs-de-matisa', cover: fleurs },
+      { slug: 'coeur-de-cafe', cover: coeurDeCafe },
+    ],
+    layout: 'wide',
+    stagesPhoto: coeurDeCafe,
+    moreType: 'branding',
+    bannerPath: '/contact/',
+  },
+  photo: {
+    path: '/services/photo/',
+    script: 'alive',
+    hero: { slug: 'luigi-contessi', cover: luigiPhoto },
+    feature: { slug: 'luigi-contessi', cover: luigiPhoto },
+    cards: [{ cover: flowerShop }, { cover: fashionWeek }, { cover: eventDecor }],
+    layout: 'tall',
+    stagesPhoto: photoStages,
+    bannerPath: '/services/sites/',
+  },
+};
+
+const s = setups[service];
+const path = s.path;
+const feature = work(s.feature.slug);
+
+const projects: ProjectsContent = {
+  eyebrow: base.projects.eyebrow,
+  heading: base.projects.heading,
+  title: t.projects.title,
+  lead: t.projects.lead,
+  clientGroup: t.projects.clientGroup,
+  ownGroup: t.projects.ownGroup,
+  whatLabel: base.projects.whatLabel,
+  didLabel: base.projects.didLabel,
+  industryLabel: base.projects.industryLabel,
+  viewCase: base.projects.viewCase,
+  more: base.projects.more,
+  moreHref: localePath(locale, '/realisations/') + (s.moreType ? `?type=${s.moreType}` : '') + '#works-catalog',
+  features: [{ title: feature.title, cover: s.feature.cover, href: feature.href, ...t.projects.feature }],
+  cards: s.cards.map((c, i) => {
+    const text = t.projects.cards[i];
+    const linked = c.slug ? work(c.slug) : undefined;
+    return { title: text.title ?? linked?.title ?? '', cover: c.cover, href: linked?.href, meta: text.meta, text: text.text };
+  }),
+  layout: s.layout,
+};
+
+const hero = {
+  ...base.hero,
+  crumbs: [base.hero.crumbs[0], t.hero.crumb],
+  titleMain: t.hero.titleMain,
+  titleSub: t.hero.titleSub,
+  counter: t.hero.counter,
+  lead: t.hero.lead,
+};
+
+const stages = { ...base.stages, title: t.stages.title, steps: t.stages.steps };
+
+const pricing = {
+  ...base.pricing,
+  lead: t.pricing.lead,
+  plans: t.pricing.plans,
+  notes: [t.pricing.note, base.pricing.notes[1]],
+  banner: t.pricing.banner,
+};
+
+const faq = { eyebrow: base.faq.eyebrow, title: t.faq.title, items: t.faq.items };
+const cta = { ...base.cta, text: t.cta };
+---
+
+<Base locale={locale} title={t.meta.title} description={t.hero.lead} path={path}>
+  <Header locale={locale} path={path} />
+  <Menu locale={locale} path={path} />
+  <main>
+    <ServiceHeroEditorial
+      locale={locale}
+      content={hero}
+      script={s.script}
+      worksHref="#projects"
+      works={[{ slug: s.hero.slug, title: work(s.hero.slug).title, cover: s.hero.cover }]}
+    />
+    <ServiceMarquee services={t.hero.tags} servicesLabel={base.hero.tagsLabel} industries={base.hero.industries} industriesLabel={base.hero.industriesLabel} />
+    <ServiceAudience content={{ eyebrow: base.audience.eyebrow, ...t.audience }} />
+    <ServiceProjects locale={locale} id="projects" content={projects} />
+    <Process locale={locale} content={stages} photo={s.stagesPhoto} />
+    <ServicePricing locale={locale} content={pricing} bannerHref={localePath(locale, s.bannerPath)} />
+    <Faq locale={locale} content={faq} />
+    <Cta locale={locale} content={cta} photo={ctaTulip} photoPosition="50% 9%" />
+  </main>
+  <Footer locale={locale} path={path} />
+</Base>

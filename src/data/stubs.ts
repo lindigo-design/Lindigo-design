@@ -1,4 +1,4 @@
-import { directionPaths, menuPaths } from '../i18n/ui';
+import { menuPaths } from '../i18n/ui';
 import { featuredWorks } from './featured';
 import { uiuxProjects } from './uiux-projects';
 import { workPaths } from './works';
@@ -14,7 +14,6 @@ const readyPaths = new Set(['/realisations/fleurs-de-matisa/']);
 export const stubPaths: string[] = [
   ...new Set([
     ...menuPaths.filter((p) => p !== '/services/' && p !== '/contact/' && p !== '/realisations/'), // готові: «Послуги» (src/pages/services/index.astro), «Контакти» (src/pages/contact.astro), «Роботи» (src/pages/realisations/index.astro)
-    ...directionPaths.filter((p) => p !== '/services/ui-ux/'), // сторінка UI/UX готова: src/pages/services/ui-ux.astro
     ...featuredWorks.map((w) => `/realisations/${w.slug}/`),
     ...uiuxProjects.map((p) => `/realisations/${p.slug}/`),
     ...workPaths, // картки каталогу «Роботи»

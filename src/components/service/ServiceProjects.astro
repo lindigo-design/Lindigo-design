@@ -11,81 +11,163 @@
  *
  * Картка власного проєкту — посилання (уся картка клікабельна через назву). Наведення й фокус
  * з клавіатури однакові: фото трохи збільшується, назва — акцентним кольором.
+ *
+ * Інші сторінки послуг (сайти, магазини, брендинг, фото) передають content: без фільтра,
+ * картки по дві (layout wide) або вищі фото (layout tall). Картка без href — без посилання й наведення.
  */
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Button from '../Button.astro';
 import ArrowCircle from '../../assets/icons/arrow-circle.svg';
 import { filterCategories, projectTitle, uiuxProjects } from '../../data/uiux-projects';
 import { keepLastWords, localePath, ui, type Locale } from '../../i18n/ui';
 
+/** Клієнтський кейс (велике фото й опис поруч) */
+export interface ProjectsFeature {
+  title: string;
+  cover: ImageMetadata;
+  href: string;
+  what: string;
+  did: string;
+  industry: string;
+  category?: string;
+}
+
+/** Картка «Інші проєкти»; без href — без посилання (зйомки без окремого кейсу) */
+export interface ProjectsCard {
+  title: string;
+  cover: ImageMetadata;
+  href?: string;
+  meta: string;
+  text: string;
+  category?: string;
+}
+
+/** Тексти й проєкти блоку для сторінки послуги (src/data/service-pages.ts) */
+export interface ProjectsContent {
+  eyebrow: string;
+  heading: string;
+  title: string;
+  lead: string;
+  clientGroup: string;
+  ownGroup: string;
+  whatLabel: string;
+  didLabel: string;
+  industryLabel: string;
+  viewCase: string;
+  more: string;
+  moreHref: string;
+  features: ProjectsFeature[];
+  cards: ProjectsCard[];
+  /** wide — по дві широкі картки в ряд (сайти, магазини, брендинг); tall — фото вищі (фото й контент); без нього — по три, як на UI/UX */
+  layout?: 'wide' | 'tall';
+  filter?: { label: string; items: { key: string; label: string; n: number }[] };
+}
+
 interface Props {
   locale: Locale;
   /** id секції — для якоря «Дивитися роботи» з першого екрана */
   id: string;
+  /** Без нього — проєкти сторінки UI/UX (src/data/uiux-projects.ts) */
+  content?: ProjectsContent;
 }
 
-const { locale, id } = Astro.props;
-const t = ui[locale].uiux.projects;
-const client = uiuxProjects.filter((p) => p.client);
-const own = uiuxProjects.filter((p) => !p.client);
-const count = (c: string) => uiuxProjects.filter((p) => p.category === c).length;
-const filters = [
-  { key: 'all', label: t.all, n: uiuxProjects.length },
-  ...filterCategories.map((c) => ({ key: c, label: t.categories[c], n: count(c) })),
-];
-const caseHref = (slug: string) => localePath(locale, `/realisations/${slug}/`);
+const { locale, id, content } = Astro.props;
+
+const uiuxContent = (): ProjectsContent => {
+  const t = ui[locale].uiux.projects;
+  const count = (c: string) => uiuxProjects.filter((p) => p.category === c).length;
+  const caseHref = (slug: string) => localePath(locale, `/realisations/${slug}/`);
+  const dt = t.texts.datatixx;
+  return {
+    eyebrow: t.eyebrow,
+    heading: t.heading,
+    title: t.title.join(' '),
+    lead: t.lead,
+    clientGroup: t.clientGroup,
+    ownGroup: t.ownGroup,
+    whatLabel: t.whatLabel,
+    didLabel: t.didLabel,
+    industryLabel: t.industryLabel,
+    viewCase: t.viewCase,
+    more: t.more,
+    moreHref: localePath(locale, '/realisations/'),
+    features: uiuxProjects
+      .filter((p) => p.client)
+      .map((p) => ({ title: projectTitle(p, locale), cover: p.cover, href: caseHref(p.slug), what: dt.what, did: dt.did, industry: t.categories[p.category], category: p.category })),
+    cards: uiuxProjects
+      .filter((p) => !p.client)
+      .map((p) => ({
+        title: projectTitle(p, locale),
+        cover: p.cover,
+        href: caseHref(p.slug),
+        meta: `${t.categories[p.category]} · ${t.platforms[p.platform]}`,
+        text: t.texts[p.slug as keyof typeof t.texts] as string,
+        category: p.category,
+      })),
+    filter: {
+      label: t.filterLabel,
+      items: [{ key: 'all', label: t.all, n: uiuxProjects.length }, ...filterCategories.map((c) => ({ key: c, label: t.categories[c], n: count(c) }))],
+    },
+  };
+};
+
+const c = content ?? uiuxContent();
 const pad = (n: number) => String(n).padStart(2, '0');
-const dt = t.texts.datatixx;
 ---
 
-<section class="projects" id={id} aria-labelledby="projects-title" data-projects>
+<section class:list={['projects', c.layout && `projects--${c.layout}`]} id={id} aria-labelledby="projects-title" data-projects>
   <header class="projects__head">
-    <p class="projects__eyebrow">{t.eyebrow}</p>
-    <h2 class="projects__title" id="projects-title">{t.heading}</h2>
+    <p class="projects__eyebrow">{c.eyebrow}</p>
+    <h2 class="projects__title" id="projects-title">{c.heading}</h2>
   </header>
 
   <div class="projects__body">
     <div class="projects__intro">
-      <p class="projects__slogan">{t.title.join(' ')}</p>
-      <p class="projects__lead">{keepLastWords(t.lead)}</p>
+      <p class="projects__slogan">{c.title}</p>
+      <p class="projects__lead">{keepLastWords(c.lead)}</p>
     </div>
 
-    <div class="projects__filters" role="group" aria-label={t.filterLabel}>
-      {
-        filters.map((f) => (
-          <button class="tab" type="button" aria-pressed={f.key === 'all' ? 'true' : 'false'} data-filter={f.key}>
-            <span class="tab__label">{f.label}</span>
-            <span class="tab__count">({f.n})</span>
-          </button>
-        ))
-      }
-    </div>
+    {
+      c.filter && (
+        <div class="projects__filters" role="group" aria-label={c.filter.label}>
+          {c.filter.items.map((f) => (
+            <button class="tab" type="button" aria-pressed={f.key === 'all' ? 'true' : 'false'} data-filter={f.key}>
+              <span class="tab__label">{f.label}</span>
+              <span class="tab__count">({f.n})</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
 
     <div class="projects__group" data-group>
-      <h3 class="projects__group-title">{t.clientGroup}</h3>
+      <h3 class="projects__group-title">{c.clientGroup}</h3>
       {
-        client.map((p) => (
+        c.features.map((p) => (
           <article class="feature" data-category={p.category} data-card>
             <div class="feature__media">
               <Image src={p.cover} alt="" widths={[800, 1300, 1800]} sizes="(max-width: 1100px) 100vw, 60vw" loading="lazy" />
             </div>
             <div class="feature__about">
-              <h4 class="feature__name">{projectTitle(p, locale)}</h4>
+              <h4 class="feature__name">
+                <span data-keep-case>{p.title}</span>
+              </h4>
               <dl class="feature__facts">
                 <div class="feature__fact">
-                  <dt>{t.whatLabel}</dt>
-                  <dd>{keepLastWords(dt.what)}</dd>
+                  <dt>{c.whatLabel}</dt>
+                  <dd>{keepLastWords(p.what)}</dd>
                 </div>
                 <div class="feature__fact">
-                  <dt>{t.didLabel}</dt>
-                  <dd>{keepLastWords(dt.did)}</dd>
+                  <dt>{c.didLabel}</dt>
+                  <dd>{keepLastWords(p.did)}</dd>
                 </div>
                 <div class="feature__fact">
-                  <dt>{t.industryLabel}</dt>
-                  <dd>{t.categories[p.category]}</dd>
+                  <dt>{c.industryLabel}</dt>
+                  <dd>{p.industry}</dd>
                 </div>
               </dl>
-              <Button href={caseHref(p.slug)} variant="secondary" arrow>{t.viewCase}</Button>
+              <Button href={p.href} variant="secondary" arrow>{c.viewCase}</Button>
             </div>
           </article>
         ))
@@ -95,33 +177,41 @@ const dt = t.texts.datatixx;
 
   <div class="projects__own">
   <div class="projects__group" data-group>
-    <h3 class="projects__group-title">{t.ownGroup}</h3>
+    <h3 class="projects__group-title">{c.ownGroup}</h3>
     <ul class="projects__grid" data-reveal-each data-reveal-at="0.9">
       {
-        own.map((p, i) => (
-          <li class="card" data-category={p.category} data-card>
+        c.cards.map((p, i) => (
+          <li class:list={['card', p.href && 'card--link']} data-category={p.category} data-card>
             <div class="card__media">
-              <Image src={p.cover} alt="" widths={[480, 720, 960]} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 30vw" loading="lazy" />
+              <Image
+                src={p.cover}
+                alt=""
+                widths={[480, 720, 960, 1400]}
+                sizes={c.layout === 'wide' ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 30vw'}
+                loading="lazy"
+              />
             </div>
             <p class="card__num" aria-hidden="true">
-              {pad(i + 1)} / {pad(own.length)}
+              {pad(i + 1)} / {pad(c.cards.length)}
             </p>
             <h4 class="card__name">
-              <a class="card__link" href={caseHref(p.slug)}>
-                {projectTitle(p, locale)}
-              </a>
+              {p.href ? (
+                <a class="card__link" href={p.href}>
+                  <span data-keep-case>{p.title}</span>
+                </a>
+              ) : (
+                <span data-keep-case>{p.title}</span>
+              )}
             </h4>
-            <p class="card__meta">
-              {t.categories[p.category]} · {t.platforms[p.platform]}
-            </p>
-            <p class="card__text">{keepLastWords(t.texts[p.slug as keyof typeof t.texts] as string)}</p>
+            <p class="card__meta">{p.meta}</p>
+            <p class="card__text">{keepLastWords(p.text)}</p>
           </li>
         ))
       }
     </ul>
   </div>
-    <a class="projects__more" href={localePath(locale, '/realisations/')}>
-      <span>{t.more}</span>
+    <a class="projects__more" href={c.moreHref}>
+      <span>{c.more}</span>
       <ArrowCircle class="projects__more-arrow" width="36" height="36" aria-hidden="true" />
     </a>
   </div>
@@ -388,12 +478,12 @@ const dt = t.texts.datatixx;
     border-radius: var(--radius-8);
   }
 
-  .card:hover .card__media :global(img),
-  .card:focus-within .card__media :global(img) {
+  .card--link:hover .card__media :global(img),
+  .card--link:focus-within .card__media :global(img) {
     scale: 1.04;
   }
-  .card:hover .card__name,
-  .card:focus-within .card__name {
+  .card--link:hover .card__name,
+  .card--link:focus-within .card__name {
     color: var(--text-accent);
   }
 
@@ -434,6 +524,22 @@ const dt = t.texts.datatixx;
     translate: var(--space-4) 0;
   }
 
+  /* ---------- Сайти, магазини, брендинг: по дві широкі картки (Figma 664 × 280) ---------- */
+  .projects--wide .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .projects--wide .card__media {
+    aspect-ratio: var(--aspect-project-wide);
+  }
+
+  /* ---------- Фото й контент: кейс і картки вищі (Figma 869 × 795 і 435 × 592) ---------- */
+  .projects--tall .feature__media {
+    aspect-ratio: var(--aspect-case-feature-tall);
+  }
+  .projects--tall .card__media {
+    aspect-ratio: var(--aspect-project-tall);
+  }
+
   /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
     .projects {
@@ -460,6 +566,9 @@ const dt = t.texts.datatixx;
     .projects__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .projects--tall .projects__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   /* ---------- Телефон ---------- */
@@ -485,7 +594,9 @@ const dt = t.texts.datatixx;
     .projects__group {
       gap: var(--space-24);
     }
-    .projects__grid {
+    .projects__grid,
+    .projects--wide .projects__grid,
+    .projects--tall .projects__grid {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-40);
     }
