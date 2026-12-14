@@ -170,7 +170,7 @@ export const ui = {
       },
       faq: {
         eyebrow: 'FAQ',
-        title: 'Questions sur le design UI/UX',
+        title: 'Questions sur l’UI/UX', // TODO: вичитати (Figma 12:4406: «Питання про UI/UX»)
         items: [
           { q: `Quelle est la différence entre UX et UI${NBSP}?`, a: `L’UX concerne le fonctionnement du produit${NBSP}: où se trouvent les fonctionnalités et à quel point elles sont faciles à utiliser. L’UI concerne l’apparence des écrans${NBSP}: couleurs, boutons, typographies et autres éléments. Ensemble, ils constituent l’interface.` },
           { q: `Développez-vous également des applications${NBSP}?`, a: 'Nous réalisons le design UX/UI et les prototypes d’applications web et mobiles. Le développement informatique fait l’objet d’un accord séparé.' },
@@ -544,7 +544,7 @@ export const ui = {
       },
       faq: {
         eyebrow: 'FAQ',
-        title: 'Questions About UI/UX Design',
+        title: 'Questions About UI/UX', // TODO: вичитати
         items: [
           { q: 'What’s the difference between UX and UI?', a: 'UX is how a product works: where users find features and how easy they are to use. UI is how the screens look: colours, buttons, typography and other elements. Together, they shape the interface.' },
           { q: 'Do you also develop apps?', a: 'We create UX/UI designs and prototypes for web applications and mobile apps. Software development is agreed separately.' },
@@ -908,7 +908,7 @@ export const ui = {
       },
       faq: {
         eyebrow: 'FAQ',
-        title: 'Питання про UI/UX дизайн',
+        title: 'Питання про UI/UX',
         items: [
           { q: 'Чим UX відрізняється від UI?', a: 'UX — це те, як працює продукт: де знаходяться потрібні функції та наскільки легко ними користуватися. UI — це те, як виглядають екрани: кольори, кнопки, шрифти та інші елементи. Разом вони формують інтерфейс.' },
           { q: 'Ви також розробляєте застосунки?', a: 'Ми створюємо UX/UI дизайн і прототипи вебсервісів та мобільних застосунків. Програмна розробка узгоджується окремо.' },
