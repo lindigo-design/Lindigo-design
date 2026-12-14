@@ -2,7 +2,7 @@
 /**
  * «Ваша ситуація» (новий дизайн: Figma «Lindigo design new site», «Послуги», 02 Підбір за ситуацією:
  * темна 12:7235, світла 12:7866; 14.12.2026).
- * Заголовок блоку: мітка, Display L (акцент) і лінія знизу; вступ (гасло H3 і Body XL) зліва, 778 завширшки (оновлення макета 14.12.2026).
+ * Заголовок блоку: мітка, Display L (акцент) і лінія знизу; вступ (гасло H3 і Body XL) зліва, завширшки як список ситуацій.
  * Ліворуч 8 ситуацій (номер Label + Body L, лінія згори), праворуч рішення для обраної:
  * фото, мітка «Можливе рішення», назва H3, опис Body M і посилання зі стрілкою в колі.
  * Розмітка — вкладки (role="tablist", вертикальні): клік, Enter/Пробіл або стрілки ↑ ↓ міняють рішення.
@@ -120,18 +120,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--text-accent);
   }
 
+  /* Та сама сітка, що й у списку з рішенням: вступ стоїть у першій колонці й має ширину списку (побажання власниці 14.12.2026) */
   .situations__main {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: var(--space-48);
   }
 
-  /* Вступ: зліва, 778 px завширшки */
   .situations__intro {
+    grid-column: 1;
     display: flex;
     flex-direction: column;
     gap: var(--space-24);
-    max-width: 778px;
   }
 
   .situations__slogan,
@@ -155,6 +155,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* Сітка: список і рішення в пропорції макета (756 : 548 ≈ 7 : 5) зі сталим проміжком 48.
      Колонки ростуть разом, тож на широких екранах рішення не відʼїжджає від списку (зауваження власниці 14.12.2026). */
   .situations__body {
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: start;
@@ -295,8 +296,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .situations {
       gap: var(--space-64);
     }
+    .situations__main,
     .situations__body {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .situations__body {
       gap: var(--space-40);
     }
     .solution :global(.solution__img) {
