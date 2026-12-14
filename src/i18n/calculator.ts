@@ -31,7 +31,7 @@ export interface CalcIncludedItem {
 
 export interface CalcTexts {
   meta: { title: string; description: string };
-  /** title — два рядки: перший зліва, другий праворуч (новий макет 14.12.2026); counter — праворуч над заголовком */
+  /** title — два рядки: перший зліва, другий праворуч (новий макет 14.12.2026); counter — праворуч над заголовком («Сайти · магазини · бренди», рішення власниці 14.12.2026) */
   hero: { crumbs: [string, string]; crumbsLabel: string; title: [string, string]; counter: string; lead: string };
   steps: [string, string, string, string, string, string];
   stepsLabel: string;
@@ -120,7 +120,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       crumbs: ['Головна', 'Калькулятор'],
       crumbsLabel: 'Хлібні крихти',
       title: ['Скільки коштує', 'ваш проєкт?'],
-      counter: '6 кроків',
+      counter: 'Сайти · магазини · бренди',
       lead: 'Оберіть, що потрібно, і дайте відповідь на кілька питань. Ви одразу побачите орієнтовну вартість і з чого вона складається. Точну ціну назвемо після короткої розмови.',
     },
     steps: ['Напрям', 'Параметри', 'Доповнення', 'Про проєкт', 'Темп', 'Контакти'],
@@ -499,7 +499,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       crumbs: ['Accueil', 'Calculateur'],
       crumbsLabel: 'Fil d’Ariane',
       title: ['Combien coûte', `votre projet${N}?`],
-      counter: '6 étapes',
+      counter: 'Sites · boutiques · marques', // TODO: перевірити
       lead: 'Choisissez ce dont vous avez besoin et répondez à quelques questions. Vous verrez tout de suite le coût estimé et ce qui le compose. Nous vous donnerons le prix exact après un court échange.',
     },
     steps: ['Domaine', 'Paramètres', 'Options', 'Votre projet', 'Rythme', 'Contact'],
@@ -878,7 +878,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       crumbs: ['Home', 'Calculator'],
       crumbsLabel: 'Breadcrumbs',
       title: ['How much does', 'your project cost?'],
-      counter: '6 steps',
+      counter: 'Websites · online shops · brands', // TODO: перевірити
       lead: 'Choose what you need and answer a few questions. You’ll see the estimated cost right away, and what it’s made of. We’ll give you the exact price after a short call.',
     },
     steps: ['Service', 'Details', 'Extras', 'Your project', 'Pace', 'Contact'],
