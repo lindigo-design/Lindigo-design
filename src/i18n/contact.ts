@@ -28,10 +28,13 @@ export interface ContactText {
   hero: {
     crumbs: [string, string];
     crumbsLabel: string;
-    title: string;
+    /** Заголовок у два рядки: перший — зліва, другий — праворуч (новий макет 14.12.2026) */
+    title: [string, string];
+    /** Праворуч над заголовком */
+    response: string;
     lead: string;
-    /** Речення з посиланням на калькулятор після опису: «{before} <a>{link}</a>{after}» */
-    calc: { before: string; link: string; after: string };
+    /** Рядок під описом: питання і посилання на калькулятор */
+    calc: { question: string; link: string };
   };
   form: {
     eyebrow: string;
@@ -90,9 +93,10 @@ const uk: ContactText = {
   hero: {
     crumbs: ['Головна', 'Контакти'],
     crumbsLabel: 'Хлібні крихти',
-    title: 'Обговоримо ваш проєкт',
+    title: ['Обговоримо', 'ваш проєкт'],
+    response: 'Відповідь — 2 робочі дні',
     lead: 'Розкажіть про проєкт у формі нижче. Ми прочитаємо особисто і відповімо протягом двох робочих днів.',
-    calc: { before: 'Хочете спершу дізнатися ціну — є ', link: 'калькулятор', after: '.' },
+    calc: { question: 'Хочете спершу дізнатися ціну?', link: 'Калькулятор вартості' },
   },
   form: {
     eyebrow: 'Написати нам',
@@ -194,9 +198,10 @@ const fr: ContactText = {
   hero: {
     crumbs: ['Accueil', 'Contact'],
     crumbsLabel: 'Fil d’Ariane',
-    title: 'Parlons de votre projet',
+    title: [`Parlons${N}de`, 'votre projet'],
+    response: `Réponse sous 2${N}jours ouvrés`, // TODO: перевірити
     lead: `Parlez-nous de votre projet dans le formulaire ci-dessous. Nous le lirons personnellement et vous répondrons sous deux jours${N}ouvrés.`,
-    calc: { before: `Vous voulez d’abord connaître le prix${N}? Essayez le `, link: 'calculateur', after: '.' },
+    calc: { question: `Vous voulez d’abord connaître le prix${N}?`, link: 'Calculateur de prix' }, // TODO: перевірити
   },
   form: {
     eyebrow: 'Nous écrire',
@@ -298,9 +303,10 @@ const en: ContactText = {
   hero: {
     crumbs: ['Home', 'Contact'],
     crumbsLabel: 'Breadcrumbs',
-    title: 'Let’s talk about your project',
+    title: ['Let’s talk about', 'your project'],
+    response: 'Reply within 2 business days', // TODO: перевірити
     lead: 'Tell us about your project in the form below. We’ll read it personally and reply within two business days.',
-    calc: { before: 'Want to know the price first? Try the ', link: 'calculator', after: '.' },
+    calc: { question: 'Want to know the price first?', link: 'Pricing calculator' }, // TODO: перевірити
   },
   form: {
     eyebrow: 'Write to us',
