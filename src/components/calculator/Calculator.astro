@@ -34,8 +34,8 @@ const endpoint = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${calculator.e
 
 const qText = (sid: string, qid: string) => t.questions[sid]?.[qid] ?? t.questions.common?.[qid];
 const stepLabel = (n: number) => fill(t.stepLabel, { n, name: t.steps[n - 1] });
-/** Сітка варіантів: 3 у ряд, для двох і чотирьох варіантів — 2 */
-const cols = (q: CalcQuestion) => ((q.options?.length ?? 0) === 2 || (q.options?.length ?? 0) === 4 ? 2 : 3);
+/** Варіанти — рядки на всю ширину; два варіанти — поруч (Figma 12:5783) */
+const cols = (q: CalcQuestion) => ((q.options?.length ?? 0) === 2 ? 2 : 1);
 /** Мітка кроку — лише над першим питанням кроку (скрипт оновлює, коли питання ховаються) */
 const firstOfStep = (qs: CalcQuestion[], i: number) => i === 0 || qs[i - 1].step !== qs[i].step;
 /** Пігулки: мови й питання про контекст; «Що хочете зробити із сайтом?» — картки з підписами */
@@ -58,10 +58,8 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
         t.steps.map((name, i) => (
           <li class="calc__step" data-step-item>
             <button class="calc__step-btn" type="button" data-goto={i + 1} disabled>
-              <span class="calc__step-bar" aria-hidden="true" />
-              <span class="calc__step-name">
-                {i + 1} {name}
-              </span>
+              <span class="calc__step-name">{name}</span>
+              <span class="calc__step-num">{String(i + 1).padStart(2, '0')}</span>
             </button>
           </li>
         ))
@@ -81,15 +79,15 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
           <span class="calc-q__title">{t.serviceQuestion}</span>
         </legend>
         <div class="calc-q__body">
-          <div class="calc-q__options calc-q__options--3">
+          <div class="calc-q__options">
             {
               calculator.services.map((s) => (
                 <label class="calc-opt">
-                  <span class="calc-opt__top">
-                    <input class="calc-opt__input" type="radio" name="calc-service" value={s.id} />
+                  <input class="calc-opt__input" type="radio" name="calc-service" value={s.id} />
+                  <span class="calc-opt__body">
                     <span class="calc-opt__title">{t.services[s.id].title}</span>
+                    <span class="calc-opt__text">{keepLastWords(t.services[s.id].text)}</span>
                   </span>
-                  <span class="calc-opt__text">{keepLastWords(t.services[s.id].text)}</span>
                 </label>
               ))
             }
@@ -156,14 +154,16 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
                           const ot = qt?.options?.[o.id];
                           return (
                             <label class="calc-opt" data-option={o.id}>
-                              <span class="calc-opt__top">
-                                <input class="calc-opt__input" type="radio" name={name} value={o.id} />
-                                <span class="calc-opt__title">{ot?.title}</span>
-                                <span class="calc-badge" data-badge hidden>
-                                  {t.flow.recommended}
+                              <input class="calc-opt__input" type="radio" name={name} value={o.id} />
+                              <span class="calc-opt__body">
+                                <span class="calc-opt__head">
+                                  <span class="calc-opt__title">{ot?.title}</span>
+                                  <span class="calc-badge" data-badge hidden>
+                                    {t.flow.recommended}
+                                  </span>
                                 </span>
+                                {ot?.text && <span class="calc-opt__text">{keepLastWords(ot.text)}</span>}
                               </span>
-                              {ot?.text && <span class="calc-opt__text">{keepLastWords(ot.text)}</span>}
                               <span class="calc-opt__price" data-price />
                             </label>
                           );
@@ -176,7 +176,7 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
                         {q.options?.map((o) => {
                           const ot = qt?.options?.[o.id];
                           return (
-                            <label class="calc-opt calc-opt--row" data-option={o.id}>
+                            <label class="calc-opt" data-option={o.id}>
                               <input class="calc-opt__input calc-opt__input--check" type="checkbox" name={name} value={o.id} />
                               <span class="calc-opt__body">
                                 <span class="calc-opt__head">
@@ -208,14 +208,15 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
             <span class="calc-q__eyebrow" data-eyebrow>{stepLabel(6)}</span>
             <span class="calc-q__title">{t.contact.title}</span>
           </legend>
-          <div class="calc-q__body">
-            <Field id="calc-name" name="name" label={`${t.contact.name} *`} autocomplete="name" required liveError />
-            <Field id="calc-email" name="email" type="email" label={`${t.contact.email} *`} autocomplete="email" required liveError />
+          <div class="calc-q__body calc-form__fields">
+            <p class="calc-q__hint">{keepLastWords(t.contact.note)}</p>
+            <Field id="calc-name" name="name" label={`${t.contact.name} *`} autocomplete="name" required liveError hideLabel />
+            <Field id="calc-email" name="email" type="email" label={`${t.contact.email} *`} autocomplete="email" required liveError hideLabel />
             <!-- Лише якщо сайт є (крок 1); необов'язкове, адресу без https:// доповнюємо самі -->
             <div data-site-url hidden>
-              <Field id="calc-site" name="site" type="url" inputmode="url" label={t.contact.site} autocomplete="url" liveError />
+              <Field id="calc-site" name="site" type="url" inputmode="url" label={t.contact.site} autocomplete="url" liveError hideLabel />
             </div>
-            <Field id="calc-comment" name="comment" type="textarea" label={t.contact.comment} hint={t.contact.commentHint} />
+            <Field id="calc-comment" name="comment" type="textarea" label={t.contact.comment} placeholder={`${t.contact.comment}. ${t.contact.commentHint}`} hideLabel />
             <!-- Пастка для ботів: людина поле не бачить (за екраном, без Tab, приховане від скрінрідерів).
                  Назва й підпис нейтральні — не website/company/phone, щоб автозаповнення браузера сюди нічого не вписало -->
             <div class="calc-form__trap" aria-hidden="true">
@@ -328,14 +329,14 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
 </script>
 
 <style>
-  /* ---------- Розкладка: питання ліворуч, підсумок праворуч ---------- */
-  /* відступ згори 120 (на телефоні 56), як у інших блоків (рішення Яни 24.11.2026) */
+  /* ---------- Розкладка: питання ліворуч, підсумок праворуч (Figma 12:5783: 856 + 48 + 448) ---------- */
   .calc {
     display: flex;
     align-items: flex-start;
-    gap: var(--space-56);
+    gap: var(--space-48);
     padding: var(--space-120) var(--gutter);
-    background: var(--section-bg);
+    background: var(--bg-page);
+    color: var(--text-primary);
   }
 
   /* Без JavaScript калькулятор не працює: показуємо лише текст із посиланням на форму */
@@ -344,37 +345,49 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
   }
   .calc__noscript {
     max-width: 665px;
-    font-size: var(--text-body-lead);
-    line-height: var(--text-body-lead--line-height);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
   }
   .calc__noscript a {
-    color: var(--accent-text);
+    color: var(--text-accent);
   }
 
   .calc__questions {
-    /* картки варіантів шикуються за шириною колонки питань, а не екрана (див. @container нижче) */
     container-type: inline-size;
     flex: 1 1 0;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
+    gap: var(--space-96);
   }
 
   .calc__group {
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
+    gap: var(--space-96);
   }
   .calc__group[hidden] {
     display: none;
   }
 
-  /* ---------- Смуга кроків ---------- */
+  /* Label: Mulish 12, великі літери */
+  .calc-q__eyebrow,
+  .calc-sum__label,
+  .calc-badge,
+  .calc-bar__label {
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* ---------- Смуга кроків: лінія згори, назва і номер ---------- */
   .calc__steps {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--space-8);
+    gap: var(--space-16);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -384,49 +397,47 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
   .calc__step-btn {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
+    gap: var(--space-4);
     width: 100%;
-    padding: 0;
+    padding: var(--space-12) 0 0;
     border: 0;
+    border-top: 1px solid var(--border-strong);
     background: none;
     text-align: left;
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
-    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-tertiary);
     cursor: default;
+    transition:
+      border-color var(--dur-btn) var(--ease-out-in),
+      color var(--dur-btn) var(--ease-out-in);
   }
 
-  .calc__step-bar {
-    height: var(--space-4);
-    border-radius: var(--radius-full);
-    background: var(--calc-track);
-    transition: background-color 0.4s var(--ease-out-in);
+  .calc__step-name {
+    font-weight: var(--text-button-m--font-weight);
+    overflow-wrap: anywhere;
   }
 
-  .calc__step-bar {
-    width: 100%;
+  /* Поточний: лінія й назва акценту, номер — третій рівень */
+  .calc__step.is-now .calc__step-btn {
+    border-top-color: var(--border-focus);
+  }
+  .calc__step.is-now .calc__step-name {
+    color: var(--text-accent);
   }
 
-  /* Пройдені: смуга й підпис акценту / тексту, по кліку — повернутися до кроку */
+  /* Пройдені: лінія акценту, назва кольору тексту; по кліку — повернутися до кроку */
   .calc__step.is-done .calc__step-btn {
-    color: var(--fg);
+    border-top-color: var(--border-focus);
     cursor: pointer;
   }
-  .calc__step.is-done .calc__step-bar,
-  .calc__step.is-now .calc__step-bar {
-    background: var(--accent-text);
+  .calc__step.is-done .calc__step-name {
+    color: var(--text-primary);
   }
-  /* Пропущений крок («Змінити окремі сторінки»): сірий, не клікабельний */
+  /* Пропущений крок («Змінити окремі сторінки»): блідий, не клікабельний */
   .calc__step.is-skipped .calc__step-btn {
     opacity: var(--disabled-opacity);
-  }
-
-  /* Поточний — підпис кольору акценту */
-  .calc__step.is-now .calc__step-btn {
-    color: var(--accent-text);
   }
   @media (hover: hover) {
     .calc__step.is-done .calc__step-btn:hover .calc__step-name {
@@ -442,14 +453,17 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     display: none;
   }
 
-  /* ---------- Пройдені кроки, згорнуті в рядки (Figma «Пройдені кроки») ---------- */
+  /* ---------- Пройдені кроки, згорнуті в рядки ---------- */
   .calc-done {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  /* ближче до смуги кроків, ніж проміжок між питаннями */
+  .calc-done {
+    margin-top: calc(var(--space-40) - var(--space-96));
   }
   .calc-done[hidden] {
     display: none;
@@ -459,10 +473,11 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     display: flex;
     align-items: center;
     gap: var(--space-16);
-    padding: var(--space-16) var(--space-24);
-    border: 1px solid var(--choice-border);
-    border-radius: var(--radius-16);
-    background: var(--choice-bg);
+    padding: var(--space-12) 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .calc-done :global(.calc-done__row:last-child) {
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   /* Галочка в колі акцентного кольору */
@@ -473,13 +488,13 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     width: var(--space-24);
     height: var(--space-24);
     border-radius: 50%;
-    background: var(--accent-text);
+    background: var(--text-accent);
   }
   .calc-done :global(.calc-done__check)::before {
     content: '';
     width: var(--space-12);
     height: var(--space-12);
-    background: var(--bg);
+    background: var(--bg-page);
     clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
   }
 
@@ -487,20 +502,21 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     flex: 1 1 0;
     min-width: 0;
     display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-12);
   }
 
   .calc-done :global(.calc-done__name) {
-    font-weight: var(--text-title-18--font-weight);
-    font-size: var(--text-title-18);
-    line-height: var(--text-title-18--line-height);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
   }
 
   .calc-done :global(.calc-done__answer) {
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-    color: var(--text-muted);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-secondary);
   }
 
   .calc-done :global(.calc-done__change),
@@ -509,35 +525,35 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     padding: 0;
     border: 0;
     background: none;
-    color: var(--fg);
+    color: var(--text-tertiary);
     font: inherit;
-    font-weight: var(--text-button-s--font-weight);
-    font-size: var(--text-button-s);
-    line-height: var(--text-button-s--line-height);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
     text-decoration: underline;
     cursor: pointer;
   }
   @media (hover: hover) {
     .calc-done :global(.calc-done__change:hover),
     .calc__back:hover {
-      color: var(--accent-text);
+      color: var(--text-accent);
     }
   }
   .calc-done :global(.calc-done__change:focus-visible),
   .calc__back:focus-visible {
-    color: var(--accent-text);
+    color: var(--text-accent);
   }
 
   /* ---------- Поточний крок ---------- */
   .calc__stage {
     display: flex;
     flex-direction: column;
-    gap: var(--space-56);
+    gap: var(--space-96);
   }
 
   /* Видно лише питання поточного кроку (клас is-current ставить скрипт) */
   :global(.calc.is-flow) .calc-q:not(.is-current),
-  :global(.calc.is-flow) [data-step-extra]:not(.is-current) {
+  :global(.calc.is-flow) [data-step-extra]:not(.is-current),
+  :global(.calc.is-flow) .calc__group:not(:has(.calc-q.is-current)) {
     display: none;
   }
 
@@ -547,6 +563,7 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-32);
+    margin-top: calc(var(--space-48) - var(--space-96));
   }
   .calc__nav[hidden],
   .calc__nav > [hidden],
@@ -554,7 +571,7 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     display: none;
   }
 
-  /* ---------- Питання ---------- */
+  /* ---------- Питання: мітка кроку, H3, підказка; до варіантів 32 ---------- */
   .calc-q {
     min-width: 0;
     margin: 0;
@@ -566,42 +583,37 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     display: none;
   }
 
-  /* Мітка кроку й питання — ближче одне до одного, ніж до варіантів */
   .calc-q__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
+    gap: var(--space-12);
     width: 100%;
-    margin-bottom: var(--space-24);
+    margin-bottom: var(--space-32);
     padding: 0;
   }
-  /* Підказка йде одразу під заголовком: 8 px, далі 24 до варіантів */
+  /* Підказка йде одразу під заголовком: 12, далі 32 до варіантів */
   .calc-q:has(.calc-q__hint) .calc-q__head {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-12);
   }
 
   .calc-q__body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
+    gap: var(--space-32);
   }
 
   .calc-q__eyebrow {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
-    text-transform: uppercase;
-    color: var(--accent-text);
+    color: var(--text-accent);
   }
 
+  /* Heading/H3 */
   .calc-q__title {
     font-family: var(--font-display);
     color: var(--text-heading);
-    font-weight: var(--text-h4--font-weight);
-    font-size: var(--text-h4);
-    line-height: var(--text-h4--line-height);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
     text-wrap: balance;
   }
 
@@ -609,43 +621,36 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
   .calc-q__over {
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
-    color: var(--text-muted);
+    color: var(--text-secondary);
   }
   .calc-q__over {
-    color: var(--accent-text);
+    color: var(--text-accent);
   }
 
-  .calc-q__options {
+  /* Варіанти — рядки на всю ширину, проміжок 12; два варіанти — поруч, проміжок 16 */
+  .calc-q__options,
+  .calc-q__list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-16);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
   }
   .calc-q__options--2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .calc-q__list {
-    display: flex;
-    flex-direction: column;
     gap: var(--space-16);
   }
 
-  /* ---------- Картка варіанта: нативний radio / checkbox усередині ---------- */
+  /* ---------- Картка варіанта: індикатор, назва з описом, ціна праворуч ---------- */
   .calc-opt {
     position: relative;
     display: flex;
-    flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-8);
+    gap: var(--space-16);
     padding: var(--space-24);
-    border: 1px solid var(--choice-border);
-    border-radius: var(--radius-16);
-    background: var(--choice-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-12);
+    background: var(--bg-surface);
     cursor: pointer;
-    transition:
-      border-color 0.2s ease,
-      background-color 0.2s ease,
-      box-shadow 0.2s ease;
+    transition: border-color var(--dur-btn) var(--ease-out-in);
   }
 
   /* Доповнення, сховане відповіддю про бренд */
@@ -653,24 +658,12 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     display: none;
   }
 
-  .calc-opt--row {
-    flex-direction: row;
-    gap: var(--space-16);
-  }
-
-  .calc-opt__top {
-    display: flex;
-    align-items: center;
-    gap: var(--space-12);
-    width: 100%;
-  }
-
   .calc-opt__body {
     flex: 1 1 0;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-8);
   }
 
   .calc-opt__head {
@@ -680,45 +673,41 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     gap: var(--space-8) var(--space-12);
   }
 
+  /* Button L: Mulish Medium 20 / 28 */
   .calc-opt__title {
     flex: 0 1 auto;
     min-width: 0;
-    font-weight: var(--text-title-18--font-weight);
-    font-size: var(--text-title-18);
-    line-height: var(--text-title-18--line-height);
+    font-weight: var(--text-button-l--font-weight);
+    font-size: var(--text-button-l);
+    line-height: var(--text-button-l--line-height);
+    color: var(--text-primary);
+    transition: color var(--dur-btn) var(--ease-out-in);
   }
 
   .calc-opt__text {
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-    color: var(--text-muted);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-secondary);
   }
 
   .calc-opt__price {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
+    flex-shrink: 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-primary);
     white-space: nowrap;
   }
   .calc-opt__price:empty {
     display: none;
   }
 
-  /* «Рекомендовано»: обвідна пігулка акцентного кольору (Figma, «Позначка: Рекомендовано») */
+  /* «Рекомендовано»: обвідна пігулка акцентного кольору */
   .calc-badge {
     flex-shrink: 0;
     padding: var(--space-4) var(--space-12);
-    border: 1px solid var(--accent-text);
+    border: 1px solid var(--border-focus);
     border-radius: var(--radius-full);
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
-    text-transform: uppercase;
-    color: var(--accent-text);
+    color: var(--text-accent);
     white-space: nowrap;
   }
   .calc-badge[hidden] {
@@ -729,7 +718,7 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
   .calc-q__note {
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
-    color: var(--accent-text);
+    color: var(--text-accent);
   }
   .calc-q__note[hidden],
   .calc-date[hidden] {
@@ -743,129 +732,15 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     max-width: 320px;
   }
 
-  /* ---------- Крок 6: форма ---------- */
-  .calc-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-56);
-  }
-  .calc-form[hidden] {
-    display: none;
-  }
-
-  /* Пастка для ботів: поза екраном, не в порядку фокусу */
-  .calc-form__trap {
-    position: absolute;
-    left: -10000px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
-  .calc-form__submit {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-16);
-  }
-
-  .calc-form__note,
-  .calc-form__status {
-    max-width: 665px;
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-    color: var(--text-muted);
-  }
-  .calc-form__note a,
-  .calc-form__status a {
-    color: var(--fg);
-  }
-  .calc-form__status {
-    color: var(--danger);
-  }
-  /* Порожній — не займає місця й не додає проміжок, але лишається на сторінці для скрінрідерів */
-  .calc-form__status:empty {
-    position: absolute;
-  }
-
-  /* ---------- Подяка після відправки ---------- */
-  .calc-thanks {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-40);
-  }
-  .calc-thanks[hidden] {
-    display: none;
-  }
-
-  .calc-thanks__call {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-8);
-  }
-  .calc-thanks__call :global(.btn) {
-    margin-top: var(--space-16);
-  }
-  .calc-thanks__call-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: var(--text-h4--font-weight);
-    font-size: var(--text-h4);
-    line-height: var(--text-h4--line-height);
-    text-wrap: balance;
-  }
-
-  .calc-thanks__head {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-  }
-
-  .calc-thanks__title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: var(--text-h4--font-weight);
-    font-size: var(--text-h4);
-    line-height: var(--text-h4--line-height);
-    text-wrap: balance;
-  }
-
-  .calc-thanks__card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-16);
-    padding: var(--space-32);
-    border: 1px solid var(--choice-border);
-    border-radius: var(--radius-24);
-    background: var(--choice-bg);
-  }
-
-  .calc-thanks__list {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--space-12) var(--space-24);
-    margin: 0;
-    font-size: var(--text-body-m);
-    line-height: var(--text-body-m--line-height);
-  }
-  .calc-thanks__list :global(dt) {
-    color: var(--text-muted);
-  }
-  .calc-thanks__list :global(dd) {
-    margin: 0;
-    text-align: right;
-  }
-
-  /* Радіо: кільце 20 px, обране — з точкою кольору акценту */
+  /* Індикатор 24: коло (radio) або квадрат з радіусом 4 (checkbox), обводка border-strong */
   .calc-opt__input {
     flex-shrink: 0;
     display: grid;
     place-content: center;
-    width: 20px;
-    height: 20px;
+    width: var(--space-24);
+    height: var(--space-24);
     margin: 0;
-    border: 1.5px solid var(--fg);
+    border: 1px solid var(--border-strong);
     border-radius: 50%;
     background: transparent;
     appearance: none;
@@ -873,66 +748,58 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
   }
   .calc-opt__input::before {
     content: '';
-    width: 10px;
-    height: 10px;
+    width: var(--space-12);
+    height: var(--space-12);
     border-radius: 50%;
-    background: var(--accent-text);
+    background: var(--text-accent);
     transform: scale(0);
-    transition: transform 0.2s var(--ease-out-in);
+    transition: transform var(--dur-btn) var(--ease-out-in);
   }
   .calc-opt__input:checked {
-    border-color: var(--accent-text);
+    border-color: var(--border-focus);
   }
   .calc-opt__input:checked::before {
     transform: scale(1);
   }
 
-  /* Чекбокс: квадрат 20 px з галочкою; стоїть на рівні назви */
   .calc-opt__input--check {
-    margin-top: var(--space-4);
-    border-radius: calc(var(--radius-8) / 2);
+    border-radius: var(--radius-4);
   }
   .calc-opt__input--check::before {
-    width: 12px;
-    height: 12px;
+    width: var(--space-16);
+    height: var(--space-16);
     border-radius: 0;
-    background: var(--bg);
+    background: var(--bg-page);
     clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
   }
   .calc-opt__input--check:checked {
-    background: var(--accent-text);
+    background: var(--text-accent);
   }
 
-  .calc-opt--row .calc-opt__price {
-    margin-top: var(--space-4);
-  }
-
-  /* Обраний варіант */
+  /* Обраний варіант: обводка й назва акценту */
   .calc-opt:has(:checked) {
-    border-color: var(--choice-selected-border);
-    box-shadow: inset 0 0 0 1px var(--choice-selected-border);
-    background: var(--choice-selected-bg);
+    border-color: var(--border-focus);
   }
-  .calc-opt:has(:checked) .calc-opt__price {
-    color: var(--accent-text);
+  .calc-opt:has(:checked) .calc-opt__title {
+    color: var(--text-accent);
   }
 
   /* Наведення і фокус з клавіатури — однакова обводка; контур фокусу видно */
   @media (hover: hover) {
     .calc-opt:hover:not(:has(:checked)) {
-      border-color: var(--more-border);
+      border-color: var(--border-strong);
     }
   }
   .calc-opt:has(:focus-visible) {
-    border-color: var(--more-border);
-    outline: 2px solid var(--accent-text);
+    border-color: var(--border-strong);
+    outline: 2px solid var(--border-focus);
     outline-offset: 3px;
   }
   .calc-opt__input:focus-visible {
     outline: none;
   }
 
-  /* ---------- Лічильник ---------- */
+  /* ---------- Лічильник: «−» і «+» — чіпи, між ними число H3 ---------- */
   .calc-counter-wrap {
     display: flex;
     flex-wrap: wrap;
@@ -943,28 +810,21 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
   .calc-counter {
     display: inline-flex;
     align-items: center;
-    border: 1px solid var(--fg);
-    border-radius: var(--radius-full);
-  }
-
-  .calc-counter__btn,
-  .calc-counter__input {
-    width: 48px;
-    height: 48px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-full);
-    background: transparent;
-    color: var(--fg);
-    font: inherit;
-    text-align: center;
+    gap: var(--space-16);
   }
 
   .calc-counter__btn {
-    font-size: var(--text-body-l);
-    line-height: var(--text-body-l--line-height);
+    padding: var(--space-12) var(--space-24);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color var(--dur-btn) var(--ease-out-in);
   }
   @media (hover: hover) {
     .calc-counter__btn:not(:disabled):hover {
@@ -980,9 +840,18 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
   }
 
   .calc-counter__input {
-    font-weight: var(--text-title-18--font-weight);
-    font-size: var(--text-title-18);
-    line-height: var(--text-title-18--line-height);
+    width: var(--space-64);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-8);
+    background: transparent;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    text-align: center;
     appearance: textfield;
   }
   .calc-counter__input::-webkit-inner-spin-button,
@@ -991,42 +860,211 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     margin: 0;
   }
 
-  /* ---------- Перемикач мов: «таблетки» з radio ---------- */
-  /* Пігулки — спільний компонент Pills; у калькуляторі проміжок між рядками 8 (як було) */
+  /* ---------- Чіпи: як у формі «Контактів» — обводка border-strong, обраний кольору тексту ---------- */
   .calc :global(.pills) {
-    gap: var(--space-8);
+    gap: var(--space-12);
+  }
+  .calc :global(.pill) {
+    padding: var(--space-12) var(--space-24);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+  .calc :global(.pill:has(:checked)) {
+    border-color: var(--text-primary);
+    background: var(--text-primary);
+    color: var(--bg-page);
   }
 
-  /* ---------- Підсумок (липне під шапкою: шапка ~114 px + 32) ---------- */
+  /* ---------- Крок 6: форма — спрощена форма «Контактів»: картка, поля в рамці ---------- */
+  .calc-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    padding: var(--space-48);
+    border-radius: var(--radius-16);
+    background: var(--bg-surface);
+  }
+  .calc-form[hidden] {
+    display: none;
+  }
+
+  /* Ім’я і email поруч, решта на всю ширину */
+  .calc-form__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+  /* :global — корені Field не мають мітки стилів цього компонента */
+  .calc-form__fields > :global(*) {
+    grid-column: 1 / -1;
+  }
+  .calc-form__fields > :global(:nth-child(2)),
+  .calc-form__fields > :global(:nth-child(3)) {
+    grid-column: auto;
+  }
+  .calc-form__fields > .calc-q__hint {
+    margin-bottom: var(--space-8);
+  }
+  .calc-form__fields > [hidden] {
+    display: none;
+  }
+
+  /* Поля як у «Контактах»: тло сторінки, тонка обводка, текст Body L */
+  .calc-form :global(.field__control) {
+    border-color: var(--border-subtle);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+  .calc-form :global(.field__control::placeholder) {
+    color: var(--text-tertiary);
+  }
+  .calc-form :global(textarea.field__control) {
+    height: 160px;
+    min-height: 160px;
+  }
+  @media (hover: hover) {
+    .calc-form :global(.field__control:hover:not(:disabled)) {
+      border-color: var(--border-strong);
+    }
+  }
+  .calc-form :global(.field__control:focus) {
+    border-color: var(--border-focus);
+  }
+  .calc-form :global(.field--error .field__control) {
+    border-color: var(--danger);
+  }
+  .calc-form :global(.field__hint) {
+    color: var(--text-tertiary);
+  }
+
+  /* Пастка для ботів: поза екраном, не в порядку фокусу */
+  .calc-form__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Відправлення: кнопка і примітка */
+  .calc-form__submit {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+
+  .calc-form__note,
+  .calc-form__status {
+    max-width: 665px;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-tertiary);
+  }
+  .calc-form__note a,
+  .calc-form__status a {
+    color: inherit;
+  }
+  .calc-form__status {
+    color: var(--danger);
+  }
+  /* Порожній — не займає місця й не додає проміжок, але лишається на сторінці для скрінрідерів */
+  .calc-form__status:empty {
+    position: absolute;
+  }
+
+  /* ---------- Подяка після відправки ---------- */
+  .calc-thanks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+  }
+  .calc-thanks[hidden] {
+    display: none;
+  }
+
+  .calc-thanks__head,
+  .calc-thanks__call {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+  .calc-thanks__call :global(.btn) {
+    margin-top: var(--space-20);
+  }
+
+  .calc-thanks__title,
+  .calc-thanks__call-title {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    text-wrap: balance;
+  }
+  .calc-thanks__call-title {
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+
+  .calc-thanks__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .calc-thanks__list {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    margin: 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+  .calc-thanks__list :global(dt),
+  .calc-thanks__list :global(dd) {
+    padding: var(--space-12) 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .calc-thanks__list :global(dt) {
+    padding-right: var(--space-24);
+    color: var(--text-secondary);
+  }
+  .calc-thanks__list :global(dd) {
+    margin: 0;
+    text-align: right;
+  }
+
+  /* ---------- Підсумок: лінія акценту згори, липне під шапкою ---------- */
   .calc-sum {
     position: sticky;
     top: calc(var(--space-120) + var(--space-24));
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
-    width: 440px;
-    padding: var(--space-32);
-    border: 1px solid var(--calc-panel-border);
-    border-radius: var(--radius-32);
-    background: var(--calc-panel-bg);
+    gap: var(--space-32);
+    width: 448px;
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-focus);
     scroll-margin-top: calc(var(--space-120) + var(--space-24));
   }
 
   .calc-sum__label {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-s--font-weight);
-    font-size: var(--text-label-s);
-    line-height: var(--text-label-s--line-height);
-    letter-spacing: var(--text-label-s--letter-spacing);
-    text-transform: uppercase;
-    color: var(--accent-text);
+    color: var(--text-tertiary);
   }
 
   .calc-sum__body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
+    gap: var(--space-32);
   }
   .calc-sum__body[hidden],
   .calc-sum__empty[hidden],
@@ -1034,40 +1072,43 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     display: none;
   }
 
+  /* підпис і сума — ближче одне до одного */
+  .calc-sum > .calc-sum__label {
+    margin-bottom: calc(var(--space-12) - var(--space-32));
+  }
+
   .calc-sum__total {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-12);
   }
 
+  /* Heading/H2 акцентом */
   .calc-sum__range {
     font-family: var(--font-display);
-    font-weight: var(--text-h3-s--font-weight);
-    font-size: var(--text-h3-s);
-    line-height: var(--text-h3-s--line-height);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+    color: var(--text-accent);
     font-variant-numeric: tabular-nums;
   }
   /* «Потрібна індивідуальна оцінка» — довший текст, менший стиль */
   :global(.calc.is-custom) .calc-sum__range {
-    font-size: var(--text-h5);
-    line-height: var(--text-h5--line-height);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
   }
 
   .calc-sum__meta {
-    font-family: var(--font-mono);
-    font-weight: var(--text-label-m--font-weight);
-    font-size: var(--text-label-m);
-    line-height: var(--text-label-m--line-height);
-    letter-spacing: var(--text-label-m--letter-spacing);
-    color: var(--text-muted);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-tertiary);
   }
 
+  /* Лінія між сумою і складом не потрібна: кожен рядок має свою */
   .calc-sum__rule {
-    width: 100%;
-    height: 1px;
-    margin: 0;
-    border: 0;
-    background: var(--calc-track);
+    display: none;
   }
 
   .calc-sum__parts {
@@ -1082,7 +1123,6 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
   .calc-sum__lines {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1093,32 +1133,46 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-16);
+    padding: var(--space-12) 0;
+    border-top: 1px solid var(--border-subtle);
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
+    color: var(--text-secondary);
   }
 
   .calc-sum__lines :global(.calc-sum__amount) {
     flex-shrink: 0;
-    font-weight: var(--text-title-16--font-weight);
+    font-weight: inherit;
+    color: var(--text-primary);
     white-space: nowrap;
   }
 
   .calc-sum__empty,
   .calc-sum__text {
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
-    color: var(--text-muted);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-secondary);
+  }
+  /* «TVA non applicable…» — третій рівень */
+  .calc-sum__text:last-child {
+    color: var(--text-tertiary);
   }
 
   .calc-sum__actions {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    gap: var(--space-16);
   }
   .calc-sum__actions > span,
   .calc-sum__actions :global(.btn) {
     display: flex;
     width: 100%;
+  }
+  .calc-sum__actions :global(.btn) {
+    justify-content: space-between;
+  }
+  .calc-sum__actions :global(.btn--secondary) {
+    justify-content: flex-start;
   }
   .calc-sum__actions > span[hidden] {
     display: none;
@@ -1129,21 +1183,20 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     padding: 0;
     border: 0;
     background: none;
-    color: var(--text-muted);
+    color: var(--text-tertiary);
     font: inherit;
-    font-weight: var(--text-button-s--font-weight);
-    font-size: var(--text-button-s);
-    line-height: var(--text-button-s--line-height);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
     text-decoration: underline;
     cursor: pointer;
   }
   @media (hover: hover) {
     .calc-sum__restart:hover {
-      color: var(--fg);
+      color: var(--text-primary);
     }
   }
   .calc-sum__restart:focus-visible {
-    color: var(--fg);
+    color: var(--text-primary);
   }
 
   /* ---------- Нижня панель із сумою: лише телефон і планшет ---------- */
@@ -1260,8 +1313,8 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
       align-items: center;
       gap: var(--space-4) var(--space-16);
       padding: var(--space-16) var(--gutter);
-      border-top: 1px solid var(--calc-panel-border);
-      background: var(--calc-panel-bg);
+      border-top: 1px solid var(--border-focus);
+      background: var(--bg-surface);
     }
     /* панель — лише коли є ціна і людина вже сама щось обрала (клас is-touched ставить скрипт):
        з напрямом з посилання (?service=) ціна за замовчуванням не висить над першим екраном */
@@ -1271,13 +1324,7 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     }
     .calc-bar__label {
       width: 100%;
-      font-family: var(--font-mono);
-      font-weight: var(--text-label-s--font-weight);
-      font-size: var(--text-label-s);
-      line-height: var(--text-label-s--line-height);
-      letter-spacing: var(--text-label-s--letter-spacing);
-      text-transform: uppercase;
-      color: var(--accent-text);
+      color: var(--text-tertiary);
     }
     .calc-bar__range {
       flex: 1 1 auto;
@@ -1285,58 +1332,83 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
       font-weight: var(--text-h5--font-weight);
       font-size: var(--text-h5);
       line-height: var(--text-h5--line-height);
+      color: var(--text-accent);
     }
     .calc-bar__link {
-      font-weight: var(--text-button-s--font-weight);
-      font-size: var(--text-button-s);
-      line-height: var(--text-button-s--line-height);
-      color: var(--fg);
+      font-size: var(--text-body-m);
+      line-height: var(--text-body-m--line-height);
+      color: var(--text-primary);
     }
   }
 
-  /* Вузька колонка питань (планшет, ноутбук до ~1400, телефон): картки одна під одною — інакше ціна
-     «à partir de 9 500 €» не вміщається в картку (рішення Яни 24.11.2026). Три картки поруч — від 800 px колонки,
-     дві — від 560 */
-  @container (max-width: 799px) {
-    .calc-q__options {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  @container (min-width: 560px) and (max-width: 799px) {
+  /* Вузька колонка питань: два варіанти поруч — лише від 560 px колонки, інакше ціна не вміщається */
+  @container (max-width: 559px) {
     .calc-q__options--2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-12);
     }
   }
 
-  /* ---------- Телефон: одне питання на екран ---------- */
+  /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .calc {
-      gap: var(--space-32);
-      padding: var(--space-56) var(--space-20);
+      gap: var(--space-56);
+      padding: var(--space-56) var(--gutter);
     }
-    .calc-q__options,
-    .calc-q__options--2,
-    .calc-q__options--3 {
+    .calc__questions,
+    .calc__group,
+    .calc__stage {
+      gap: var(--space-56);
+    }
+    .calc__nav {
+      margin-top: calc(var(--space-32) - var(--space-56));
+    }
+    .calc-done {
+      margin-top: calc(var(--space-24) - var(--space-56));
+    }
+    .calc-form {
+      gap: var(--space-32);
+      padding: var(--space-24) var(--space-20);
+    }
+    .calc-form__fields {
       grid-template-columns: minmax(0, 1fr);
     }
-    .calc-q__title {
-      font-size: var(--text-h4-mobile);
-      line-height: var(--text-h4-mobile--line-height);
+    .calc-form__fields > :global(:nth-child(2)),
+    .calc-form__fields > :global(:nth-child(3)) {
+      grid-column: 1 / -1;
+    }
+    /* кнопки на всю ширину; довгий текст переноситься */
+    .calc-form :global(.btn),
+    .calc-sum__actions :global(.btn) {
+      width: 100%;
+      justify-content: space-between;
+      white-space: normal;
+      text-align: left;
+    }
+    .calc-q__head {
+      margin-bottom: var(--space-24);
+    }
+    .calc-q__body {
+      gap: var(--space-24);
     }
     /* смуга кроків — під шапкою, коли майстер гортає до неї */
     .calc__steps {
+      gap: var(--space-8);
       scroll-margin-top: var(--space-96);
     }
-    .calc-opt,
-    .calc-sum {
+    .calc-opt {
+      flex-wrap: wrap;
+      gap: var(--space-12) var(--space-16);
       padding: var(--space-20);
     }
-    .calc-sum__range {
-      font-size: var(--text-h2-mobile);
-      line-height: var(--text-h2-mobile--line-height);
+    .calc-opt__title {
+      font-size: var(--text-title-18);
+      line-height: var(--text-title-18--line-height);
     }
-    .calc-sum {
-      border-radius: var(--radius-24);
+    /* ціна під описом, на рівні тексту (після індикатора 24 і проміжку 16) */
+    .calc-opt__price {
+      flex-basis: 100%;
+      padding-left: calc(var(--space-24) + var(--space-16));
     }
     .calc-incl {
       gap: var(--space-32);
@@ -1354,54 +1426,38 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
       border-radius: var(--radius-24);
     }
     .calc-bar {
-      padding-inline: var(--space-20);
+      padding-inline: var(--gutter);
     }
     /* Місце під нижню панель, щоб вона не закривала кнопки */
     :global(.calc.is-touched:not(.is-empty)) {
       padding-bottom: calc(var(--space-120) + var(--space-24));
     }
 
-    /* Доповнення: ціна під описом, на рівні тексту (після чекбокса 20 px і проміжку 16) — інакше налазить на назву */
-    .calc-opt--row {
-      flex-wrap: wrap;
-    }
-    .calc-opt--row .calc-opt__price {
-      flex-basis: 100%;
-      margin-top: 0;
-      padding-left: calc(var(--space-20) + var(--space-16));
-    }
-
-    /* Смуга кроків: лише смужки, назва поточного кроку — окремим рядком під ними */
+    /* Смуга кроків: лише лінії й номери, назва поточного кроку — окремим рядком під ними */
     .calc__step-name {
       display: none;
     }
+    .calc__step-btn {
+      padding-top: var(--space-8);
+    }
+    .calc__step.is-now .calc__step-num {
+      color: var(--text-accent);
+    }
     .calc__step-now {
       display: block;
-      margin-top: calc(-1 * var(--space-40));
-      font-family: var(--font-mono);
-      font-weight: var(--text-label-s--font-weight);
-      font-size: var(--text-label-s);
-      line-height: var(--text-label-s--line-height);
-      letter-spacing: var(--text-label-s--letter-spacing);
-      color: var(--accent-text);
-    }
-    .calc-done :global(.calc-done__row) {
-      padding: var(--space-12) var(--space-16);
-      gap: var(--space-12);
-    }
-    .calc-thanks__card {
-      padding: var(--space-20);
-    }
-    .calc-thanks__title {
-      font-size: var(--text-h4-mobile);
-      line-height: var(--text-h4-mobile--line-height);
+      margin-top: calc(var(--space-12) - var(--space-56));
+      font-weight: var(--text-button-m--font-weight);
+      font-size: var(--text-body-m);
+      line-height: var(--text-body-m--line-height);
+      color: var(--text-accent);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .calc-opt,
+    .calc-opt__title,
     .calc-opt__input::before,
-    .calc__step-bar,
+    .calc__step-btn,
     .calc-counter__btn {
       transition: none;
     }

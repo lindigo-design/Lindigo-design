@@ -466,7 +466,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       yes: 'Так',
       no: 'Ні',
       callLink: 'Обрати час для дзвінка',
-      submit: 'Надіслати повідомлення',
+      submit: 'Отримати точну оцінку',
       sending: 'Надсилаємо…',
       note: 'Кожен запит ми переглядаємо особисто і відповідаємо протягом двох робочих днів.',
       privacy: `Політика${N}конфіденційності`,
@@ -845,7 +845,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       yes: 'Oui',
       no: 'Non',
       callLink: 'Choisir un créneau',
-      submit: 'Envoyer le message',
+      submit: 'Recevoir l’estimation précise', // TODO: перевірити переклад
       sending: 'Envoi…',
       note: 'Nous lisons chaque demande personnellement et répondons sous deux jours ouvrés.',
       privacy: `Politique de${N}confidentialité`,
@@ -1224,7 +1224,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       yes: 'Yes',
       no: 'No',
       callLink: 'Pick a time for a call',
-      submit: 'Send message',
+      submit: 'Get the exact quote', // TODO: check translation
       sending: 'Sending…',
       note: 'We review every request personally and reply within two working days.',
       privacy: `Privacy${N}policy`,
