@@ -2,7 +2,7 @@
 /**
  * «Ваша ситуація» (новий дизайн: Figma «Lindigo design new site», «Послуги», 02 Підбір за ситуацією:
  * темна 12:7235, світла 12:7866; 14.12.2026).
- * Заголовок блоку: мітка, Display L (акцент) і лінія знизу; вступ (гасло H3 і Body XL) праворуч.
+ * Заголовок блоку: мітка, Display L (акцент) і лінія знизу; вступ (гасло H3 і Body XL) зліва, 778 завширшки (оновлення макета 14.12.2026).
  * Ліворуч 8 ситуацій (номер Label + Body L, лінія згори), праворуч рішення для обраної:
  * фото, мітка «Можливе рішення», назва H3, опис Body M і посилання зі стрілкою в колі.
  * Розмітка — вкладки (role="tablist", вертикальні): клік, Enter/Пробіл або стрілки ↑ ↓ міняють рішення.
@@ -66,7 +66,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           const image = i === 0 ? situationSites : directionImages[item.direction];
           return (
             <div class="solution" role="tabpanel" id={`situation-panel-${i}`} aria-labelledby={`situation-tab-${i}`} hidden={i !== 0}>
-              <Image class="solution__img" src={image} alt="" widths={[496, 992]} sizes="(max-width: 1100px) 100vw, 496px" loading="lazy" />
+              <Image class="solution__img" src={image} alt="" widths={[548, 1096]} sizes="(max-width: 1100px) 100vw, 548px" loading="lazy" />
               <p class="solution__label">{t.solutionLabel}</p>
               <h3 class="solution__title">{item.solution?.title ?? dir.title}</h3>
               <p class:list={['solution__text', { 'is-pending': !item.solution }]}>{keepLastWords(item.solution?.text ?? t.pending)}</p>
@@ -126,13 +126,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: var(--space-48);
   }
 
-  /* Вступ: праворуч, 896 px завширшки (у Figma відступ зліва 456) */
+  /* Вступ: зліва, 778 px завширшки */
   .situations__intro {
-    align-self: flex-end;
     display: flex;
     flex-direction: column;
     gap: var(--space-24);
-    max-width: 896px;
+    max-width: 778px;
   }
 
   .situations__slogan,
@@ -153,18 +152,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--text-secondary);
   }
 
-  /* Список 776 і рішення 496 по краях (між ними 80 на 1512) */
+  /* Список 756 і рішення 548 по краях (між ними 48 на 1512) */
   .situations__body {
     display: flex;
     align-items: flex-start;
-    gap: var(--space-80);
+    justify-content: space-between;
+    gap: var(--space-48);
   }
 
   .situations__list {
     flex: 1 1 0;
     min-width: 0;
-    max-width: 776px;
-    margin-right: auto;
+    max-width: 756px;
     display: flex;
     flex-direction: column;
   }
@@ -222,9 +221,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--text-accent);
   }
 
-  /* Рішення: фото 496 × 360, мітка, назва H3, опис, посилання */
+  /* Рішення: фото 548 × 360, мітка, назва H3, опис, посилання */
   .solution {
-    flex: 0 0 min(496px, 40%);
+    flex: 0 0 min(548px, 42%);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -297,17 +296,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .situations {
       gap: var(--space-64);
     }
-    .situations__intro {
-      align-self: stretch;
-      max-width: none;
-    }
     .situations__body {
       flex-direction: column;
       gap: var(--space-40);
     }
     .situations__list {
       max-width: none;
-      margin-right: 0;
       width: 100%;
     }
     .solution {
