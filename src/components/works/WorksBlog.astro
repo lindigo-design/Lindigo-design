@@ -1,0 +1,189 @@
+---
+/**
+ * Блок «Блог» на сторінці «Роботи» (Figma «Lindigo design new site», 03 Блог 78:40499; 14.12.2026).
+ * Фон --bg-surface. Ліворуч фото статті 664 × 746, праворуч мітка, H2 (назва статті), опис Body M
+ * і перелік посилань: номер (Label), назва (Body L), стрілка; лінії між рядками.
+ * Блогу ще немає — посилання ведуть на заглушки (blogPaths у src/i18n/works.ts).
+ */
+import { Image } from 'astro:assets';
+import photo from '../../assets/works/blog.jpg';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+import { blogPaths, type WorksText } from '../../i18n/works';
+
+interface Props {
+  locale: Locale;
+  content: WorksText['blog'];
+}
+
+const { locale, content: t } = Astro.props;
+---
+
+<section class="wb" aria-labelledby="wb-title">
+  <div class="wb__photo">
+    <Image src={photo} alt="" widths={[480, 800, 1067]} sizes="(max-width: 1100px) 100vw, 664px" loading="lazy" />
+  </div>
+
+  <div class="wb__text">
+    <p class="wb__label">{t.label}</p>
+    <h2 class="wb__title" id="wb-title">{keepLastWords(t.title)}</h2>
+    <p class="wb__lead">{keepLastWords(t.text)}</p>
+
+    <ol class="wb__list" aria-label={t.listLabel}>
+      {
+        t.links.map((name, i) => (
+          <li>
+            <a class="wb__link" href={localePath(locale, blogPaths[i])}>
+              <span class="wb__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="wb__name">{keepLastWords(name)}</span>
+              <svg class="wb__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10H16M11 15L16 10L11 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .wb {
+    display: grid;
+    grid-template-columns: minmax(0, 664fr) minmax(0, 640fr);
+    align-items: center;
+    gap: var(--space-48);
+    padding: var(--space-96) var(--gutter);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .wb__photo {
+    overflow: hidden;
+    border-radius: var(--radius-12);
+  }
+
+  /* у макеті фото притиснуте до верху кадру */
+  .wb__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-blog-photo);
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  .wb__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    min-width: 0;
+  }
+
+  .wb__label,
+  .wb__num {
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .wb__label,
+  .wb__lead {
+    margin: 0;
+  }
+
+  /* між міткою й заголовком у макеті 40 */
+  .wb__title {
+    margin: var(--space-16) 0 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .wb__lead {
+    color: var(--text-secondary);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .wb__list {
+    margin: 0;
+    padding: var(--space-16) 0 0;
+    list-style: none;
+  }
+
+  .wb__list li {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .wb__list li:last-child {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .wb__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    padding-block: var(--space-16);
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .wb__num {
+    flex: none;
+    min-width: var(--space-16);
+  }
+
+  .wb__name {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    transition: color 0.2s ease;
+  }
+
+  .wb__arrow {
+    flex: none;
+    color: var(--text-accent);
+    transition: translate var(--dur-btn) var(--ease-out-in);
+  }
+
+  @media (hover: hover) {
+    .wb__link:hover .wb__name {
+      color: var(--text-accent);
+    }
+    .wb__link:hover .wb__arrow {
+      translate: var(--space-4) 0;
+    }
+  }
+  .wb__link:focus-visible .wb__name {
+    color: var(--text-accent);
+  }
+  .wb__link:focus-visible .wb__arrow {
+    translate: var(--space-4) 0;
+  }
+
+  /* ---------- Планшет і телефон: фото над текстом ---------- */
+  @media (max-width: 1100px) {
+    .wb {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-40);
+    }
+    .wb__photo :global(img) {
+      aspect-ratio: var(--aspect-works-site);
+      object-position: 50% 20%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .wb {
+      gap: var(--space-32);
+      padding-block: var(--space-56);
+    }
+  }
+</style>

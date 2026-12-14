@@ -19,7 +19,7 @@ const SMALL: Record<TitleLocale, Set<string>> = {
 /** Французькі усічені частки перед апострофом: d’un, l’équipe, qu’il */
 const ELISION = /^(d|l|qu|j|n|s|c|m|t)([’'])(.+)$/i;
 
-const WORD = /[\p{L}\p{N}][\p{L}\p{N}\p{M}’'/-]*/gu;
+const WORD = /[\p{L}\p{N}][\p{L}\p{N}\p{M}’'/\u00AD-]*/gu;
 
 const cap = (w: string) => w.charAt(0).toLocaleUpperCase() + w.slice(1);
 
@@ -75,9 +75,9 @@ export function titleCase(text: string, locale: TitleLocale, state = { first: tr
 /** Те саме для HTML усередині елемента: змінює лише текст між тегами (теги й &сутності не чіпає) */
 export function titleCaseHtml(html: string, locale: TitleLocale): string {
   const state = { first: true };
-  // Декоративні рукописні написи (<span data-script>always</span>) лишаються як є
+  // Декоративні рукописні написи (<span data-script>always</span>) і власні назви (<span data-keep-case>Cœur de café</span>) лишаються як є
   const kept: string[] = [];
-  const masked = html.replace(/<span\b[^>]*\bdata-script\b[^>]*>[\s\S]*?<\/span>/g, (m) => `<!--script:${kept.push(m) - 1}-->`);
+  const masked = html.replace(/<span\b[^>]*\bdata-(?:script|keep-case)\b[^>]*>[\s\S]*?<\/span>/g, (m) => `<!--script:${kept.push(m) - 1}-->`);
   return masked
     .split(/(<[^>]+>|&[#\w]+;)/)
     .map((chunk) => (chunk.startsWith('<') || chunk.startsWith('&') ? chunk : titleCase(chunk, locale, state)))

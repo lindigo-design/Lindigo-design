@@ -1,0 +1,259 @@
+import type { Locale } from './ui';
+import type { WorkSphere, WorkType } from '../data/works';
+
+/**
+ * Тексти сторінки «Роботи» (/realisations/). Українські — з Figma «Lindigo design new site»
+ * («Роботи · Editorial · Dark · v2 фільтр зверху», 78:40381; 14.12.2026).
+ * TODO: французькі й англійські — чернетки, вичитати власниці.
+ * Результат фільтра — за формою множини (Intl.PluralRules): {n} — кількість.
+ */
+export interface WorksText {
+  meta: { title: string; description: string };
+  hero: { crumbs: [string, string]; crumbsLabel: string; counter: string; title: string; script: string; lead: string };
+  filters: {
+    label: string;
+    /** Підпис кнопки «Фільтри», коли є вибрані пункти: вона скидає все */
+    resetAll: string;
+    type: string;
+    sphere: string;
+    reset: string;
+    /** «Показати {n}» */
+    show: string;
+    /** «Показано {n} проєктів» за формою множини */
+    result: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+    empty: string;
+    emptyReset: string;
+  };
+  types: Record<WorkType, string>;
+  spheres: Record<WorkSphere, string>;
+  modules: Record<'branding' | 'sites' | 'apps', { label: string; title: string; text: string; link: string }>;
+  featured: { tags: string; text: string; link: string };
+  blog: { label: string; title: string; text: string; links: [string, string, string, string]; listLabel: string };
+  instagram: { label: string; link: string };
+}
+
+export const worksText: Record<Locale, WorksText> = {
+  uk: {
+    meta: {
+      title: 'Роботи — Lindigo Design',
+      description: 'Сайти, інтернет-магазини, бренди й застосунки студії Lindigo Design. Оберіть тип роботи або сферу, щоб побачити проєкти, схожі на ваш.',
+    },
+    hero: {
+      crumbs: ['Головна', 'Роботи'],
+      crumbsLabel: 'Ви тут',
+      counter: 'Брендинг · сайти · застосунки',
+      title: 'Роботи',
+      script: 'case by case',
+      lead: 'Сайти, магазини, бренди й застосунки, які ми зробили для клієнтів і для себе. Оберіть тип роботи або сферу, щоб побачити проєкти, схожі на ваш.',
+    },
+    filters: {
+      label: 'Фільтри',
+      resetAll: 'Скинути всі фільтри',
+      type: 'Тип роботи',
+      sphere: 'Сфера',
+      reset: 'Скинути',
+      show: 'Показати {n}',
+      result: { one: 'Показано {n} проєкт', few: 'Показано {n} проєкти', many: 'Показано {n} проєктів', other: 'Показано {n} проєкту' },
+      empty: 'Таких проєктів поки немає. Спробуйте інший тип роботи або сферу.',
+      emptyReset: 'Показати всі роботи',
+    },
+    types: {
+      sites: 'Сайти',
+      shops: 'Інтернет-магазини',
+      apps: 'Застосунки й вебсервіси',
+      branding: 'Брендинг і логотипи',
+      photo: 'Фото й відео контент',
+    },
+    spheres: {
+      flowers: 'Квіти й подарунки',
+      restaurants: 'Ресторани й кафе',
+      finance: 'Фінанси й аналітика',
+      lifestyle: 'Lifestyle',
+      auto: 'Авто й off-road',
+      ecommerce: 'E-commerce',
+      health: 'Здоров’я й добробут',
+      education: 'Освіта й культура',
+      garden: 'Садівництво',
+    },
+    modules: {
+      branding: {
+        label: 'Брендинг і логотипи',
+        title: 'Кожен бренд має свою історію.',
+        text: 'Від логотипа до логобука: усе, щоб бренд виглядав однаково й упевнено скрізь.',
+        link: 'Усі бренди',
+      },
+      sites: {
+        label: 'Сайти й інтернет-магазини',
+        title: 'Сайти, які приводять клієнтів.',
+        text: 'Сайти, які пояснюють, що ви пропонуєте, і працюють на вас навіть уночі.',
+        link: 'Усі сайти',
+      },
+      apps: {
+        label: 'Застосунки й вебсервіси',
+        title: 'Продукти, якими зручно користу\u00ADватись.',
+        text: 'Мобільні застосунки й сервіси, перевірені на прототипах ще до розробки.',
+        link: 'Усі застосунки',
+      },
+    },
+    featured: { tags: 'Сайт і брендинг · Фінанси й аналітика', text: 'Бренд і сайт для платформи економічної аналітики.', link: 'Дивитися кейс' },
+    blog: {
+      label: 'Блог · Перш ніж обрати',
+      title: 'Як підготуватися до редизайну сайту',
+      text: 'Що зібрати до першої зустрічі, які питання поставити собі й команді та як зрозуміти, що сайт справді треба змінювати.',
+      links: ['Читати цю статтю', 'Що таке логобук і навіщо він малому бізнесу', 'З чого складається ціна сайту', 'Усі статті'],
+      listLabel: 'Статті блогу',
+    },
+    instagram: { label: 'Instagram · останні публікації', link: 'Підписатися' },
+  },
+
+  // TODO: чернетка, вичитати власниці
+  fr: {
+    meta: {
+      title: 'Réalisations — Lindigo Design',
+      description: 'Sites, boutiques en ligne, marques et applications du studio Lindigo Design. Choisissez un type de projet ou un secteur pour voir des réalisations proches de la vôtre.',
+    },
+    hero: {
+      crumbs: ['Accueil', 'Réalisations'],
+      crumbsLabel: 'Vous êtes ici',
+      counter: 'Branding · sites · applications',
+      title: 'Réalisations',
+      script: 'case by case',
+      lead: 'Sites, boutiques en ligne, marques et applications créés pour nos clients et pour nous. Choisissez un type de projet ou un secteur pour voir des réalisations proches de la vôtre.',
+    },
+    filters: {
+      label: 'Filtres',
+      resetAll: 'Réinitialiser tous les filtres',
+      type: 'Type de projet',
+      sphere: 'Secteur',
+      reset: 'Réinitialiser',
+      show: 'Afficher {n}',
+      result: { one: '{n} projet affiché', other: '{n} projets affichés' },
+      empty: 'Pas encore de projet de ce type. Essayez un autre type ou un autre secteur.',
+      emptyReset: 'Voir toutes les réalisations',
+    },
+    types: {
+      sites: 'Sites web',
+      shops: 'Boutiques en ligne',
+      apps: 'Applications et services web',
+      branding: 'Branding et logos',
+      photo: 'Photo et vidéo',
+    },
+    spheres: {
+      flowers: 'Fleurs et cadeaux',
+      restaurants: 'Restaurants et cafés',
+      finance: 'Finance et analyse',
+      lifestyle: 'Lifestyle',
+      auto: 'Auto et tout-terrain',
+      ecommerce: 'E-commerce',
+      health: 'Santé et bien-être',
+      education: 'Éducation et culture',
+      garden: 'Jardinage',
+    },
+    modules: {
+      branding: {
+        label: 'Branding et logos',
+        title: 'Chaque marque a son histoire.',
+        text: 'Du logo au logobook : tout pour que la marque reste cohérente et sûre d’elle partout.',
+        link: 'Toutes les marques',
+      },
+      sites: {
+        label: 'Sites et boutiques en ligne',
+        title: 'Des sites qui amènent des clients.',
+        text: 'Des sites qui expliquent ce que vous proposez et travaillent pour vous, même la nuit.',
+        link: 'Tous les sites',
+      },
+      apps: {
+        label: 'Applications et services web',
+        title: 'Des produits agréables à utiliser.',
+        text: 'Applications mobiles et services testés sur prototype avant le développement.',
+        link: 'Toutes les applications',
+      },
+    },
+    featured: { tags: 'Site et branding · Finance et analyse', text: 'Marque et site pour une plateforme d’analyse économique.', link: 'Voir le projet' },
+    blog: {
+      label: 'Blog · Avant de choisir',
+      title: 'Comment préparer la refonte de votre site',
+      text: 'Ce qu’il faut réunir avant le premier rendez-vous, les questions à vous poser, à vous et à votre équipe, et comment savoir si votre site doit vraiment changer.',
+      links: ['Lire cet article', 'Qu’est-ce qu’un logobook et à quoi sert-il pour une petite entreprise', 'De quoi se compose le prix d’un site', 'Tous les articles'],
+      listLabel: 'Articles du blog',
+    },
+    instagram: { label: 'Instagram · dernières publications', link: 'Nous suivre' },
+  },
+
+  // TODO: чернетка, вичитати власниці
+  en: {
+    meta: {
+      title: 'Work — Lindigo Design',
+      description: 'Websites, online shops, brands and apps by Lindigo Design studio. Pick a type of work or an industry to see projects like yours.',
+    },
+    hero: {
+      crumbs: ['Home', 'Work'],
+      crumbsLabel: 'You are here',
+      counter: 'Branding · websites · apps',
+      title: 'Work',
+      script: 'case by case',
+      lead: 'Websites, online shops, brands and apps we made for clients and for ourselves. Pick a type of work or an industry to see projects like yours.',
+    },
+    filters: {
+      label: 'Filters',
+      resetAll: 'Reset all filters',
+      type: 'Type of work',
+      sphere: 'Industry',
+      reset: 'Reset',
+      show: 'Show {n}',
+      result: { one: 'Showing {n} project', other: 'Showing {n} projects' },
+      empty: 'No projects like this yet. Try another type of work or industry.',
+      emptyReset: 'Show all work',
+    },
+    types: {
+      sites: 'Websites',
+      shops: 'Online shops',
+      apps: 'Apps and web services',
+      branding: 'Branding and logos',
+      photo: 'Photo and video content',
+    },
+    spheres: {
+      flowers: 'Flowers and gifts',
+      restaurants: 'Restaurants and cafés',
+      finance: 'Finance and analytics',
+      lifestyle: 'Lifestyle',
+      auto: 'Cars and off-road',
+      ecommerce: 'E-commerce',
+      health: 'Health and wellbeing',
+      education: 'Education and culture',
+      garden: 'Gardening',
+    },
+    modules: {
+      branding: {
+        label: 'Branding and logos',
+        title: 'Every brand has its own story.',
+        text: 'From logo to logo book: everything a brand needs to look consistent and confident everywhere.',
+        link: 'All brands',
+      },
+      sites: {
+        label: 'Websites and online shops',
+        title: 'Websites that bring clients.',
+        text: 'Websites that explain what you offer and work for you even at night.',
+        link: 'All websites',
+      },
+      apps: {
+        label: 'Apps and web services',
+        title: 'Products that are easy to use.',
+        text: 'Mobile apps and services tested on prototypes before development.',
+        link: 'All apps',
+      },
+    },
+    featured: { tags: 'Website and branding · Finance and analytics', text: 'Brand and website for an economic analytics platform.', link: 'View case' },
+    blog: {
+      label: 'Blog · Before you choose',
+      title: 'How to prepare for a website redesign',
+      text: 'What to gather before the first meeting, which questions to ask yourself and your team, and how to tell if your site really needs to change.',
+      links: ['Read this article', 'What a logo book is and why a small business needs one', 'What makes up the price of a website', 'All articles'],
+      listLabel: 'Blog articles',
+    },
+    instagram: { label: 'Instagram · latest posts', link: 'Follow' },
+  },
+};
+
+/** Адреси статей блогу (поки заглушки): стаття з фото, дві інші й усі статті */
+export const blogPaths = ['/blog/preparer-refonte-site/', '/blog/logobook/', '/blog/prix-site-web/', '/blog/'] as const;
