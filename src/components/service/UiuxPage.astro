@@ -16,6 +16,7 @@ import ServiceMarquee from './ServiceMarquee.astro';
 import ServiceAudience from './ServiceAudience.astro';
 import ServiceProjects from './ServiceProjects.astro';
 import ServicePricing from './ServicePricing.astro';
+import ctaTulip from '../../assets/process/tulips-bg.jpg';
 import stagesPhoto from '../../assets/services/ui-ux/atlasona.jpg';
 import { localePath, ui, type Locale } from '../../i18n/ui';
 
@@ -39,7 +40,7 @@ const path = '/services/ui-ux/';
     <Process locale={locale} content={t.stages} photo={stagesPhoto} />
     <ServicePricing locale={locale} content={t.pricing} bannerHref={localePath(locale, '/services/sites/')} />
     <Faq locale={locale} content={t.faq} />
-    <Cta locale={locale} content={t.cta} />
+    <Cta locale={locale} content={t.cta} photo={ctaTulip} photoPosition="50% 9%" />
   </main>
   <Footer locale={locale} path={path} />
 </Base>
