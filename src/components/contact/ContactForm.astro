@@ -93,7 +93,7 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
           <Pills name="budget" options={f.budget.options} class="contact-form__pills" />
         </fieldset>
 
-        <Field id="contact-message" name="message" type="textarea" label={f.message} placeholder={f.messagePlaceholder} hideLabel />
+        <Field id="contact-message" name="message" type="textarea" label={f.message} placeholder={f.messagePlaceholder} maxlength={contactInfo.messageMax} hideLabel />
 
         <FileField id="contact-file" name="attachment" label={keepLastWords(f.file)} action={f.fileAction} accept={contactInfo.fileAccept} removeLabel={f.fileRemove} liveError />
 

@@ -20,6 +20,8 @@ export const contactInfo = {
   endpoint: 'api/contact-request.php',
   /** Найбільший файл у вкладенні, МБ */
   maxFileMb: 10,
+  /** Найбільша довжина повідомлення, символів (так само обрізає public/api/contact-request.php) */
+  messageMax: 1500,
   fileAccept: '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png',
 };
 
