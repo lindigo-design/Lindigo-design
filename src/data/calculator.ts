@@ -628,11 +628,11 @@ export function listDrafts(): string[] {
   const out: string[] = [];
   for (const s of calculator.services) {
     for (const q of s.questions) {
-      if (q.draft) out.push(`${s.id} / ${q.id} — ціна одиниці ${JSON.stringify(q.unitPrice)}`);
+      if (q.draft) out.push(`${s.id} / ${q.id} – ціна одиниці ${JSON.stringify(q.unitPrice)}`);
       for (const o of q.options ?? []) {
         if (!o.draft) continue;
         const value = o.price !== undefined ? JSON.stringify(o.price) : o.monthly !== undefined ? `${o.monthly} € / міс.` : `${(o.percentOfBase ?? 0) * 100} %`;
-        out.push(`${s.id} / ${q.id} / ${o.id} — ${value}`);
+        out.push(`${s.id} / ${q.id} / ${o.id} – ${value}`);
       }
     }
   }

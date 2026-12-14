@@ -113,7 +113,7 @@ const VAT = 'TVA non applicable, art. 293 B du CGI';
 export const calcUi: Record<Locale, CalcTexts> = {
   uk: {
     meta: {
-      title: 'Калькулятор вартості проєкту — Lindigo Design Studio',
+      title: 'Калькулятор вартості проєкту – Lindigo Design Studio',
       description: 'Оберіть, що потрібно, і дайте відповідь на кілька питань. Ви одразу побачите орієнтовну вартість і з чого вона складається.',
     },
     hero: {
@@ -146,7 +146,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
         },
         screens: {
           title: 'Скільки екранів?',
-          hint: `До {n}${N}екранів уже у вартості. Кожен наступний — +{price}. Екран — це окремий вид: головна, профіль, кошик, налаштування.`,
+          hint: `До {n}${N}екранів уже у вартості. Кожен наступний – +{price}. Екран – це окремий вид: головна, профіль, кошик, налаштування.`,
         },
         addons: {
           title: 'Що додати?',
@@ -165,7 +165,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
           short: 'Що зробити',
           options: {
             redesign: { title: 'Оновити дизайн', text: 'Сторінки й тексти лишаються, змінюється вигляд і зручність', line: 'оновити дизайн' },
-            rebuild: { title: 'Зробити новий сайт замість старого', text: 'Новий сайт з нуля, старий — лише відправна точка', line: 'новий сайт замість старого' },
+            rebuild: { title: 'Зробити новий сайт замість старого', text: 'Новий сайт з нуля, старий – лише відправна точка', line: 'новий сайт замість старого' },
             partial: { title: 'Змінити окремі сторінки або додати функцію', text: 'Нова сторінка, форма, запис, блог у наявному сайті', line: 'змінити окремі сторінки або додати функцію' },
           },
         },
@@ -186,11 +186,11 @@ export const calcUi: Record<Locale, CalcTexts> = {
         },
         pages: {
           title: 'Скільки сторінок?',
-          hint: `До {n}${N}сторінок уже у вартості. Кожна наступна — +{full}, лише дизайн — +{design}.`,
+          hint: `До {n}${N}сторінок уже у вартості. Кожна наступна – +{full}, лише дизайн – +{design}.`,
         },
         languages: {
           title: 'Скільки мов?',
-          hint: 'Кожна мова понад першу — +{price}. Переклад робите ви, або оцінимо його окремо.',
+          hint: 'Кожна мова понад першу – +{price}. Переклад робите ви, або оцінимо його окремо.',
         },
         copy: {
           title: 'Хто пише тексти?',
@@ -218,7 +218,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
           short: 'Що зробити',
           options: {
             redesign: { title: 'Оновити дизайн магазину', text: 'Сторінки й тексти лишаються, змінюється вигляд і зручність', line: 'оновити дизайн магазину' },
-            rebuild: { title: 'Зробити новий магазин замість старого', text: 'Новий магазин з нуля, старий — лише відправна точка', line: 'новий магазин замість старого' },
+            rebuild: { title: 'Зробити новий магазин замість старого', text: 'Новий магазин з нуля, старий – лише відправна точка', line: 'новий магазин замість старого' },
             partial: { title: 'Змінити окремі сторінки або додати функцію', text: 'Нова сторінка, форма, запис, блог у наявному магазині', line: 'змінити окремі сторінки або додати функцію' },
           },
         },
@@ -227,7 +227,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
           options: {
             shopify: { title: 'Shopify', text: 'Готова платформа для продажів онлайн' },
             custom: { title: 'Власний код', text: 'Магазин, зроблений саме під вас' },
-            unsure: { title: 'Не знаю — порадьте', text: 'Підкажемо на дзвінку, що вам краще' },
+            unsure: { title: 'Не знаю – порадьте', text: 'Підкажемо на дзвінку, що вам краще' },
           },
         },
         products: {
@@ -240,7 +240,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
         },
         languages: {
           title: 'Скільки мов?',
-          hint: 'Кожна мова понад першу — +{price}. Переклад робите ви, або оцінимо його окремо.',
+          hint: 'Кожна мова понад першу – +{price}. Переклад робите ви, або оцінимо його окремо.',
         },
         addons: {
           title: 'Що додати?',
@@ -369,7 +369,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       },
     },
     price: { from: 'від {price}', perPage: '+ {price} за сторінку', plus: '+ {price}', perMonth: 'від {price} / міс.', custom: 'Індивідуально', percent: '+ {n} %' },
-    counter: { minus: 'Менше', plus: 'Більше', over: 'Понад {n} — оцінимо індивідуально.' },
+    counter: { minus: 'Менше', plus: 'Більше', over: 'Понад {n} – оцінимо індивідуально.' },
     languages: { '1': '1 мова', '2': '2 мови', '3': '3 мови' },
     lines: {
       screens: 'Додаткові екрани: {n}',
@@ -460,7 +460,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       name: 'Ім’я',
       email: 'Email',
       comment: 'Розкажіть про проєкт',
-      commentHint: 'Ваш вибір у калькуляторі вже тут — можете доповнити.',
+      commentHint: 'Ваш вибір у калькуляторі вже тут – можете доповнити.',
       callTitle: 'Подзвонити вам, щоб обговорити оцінку?',
       callHint: 'Якщо так, ви оберете зручний час для дзвінка.',
       yes: 'Так',
@@ -492,7 +492,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
 
   fr: {
     meta: {
-      title: 'Calculateur de coût de projet — Lindigo Design Studio',
+      title: 'Calculateur de coût de projet – Lindigo Design Studio',
       description: 'Choisissez ce dont vous avez besoin et répondez à quelques questions. Vous verrez tout de suite le coût estimé et ce qui le compose.',
     },
     hero: {
@@ -606,7 +606,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
           options: {
             shopify: { title: 'Shopify', text: 'Une plateforme prête pour la vente en ligne' },
             custom: { title: 'Développement sur mesure', text: 'Une boutique conçue spécialement pour vous' },
-            unsure: { title: 'Je ne sais pas — conseillez-moi', text: 'Nous en parlerons lors de l’appel' },
+            unsure: { title: 'Je ne sais pas – conseillez-moi', text: 'Nous en parlerons lors de l’appel' },
           },
         },
         products: {
@@ -871,7 +871,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
 
   en: {
     meta: {
-      title: 'Project cost calculator — Lindigo Design Studio',
+      title: 'Project cost calculator – Lindigo Design Studio',
       description: 'Choose what you need and answer a few questions. You’ll see the estimated cost right away, and what it’s made of.',
     },
     hero: {
@@ -985,7 +985,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
           options: {
             shopify: { title: 'Shopify', text: 'A ready platform for selling online' },
             custom: { title: 'Custom code', text: 'A store built just for you' },
-            unsure: { title: 'Not sure — advise me', text: 'We’ll help you choose on the call' },
+            unsure: { title: 'Not sure – advise me', text: 'We’ll help you choose on the call' },
           },
         },
         products: {
@@ -1127,7 +1127,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       },
     },
     price: { from: 'from {price}', perPage: '+ {price} per page', plus: '+ {price}', perMonth: 'from {price} / month', custom: 'Custom quote', percent: '+ {n}%' },
-    counter: { minus: 'Fewer', plus: 'More', over: 'Over {n} — custom quote.' },
+    counter: { minus: 'Fewer', plus: 'More', over: 'Over {n} – custom quote.' },
     languages: { '1': '1 language', '2': '2 languages', '3': '3 languages' },
     lines: {
       screens: 'Extra screens: {n}',

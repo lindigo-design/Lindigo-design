@@ -40,7 +40,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
   // ---------------------------------------------------------------- Сайти під ключ
   sites: {
     uk: {
-      meta: { title: 'Сайти під ключ: лендинги, візитівки, корпоративні сайти — Lindigo Design Studio' },
+      meta: { title: 'Сайти під ключ: лендинги, візитівки, корпоративні сайти – Lindigo Design Studio' },
       hero: {
         crumb: 'Сайти під ключ',
         titleMain: 'Сайти',
@@ -121,7 +121,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         items: [
           { q: 'Чи зможу я сам змінювати сайт?', a: 'Так. Після запуску показуємо, як змінювати тексти, фото й додавати сторінки. Програмувати для цього не потрібно.' },
           { q: 'На якій платформі ви робите сайти?', a: 'Обираємо платформу під завдання: щоб сайт швидко працював і вам було зручно його оновлювати. Що саме підійде, пояснюємо після знайомства з проєктом.' },
-          { q: 'Що потрібно для початку роботи?', a: 'Розкажіть про свій бізнес, клієнтів і те, що має робити сайт. Якщо є логотип, фото, тексти чи приклади сайтів, які вам подобаються, надішліть їх. Якщо немає — почнемо з розмови.' },
+          { q: 'Що потрібно для початку роботи?', a: 'Розкажіть про свій бізнес, клієнтів і те, що має робити сайт. Якщо є логотип, фото, тексти чи приклади сайтів, які вам подобаються, надішліть їх. Якщо немає – почнемо з розмови.' },
           { q: 'Чи можна замовити лише дизайн?', a: 'Так. Можемо зробити макети сайту у Figma, а розробку ви доручите своїй команді. Обсяг і вартість узгоджуємо окремо.' },
           { q: 'Хто пише тексти для сайту?', a: 'Можемо написати тексти самі за матеріалами й розмовою з вами або відредагувати ваші. Що саме входить у ціну, вказано в картці кожної послуги.' },
           { q: 'Скільки часу займає створення сайту?', a: 'Це залежить від кількості сторінок, мов і того, хто готує тексти. Після брифу ми визначаємо етапи й узгоджуємо терміни.' },
@@ -132,7 +132,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO relecture FR
     fr: {
-      meta: { title: 'Sites web clés en main\u00A0: landing pages, sites vitrines, sites d’entreprise — Lindigo Design Studio' },
+      meta: { title: 'Sites web clés en main\u00A0: landing pages, sites vitrines, sites d’entreprise – Lindigo Design Studio' },
       hero: {
         crumb: 'Sites web clés en main',
         titleMain: 'Sites web',
@@ -224,7 +224,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO proofread EN
     en: {
-      meta: { title: 'Turnkey Websites: Landing Pages, Business and Corporate Sites — Lindigo Design Studio' },
+      meta: { title: 'Turnkey Websites: Landing Pages, Business and Corporate Sites – Lindigo Design Studio' },
       hero: {
         crumb: 'Turnkey websites',
         titleMain: 'Websites',
@@ -319,7 +319,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
   // ---------------------------------------------------------------- Інтернет-магазини
   shops: {
     uk: {
-      meta: { title: 'Інтернет-магазини на Shopify і власному коді — Lindigo Design Studio' },
+      meta: { title: 'Інтернет-магазини на Shopify і власному коді – Lindigo Design Studio' },
       hero: {
         crumb: 'Інтернет-магазини',
         titleMain: 'Інтернет-',
@@ -411,7 +411,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO relecture FR
     fr: {
-      meta: { title: 'Boutiques en ligne sur Shopify ou sur mesure — Lindigo Design Studio' },
+      meta: { title: 'Boutiques en ligne sur Shopify ou sur mesure – Lindigo Design Studio' },
       hero: {
         crumb: 'Boutiques en ligne',
         titleMain: 'Boutiques',
@@ -503,7 +503,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO proofread EN
     en: {
-      meta: { title: 'Online Shops on Shopify or Custom Code — Lindigo Design Studio' },
+      meta: { title: 'Online Shops on Shopify or Custom Code – Lindigo Design Studio' },
       hero: {
         crumb: 'Online shops',
         titleMain: 'Online',
@@ -598,7 +598,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
   // ---------------------------------------------------------------- Брендинг і логотипи
   branding: {
     uk: {
-      meta: { title: 'Брендинг і логотипи: логобук, фірмовий стиль, брендбук — Lindigo Design Studio' },
+      meta: { title: 'Брендинг і логотипи: логобук, фірмовий стиль, брендбук – Lindigo Design Studio' },
       hero: {
         crumb: 'Брендинг і логотипи',
         titleMain: 'Брендинг',
@@ -677,7 +677,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
       faq: {
         title: 'Питання про брендинг',
         items: [
-          { q: 'Чим логобук відрізняється від брендбука?', a: 'Логобук — це правила для логотипа: версії, відступи, кольори. Брендбук — правила для всього бренду: шрифти, графіка, носії, тон спілкування.' },
+          { q: 'Чим логобук відрізняється від брендбука?', a: 'Логобук – це правила для логотипа: версії, відступи, кольори. Брендбук – правила для всього бренду: шрифти, графіка, носії, тон спілкування.' },
           { q: 'Скільки варіантів логотипа я побачу?', a: 'Спершу показуємо кілька напрямів, а потім доводимо до ладу той, що ви оберете. Кількість варіантів і раундів правок указана в картці кожної послуги.' },
           { q: 'Кому належать права на логотип?', a: 'Після оплати права на використання логотипа й фірмового стилю переходять до вас. Умови передачі прав фіксуємо в договорі.' },
           { q: 'Чи можна оновити старий логотип, а не робити новий?', a: 'Так. Якщо клієнти вже впізнають ваш знак, зберігаємо головне й оновлюємо форму, кольори чи шрифт.' },
@@ -690,7 +690,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO relecture FR
     fr: {
-      meta: { title: 'Identité de marque et logos\u00A0: logobook, charte graphique, brandbook — Lindigo Design Studio' },
+      meta: { title: 'Identité de marque et logos\u00A0: logobook, charte graphique, brandbook – Lindigo Design Studio' },
       hero: {
         crumb: 'Identité de marque et logos',
         titleMain: 'Branding',
@@ -782,7 +782,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO proofread EN
     en: {
-      meta: { title: 'Branding and Logos: Logobook, Visual Identity, Brandbook — Lindigo Design Studio' },
+      meta: { title: 'Branding and Logos: Logobook, Visual Identity, Brandbook – Lindigo Design Studio' },
       hero: {
         crumb: 'Branding and logos',
         titleMain: 'Branding',
@@ -877,7 +877,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
   // ---------------------------------------------------------------- Фото й контент
   photo: {
     uk: {
-      meta: { title: 'Фото й контент для сайтів, магазинів і соцмереж — Lindigo Design Studio' },
+      meta: { title: 'Фото й контент для сайтів, магазинів і соцмереж – Lindigo Design Studio' },
       hero: {
         crumb: 'Фото й контент',
         titleMain: 'Фото',
@@ -970,7 +970,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO relecture FR
     fr: {
-      meta: { title: 'Photo et contenu pour sites, boutiques et réseaux sociaux — Lindigo Design Studio' },
+      meta: { title: 'Photo et contenu pour sites, boutiques et réseaux sociaux – Lindigo Design Studio' },
       hero: {
         crumb: 'Photo et contenu',
         titleMain: 'Photo',
@@ -1063,7 +1063,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
     },
     // TODO proofread EN
     en: {
-      meta: { title: 'Photo and Content for Websites, Shops and Social Media — Lindigo Design Studio' },
+      meta: { title: 'Photo and Content for Websites, Shops and Social Media – Lindigo Design Studio' },
       hero: {
         crumb: 'Photo and content',
         titleMain: 'Photo',

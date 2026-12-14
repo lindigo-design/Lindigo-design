@@ -61,7 +61,7 @@ export interface ServicesText {
 
 const uk: ServicesText = {
   meta: {
-    title: 'Послуги — Lindigo Design Studio',
+    title: 'Послуги – Lindigo Design Studio',
     description: 'Допомагаємо бізнесу створювати нові продукти, розвивати наявні та будувати впізнаваний бренд.',
   },
   hero: {
@@ -130,10 +130,10 @@ const uk: ServicesText = {
     title: 'Вибрані проєкти',
     all: 'Усі проєкти',
     items: [
-      { slug: 'datatixx', caption: 'DataTixx — сайт' },
-      { slug: 'frelia', caption: 'Frelia — застосунок і брендинг' },
-      { slug: 'luigi-contessi', caption: 'Luigi Contessi — персональний сайт з e-commerce' },
-      { slug: 'marishami', caption: 'Marishami — салон краси в Каннах' },
+      { slug: 'datatixx', caption: 'DataTixx – сайт' },
+      { slug: 'frelia', caption: 'Frelia – застосунок і брендинг' },
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi – персональний сайт з e-commerce' },
+      { slug: 'marishami', caption: 'Marishami – салон краси в Каннах' },
     ],
   },
   directions: {
@@ -147,7 +147,7 @@ const uk: ServicesText = {
         title: 'UI/UX дизайн і прототипування',
         more: 'Детальніше про UI/UX',
         text: 'Проєктуємо вебсервіси, мобільні застосунки та складні сайти. Допомагаємо визначити, які функції потрібні продукту, як вони мають працювати та як представити їх користувачам у зрозумілому інтерфейсі.',
-        caption: 'Frelia — застосунок і брендинг',
+        caption: 'Frelia – застосунок і брендинг',
         points: [
           { title: 'UX-дослідження', text: 'Говоримо з користувачами й вивчаємо конкурентів, щоб знайти, де люди губляться.' },
           { title: 'Структура і сценарії', text: 'Вирішуємо, які екрани потрібні і як людина доходить до потрібної дії.' },
@@ -159,7 +159,7 @@ const uk: ServicesText = {
         title: 'Сайти під ключ',
         more: 'Детальніше про сайти',
         text: 'Створюємо лендинги, сайти-візитівки та корпоративні сайти, які допомагають представити компанію, пояснити переваги її послуг і налагодити контакт із клієнтами. Ви отримуєте готовий до роботи сайт на власному домені.',
-        caption: 'DataTixx — сайт',
+        caption: 'DataTixx – сайт',
         points: [
           { title: 'Структура і тексти', text: 'Плануємо сторінки й пишемо тексти, які пояснюють, чим ви корисні.' },
           { title: 'Вебдизайн', text: 'Сайт у стилі вашого бренду, зручний і на комп’ютері, і на телефоні.' },
@@ -171,7 +171,7 @@ const uk: ServicesText = {
         title: 'Інтернет-магазини',
         more: 'Детальніше про інтернет-магазини',
         text: 'Розробляємо інтернет-магазини для бізнесів, які починають продавати онлайн або хочуть покращити наявний магазин. Враховуємо особливості асортименту, потреби покупців і процеси обробки замовлень.',
-        caption: 'Luigi Contessi — персональний сайт з e-commerce',
+        caption: 'Luigi Contessi – персональний сайт з e-commerce',
         points: [
           { title: 'Каталог і пошук', text: 'Категорії й фільтри, щоб товар знаходився за кілька кліків.' },
           { title: 'Картки товарів', text: 'Фото, ціна, характеристики й доставка в одному місці, щоб покупцю не довелося перепитувати.' },
@@ -183,7 +183,7 @@ const uk: ServicesText = {
         title: 'Брендинг і логотипи',
         more: 'Детальніше про брендинг',
         text: 'Розробляємо візуальну ідентичність бренду на основі його характеру, цінностей та позиціонування. Допомагаємо компанії відрізнятися від конкурентів і формувати впізнаваний образ.',
-        caption: 'Marishami — салон краси в Каннах',
+        caption: 'Marishami – салон краси в Каннах',
         points: [
           { title: 'Логотип', text: 'Знак, який читається і на вивісці, і на маленькій іконці.' },
           { title: 'Фірмовий стиль', text: 'Кольори, шрифти й графіка, за якими вас впізнають.' },
@@ -273,7 +273,7 @@ const uk: ServicesText = {
 
 const en: ServicesText = {
   meta: {
-    title: 'Services — Lindigo Design Studio',
+    title: 'Services – Lindigo Design Studio',
     description: 'We help businesses create new products, develop existing ones and build a recognisable brand.',
   },
   hero: {
@@ -338,10 +338,10 @@ const en: ServicesText = {
     title: 'Selected projects',
     all: 'All projects',
     items: [
-      { slug: 'datatixx', caption: 'DataTixx — website' },
-      { slug: 'frelia', caption: 'Frelia — app and branding' },
-      { slug: 'luigi-contessi', caption: 'Luigi Contessi — personal website with e-commerce' },
-      { slug: 'marishami', caption: 'Marishami — beauty salon in Cannes' },
+      { slug: 'datatixx', caption: 'DataTixx – website' },
+      { slug: 'frelia', caption: 'Frelia – app and branding' },
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi – personal website with e-commerce' },
+      { slug: 'marishami', caption: 'Marishami – beauty salon in Cannes' },
     ],
   },
   directions: {
@@ -355,7 +355,7 @@ const en: ServicesText = {
         title: 'UI/UX design and prototyping',
         more: 'Explore UI/UX design',
         text: 'We design web applications, mobile apps and complex websites. We help determine which features your product needs, how they should work and how to present them through an intuitive interface.',
-        caption: 'Frelia — app and branding',
+        caption: 'Frelia – app and branding',
         points: [
           { title: 'UX research', text: 'We speak with users and study competitors to identify where people encounter difficulties.' },
           { title: 'Structure and user flows', text: 'We determine which screens are needed and how users reach their goals.' },
@@ -367,7 +367,7 @@ const en: ServicesText = {
         title: 'End-to-end website development',
         more: 'Explore website development',
         text: 'We create landing pages, business showcase websites and corporate websites that introduce your company, explain the benefits of your services and help you connect with customers. You receive a ready-to-use website on your own domain.',
-        caption: 'DataTixx — website',
+        caption: 'DataTixx – website',
         points: [
           { title: 'Structure and copywriting', text: 'We plan your pages and write copy that explains how you can help your customers.' },
           { title: 'Web design', text: 'A website that reflects your brand and is easy to use on desktop and mobile.' },
@@ -379,7 +379,7 @@ const en: ServicesText = {
         title: 'Online stores',
         more: 'Explore online stores',
         text: 'We develop online stores for businesses starting to sell online or looking to improve an existing store. We take into account your product range, customer needs and order processing workflows.',
-        caption: 'Luigi Contessi — personal website with e-commerce',
+        caption: 'Luigi Contessi – personal website with e-commerce',
         points: [
           { title: 'Catalogue and search', text: 'Categories and filters that help customers find products in a few clicks.' },
           { title: 'Product pages', text: 'Photos, prices, specifications and delivery information in one place, so customers don’t need to ask for additional details.' },
@@ -391,7 +391,7 @@ const en: ServicesText = {
         title: 'Branding and logo design',
         more: 'Explore branding',
         text: 'We develop your brand’s visual identity based on its character, values and positioning. We help your company stand out from competitors and build a recognisable image.',
-        caption: 'Marishami — beauty salon in Cannes',
+        caption: 'Marishami – beauty salon in Cannes',
         points: [
           { title: 'Logo', text: 'A mark that remains clear on both a shop sign and a small icon.' },
           { title: 'Visual identity', text: 'Colours, typography and graphics that make your brand recognisable.' },
@@ -481,7 +481,7 @@ const en: ServicesText = {
 
 const fr: ServicesText = {
   meta: {
-    title: 'Services — Lindigo Design Studio',
+    title: 'Services – Lindigo Design Studio',
     description: 'Nous aidons les entreprises à créer de nouveaux produits, à faire évoluer ceux qui existent déjà et à construire une marque reconnaissable.',
   },
   hero: {
@@ -546,10 +546,10 @@ const fr: ServicesText = {
     title: 'Sélection de projets',
     all: 'Tous les projets',
     items: [
-      { slug: 'datatixx', caption: 'DataTixx — site web' },
-      { slug: 'frelia', caption: 'Frelia — application et branding' },
-      { slug: 'luigi-contessi', caption: 'Luigi Contessi — site personnel avec espace e-commerce' },
-      { slug: 'marishami', caption: 'Marishami — institut de beauté à Cannes' },
+      { slug: 'datatixx', caption: 'DataTixx – site web' },
+      { slug: 'frelia', caption: 'Frelia – application et branding' },
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi – site personnel avec espace e-commerce' },
+      { slug: 'marishami', caption: 'Marishami – institut de beauté à Cannes' },
     ],
   },
   directions: {
@@ -563,7 +563,7 @@ const fr: ServicesText = {
         title: 'Design UI/UX et prototypage',
         more: 'Découvrir le design UI/UX',
         text: 'Nous concevons des applications web, des applications mobiles et des sites complexes. Nous vous aidons à définir les fonctionnalités nécessaires à votre produit, leur fonctionnement et la manière de les présenter dans une interface intuitive.',
-        caption: 'Frelia — application et branding',
+        caption: 'Frelia – application et branding',
         points: [
           { title: 'Recherche UX', text: 'Nous échangeons avec les utilisateurs et étudions les concurrents pour identifier les difficultés rencontrées.' },
           { title: 'Structure et parcours utilisateurs', text: 'Nous définissons les écrans nécessaires et les étapes qui permettent aux utilisateurs d’atteindre leur objectif.' },
@@ -575,7 +575,7 @@ const fr: ServicesText = {
         title: 'Création de sites web clés en main',
         more: 'Découvrir la création de sites web',
         text: 'Nous créons des landing pages, des sites vitrines et des sites institutionnels pour présenter votre entreprise, expliquer les avantages de vos services et faciliter le contact avec vos clients. Vous disposez d’un site prêt à l’emploi sur votre propre nom de domaine.',
-        caption: 'DataTixx — site web',
+        caption: 'DataTixx – site web',
         points: [
           { title: 'Structure et rédaction', text: 'Nous organisons les pages et rédigeons des textes qui expliquent ce que vous apportez à vos clients.' },
           { title: 'Webdesign', text: 'Un site à l’image de votre marque, facile à utiliser sur ordinateur comme sur mobile.' },
@@ -587,7 +587,7 @@ const fr: ServicesText = {
         title: 'Boutiques en ligne',
         more: 'Découvrir les boutiques en ligne',
         text: 'Nous développons des boutiques en ligne pour les entreprises qui souhaitent se lancer dans la vente en ligne ou améliorer leur boutique existante. Nous tenons compte de votre gamme de produits, des besoins de vos clients et de vos processus de gestion des commandes.',
-        caption: 'Luigi Contessi — site personnel avec espace e-commerce',
+        caption: 'Luigi Contessi – site personnel avec espace e-commerce',
         points: [
           { title: 'Catalogue et recherche', text: 'Des catégories et des filtres pour trouver un produit en quelques clics.' },
           { title: 'Fiches produits', text: 'Photos, prix, caractéristiques et informations de livraison réunis au même endroit pour éviter aux clients d’avoir à demander des précisions.' },
@@ -599,7 +599,7 @@ const fr: ServicesText = {
         title: 'Branding et création de logos',
         more: 'Découvrir le branding',
         text: 'Nous développons l’identité visuelle de votre marque à partir de son caractère, de ses valeurs et de son positionnement. Nous aidons votre entreprise à se distinguer de ses concurrents et à construire une image reconnaissable.',
-        caption: 'Marishami — institut de beauté à Cannes',
+        caption: 'Marishami – institut de beauté à Cannes',
         points: [
           { title: 'Logo', text: 'Un signe graphique lisible aussi bien sur une enseigne que sur une petite icône.' },
           { title: 'Identité visuelle', text: 'Des couleurs, des typographies et des éléments graphiques qui rendent votre marque reconnaissable.' },

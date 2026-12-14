@@ -12,7 +12,7 @@ const N = ' ';
 export const fleursDeMatisa: Record<Locale, CaseText> = {
   uk: {
     meta: {
-      title: 'Fleurs de Matisa — логотип і логобук квіткової крамниці · Lindigo Design',
+      title: 'Fleurs de Matisa – логотип і логобук квіткової крамниці · Lindigo Design',
       description: 'Кейс Lindigo Design: айдентика для маленької квіткової крамниці в Нормандії. Логотип, фірмовий стиль і логобук.',
     },
     hero: {
@@ -45,10 +45,10 @@ export const fleursDeMatisa: Record<Locale, CaseText> = {
       title: 'Знак',
       lead: 'Одна квітка, стебло якої стає першою літерою назви.',
       ideas: [
-        { title: 'Квітка', text: 'Одна розкрита квітка — серце знака: свіжість, краса й турбота.' },
+        { title: 'Квітка', text: 'Одна розкрита квітка – серце знака: свіжість, краса й турбота.' },
         { title: 'Тонкі лінії', text: 'Сотні тонких ліній ідуть за пелюстками, легкі, як шовк, ніби малюнок від руки.' },
         { title: 'Стебло = F', text: 'Стебло йде прямо вниз і стає вертикаллю літери F: ріст.' },
-        { title: 'Листя', text: 'Довгий вигнутий листок малює верхню риску, маленький — середню: життя, природа.' },
+        { title: 'Листя', text: 'Довгий вигнутий листок малює верхню риску, маленький – середню: життя, природа.' },
         { title: 'Сонце', text: 'Колір сонця й радості, єдиний яскравий акцент в айдентиці.' },
       ],
       slide: 'Сітка знака: квітка, стебло й листя складають літеру F',
@@ -57,7 +57,7 @@ export const fleursDeMatisa: Record<Locale, CaseText> = {
       label: 'Логотип',
       title: 'Версії',
       lead: 'Один логотип, чотири способи використання',
-      text: 'Основна версія горизонтальна. Вертикальна — для високих форматів, знак — коли місця мало, бейдж — для печаток і наліпок.',
+      text: 'Основна версія горизонтальна. Вертикальна – для високих форматів, знак – коли місця мало, бейдж – для печаток і наліпок.',
       slides: { versions: 'Версії логотипа: горизонтальна, вертикальна, знак і бейдж', grid: 'Сітка логотипа', colors: 'Кольорові версії' },
     },
     color: {
@@ -70,7 +70,7 @@ export const fleursDeMatisa: Record<Locale, CaseText> = {
       label: 'Типографіка',
       title: 'Шрифти',
       lead: 'Три шрифти, три ролі',
-      text: 'Kalufonia — для заголовків, Arimo — для тексту, цін і підписів. Напис «Fleurs de Matisa» вже переведений у криві в логотипі, назву ніколи не набирають заново.',
+      text: 'Kalufonia – для заголовків, Arimo – для тексту, цін і підписів. Напис «Fleurs de Matisa» вже переведений у криві в логотипі, назву ніколи не набирають заново.',
       slides: { fonts: 'Kalufonia · Arimo · Arome Display', inUse: 'Шрифти в дії' },
     },
     pattern: {
@@ -83,7 +83,7 @@ export const fleursDeMatisa: Record<Locale, CaseText> = {
     usage: {
       label: 'Застосування',
       title: 'Носії',
-      lead: 'Букет — головний продукт, тож усе навколо нього тихе',
+      lead: 'Букет – головний продукт, тож усе навколо нього тихе',
       text: 'Коробки, папір, стрічки, бирки й візитки в одному стилі, щоб крамницю впізнавали з першого погляду.',
       slides: {
         packaging: 'Пакування',
@@ -101,7 +101,7 @@ export const fleursDeMatisa: Record<Locale, CaseText> = {
     result: {
       label: 'Підсумок',
       title: 'Одна квітка, одна літера, один теплий колір',
-      text: 'Логобук тримає Fleurs de Matisa впізнаваною всюди. Оригінальні файли логотипа, вільне поле й контраст, палітра й два шрифти. Якщо є сумнів — обирати простіший варіант.',
+      text: 'Логобук тримає Fleurs de Matisa впізнаваною всюди. Оригінальні файли логотипа, вільне поле й контраст, палітра й два шрифти. Якщо є сумнів – обирати простіший варіант.',
     },
     next: {
       label: 'Наступний проєкт',
@@ -124,7 +124,7 @@ export const fleursDeMatisa: Record<Locale, CaseText> = {
 
   fr: {
     meta: {
-      title: `Fleurs de Matisa — logo et logo book d’un fleuriste · Lindigo Design`,
+      title: `Fleurs de Matisa – logo et logo book d’un fleuriste · Lindigo Design`,
       description: `Étude de cas Lindigo Design${N}: l’identité d’un petit fleuriste en Normandie. Logo, identité visuelle et logo book.`,
     },
     hero: {
@@ -236,7 +236,7 @@ export const fleursDeMatisa: Record<Locale, CaseText> = {
 
   en: {
     meta: {
-      title: 'Fleurs de Matisa — logo and logo book for a flower shop · Lindigo Design',
+      title: 'Fleurs de Matisa – logo and logo book for a flower shop · Lindigo Design',
       description: 'Lindigo Design case study: the identity of a small flower shop in Normandy. Logo, visual identity and logo book.',
     },
     hero: {

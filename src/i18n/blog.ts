@@ -46,7 +46,7 @@ export interface RedesignArticleText {
 export const blogText: Record<Locale, BlogText> = {
   uk: {
     meta: {
-      title: 'Блог — Lindigo Design Studio',
+      title: 'Блог – Lindigo Design Studio',
       description: 'Пояснюємо простими словами, як готуватися до сайту, бренду чи зйомки. Без складних термінів, з прикладами з наших проєктів.',
     },
     hero: {
@@ -89,7 +89,7 @@ export const blogText: Record<Locale, BlogText> = {
   // TODO relecture FR
   fr: {
     meta: {
-      title: 'Blog — Lindigo Design Studio',
+      title: 'Blog – Lindigo Design Studio',
       description: 'Nous expliquons simplement comment préparer un site, une marque ou une séance photo. Sans jargon, avec des exemples tirés de nos projets.',
     },
     hero: {
@@ -132,7 +132,7 @@ export const blogText: Record<Locale, BlogText> = {
   // TODO proofread EN
   en: {
     meta: {
-      title: 'Blog — Lindigo Design Studio',
+      title: 'Blog – Lindigo Design Studio',
       description: 'We explain in plain words how to prepare for a website, a brand or a photo shoot. No jargon, with examples from our projects.',
     },
     hero: {
@@ -176,7 +176,7 @@ export const blogText: Record<Locale, BlogText> = {
 
 export const redesignArticleText: Record<Locale, RedesignArticleText> = {
   uk: {
-    lead: 'Редизайн — це не просто новий вигляд. Це шанс зробити сайт зрозумілим для ваших клієнтів. Ось що варто підготувати, щоб робота пішла швидше, а результат був ближчим до потрібного.',
+    lead: 'Редизайн – це не просто новий вигляд. Це шанс зробити сайт зрозумілим для ваших клієнтів. Ось що варто підготувати, щоб робота пішла швидше, а результат був ближчим до потрібного.',
     caption: { label: 'Перша зустріч', text: 'Знайомство з клієнтом: цілі, аудиторія, приклади.' },
     goal: {
       title: 'Почніть із цілі',
@@ -199,7 +199,7 @@ export const redesignArticleText: Record<Locale, RedesignArticleText> = {
       label: 'Чек-лист',
       title: ['Що взяти', 'на першу', 'зустріч'],
       materials: { title: 'Матеріали', text: 'Логотип, фото, тексти, ціни. Навіть якщо щось застаріло, краще показати все: разом вирішимо, що оновити.' },
-      examples: { title: 'Приклади', text: 'Сайти, які вам подобаються, і ті, що не подобаються. Поясніть чому — це скаже про ваш смак більше, ніж будь-які слова.' },
+      examples: { title: 'Приклади', text: 'Сайти, які вам подобаються, і ті, що не подобаються. Поясніть чому – це скаже про ваш смак більше, ніж будь-які слова.' },
     },
     related: { title: 'Сайти під ключ', text: `Від структури до запуску: дизайн, тексти, розробка й домен. Від 1${NBSP}900${NBSP}€.` },
   },
@@ -257,7 +257,7 @@ export const redesignArticleText: Record<Locale, RedesignArticleText> = {
       label: 'Checklist',
       title: ['What to bring', 'to the first', 'meeting'],
       materials: { title: 'Materials', text: 'Logo, photos, copy, prices. Even if some of it is outdated, it’s better to show everything: we’ll decide together what to update.' },
-      examples: { title: 'Examples', text: 'Websites you like and ones you don’t. Explain why — it says more about your taste than any words.' },
+      examples: { title: 'Examples', text: 'Websites you like and ones you don’t. Explain why – it says more about your taste than any words.' },
     },
     related: { title: 'Turnkey websites', text: `From structure to launch: design, copy, development and domain. From €1${NBSP}900.` },
   },

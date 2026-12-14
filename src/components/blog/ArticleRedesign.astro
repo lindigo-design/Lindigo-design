@@ -46,7 +46,7 @@ const minutes = t.minutes.replace('{n}', String(article.minutes));
 const also = ['prix-site-web', 'logobook', 'difference-ux-ui'].map((s) => blogArticles.find((x) => x.slug === s)!);
 ---
 
-<Base locale={locale} title={`${title} — Lindigo Design Studio`} description={t.articles[slug].excerpt} path={path}>
+<Base locale={locale} title={`${title} – Lindigo Design Studio`} description={t.articles[slug].excerpt} path={path}>
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main>

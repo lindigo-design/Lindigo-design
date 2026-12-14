@@ -342,7 +342,7 @@ export function initCalculator(root: HTMLElement) {
       root.classList.remove('is-custom');
       els.range.textContent = '';
       els.meta.textContent = '';
-      els.barRange.textContent = '—';
+      els.barRange.textContent = '–';
       els.live.textContent = '';
       renderIncluded();
       return;
