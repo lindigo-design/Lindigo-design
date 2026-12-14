@@ -42,7 +42,7 @@ const firstOfStep = (qs: CalcQuestion[], i: number) => i === 0 || qs[i - 1].step
 const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'context' && q.id !== 'siteGoal');
 ---
 
-<section class="calc" data-calc data-locale={locale} data-service={service} data-endpoint={endpoint} data-email={calculator.contactEmail} aria-label={t.hero.title}>
+<section class="calc" data-calc data-locale={locale} data-service={service} data-endpoint={endpoint} data-email={calculator.contactEmail} aria-label={t.hero.title.join(' ')}>
   <script type="application/json" data-calc-texts set:html={JSON.stringify(t)} />
 
   <noscript>
