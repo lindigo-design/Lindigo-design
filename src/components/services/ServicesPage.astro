@@ -17,6 +17,8 @@ import ServicesSituations from './ServicesSituations.astro';
 import ServicesProjects from './ServicesProjects.astro';
 import ServicesDirections from './ServicesDirections.astro';
 import ServicesStages from './ServicesStages.astro';
+// «Заклик до дії»: перше фото — тюльпан, як на сторінці UI/UX (новий макет 14.12.2026)
+import ctaTulip from '../../assets/process/tulips-bg.jpg';
 import { ui, type Locale } from '../../i18n/ui';
 import { servicesText } from '../../i18n/services';
 
@@ -47,7 +49,7 @@ const hero = {
     <ServicesDirections locale={locale} content={t.directions} />
     <ServicesStages locale={locale} content={t.stages} />
     <Faq locale={locale} content={t.faq} />
-    <Cta locale={locale} content={t.cta} />
+    <Cta locale={locale} content={t.cta} photo={ctaTulip} photoPosition="50% 9%" />
   </main>
   <Footer locale={locale} path={path} />
 </Base>
