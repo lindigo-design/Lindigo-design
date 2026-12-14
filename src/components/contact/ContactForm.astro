@@ -245,11 +245,11 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
     line-height: var(--text-body-m--line-height);
   }
 
-  /* ---------- Дві картки: форма 856 і «Інші способи» 424 з 1352, між ними — решта ---------- */
+  /* ---------- Дві картки: форма і «Інші способи» 2 : 1 (869 і 435 з 1352), між ними завжди 48 ---------- */
   .contact__body {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
     gap: var(--space-48);
   }
 
@@ -260,7 +260,6 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
   }
 
   .contact__card {
-    flex: 0 1 856px;
     min-width: 0;
     padding: var(--space-48);
   }
@@ -482,7 +481,6 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
   .contact-aside {
     position: sticky;
     top: calc(var(--space-120) + var(--space-24));
-    flex: 0 0 424px;
     display: flex;
     flex-direction: column;
     gap: var(--space-40);
@@ -604,15 +602,10 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
   /* ---------- Планшет: «Інші способи» під формою ---------- */
   @media (max-width: 1100px) {
     .contact__body {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .contact__card {
-      flex: none;
+      grid-template-columns: minmax(0, 1fr);
     }
     .contact-aside {
       position: static;
-      flex: none;
     }
   }
 
