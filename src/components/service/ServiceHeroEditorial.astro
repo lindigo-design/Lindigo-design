@@ -93,7 +93,8 @@ const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.p
     flex-direction: column;
     min-height: 100vh;
     min-height: 100svh;
-    padding: var(--space-128) var(--gutter);
+    /* 104 зверху: верх по центру між шапкою (105) і низом, як у Figma (14.12.2026); знизу 128 */
+    padding: calc(var(--space-96) + var(--space-8)) var(--gutter) var(--space-128);
     overflow: hidden;
     background: var(--bg-page);
     color: var(--text-primary);
@@ -260,6 +261,9 @@ const { locale, content: t, script, worksHref, works = featuredWorks } = Astro.p
 
   /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
+    .sh {
+      padding-top: var(--space-128);
+    }
     /* заголовок в один рядок на всю ширину між полями: найдовший («UI/UX ДИЗАЙН») ≈ 8,8 em, з запасом на смугу прокрутки */
     .sh__title {
       font-size: min(var(--text-display-xl), calc((100vw - 2 * var(--gutter)) / 9.2));
