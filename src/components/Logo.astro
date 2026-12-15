@@ -9,6 +9,11 @@
  * Наведення і фокус з клавіатури на посилання з логотипом (Figma «Логотип», State=Hover, 14.12.2026):
  * нерухомий діагональний градієнт burgundy/100 → burgundy/500 (рожевий → бургунді) в обох темах.
  * Шар градієнта вирізано за формою тих самих SVG (mask), тож сам логотип не змінюється.
+ *
+ * draw — поява в шапці при першому відкритті сайту за сесію (пробний варіант, 15.12.2026; ідея — «MuchStroke»
+ * з freefrontend.com): лінія обводить контури знака, «design» і «lindigo», за нею — два відлуння
+ * (burgundy/100 і burgundy/500, кольори градієнта наведення), потім логотип заповнюється своїм кольором.
+ * Контури — ті самі SVG, тож у кінці логотип такий самий. З «зменшити рух» — без анімації.
  */
 import darkIcon from '../assets/logo/dark-icon.svg';
 import darkDesign from '../assets/logo/dark-design.svg';
@@ -16,6 +21,9 @@ import darkLindigo from '../assets/logo/dark-lindigo.svg';
 import lightIcon from '../assets/logo/light-icon.svg';
 import lightDesign from '../assets/logo/light-design.svg';
 import lightLindigo from '../assets/logo/light-lindigo.svg';
+import iconRaw from '../assets/logo/dark-icon.svg?raw';
+import designRaw from '../assets/logo/dark-design.svg?raw';
+import lindigoRaw from '../assets/logo/dark-lindigo.svg?raw';
 
 interface Props {
   /** Ширина в px (висота пропорційна 161 × 52). У шапці 161, у футері 300 */
@@ -23,9 +31,23 @@ interface Props {
   /** heading (за замовчуванням) — суцільна заливка: у темній темі --icon-primary, у світлій --burgundy-700;
       default — SVG як є (білий / графітовий) */
   tone?: 'default' | 'heading';
+  /** Анімована поява (лише в шапці) */
+  draw?: boolean;
 }
 
-const { width = 161, tone = 'heading' } = Astro.props;
+const { width = 161, tone = 'heading', draw = false } = Astro.props;
+
+/* Контури частин для анімації: ті самі місця, що в CSS нижче (відсотки від 161 × 52), у координатах 161 × 52 */
+const paths = (raw: string) => [...raw.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
+const box = (raw: string) => raw.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)!.slice(1).map(Number);
+const parts = [
+  { raw: iconRaw, x: 0.0026, y: 0.0509, w: 0.2197, h: 0.9412 },
+  { raw: designRaw, x: 0.2891, y: 0.0512, w: 0.3081, h: 0.3249 },
+  { raw: lindigoRaw, x: 0.2452, y: 0.312, w: 0.748, h: 0.6808 },
+].map(({ raw, x, y, w, h }) => {
+  const [vw, vh] = box(raw);
+  return { d: paths(raw), transform: `translate(${x * 161} ${y * 52}) scale(${(w * 161) / vw} ${(h * 52) / vh})` };
+});
 
 /* Форми частин для маски градієнта (колір маски не важливий, важлива форма) */
 const masks = `--mask-icon: url("${darkIcon.src}"); --mask-design: url("${darkDesign.src}"); --mask-lindigo: url("${darkLindigo.src}")`;
@@ -48,7 +70,39 @@ const sets = [
   }
   {tone === 'heading' && <span class="logo__fill logo__solid" style={masks}></span>}
   <span class="logo__fill logo__flow" style={masks}></span>
+  {
+    draw && (
+      <svg class="logo__draw" viewBox="0 0 161 52" fill="none" aria-hidden="true">
+        {['echo-1', 'echo-2', 'main'].map((layer) => (
+          <g class={`logo__stroke logo__stroke--${layer}`}>
+            {parts.map((part) => (
+              <g transform={part.transform}>
+                {part.d.map((d) => (
+                  <path d={d} pathLength="1" vector-effect="non-scaling-stroke" />
+                ))}
+              </g>
+            ))}
+          </g>
+        ))}
+      </svg>
+    )
+  }
 </span>
+{
+  /* Вмикаємо до першого малювання, щоб не блимав готовий логотип; один раз за сесію */
+  draw && (
+    <script is:inline>
+      (function () {
+        var logo = document.currentScript.previousElementSibling;
+        try {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('lindigo-logo-drawn')) return;
+          sessionStorage.setItem('lindigo-logo-drawn', '1');
+          logo.classList.add('logo--drawing');
+        } catch (e) {}
+      })();
+    </script>
+  )
+}
 
 <style>
   /* 161 × 52 як у Figma; частини стоять у відсотках, тож логотип масштабується цілим */
@@ -172,5 +226,78 @@ const sets = [
     top: 31.2%;
     width: 74.8%;
     height: 68.08%;
+  }
+
+  /* ---------- Поява (draw): контур малюється за 2 с, відлуння йдуть першими (0 і 0,33 с), лінія — з 0,67 с,
+     потім заповнення за 0,8 с, а контур згасає ---------- */
+  .logo__draw {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .logo__stroke path {
+    stroke-width: 1px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  .logo__stroke--echo-1 {
+    stroke: var(--burgundy-100);
+    opacity: 0.6;
+  }
+  .logo__stroke--echo-2 {
+    stroke: var(--burgundy-500);
+    opacity: 0.6;
+  }
+  .logo__stroke--main {
+    stroke: var(--icon-primary);
+  }
+  :global(:root[data-theme='light']) .logo__stroke--main {
+    stroke: var(--burgundy-700);
+  }
+
+  .logo--drawing .logo__draw {
+    animation: logo-out 0.8s var(--ease-out-in) 2.5s both;
+  }
+  .logo--drawing .logo__stroke path {
+    animation: logo-draw 2s cubic-bezier(0.5, 0, 0.5, 1) both;
+  }
+  .logo--drawing .logo__stroke--echo-2 path {
+    animation-delay: 0.33s;
+  }
+  .logo--drawing .logo__stroke--main path {
+    animation-delay: 0.67s;
+  }
+  .logo--drawing .logo__solid {
+    animation: logo-in 0.8s var(--ease-out-in) 2.4s both;
+  }
+
+  @keyframes logo-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes logo-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes logo-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
   }
 </style>
