@@ -6,6 +6,8 @@
  * під назвою з'являється лінія.
  * Варіант «стаття» (footer): у першому екрані блогу — «Нова стаття», назва H5 у колонці 200, замість лічильника —
  * час читання, лінія 200 з акцентом 80 (Figma «Hero · оновлено · Блог» 99:51577, 14.12.2026).
+ * Варіант «підпис» (note): замість лічильника — короткий підпис, лінія 160 з акцентом 80; назва H4, як у роботи
+ * (картка засновниці на першому екрані «Студії», Figma 109:51837, 15.12.2026).
  */
 import { Image } from 'astro:assets';
 import type { FeaturedWork } from '../data/featured';
@@ -20,9 +22,11 @@ interface Props {
   label?: string;
   /** Текст замість лічильника «01 / 02» (напр. «5 хв читання»); вмикає варіант «стаття» */
   footer?: string;
+  /** Підпис замість лічильника (напр. «У професії з 2011»); назва лишається H4 */
+  note?: string;
 }
 
-const { locale, works, interval = 6, label, footer } = Astro.props;
+const { locale, works, interval = 6, label, footer, note } = Astro.props;
 const t = ui[locale].hero;
 const eyebrow = label ?? t.latest;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -30,7 +34,7 @@ const total = works.length;
 ---
 
 <section
-  class:list={['work-card', { 'work-card--article': footer }]}
+  class:list={['work-card', { 'work-card--article': footer, 'work-card--note': note }]}
   aria-roledescription="carousel"
   aria-label={eyebrow}
   data-work-card
@@ -55,6 +59,7 @@ const total = works.length;
               sizes="(max-width: 1100px) 100vw, 315px"
               loading={i === 0 ? 'eager' : 'lazy'}
               class="work-card__img"
+              style={work.coverPosition ? `object-position: ${work.coverPosition}` : undefined}
             />
           </div>
           <div class="work-card__text">
@@ -62,7 +67,7 @@ const total = works.length;
             {/* назва статті — звичайним реченням, як у макеті (Title Case лише для назв робіт) */}
             <h2 class="work-card__title">{footer ? <span data-keep-case>{work.title}</span> : work.title}</h2>
           </div>
-          {!footer && <span class="visually-hidden">{t.openCase}</span>}
+          {!footer && !note && <span class="visually-hidden">{t.openCase}</span>}
         </a>
       </article>
     ))
@@ -70,8 +75,8 @@ const total = works.length;
 
   <div class="work-card__footer">
     {
-      footer ? (
-        <p class="work-card__counter">{footer}</p>
+      footer || note ? (
+        <p class="work-card__counter">{footer ?? note}</p>
       ) : (
         <p class="work-card__counter" aria-live="polite">
           <span data-current>01</span> / {pad(total)}
@@ -237,6 +242,14 @@ const total = works.length;
   }
   .work-card--article .work-card__progress {
     width: 40%;
+  }
+
+  /* Варіант «підпис»: лінія 160 з акцентом 80 */
+  .work-card--note .work-card__progress {
+    width: 50%;
+  }
+  .work-card--note .work-card__counter {
+    text-transform: uppercase;
   }
 
   /* Планшет і телефон: обкладинка на всю ширину, підпис і лічильник під нею */

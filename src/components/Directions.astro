@@ -436,12 +436,17 @@ const total = t.items.length;
    * Стопка. Позиції — від верху сцени (екрана):
    *   L — де список стоїть у звичайному порядку (під заголовком), T — під шапкою сайту;
    *   картка 0 піднімається з L до T, накриваючи заголовок;
-   *   картка k у звичайному порядку стояла б на L + k × (H + 24) і піднімається до T + k × 16.
+   *   картка k у звичайному порядку стояла б на L + k × (H + G) і піднімається до T + k × 16
+   *   (G — 24 у стовпчик, 240 на ноутбуці: час натиснути кнопку картки, поки її не накрила наступна).
    * Сцена стоїть на місці, поки блок гортають на весь цей шлях (+ невелика пауза в кінці).
    */
   const T_WIDE = 128; // під шапкою: 16 + 72 + 16 + 24
   const T_PHONE = 94; // під шапкою телефона (до 599 px): 12 + 66 + 16
   const GAP = 24;
+  // Ноутбук і комп'ютер (картка в рядок): наступна картка йде на 240 позаду, щоб після зупинки картки був час
+  // натиснути «Детальніше», поки її не накрила наступна (рішення власниці, 15.12.2026). За межами екрана цей
+  // проміжок не видно — він лише подовжує прокрутку
+  const GAP_WIDE = 240;
   const PEEK = 16;
   const BOTTOM_WIDE = 40; // відступ картки від низу екрана
   const BOTTOM_PHONE = 20;
@@ -470,7 +475,7 @@ const total = t.items.length;
     const probe = document.createElement('div');
     probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
     document.body.append(probe);
-    let T = T_WIDE, L = 0, H = 0, travel = 0, raf = 0, stacked = false, lastW = 0, lastVh = 0;
+    let T = T_WIDE, L = 0, H = 0, G = GAP, travel = 0, raf = 0, stacked = false, lastW = 0, lastVh = 0;
 
     const reset = () => {
       section.classList.remove('is-stacked');
@@ -490,6 +495,7 @@ const total = t.items.length;
       lastVh = probe.offsetHeight || window.innerHeight;
       if (reduceMotion.matches || sticky.matches) return;
       T = phone.matches ? T_PHONE : T_WIDE;
+      G = column.matches ? GAP : GAP_WIDE;
       const bottom = phone.matches ? BOTTOM_PHONE : BOTTOM_WIDE;
       // найменша висота картки: текст + поля й рамка; у стовпчик — ще проміжок і фото не нижче MIN_MEDIA
       // справжня висота тексту: на час виміру текст не розтягується на висоту фото
@@ -518,7 +524,7 @@ const total = t.items.length;
         if (aw && ah) H = Math.min(H, Math.ceil(Math.max(textH, (mediaW * ah) / aw) + frame));
       }
       L = list.getBoundingClientRect().top - stage.getBoundingClientRect().top;
-      travel = L + (n - 1) * (H + GAP) - (T + (n - 1) * PEEK) + HOLD;
+      travel = L + (n - 1) * (H + G) - (T + (n - 1) * PEEK) + HOLD;
       section.classList.add('is-stacked');
       list.style.setProperty('--card-h', `${H}px`);
       // сцена = екран; блок довший на шлях прокрутки
@@ -528,7 +534,7 @@ const total = t.items.length;
     };
 
     // позиція картки k від верху сцени при прокрутці s
-    const posAt = (k: number, s: number) => Math.max(T + k * PEEK, L + k * (H + GAP) - s);
+    const posAt = (k: number, s: number) => Math.max(T + k * PEEK, L + k * (H + G) - s);
 
     const update = () => {
       raf = 0;
@@ -557,7 +563,7 @@ const total = t.items.length;
         if (!stacked) return;
         stage.scrollTop = 0;
         const top = section.getBoundingClientRect().top + window.scrollY;
-        const s = L + k * (H + GAP) - (T + k * PEEK);
+        const s = L + k * (H + G) - (T + k * PEEK);
         window.scrollTo({ top: top + Math.max(0, Math.min(travel, s)), behavior: 'instant' as ScrollBehavior });
       }),
     );

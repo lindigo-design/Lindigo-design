@@ -13,6 +13,7 @@ import bgDark from '../../assets/hero/bg-dark.jpg';
 import bgLight from '../../assets/hero/bg-light.jpg';
 import { featuredWorks } from '../../data/featured';
 import { localePath, ui, type Locale } from '../../i18n/ui';
+import { titleCase } from '../../i18n/title-case';
 
 interface Props {
   locale: Locale;
@@ -69,7 +70,8 @@ const bgWidths = [768, 1280, 1920, 2752];
 
     <div class="hero__sub">
       <p class="hero__services">{t.services}</p>
-      <p class="hero__tagline" aria-hidden="true">{t.tagline}</p>
+      <!-- Title Case, як другий рядок першого екрана «Студії» (рішення власниці 15.12.2026) -->
+      <p class="hero__tagline" aria-hidden="true">{titleCase(t.tagline, locale)}</p>
     </div>
   </div>
 

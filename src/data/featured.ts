@@ -9,6 +9,8 @@ export interface FeaturedWork {
   cover: ImageMetadata;
   /** Куди веде картка (з мовою); без нього — сторінка кейса /realisations/<slug>/ */
   href?: string;
+  /** Яку частину обкладинки показати (object-position), напр. '50% 11%'; без нього — центр */
+  coverPosition?: string;
 }
 
 export const featuredWorks: FeaturedWork[] = [
