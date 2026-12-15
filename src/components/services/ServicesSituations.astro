@@ -174,17 +174,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
     align-items: center;
     gap: var(--space-32);
     width: 100%;
-    padding: var(--space-24) 0;
+    padding: var(--space-24);
     border: 0;
     border-top: 1px solid var(--border-strong);
-    background: none;
+    background: transparent;
     color: var(--text-primary);
     font: inherit;
     text-align: left;
     cursor: pointer;
     transition:
       color var(--dur-btn) var(--ease-out-in),
-      border-color var(--dur-btn) var(--ease-out-in);
+      border-color var(--dur-btn) var(--ease-out-in),
+      background-color var(--dur-btn) var(--ease-out-in);
   }
 
   .situation__num {
@@ -200,10 +201,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     letter-spacing: var(--text-body-l--letter-spacing);
   }
 
-  /* Обрана: лінія, номер і текст акцентні */
+  /* Обрана: напівпрозорий фон поверхні (60 %, щоб було видно перемикання; при наведенні й фокусі — так само,
+     рішення власниці 15.12.2026), лінія, номер і текст акцентні */
   .situation[aria-selected='true'],
   .situation[aria-expanded='true'] {
     border-top-color: var(--border-focus);
+    background-color: color-mix(in srgb, var(--bg-surface) 60%, transparent);
     color: var(--text-accent);
   }
   .situation[aria-selected='true'] .situation__num,
@@ -214,10 +217,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* Наведення і фокус з клавіатури: текст акцентний, як в обраної */
   @media (hover: hover) {
     .situation:hover {
+      background-color: color-mix(in srgb, var(--bg-surface) 60%, transparent);
       color: var(--text-accent);
     }
   }
   .situation:focus-visible {
+    background-color: color-mix(in srgb, var(--bg-surface) 60%, transparent);
     color: var(--text-accent);
   }
 
@@ -254,6 +259,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .solution__link {
+    font-family: var(--font-display);
     display: inline-flex;
     align-items: center;
     gap: var(--space-8);
@@ -319,7 +325,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
     .situation {
       gap: var(--space-16);
-      padding: var(--space-16) 0;
+      padding: var(--space-16);
     }
     .solution :global(.solution__img) {
       aspect-ratio: var(--aspect-solution);

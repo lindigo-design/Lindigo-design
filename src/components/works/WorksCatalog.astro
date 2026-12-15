@@ -16,6 +16,7 @@
 import { Image } from 'astro:assets';
 import Button from '../Button.astro';
 import ArrowLink from '../ArrowLink.astro';
+import ArrowHand from '../HandArrow.astro';
 import { allWorks, workModules, workSpheres, workTitle, workTypes, type Work, type WorkCard } from '../../data/works';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 import type { WorksText } from '../../i18n/works';
@@ -177,12 +178,7 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
                       <span class="wc__featured-text">{t.featured.text}</span>
                       <span class="wc__featured-more">
                         <span>{t.featured.link}</span>
-                        <svg class="wc__featured-arrow" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-                          <path
-                            d="M18 3C9.735 3 3 9.735 3 18C3 26.265 9.735 33 18 33C26.265 33 33 26.265 33 18C33 9.735 26.265 3 18 3ZM19.065 25.065L16.95 22.95L20.385 19.515H10.5V16.515H20.385L16.95 13.08L19.065 10.965L26.13 18.03L19.065 25.095V25.065Z"
-                            fill="currentColor"
-                          />
-                        </svg>
+                        <ArrowHand class="wc__featured-arrow" width="69" height="45" />
                       </span>
                     </div>
                   </a>
@@ -783,8 +779,8 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
     .wc__card-link:hover .wc__name-title {
       color: var(--text-accent);
     }
-    .wc__featured-link:hover .wc__featured-arrow {
-      translate: var(--space-4) 0;
+    .wc__featured-link:hover :global(.wc__featured-arrow) {
+      transform: rotate(-4deg);
     }
   }
   .wc__card-link:focus-visible .wc__cover :global(img),
@@ -794,8 +790,8 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
   .wc__card-link:focus-visible .wc__name-title {
     color: var(--text-accent);
   }
-  .wc__featured-link:focus-visible .wc__featured-arrow {
-    translate: var(--space-4) 0;
+  .wc__featured-link:focus-visible :global(.wc__featured-arrow) {
+    transform: rotate(-4deg);
   }
 
   /* ---------- Великий проєкт: 6 колонок на два ряди, текст унизу ---------- */
@@ -868,6 +864,7 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
   }
 
   .wc__featured-more {
+    font-family: var(--font-display);
     display: inline-flex;
     align-items: center;
     gap: var(--space-8);
@@ -878,9 +875,9 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
     line-height: var(--text-button-m--line-height);
   }
 
-  .wc__featured-arrow {
+  .wc__featured-more :global(.wc__featured-arrow) {
     flex: none;
-    transition: translate var(--dur-btn) var(--ease-out-in);
+    transition: transform var(--dur-btn) var(--ease-out-in);
   }
 
   /* ---------- Порожній результат ---------- */

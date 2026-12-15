@@ -202,7 +202,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     padding: var(--space-4) 0 var(--space-4) var(--space-4);
     border-radius: var(--radius-8);
     color: var(--text-accent);
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-weight: var(--text-button-m--font-weight);
     font-size: var(--text-button-m);
     line-height: var(--text-button-m--line-height);
@@ -234,8 +234,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-bottom: 1px solid var(--border-strong);
   }
 
+  /* Відкрите питання, наведення і фокус — напівпрозорий фон поверхні (60 %), крізь нього видно фото
+     (рішення власниці 15.12.2026); бічні 24 у всіх рядків, щоб текст не стрибав */
   .faq__item {
+    padding-inline: var(--space-24);
     border-top: 1px solid var(--border-strong);
+    transition: background-color var(--dur-btn) var(--ease-out-in);
+  }
+  .faq__item[open],
+  .faq__item:has(.faq__q:focus-visible) {
+    background-color: color-mix(in srgb, var(--bg-surface) 60%, transparent);
+  }
+  @media (hover: hover) {
+    .faq__item:has(.faq__q:hover) {
+      background-color: color-mix(in srgb, var(--bg-surface) 60%, transparent);
+    }
   }
 
   /* Рядок: номер, питання, значок; 32 між ними, 32 згори й знизу */
@@ -374,6 +387,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
       line-height: var(--text-h1-mobile--line-height);
       letter-spacing: var(--text-h1-mobile--letter-spacing);
     }
+    .faq__item {
+      padding-inline: var(--space-16);
+    }
     .faq__q {
       gap: var(--space-16);
       padding: var(--space-20) 0;
@@ -393,6 +409,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .faq__item,
     .faq__q,
     .faq__more,
     .faq__more :global(.faq__arrow),

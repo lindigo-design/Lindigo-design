@@ -2,7 +2,7 @@
 /**
  * «Вибрані проєкти» (новий дизайн: Figma «Lindigo design new site», «Послуги», 03 Вибрані проєкти:
  * темна 12:7306, світла 12:7908; 14.12.2026).
- * Заголовок блоку: мітка, Display L (акцент), праворуч посилання «Усі проєкти» (Label), лінія знизу.
+ * Заголовок блоку: мітка, Display L (акцент), праворуч текстова кнопка «Усі проєкти» з рукописною стрілкою, лінія знизу.
  * Нижче — стрічка з чотирьох обкладинок 664 × 480, що виходить за правий край екрана.
  * Стрічку гортають жестом, колесом із Shift, перетягуванням мишкою; з клавіатури — Tab по обкладинках
  * (браузер сам прокручує до обкладинки у фокусі).
@@ -10,6 +10,7 @@
  * назва для скрінрідера — у підписі (visually-hidden).
  */
 import { Image } from 'astro:assets';
+import ArrowHand from '../HandArrow.astro';
 import luigi from '../../assets/services/overview/direction-shop.jpg';
 import marishami from '../../assets/services/overview/direction-brand.jpg';
 import { uiuxProjects } from '../../data/uiux-projects';
@@ -39,7 +40,10 @@ const items = t.items.map((item) => ({ ...item, ...covers[item.slug] }));
       <p class="sv-projects__eyebrow">{t.eyebrow}</p>
       <h2 class="sv-projects__title" id="sv-projects-title">{t.title}</h2>
     </div>
-    <a class="sv-projects__all" href={allHref}>{t.all}</a>
+    <a class="sv-projects__all" href={allHref}>
+      {t.all}
+      <ArrowHand class="sv-projects__arrow" width="69" height="45" />
+    </a>
   </div>
 
   <ul class="sv-projects__strip" data-drag-scroll>
@@ -82,8 +86,7 @@ const items = t.items.map((item) => ({ ...item, ...covers[item.slug] }));
     min-width: 0;
   }
 
-  .sv-projects__eyebrow,
-  .sv-projects__all {
+  .sv-projects__eyebrow {
     font-weight: var(--text-label--font-weight);
     font-size: var(--text-label);
     line-height: var(--text-label--line-height);
@@ -105,25 +108,33 @@ const items = t.items.map((item) => ({ ...item, ...covers[item.slug] }));
     color: var(--text-accent);
   }
 
+  /* «Усі проєкти» — текстова кнопка, як «Усі роботи» на головній: рукописна стрілка промальовується
+     й повертається на −4° при наведенні та фокусі */
   .sv-projects__all {
+    display: inline-flex;
     flex-shrink: 0;
-    color: var(--text-secondary);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: var(--space-4);
-    transition:
-      color var(--dur-btn) var(--ease-out-in),
-      text-decoration-color var(--dur-btn) var(--ease-out-in);
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4) 0 var(--space-4) var(--space-4);
+    border-radius: var(--radius-8);
+    color: var(--text-accent);
+    font-family: var(--font-display);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+    text-decoration: none;
+  }
+  .sv-projects__all :global(.sv-projects__arrow) {
+    flex-shrink: 0;
+    transition: transform var(--dur-btn) var(--ease-out-in);
   }
   @media (hover: hover) {
-    .sv-projects__all:hover {
-      color: var(--text-accent);
-      text-decoration-color: currentColor;
+    .sv-projects__all:hover :global(.sv-projects__arrow) {
+      transform: rotate(-4deg);
     }
   }
-  .sv-projects__all:focus-visible {
-    color: var(--text-accent);
-    text-decoration-color: currentColor;
+  .sv-projects__all:focus-visible :global(.sv-projects__arrow) {
+    transform: rotate(-4deg);
   }
 
   /* Стрічка: зліва поле блоку, справа виходить за край екрана */
@@ -182,7 +193,7 @@ const items = t.items.map((item) => ({ ...item, ...covers[item.slug] }));
 
   @media (prefers-reduced-motion: reduce) {
     .sv-project :global(.sv-project__cover),
-    .sv-projects__all {
+    .sv-projects__all :global(.sv-projects__arrow) {
       transition: none;
     }
   }

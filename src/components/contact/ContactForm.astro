@@ -15,6 +15,7 @@ import Pills from '../Pills.astro';
 import Checkbox from '../Checkbox.astro';
 import FileField from '../FileField.astro';
 import ArrowHand from '../HandArrow.astro';
+import DrawLine from '../DrawLine.astro';
 import { contactInfo, contactText } from '../../i18n/contact';
 import { keepLastWords, localePath, socialLinks, type Locale } from '../../i18n/ui';
 
@@ -161,9 +162,9 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
         telegram && (
           <div class="contact-aside__item">
             <p class="contact-aside__label">{a.messenger}</p>
-            <a class="contact-link" href={telegram} target="_blank" rel="noopener noreferrer">
+            <a class="contact-aside__link" href={telegram} target="_blank" rel="noopener noreferrer" data-draw-line>
               Telegram<span class="visually-hidden"> ({a.newTab})</span>
-              <ArrowHand class="contact-link__icon" width="69" height="45" aria-hidden="true" />
+              <DrawLine />
             </a>
           </div>
         )
@@ -175,10 +176,10 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
           {
             socialLinks.map((s) => (
               <li>
-                <a class="contact-link" href={s.href} target="_blank" rel="noopener noreferrer">
+                <a class="contact-aside__link" href={s.href} target="_blank" rel="noopener noreferrer" data-draw-line>
                   {s.name}
                   <span class="visually-hidden"> ({a.newTab})</span>
-                  <ArrowHand class="contact-link__icon" width="69" height="45" aria-hidden="true" />
+                  <DrawLine />
                 </a>
               </li>
             ))
@@ -203,6 +204,7 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
 <script>
   import { initContact } from './contact-client';
   document.querySelectorAll<HTMLElement>('[data-contact]').forEach(initContact);
+  import '../../scripts/draw-line';
 </script>
 
 <style>
@@ -597,6 +599,7 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: var(--space-12);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -609,6 +612,19 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
     gap: var(--space-8);
     padding: var(--space-4);
     border-radius: var(--radius-full);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
+  }
+
+  /* Соцмережі й Telegram: без стрілки, акцентний текст; при наведенні й фокусі — рукописне підкреслення
+     (DrawLine, як у футері; рішення власниці 15.12.2026). Відкриваються в новій вкладці */
+  .contact-aside__link {
+    position: relative;
+    display: inline-block;
+    padding-block: var(--space-4);
     font-weight: var(--text-button-m--font-weight);
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);

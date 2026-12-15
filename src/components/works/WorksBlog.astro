@@ -1,14 +1,18 @@
 ---
 /**
  * Блок «Блог» на сторінці «Роботи» (Figma «Lindigo design new site», 03 Блог 78:40499; 14.12.2026).
- * Фон --bg-surface. Ліворуч фото статті 664 × 746, праворуч мітка, H2 (назва статті), опис Body M
- * і перелік посилань: номер (Label), назва (Body L), стрілка; лінії між рядками.
+ * Фон --bg-surface. Ліворуч фото статті на 4 колонки з 12, праворуч мітка, H2 (назва статті), опис Body M
+ * і перелік посилань: номер (Label), назва (Body L), кутова стрілка (як у меню); лінії між рядками.
+ * При наведенні й фокусі на статті праворуч у рядку з'являється її обкладинка (з src/data/blog.ts; рішення власниці
+ * 15.12.2026); у «Усі статті» обкладинки немає. На планшеті й телефоні обкладинок немає.
  * Блогу ще немає — посилання ведуть на заглушки (blogPaths у src/i18n/works.ts).
  */
 import { Image } from 'astro:assets';
 import photo from '../../assets/works/blog.jpg';
+import ArrowCorner from '../../assets/icons/arrow-corner.svg';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 import { blogPaths, type WorksText } from '../../i18n/works';
+import { blogArticles } from '../../data/blog';
 
 interface Props {
   locale: Locale;
@@ -16,6 +20,8 @@ interface Props {
 }
 
 const { locale, content: t } = Astro.props;
+// обкладинка статті за адресою /blog/<slug>/; «Усі статті» (/blog/) — без обкладинки
+const coverOf = (path: string) => blogArticles.find((a) => path === `/blog/${a.slug}/`)?.cover;
 ---
 
 <section class="wb" aria-labelledby="wb-title">
@@ -35,9 +41,10 @@ const { locale, content: t } = Astro.props;
             <a class="wb__link" href={localePath(locale, blogPaths[i])}>
               <span class="wb__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span class="wb__name">{keepLastWords(name)}</span>
-              <svg class="wb__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M4 10H16M11 15L16 10L11 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+              {coverOf(blogPaths[i]) && (
+                <Image class="wb__preview" src={coverOf(blogPaths[i])!} alt="" widths={[240, 480]} sizes="240px" loading="lazy" />
+              )}
+              <ArrowCorner class="wb__arrow" width="29" height="28" aria-hidden="true" />
             </a>
           </li>
         ))
@@ -47,17 +54,19 @@ const { locale, content: t } = Astro.props;
 </section>
 
 <style>
+  /* 12 колонок: фото — 4, текст — решта з додатковим відступом 24 (разом із проміжком 48, як було) */
   .wb {
     display: grid;
-    grid-template-columns: minmax(0, 664fr) minmax(0, 640fr);
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
     align-items: center;
-    gap: var(--space-48);
+    column-gap: var(--grid-gap);
     padding: var(--space-96) var(--gutter);
     background: var(--bg-surface);
     color: var(--text-primary);
   }
 
   .wb__photo {
+    grid-column: 1 / span 4;
     overflow: hidden;
     border-radius: var(--radius-12);
   }
@@ -73,6 +82,8 @@ const { locale, content: t } = Astro.props;
   }
 
   .wb__text {
+    grid-column: 5 / -1;
+    padding-left: var(--space-24);
     display: flex;
     flex-direction: column;
     gap: var(--space-24);
@@ -125,13 +136,17 @@ const { locale, content: t } = Astro.props;
     border-bottom: 1px solid var(--border-subtle);
   }
 
+  /* Наведення і фокус — напівпрозорий фон, як у FAQ (рішення власниці 15.12.2026). Блок уже на фоні поверхні,
+     тож тут колір сторінки 60 %; бічні 24 у всіх рядків, щоб текст не стрибав */
   .wb__link {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--space-24);
-    padding-block: var(--space-16);
+    padding: var(--space-16) var(--space-24);
     color: var(--text-primary);
     text-decoration: none;
+    transition: background-color var(--dur-btn) var(--ease-out-in);
   }
 
   .wb__num {
@@ -147,25 +162,80 @@ const { locale, content: t } = Astro.props;
     transition: color 0.2s ease;
   }
 
+  /* Кутова стрілка, та сама, що на кнопках, 29 × 28 (рішення власниці 15.12.2026): у спокої прихована;
+     наведення й фокус — з'являється; натискання — більша. Дивиться в правий нижній кут */
   .wb__arrow {
     flex: none;
     color: var(--text-accent);
-    transition: translate var(--dur-btn) var(--ease-out-in);
+    opacity: 0;
+    transform: translateX(calc(var(--space-12) * -1));
+    transition:
+      opacity var(--dur-btn) var(--ease-out-in),
+      transform var(--dur-btn) var(--ease-out-in);
+  }
+  /* Обкладинка статті: праворуч перед стрілкою, по центру рядка, виходить за його межі */
+  .wb__link :global(.wb__preview) {
+    position: absolute;
+    top: 50%;
+    right: var(--space-64);
+    z-index: 1;
+    width: calc(var(--space-160) + var(--space-80));
+    height: auto;
+    aspect-ratio: var(--aspect-blog-card);
+    object-fit: cover;
+    border-radius: var(--radius-8);
+    opacity: 0;
+    transform: translateY(-50%) scale(0.9);
+    pointer-events: none;
+    transition:
+      opacity var(--dur-btn) var(--ease-out-in),
+      transform var(--dur-btn) var(--ease-out-in);
+  }
+  @media (hover: hover) {
+    .wb__link:hover :global(.wb__preview) {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+  }
+  .wb__link:focus-visible :global(.wb__preview) {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+
+  .wb__link:active .wb__arrow {
+    opacity: 1;
+    transform: scale(1.4);
   }
 
   @media (hover: hover) {
+    .wb__link:hover {
+      background-color: color-mix(in srgb, var(--bg-page) 60%, transparent);
+    }
     .wb__link:hover .wb__name {
       color: var(--text-accent);
     }
-    .wb__link:hover .wb__arrow {
-      translate: var(--space-4) 0;
+    .wb__link:hover:not(:active) .wb__arrow {
+      opacity: 1;
+      transform: none;
     }
+  }
+  .wb__link:focus-visible {
+    background-color: color-mix(in srgb, var(--bg-page) 60%, transparent);
   }
   .wb__link:focus-visible .wb__name {
     color: var(--text-accent);
   }
-  .wb__link:focus-visible .wb__arrow {
-    translate: var(--space-4) 0;
+  .wb__link:focus-visible:not(:active) .wb__arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wb__link,
+    .wb__arrow,
+    .wb__link :global(.wb__preview) {
+      transition: none;
+    }
   }
 
   /* ---------- Планшет і телефон: фото над текстом ---------- */
@@ -173,6 +243,16 @@ const { locale, content: t } = Astro.props;
     .wb {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-40);
+    }
+    .wb__photo,
+    .wb__text {
+      grid-column: 1 / -1;
+    }
+    .wb__text {
+      padding-left: 0;
+    }
+    .wb__link :global(.wb__preview) {
+      display: none;
     }
     .wb__photo :global(img) {
       aspect-ratio: var(--aspect-works-site);
@@ -184,6 +264,9 @@ const { locale, content: t } = Astro.props;
     .wb {
       gap: var(--space-32);
       padding-block: var(--space-56);
+    }
+    .wb__link {
+      padding-inline: var(--space-16);
     }
     /* фото вертикальне — на телефоні показуємо його у власній пропорції, як на комп'ютері */
     .wb__photo :global(img) {

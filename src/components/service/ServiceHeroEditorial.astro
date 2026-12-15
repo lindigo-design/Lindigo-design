@@ -222,6 +222,13 @@ const { locale, content: t, script, scriptPlace = 'after', worksHref, works = fe
     white-space: nowrap;
   }
 
+  /* after (фото, магазини, брендинг): другий рядок з 4-ї колонки сітки з 12 (три колонки з проміжками = (100% + gap) / 4),
+     напис одразу за ним через 16 (Figma, зауваження власниці 15.12.2026) */
+  .sh__sub--after {
+    padding-left: calc((100% + var(--grid-gap)) / 4);
+    gap: var(--space-16);
+  }
+
   /* far: напис далеко за другим рядком (≈ 224 від нього, Figma: x 730 при другому рядку до ~500) */
   .sh__sub--far {
     gap: calc(var(--space-160) + var(--space-64));
