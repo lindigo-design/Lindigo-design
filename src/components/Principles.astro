@@ -36,7 +36,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   <div class="principles__cols grid">
     <div class="principles__media">
-      <Image src={bouquet} alt="" widths={[400, 800, 1200]} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 30vw" loading="lazy" />
+      <Image src={bouquet} alt="" widths={[400, 800, 1200]} sizes="(max-width: 900px) 100vw, 30vw" loading="lazy" />
       <p class="principles__script" aria-hidden="true">with care</p>
     </div>
 
@@ -283,9 +283,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .principles__content {
       grid-column: 1 / -1;
     }
+    /* фото на всю ширину, горизонтальне (рішення власниці, 15.12.2026) */
     .principles__media {
       order: 2;
-      grid-column: 1 / 5;
+      grid-column: 1 / -1;
+      aspect-ratio: var(--aspect-photo-wide);
     }
   }
 

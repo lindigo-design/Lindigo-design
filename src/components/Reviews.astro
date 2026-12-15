@@ -19,9 +19,12 @@ interface Props {
   locale: Locale;
   /** Фонове фото тюльпанів (за замовчуванням є) */
   background?: boolean;
+  /** square — головна (Figma 12:2569, 15.12.2026): текст ширший, фото майже квадратне 527 × 534.
+      wide — «Контакти»: текст 560, горизонтальне фото на все місце праворуч */
+  variant?: 'wide' | 'square';
 }
 
-const { locale, background = true } = Astro.props;
+const { locale, background = true, variant = 'wide' } = Astro.props;
 const t = ui[locale].reviews;
 const images: Record<string, ImageMetadata> = { datatixx };
 const total = t.items.length;
@@ -31,7 +34,7 @@ const marks: Record<Locale, [string, string]> = { fr: ['«\u00A0', '\u00A0»'], 
 const [open, close] = marks[locale];
 ---
 
-<section class="reviews" aria-labelledby="reviews-title" data-reviews>
+<section class:list={['reviews', `reviews--${variant}`]} aria-labelledby="reviews-title" data-reviews>
   {
     background && (
       <div class="reviews__bg" aria-hidden="true">
@@ -129,6 +132,19 @@ const [open, close] = marks[locale];
     height: auto;
     max-width: none;
     transform: translateY(-8.84%);
+  }
+
+  /* Дуже широкий екран: кадр від ширини контенту вже не покриває блок до країв —
+     фото на всю ширину й висоту блоку (рішення власниці, 15.12.2026) */
+  @media (min-width: 2200px) {
+    .reviews__bg :global(img) {
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 14%;
+      transform: none;
+    }
   }
 
   /* ---------- Текст: підпис угорі, решта притиснута до низу, 32 між рядами ---------- */
@@ -294,6 +310,29 @@ const [open, close] = marks[locale];
 
   .reviews__media :global(img[hidden]) {
     display: none;
+  }
+
+  /* Головна: ім'я автора — Unbounded (Figma, UI/Button M) */
+  .reviews--square .review__name {
+    font-family: var(--font-display);
+  }
+
+  /* Головна на комп'ютері: текст і фото 777 : 527, проміжок 48, фото майже квадратне (Figma) */
+  @media (min-width: 1101px) {
+    .reviews--square {
+      align-items: center;
+      gap: var(--space-48);
+    }
+    .reviews--square .reviews__text {
+      flex: 777 1 0;
+    }
+    .reviews--square .reviews__eyebrow {
+      margin-bottom: var(--space-8); /* 32 + 8 = 40 до назви */
+    }
+    .reviews--square .reviews__media {
+      flex: 527 1 0;
+      aspect-ratio: var(--aspect-review-square);
+    }
   }
 
   /* Планшет і телефон: фото над текстом */

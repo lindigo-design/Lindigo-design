@@ -19,6 +19,7 @@ import ServicePricing from './ServicePricing.astro';
 import ctaTulip from '../../assets/process/tulips-bg.jpg';
 import stagesPhoto from '../../assets/services/ui-ux/atlasona.jpg';
 import { localePath, ui, type Locale } from '../../i18n/ui';
+import { serviceCommon } from '../../i18n/service-pages';
 
 interface Props {
   locale: Locale;
@@ -27,20 +28,25 @@ interface Props {
 const { locale } = Astro.props;
 const t = ui[locale].uiux;
 const path = '/services/ui-ux/';
+const common = serviceCommon[locale];
+const hero = { ...t.hero, primary: common.heroPrimary, secondary: common.heroSecondary };
+// Під картками — три підсумки з жирним початком, потім «Ціни без ПДВ»; банер «UX-аудит» веде на «Контакти»
+const pricing = { ...t.pricing, notes: t.pricing.highlights };
+const cta = { ...t.cta, message: common.ctaPrimary, call: common.ctaSecondary };
 ---
 
 <Base locale={locale} title={t.meta.title} description={t.hero.lead} path={path}>
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main>
-    <ServiceHeroEditorial locale={locale} content={t.hero} script="interfaces" worksHref="#projects" />
+    <ServiceHeroEditorial locale={locale} content={hero} script="intuitive" worksHref="#projects" />
     <ServiceMarquee services={t.hero.tags} servicesLabel={t.hero.tagsLabel} industries={t.hero.industries} industriesLabel={t.hero.industriesLabel} />
     <ServiceAudience content={t.audience} />
     <ServiceProjects locale={locale} id="projects" />
     <Process locale={locale} content={t.stages} photo={stagesPhoto} />
-    <ServicePricing locale={locale} content={t.pricing} bannerHref={localePath(locale, '/services/sites/')} />
+    <ServicePricing locale={locale} content={pricing} bannerHref={localePath(locale, '/contact/')} />
     <Faq locale={locale} content={t.faq} />
-    <Cta locale={locale} content={t.cta} photo={ctaTulip} photoPosition="50% 9%" />
+    <Cta locale={locale} content={cta} photo={ctaTulip} photoPosition="50% 9%" links={{ message: '/contact/', call: '/contact/#message' }} />
   </main>
   <Footer locale={locale} path={path} />
 </Base>

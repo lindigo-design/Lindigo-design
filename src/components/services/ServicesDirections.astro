@@ -57,7 +57,7 @@ const scripts: Record<DirectionKey, string> = { uiux: 'clear', sites: 'ready', s
               <div class="sv-dir__body">
                 <p class="sv-dir__text">{keepLastWords(d.text)}</p>
                 <figure class="sv-dir__figure">
-                  <Image class="sv-dir__img" src={directionImages[key]} alt="" widths={[768, 1536]} sizes="(max-width: 1100px) 100vw, 52vw" loading="lazy" />
+                  <Image class="sv-dir__img" src={directionImages[key]} alt="" widths={[768, 1536]} sizes="(max-width: 1100px) 100vw, 48vw" loading="lazy" />
                   <figcaption class="sv-dir__caption">{d.caption}</figcaption>
                 </figure>
                 <div class="sv-dir__includes">
@@ -179,7 +179,7 @@ const scripts: Record<DirectionKey, string> = { uiux: 'clear', sites: 'ready', s
     position: sticky;
     top: var(--space-120);
     flex-shrink: 0;
-    width: min(392px, 34%);
+    width: min(438px, 36%); /* Figma 12:7334, 15.12.2026: 438 з 1224 */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -278,6 +278,7 @@ const scripts: Record<DirectionKey, string> = { uiux: 'clear', sites: 'ready', s
   }
 
   .sv-dir__point dt {
+    font-family: var(--font-display); /* UI/Button M (Figma) */
     font-weight: var(--text-button-m--font-weight);
     color: var(--text-primary);
   }

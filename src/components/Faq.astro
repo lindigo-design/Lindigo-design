@@ -18,13 +18,16 @@ type FaqItem = { q: string; a: string; link?: { lead: string; text: string; path
 
 interface Props {
   locale: Locale;
-  /** Тексти для іншої сторінки (напр. FAQ сторінки послуги); без них — FAQ головної */
-  content?: { eyebrow: string; title: string; items: FaqItem[] };
+  /** Питання для іншої сторінки (напр. FAQ сторінки послуги); без них — FAQ головної.
+   *  Назва блоку на всьому сайті одна — «FAQ / Часті питання» (рішення власниці, 15.12.2026),
+   *  тому eyebrow і title з content не беруться. ask — свій текст колонки «Маєте запитання?». */
+  content?: { eyebrow?: string; title?: string; items: FaqItem[]; ask?: { title: string; text: string; link?: string } };
 }
 
 const { locale, content } = Astro.props;
-const t: { eyebrow: string; title: string; items: FaqItem[] } = content ?? ui[locale].faq;
-const ask = ui[locale].faq.ask;
+const base = ui[locale].faq;
+const t = { eyebrow: base.eyebrow, title: base.title, items: (content?.items ?? base.items) as FaqItem[] };
+const ask = { ...base.ask, ...(content?.ask ?? {}) };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -159,7 +162,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     text-transform: uppercase;
   }
 
-  /* ---------- Зміст: колонка 336 ліворуч, питання 888 праворуч ---------- */
+  /* ---------- Зміст: колонка на 4 колонки сітки ліворуч, питання 888 праворуч ---------- */
   .faq__body {
     display: flex;
     align-items: flex-start;
@@ -167,8 +170,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: var(--space-64);
   }
 
+  /* 4 колонки з 12 (рішення власниці, 15.12.2026) */
   .faq__ask {
-    flex: 0 1 336px;
+    flex: 0 0 calc((100% - 11 * var(--grid-gap)) / 3 + 3 * var(--grid-gap));
     min-width: 0;
     display: flex;
     flex-direction: column;

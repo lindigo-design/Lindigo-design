@@ -388,6 +388,15 @@ const fit = content?.fit ?? chars * 0.78;
     }
   }
 
+  /* «Засновниця» на вузькому планшеті: «ближче.» — праворуч, правим краєм по першому рядку
+     (рішення власниці, 15.12.2026) */
+  @media (min-width: 641px) and (max-width: 900px) {
+    #founder .about__line--indent {
+      align-self: flex-end;
+      padding-left: 0;
+    }
+  }
+
   @media (max-width: 640px) {
     .about {
       padding-block: var(--space-56);

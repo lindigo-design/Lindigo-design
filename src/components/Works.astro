@@ -11,7 +11,7 @@
  */
 import { Image } from 'astro:assets';
 import Button from './Button.astro';
-import ArrowCircle from '../assets/icons/arrow-circle.svg';
+import ArrowCorner from '../assets/icons/arrow-corner.svg';
 import ArrowHand from './HandArrow.astro';
 // ноутбук на камені (Figma «Lindigo design new site», 13.12.2026)
 import datatixx from '../assets/works/datatixx.jpg';
@@ -124,10 +124,10 @@ const navState = single ? { 'aria-disabled': 'true', 'aria-describedby': 'works-
     <!-- Стрілки поверх обкладинки (Figma); з одним кейсом вимкнені через aria-disabled, причину озвучує примітка -->
     <div class="works__nav">
       <button class="works__nav-btn works__nav-btn--prev" type="button" aria-label={t.prev} data-slider-prev {...navState}>
-        <ArrowCircle width="36" height="36" aria-hidden="true" />
+        <ArrowCorner class="works__nav-arrow" width="15" height="14" aria-hidden="true" />
       </button>
       <button class="works__nav-btn" type="button" aria-label={t.next} data-slider-next {...navState}>
-        <ArrowCircle width="36" height="36" aria-hidden="true" />
+        <ArrowCorner class="works__nav-arrow" width="15" height="14" aria-hidden="true" />
       </button>
       {single && <p class="visually-hidden" id="works-nav-note">{t.navDisabled}</p>}
     </div>
@@ -419,19 +419,27 @@ const navState = single ? { 'aria-disabled': 'true', 'aria-describedby': 'works-
     pointer-events: none;
   }
 
+  /* Коло з кутовою стрілкою кнопок (arrow-corner ↘), повернутою вправо */
   .works__nav-btn {
     display: grid;
+    place-items: center;
+    width: var(--space-40);
+    height: var(--space-40);
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: none;
-    color: var(--milk-200);
+    background: var(--milk-200);
+    color: var(--graphite-950);
     opacity: 0.6;
     cursor: pointer;
     pointer-events: auto;
     transition:
       opacity 0.2s ease,
       transform var(--dur-btn) var(--ease-out-in);
+  }
+
+  .works__nav-arrow {
+    transform: rotate(-45deg);
   }
 
   .works__nav-btn--prev {

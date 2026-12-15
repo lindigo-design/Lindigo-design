@@ -271,4 +271,11 @@ const fitPhone: Record<Locale, number> = { uk: 5.8, en: 5.8, fr: 5.9 };
       gap: var(--space-12);
     }
   }
+  /* Планшет: кнопки по центру (рішення власниці, 15.12.2026) */
+  @media (min-width: 641px) and (max-width: 1100px) {
+    .clh__actions {
+      align-self: stretch;
+      justify-content: center;
+    }
+  }
 </style>

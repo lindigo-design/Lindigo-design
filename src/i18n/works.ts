@@ -36,7 +36,7 @@ export interface WorksText {
   spheres: Record<WorkSphere, string>;
   modules: Record<'branding' | 'sites' | 'apps', { label: string; title: string; text: string; link: string }>;
   featured: { tags: string; text: string; link: string };
-  blog: { label: string; title: string; text: string; links: [string, string, string, string]; listLabel: string };
+  blog: { eyebrow: string; heading: string; title: string; text: string; read: string; links: [string, string, string, string]; listLabel: string };
   instagram: { label: string; link: string };
 }
 
@@ -109,10 +109,12 @@ export const worksText: Record<Locale, WorksText> = {
     },
     featured: { tags: 'Сайт і брендинг · Фінанси й аналітика', text: 'Бренд і сайт для платформи економічної аналітики.', link: 'Дивитися кейс' },
     blog: {
-      label: 'Блог · Перш ніж обрати',
+      eyebrow: 'Перш ніж обрати',
+      heading: 'Блог',
       title: 'Як підготуватися до редизайну сайту',
       text: 'Що зібрати до першої зустрічі, які питання поставити собі й команді та як зрозуміти, що сайт справді треба змінювати.',
-      links: ['Читати цю статтю', 'Що таке логобук і навіщо він малому бізнесу', 'З чого складається ціна сайту', 'Усі статті'],
+      read: 'Читати статтю',
+      links: ['9 ознак того, що вашому сайту потрібен редизайн', 'Що таке логобук і навіщо він малому бізнесу', 'З чого складається ціна сайту', 'Усі статті'],
       listLabel: 'Статті блогу',
     },
     instagram: { label: 'Instagram · останні публікації', link: 'Підписатися' },
@@ -188,10 +190,12 @@ export const worksText: Record<Locale, WorksText> = {
     },
     featured: { tags: 'Site et branding · Finance et analyse', text: 'Marque et site pour une plateforme d’analyse économique.', link: 'Voir le projet' },
     blog: {
-      label: 'Blog · Avant de choisir',
+      eyebrow: 'Avant de choisir',
+      heading: 'Blog',
       title: 'Comment préparer la refonte de votre site',
       text: 'Ce qu’il faut réunir avant le premier rendez-vous, les questions à vous poser, à vous et à votre équipe, et comment savoir si votre site doit vraiment changer.',
-      links: ['Lire cet article', 'Qu’est-ce qu’un logobook et à quoi sert-il pour une petite entreprise', 'De quoi se compose le prix d’un site', 'Tous les articles'],
+      read: 'Lire l’article', // ЧЕРНЕТКА, на вичитку
+      links: ['9 signes que votre site a besoin d’une refonte' /* ЧЕРНЕТКА */, 'Qu’est-ce qu’un logobook et à quoi sert-il pour une petite entreprise', 'De quoi se compose le prix d’un site', 'Tous les articles'],
       listLabel: 'Articles du blog',
     },
     instagram: { label: 'Instagram · dernières publications', link: 'Nous suivre' },
@@ -267,10 +271,12 @@ export const worksText: Record<Locale, WorksText> = {
     },
     featured: { tags: 'Website and branding · Finance and analytics', text: 'Brand and website for an economic analytics platform.', link: 'View case' },
     blog: {
-      label: 'Blog · Before you choose',
+      eyebrow: 'Before you choose',
+      heading: 'Blog',
       title: 'How to prepare for a website redesign',
       text: 'What to gather before the first meeting, which questions to ask yourself and your team, and how to tell if your site really needs to change.',
-      links: ['Read this article', 'What a logo book is and why a small business needs one', 'What makes up the price of a website', 'All articles'],
+      read: 'Read the article', // ЧЕРНЕТКА, на вичитку
+      links: ['9 signs your website needs a redesign' /* ЧЕРНЕТКА */, 'What a logo book is and why a small business needs one', 'What makes up the price of a website', 'All articles'],
       listLabel: 'Blog articles',
     },
     instagram: { label: 'Instagram · latest posts', link: 'Follow' },
@@ -278,4 +284,6 @@ export const worksText: Record<Locale, WorksText> = {
 };
 
 /** Адреси статей блогу (поки заглушки): стаття з фото, дві інші й усі статті */
+// Статті «9 ознак…» ще немає — поки веде на статтю про підготовку до редизайну
 export const blogPaths = ['/blog/preparer-refonte-site/', '/blog/logobook/', '/blog/prix-site-web/', '/blog/'] as const;
+export const blogReadPath = '/blog/preparer-refonte-site/';

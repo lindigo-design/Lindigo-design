@@ -224,6 +224,10 @@ const menuLabel = ui[locale].menu.label;
     .header__actions {
       gap: var(--space-24);
     }
+    /* Планшет: логотип трохи менший — 128 замість 161 */
+    .header__logo :global(.logo) {
+      --lw: var(--space-128);
+    }
   }
 
   /* Посилання на дзвінок не влазить: ховаємо, воно є в меню */
@@ -244,6 +248,10 @@ const menuLabel = ui[locale].menu.label;
     .header__lang,
     .header__theme {
       display: none;
+    }
+    /* Логотип менший: 120 замість 161 */
+    .header__logo :global(.logo) {
+      --lw: var(--space-120);
     }
   }
 </style>
