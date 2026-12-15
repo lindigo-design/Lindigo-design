@@ -8,10 +8,14 @@
  *  - від 720 px: усе;
  *  - 600–719 px: без посилання на дзвінок (воно є в меню);
  *  - до 599 px: лише логотип і «Меню», мова й тема — у меню.
+ *
+ * «Записатися на дзвінок»: наведення й фокус — рукописне підкреслення малюється зліва направо, при виході
+ * стирається до кінця (DrawLine.astro, пробний варіант 15.12.2026).
  */
 import LangMenu from './LangMenu.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import Logo from './Logo.astro';
+import DrawLine from './DrawLine.astro';
 import { localePath, ui, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -22,6 +26,7 @@ interface Props {
 const { locale, path = '/' } = Astro.props;
 const t = ui[locale].header;
 const menuLabel = ui[locale].menu.label;
+
 ---
 
 <header class="header" data-header>
@@ -34,7 +39,10 @@ const menuLabel = ui[locale].menu.label;
       <div class="header__lang"><LangMenu locale={locale} path={path} /></div>
       <div class="header__theme"><ThemeSwitch locale={locale} /></div>
 
-      <a class="header__call" href={localePath(locale, '/contact/')}>{t.bookCall}</a>
+      <a class="header__call" href={localePath(locale, '/contact/')} data-draw-line>
+        {t.bookCall}
+        <DrawLine />
+      </a>
 
       <button
         class="header__burger"
@@ -146,21 +154,9 @@ const menuLabel = ui[locale].menu.label;
     font-weight: var(--text-nav--font-weight);
     font-size: var(--text-nav);
     line-height: var(--text-nav--line-height);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: var(--space-4);
+    position: relative;
+    text-decoration: none;
     white-space: nowrap;
-    transition: text-decoration-color 0.2s ease;
-  }
-
-  @media (hover: hover) {
-    .header__call:hover {
-      text-decoration-color: currentColor;
-    }
-  }
-  .header__call:focus-visible {
-    text-decoration-color: currentColor;
   }
 
   /* «Меню»: підпис Label і дві лінії 28 px з проміжком 8; зона натискання 44 px заввишки */
@@ -273,4 +269,6 @@ const menuLabel = ui[locale].menu.label;
     );
     update();
   }
+
+  import '../scripts/draw-line';
 </script>

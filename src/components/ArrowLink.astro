@@ -1,11 +1,11 @@
 ---
 /**
  * Текстове посилання зі стрілкою в колі (Figma «Кнопка · Текстова», Button M + стрілка 36):
- * колір акценту, padding 4, проміжок 8. Наведення й фокус — стрілка зсувається вправо на 4 px.
+ * колір акценту, padding 4, проміжок 8. Наведення й фокус — рукописна стрілка повертається на −4° (15.12.2026).
  * Решта атрибутів (data-*, target, rel, aria-*) передаються на <a>.
  */
 import type { HTMLAttributes } from 'astro/types';
-import ArrowCircle from '../assets/icons/arrow-circle.svg';
+import ArrowHand from './HandArrow.astro';
 
 type Props = HTMLAttributes<'a'> & { href: string };
 
@@ -14,7 +14,7 @@ const { class: className, ...attrs } = Astro.props;
 
 <a class:list={['arrow-link', className]} {...attrs}>
   <span><slot /></span>
-  <ArrowCircle class="arrow-link__icon" width="36" height="36" aria-hidden="true" />
+  <ArrowHand class="arrow-link__icon" width="69" height="45" aria-hidden="true" />
 </a>
 
 <style>
@@ -35,15 +35,15 @@ const { class: className, ...attrs } = Astro.props;
 
   .arrow-link__icon {
     flex: none;
-    transition: translate var(--dur-btn) var(--ease-out-in);
+    transition: rotate var(--dur-btn) var(--ease-out-in);
   }
 
   @media (hover: hover) {
     .arrow-link:hover .arrow-link__icon {
-      translate: var(--space-4) 0;
+      rotate: -4deg;
     }
   }
   .arrow-link:focus-visible .arrow-link__icon {
-    translate: var(--space-4) 0;
+    rotate: -4deg;
   }
 </style>

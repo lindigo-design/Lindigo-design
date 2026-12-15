@@ -12,7 +12,7 @@ import LangMenu from './LangMenu.astro';
 import LangSwitch from './LangSwitch.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import Logo from './Logo.astro';
-import arrowGo from '../assets/menu/arrow-go.svg';
+import arrowCorner from '../assets/menu/arrow-corner.svg';
 import arrowExt from '../assets/menu/arrow-ext.svg';
 import roseDark from '../assets/menu/menu-rose-dark.jpg';
 import roseLight from '../assets/menu/menu-rose-light.jpg';
@@ -34,7 +34,7 @@ const current = (p: string) => here === localePath(locale, p);
 // Storybook — демонстрація дизайн-системи (тимчасово, окрема сторінка /storybook/ без мовного префікса)
 const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/storybook/index.html`;
 const vars = [
-  `--arrow-go: url(${arrowGo.src})`,
+  `--arrow-corner: url(${arrowCorner.src})`,
   `--arrow-ext: url(${arrowExt.src})`,
   `--rose-dark: url(${roseDark.src})`,
   `--rose-light: url(${roseLight.src})`,
@@ -368,8 +368,8 @@ const vars = [
     gap: var(--space-8);
   }
 
-  /* Необрані сторінки приглушені (45 %), без стрілки; поточна — акцент зі стрілкою «→» в колі;
-     наведення й фокус — акцент і стрілка «↗», інші пункти не змінюються */
+  /* Необрані сторінки приглушені (45 %), без стрілки; поточна — акцент зі стрілкою кутом униз праворуч «↘»;
+     наведення й фокус — акцент і стрілка кутом праворуч, інші пункти не змінюються */
   .menu__nav a {
     display: flex;
     align-items: center;
@@ -390,6 +390,7 @@ const vars = [
   }
 
   .menu__word {
+    align-self: baseline;
     font-family: var(--font-display);
     font-weight: var(--text-display-l--font-weight);
     font-size: var(--text-display-l);
@@ -403,14 +404,18 @@ const vars = [
     color: var(--text-accent);
   }
 
-  /* Стрілка в колі 56 px (boxicons arrow-right-stroke-circle-filled): з'являється в поточного пункту й при наведенні */
+  /* Кутова стрілка (як у кнопках, Figma «Іконка», 15.12.2026) заввишки з великі літери пункту (1cap),
+     стоїть на базовій лінії слова; з'являється в поточного пункту й при наведенні */
   .menu__go {
     flex-shrink: 0;
-    width: 56px;
-    height: 56px;
+    align-self: baseline;
+    font-family: var(--font-display);
+    font-size: var(--text-display-l);
+    width: 1cap;
+    height: 1cap;
     background: currentColor;
-    -webkit-mask: var(--arrow-go) center / contain no-repeat;
-    mask: var(--arrow-go) center / contain no-repeat;
+    -webkit-mask: var(--arrow-corner) center / contain no-repeat;
+    mask: var(--arrow-corner) center / contain no-repeat;
     opacity: 0;
     transform: translateX(calc(var(--space-12) * -1)) rotate(-45deg);
     transition:
@@ -575,19 +580,20 @@ const vars = [
       line-height: var(--text-h1--line-height);
       letter-spacing: var(--text-h1--letter-spacing);
     }
+    /* Телефон: стрілка видна завжди — кутом праворуч (вторинний колір), у поточного пункту — кутом униз праворуч */
     .menu__go,
-    .menu__nav a[aria-current='page'] .menu__go,
     .menu__nav a:hover .menu__go,
     .menu__nav a:focus-visible .menu__go {
-      width: 16px;
-      height: 16px;
-      -webkit-mask-image: var(--arrow-ext);
-      mask-image: var(--arrow-ext);
+      font-size: var(--text-h1);
       background: var(--text-secondary);
       opacity: 1;
+      /* повернута стрілка ширша за свою рамку на 21 %: зсуваємо, щоб кінчик стояв на краю лінії */
+      transform: translateX(-21%) rotate(-45deg);
+    }
+    .menu__nav a[aria-current='page'] .menu__go {
+      background: currentColor;
       transform: none;
     }
-    .menu__nav a[aria-current='page'] .menu__go,
     .menu__nav a:focus-visible .menu__go {
       background: currentColor;
     }

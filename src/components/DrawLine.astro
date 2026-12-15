@@ -1,0 +1,91 @@
+---
+/**
+ * Рукописне підкреслення посилання (пробний варіант 15.12.2026; ідея — «Draw Random Underline» від Osmo).
+ * Ставиться всередину посилання з атрибутом data-draw-line: наведення й фокус з клавіатури — лінія малюється
+ * зліва направо за 0,5 с, вихід — стирається до кінця. Чотири лінії, вибрані власницею, чергуються від наведення
+ * до наведення (спільний лічильник на сторінці, перша — випадкова). Колір — акцентний (--text-accent).
+ * Стани ставить src/scripts/draw-line.ts (is-drawn, is-erasing, data-line); без JS — майже пряма лінія
+ * на :hover / :focus-visible. З «зменшити рух» — з'являється й зникає одразу.
+ * Поточна сторінка (aria-current="page") — лінія стоїть постійно (майже пряма), скрипт її не чіпає.
+ * Де стоїть: «Записатися на дзвінок» у шапці, калькулятор у FAQ, посилання «Про студію», колонка «Сайт» футера.
+ */
+/** Рукописні підкреслення (viewBox 310 × 40): з петлею, зі складкою посередині, зі зворотом на початку, майже пряма */
+const underlines = [
+  'M5 24.2592C26.233 20.2879 47.7083 16.9968 69.135 13.8421C98.0469 9.5853 128.407 4.02322 158.059 5.14674C172.583 5.69708 187.686 8.66104 201.598 11.9696C207.232 13.3093 215.437 14.9471 220.137 18.3619C224.401 21.4596 220.737 25.6575 217.184 27.6168C208.309 32.5097 197.199 34.281 186.698 34.8486C183.159 35.0399 147.197 36.2657 155.105 26.5837C158.11 22.9053 162.993 20.6229 167.764 18.7924C178.386 14.7164 190.115 12.1115 201.624 10.3984C218.367 7.90626 235.528 7.06127 252.521 7.49276C258.455 7.64343 264.389 7.92791 270.295 8.41825C280.321 9.25056 296 10.8932 305 13.0242',
+  'M5 29.8857C52.3147 26.9322 99.4329 21.6611 146.503 17.1765C151.753 16.6763 157.115 15.9505 162.415 15.6551C163.28 15.6069 165.074 15.4123 164.383 16.4275C161.704 20.3627 157.134 23.7551 153.95 27.4983C153.209 28.3702 148.194 33.4751 150.669 34.6605C153.638 36.0819 163.621 32.6063 165.039 32.2029C178.55 28.3608 191.49 23.5968 204.869 19.5404C231.903 11.3436 259.347 5.83254 288.793 5.12258C294.094 4.99476 299.722 4.82265 305 5.45025',
+  'M17.0039 32.6826C32.2307 32.8412 47.4552 32.8277 62.676 32.8118C67.3044 32.807 96.546 33.0555 104.728 32.0775C113.615 31.0152 104.516 28.3028 102.022 27.2826C89.9573 22.3465 77.3751 19.0254 65.0451 15.0552C57.8987 12.7542 37.2813 8.49399 44.2314 6.10216C50.9667 3.78422 64.2873 5.81914 70.4249 5.96641C105.866 6.81677 141.306 7.58809 176.75 8.59886C217.874 9.77162 258.906 11.0553 300 14.4892',
+  'M4.99805 20.9998C65.6267 17.4649 126.268 13.845 187.208 12.8887C226.483 12.2723 265.751 13.2796 304.998 13.9998',
+];
+---
+
+<svg class="draw-line" viewBox="0 0 310 40" fill="none" preserveAspectRatio="none" aria-hidden="true">
+  {underlines.map((d, i) => <path d={d} pathLength="1" vector-effect="non-scaling-stroke" data-variant={i} />)}
+</svg>
+
+<style>
+  /* Під текстом на всю ширину посилання (посиланню потрібне position: relative) */
+  .draw-line {
+    position: absolute;
+    left: 0;
+    top: calc(100% - var(--space-4));
+    width: 100%;
+    height: var(--space-12);
+    overflow: visible;
+    color: var(--text-accent);
+    pointer-events: none;
+  }
+
+  .draw-line path {
+    display: none;
+    stroke: currentColor;
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  :global([data-draw-line][data-line='0']) > .draw-line path[data-variant='0'],
+  :global([data-draw-line][data-line='1']) > .draw-line path[data-variant='1'],
+  :global([data-draw-line][data-line='2']) > .draw-line path[data-variant='2'],
+  :global([data-draw-line][data-line='3']) > .draw-line path[data-variant='3'],
+  :global([data-draw-line]:not([data-line])) > .draw-line path[data-variant='3'] {
+    display: block;
+  }
+
+  :global([data-draw-line].is-drawn) > .draw-line path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  :global([data-draw-line].is-erasing) > .draw-line path {
+    stroke-dashoffset: -1;
+    transition: stroke-dashoffset 0.5s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  /* Поточна сторінка: майже пряма лінія, намальована */
+  :global([data-draw-line][aria-current='page']) > .draw-line path[data-variant='3'] {
+    display: block;
+    stroke-dashoffset: 0;
+  }
+  :global([data-draw-line][aria-current='page']) > .draw-line path:not([data-variant='3']) {
+    display: none;
+  }
+
+  /* Без JS */
+  @media (hover: hover) {
+    :global([data-draw-line]:not([data-line]):hover) > .draw-line path {
+      stroke-dashoffset: 0;
+    }
+  }
+  :global([data-draw-line]:not([data-line]):focus-visible) > .draw-line path {
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-draw-line].is-drawn) > .draw-line path,
+    :global([data-draw-line].is-erasing) > .draw-line path {
+      transition: none;
+    }
+  }
+</style>

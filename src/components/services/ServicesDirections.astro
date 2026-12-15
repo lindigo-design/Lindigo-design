@@ -10,7 +10,7 @@
  * Телефон: картки накладаються одна на одну, як на головній (спільний stackCards).
  */
 import { Image } from 'astro:assets';
-import ArrowCircle from '../../assets/icons/arrow-circle.svg';
+import ArrowHand from '../HandArrow.astro';
 import { directionAnchors, directionImages, directionKeys, directionPath } from '../../data/services';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 import type { DirectionKey, ServicesText } from '../../i18n/services';
@@ -51,7 +51,7 @@ const scripts: Record<DirectionKey, string> = { uiux: 'clear', sites: 'ready', s
                 <h3 class="sv-dir__title">{d.title}</h3>
                 <a class="sv-dir__more" href={localePath(locale, directionPath(key))}>
                   <span>{d.more}</span>
-                  <ArrowCircle class="sv-dir__arrow" width="36" height="36" aria-hidden="true" />
+                  <ArrowHand class="sv-dir__arrow" width="69" height="45" aria-hidden="true" />
                 </a>
               </div>
               <div class="sv-dir__body">
@@ -211,15 +211,15 @@ const scripts: Record<DirectionKey, string> = { uiux: 'clear', sites: 'ready', s
   }
   .sv-dir__arrow {
     flex: none;
-    transition: translate var(--dur-btn) var(--ease-out-in);
+    transition: rotate var(--dur-btn) var(--ease-out-in);
   }
   @media (hover: hover) {
     .sv-dir__more:hover .sv-dir__arrow {
-      translate: var(--space-4) 0;
+      rotate: -4deg;
     }
   }
   .sv-dir__more:focus-visible .sv-dir__arrow {
-    translate: var(--space-4) 0;
+    rotate: -4deg;
   }
 
   .sv-dir__body {

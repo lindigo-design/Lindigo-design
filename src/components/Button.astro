@@ -2,9 +2,10 @@
 /**
  * Кнопка: посилання (є href) або кнопка форми (href немає). Дві форми (Figma «Lindigo design new site»,
  * Design System → Компоненти → Button, 13.12.2026):
- *  - primary   — бордова заливка (--action-primary), текст і стрілка в колі — --text-on-action.
+ *  - primary   — бордова заливка (--action-primary), текст і стрілка — --text-on-action.
  *                Наведення: коло від курсора відкриває градієнт burgundy 500 → 900; стрілка зсувається
- *                вправо на 4 px (проміжок 12 → 16, як у Figma Hover). Висота 60, стрілка 36 px.
+ *                вправо на 4 px (проміжок 12 → 16, як у Figma Hover). Висота 60, стрілка 29 × 28
+ *                (кутова «↘», Figma «Іконка» в Button, 15.12.2026).
  *  - secondary — заливка --action-secondary-bg, обводка й текст — акцент. Наведення: заливка
  *                --action-secondary-hover. Стрілка — тільки якщо передано arrow.
  * Розмір md — Button L (20/28, на планшеті й телефоні 16/24), sm — Button M (16/24).
@@ -15,7 +16,7 @@
  * наведення й натискання не працюють, контур фокусу видимий. Вигляду вимкненої кнопки в Figma немає —
  * прозорість --disabled-opacity (пропозиція).
  */
-import ArrowCircle from '../assets/icons/arrow-circle.svg';
+import ArrowCorner from '../assets/icons/arrow-corner.svg';
 
 interface Props {
   /** Є — посилання <a>; немає — <button> */
@@ -53,7 +54,7 @@ const attrs = href
 >
   {variant === 'primary' && <span class="btn__fill" aria-hidden="true" />}
   <span class="btn__label"><slot /></span>
-  {showArrow && <ArrowCircle class="btn__arrow" width="36" height="36" aria-hidden="true" />}
+  {showArrow && <ArrowCorner class="btn__arrow" width="29" height="28" aria-hidden="true" />}
 </Tag>
 
 <style>
@@ -92,8 +93,12 @@ const attrs = href
   .btn--sm {
     padding-block: var(--space-12);
   }
+  /* Стрілка 28 заввишки, рядок Button M — 24: щоб кнопка не росла */
+  .btn--sm :global(.btn__arrow) {
+    margin-block: calc(var(--space-4) * -0.5);
+  }
 
-  /* Зі стрілкою 36 px (Figma, 13.12.2026): основна — зліва 20, справа 24; друга — 24 і 28.
+  /* Зі стрілкою (Figma, 13.12.2026): основна — зліва 20, справа 24; друга — 24 і 28.
      При наведенні правий відступ дорівнює лівому, проміжок 16 — стрілка їде вправо на 4 */
   .btn:has(:global(.btn__arrow)) {
     padding-left: var(--space-20);
@@ -112,7 +117,6 @@ const attrs = href
   .btn :global(.btn__arrow) {
     position: relative;
     flex-shrink: 0;
-    margin-block: calc(var(--space-4) * -1);
     transition: transform var(--dur-btn) var(--ease-out-in);
   }
 

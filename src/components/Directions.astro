@@ -14,7 +14,7 @@
  * інакше — звичайний список карток. Телефон (до 640 px): прилипання (src/scripts/stack-cards.ts).
  */
 import { Image } from 'astro:assets';
-import ArrowCircle from '../assets/icons/arrow-circle.svg';
+import ArrowHand from './HandArrow.astro';
 import work1 from '../assets/directions/work-1.jpg';
 import work2 from '../assets/directions/work-2.jpg';
 import work3 from '../assets/directions/work-3.jpg';
@@ -67,7 +67,7 @@ const total = t.items.length;
                 <a class="direction__more" href={localePath(locale, directionPaths[i])}>
                   {t.more}
                   <span class="visually-hidden">: {item.title}</span>
-                  <ArrowCircle class="direction__arrow" width="36" height="36" aria-hidden="true" />
+                  <ArrowHand class="direction__arrow" width="69" height="45" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -235,7 +235,7 @@ const total = t.items.length;
   }
 
   /* «Детальніше» (Figma «Кнопка · Текстова»): текст UI/Button M і стрілка в колі кольору акценту.
-     Наведення і фокус: лінія під текстом, стрілка зсувається вправо на 4 */
+     Наведення і фокус: рукописна стрілка повертається на −4° (рішення власниці 15.12.2026) */
   .direction__more {
     display: inline-flex;
     flex-shrink: 0;
@@ -261,21 +261,15 @@ const total = t.items.length;
   }
 
   @media (hover: hover) {
-    .direction__more:hover {
-      text-decoration-color: currentColor;
-    }
     .direction__more:hover :global(.direction__arrow) {
-      transform: translateX(var(--space-4));
+      transform: rotate(-4deg);
     }
     .direction:hover .direction__media :global(img) {
       transform: scale(1.03);
     }
   }
-  .direction__more:focus-visible {
-    text-decoration-color: currentColor;
-  }
   .direction__more:focus-visible :global(.direction__arrow) {
-    transform: translateX(var(--space-4));
+    transform: rotate(-4deg);
   }
   .direction:focus-within .direction__media :global(img) {
     transform: scale(1.03);

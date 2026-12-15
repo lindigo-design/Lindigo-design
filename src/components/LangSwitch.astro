@@ -3,7 +3,7 @@
  * Мови рядком «FR EN UK» (меню бургера, футер). Поточна підкреслена лінією 2 px (Figma, меню відкрите).
  * У шапці замість нього випадаюче меню LangMenu.astro; посилання будуються однаково — localePath().
  */
-import { locales, localePath, ui, type Locale } from '../i18n/ui';
+import { locales, localePath, ui, type Locale, langCode } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -17,7 +17,7 @@ const { locale, path = '/' } = Astro.props;
   {
     locales.map((l) => (
       <a href={localePath(l, path)} hreflang={l} lang={l} aria-current={l === locale ? 'page' : undefined} data-lang={l}>
-        {l.toUpperCase()}
+        {langCode(l)}
       </a>
     ))
   }

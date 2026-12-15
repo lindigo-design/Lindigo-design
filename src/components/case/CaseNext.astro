@@ -7,7 +7,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Button from '../Button.astro';
-import ArrowCircle from '../../assets/icons/arrow-circle.svg';
+import ArrowHand from '../HandArrow.astro';
 import { localePath, type Locale } from '../../i18n/ui';
 import type { CaseText } from '../../i18n/cases/types';
 
@@ -28,7 +28,7 @@ const link = localePath(locale, href);
     <p class="kn__label">{t.label}</p>
     <a class="kn__all" href={localePath(locale, '/realisations/')}>
       <span>{t.all}</span>
-      <ArrowCircle class="kn__arrow" width="36" height="36" aria-hidden="true" />
+      <ArrowHand class="kn__arrow" width="69" height="45" aria-hidden="true" />
     </a>
   </div>
 
@@ -97,15 +97,15 @@ const link = localePath(locale, href);
   }
   .kn__arrow {
     flex: none;
-    transition: translate var(--dur-btn) var(--ease-out-in);
+    transition: rotate var(--dur-btn) var(--ease-out-in);
   }
   @media (hover: hover) {
     .kn__all:hover .kn__arrow {
-      translate: var(--space-4) 0;
+      rotate: -4deg;
     }
   }
   .kn__all:focus-visible .kn__arrow {
-    translate: var(--space-4) 0;
+    rotate: -4deg;
   }
 
   .kn__title {
