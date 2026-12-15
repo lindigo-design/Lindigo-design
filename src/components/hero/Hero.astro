@@ -303,6 +303,7 @@ const bgWidths = [768, 1280, 1920, 2752];
 
   /* ---------- Низ: опис, кнопки, остання робота ---------- */
   .hero__bottom {
+    container-type: inline-size;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -316,9 +317,10 @@ const bgWidths = [768, 1280, 1920, 2752];
     gap: var(--space-32);
   }
 
-  /* Пунктир над описом (Figma «Пунктир»); опис не ширший за 548 (Figma 14.12.2026), кнопки можуть бути ширшими */
+  /* Пунктир над описом (Figma «Пунктир»); опис на 5 колонок сітки з 12 (рішення власниці 15.12.2026),
+     кнопки можуть бути ширшими. 100cqi — ширина .hero__bottom, тобто вся ширина контенту */
   .hero__lead {
-    max-width: 548px;
+    max-width: calc((100cqi - 11 * var(--grid-gap)) * 5 / 12 + 4 * var(--grid-gap));
     padding-top: var(--space-20);
     border-top: 1px dashed var(--border-strong);
     color: var(--text-secondary);

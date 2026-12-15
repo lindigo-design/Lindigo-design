@@ -284,6 +284,7 @@
   --aspect-manifest-photo: 240 / 152; /* овальне фото в «Маніфесті» сторінки «Студія» (Figma 111:23660) */
   --aspect-principles-photo: 435 / 582; /* фото «Принципи» (Figma «Lindigo design new site», 13.12.2026) */
   --aspect-review-photo: 3 / 2; /* фото роботи в «Відгуках», горизонтальне */
+  --aspect-review-square: 527 / 534; /* фото роботи в «Відгуках» на головній (Figma 12:2569, 15.12.2026) */
   --aspect-philosophy-photo: 200 / 320; /* фото маків у «Філософії» */
   --aspect-photo-wide: 16 / 10; /* фото «Напрями» і «Принципи» на телефоні */
   --aspect-case-slide: 1352 / 760; /* слайд логобука на сторінці кейса (Figma «Кейс … · Editorial», 14.12.2026) */

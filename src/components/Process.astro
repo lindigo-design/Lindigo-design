@@ -53,10 +53,13 @@ const withPhoto = !content || !!photo;
 const photoSrc = photo ?? stationery;
 const heading = content?.heading;
 const steps: (Step & { n: number })[] = t.steps.map((step: Step, i: number) => ({ ...step, n: i + 1 }));
-const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
+// Головна (Figma 12:11189, 15.12.2026): фото ліворуч, усі кроки стовпчиком праворуч
+const home = !content;
+const groups = home || !withPhoto ? [steps] : [steps.slice(0, 3), steps.slice(3)];
+const photoGroup = home ? 0 : 1;
 ---
 
-<section class:list={['process', { 'process--photo': withPhoto }]} aria-labelledby="process-title">
+<section class:list={['process', { 'process--photo': withPhoto, 'process--home': home }]} aria-labelledby="process-title">
   <div class="process__bg" aria-hidden="true">
     <Image src={tulips} alt="" widths={[800, 1200, 1600]} sizes="100vw" loading="lazy" />
   </div>
@@ -82,7 +85,7 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
     {
       groups.map((group, g) => (
         <>
-          {withPhoto && g === 1 && (
+          {withPhoto && g === photoGroup && (
             <div class="process__photo">
               <Image
                 src={photoSrc}
@@ -95,7 +98,7 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
           )}
           <!-- Кроки з'являються по одному під час прокрутки (data-reveal-each, src/scripts/reveal-row.ts) -->
           <ol
-            class:list={['process__steps', g === 0 ? 'process__steps--top' : 'process__steps--side']}
+            class:list={['process__steps', g === photoGroup && withPhoto ? 'process__steps--side' : 'process__steps--top']}
             start={group[0].n}
             data-reveal-each
             data-reveal-at="0.85"
@@ -295,6 +298,42 @@ const groups = withPhoto ? [steps.slice(0, 3), steps.slice(3)] : [steps];
     gap: var(--space-16);
     padding-top: var(--space-24);
     border-top: 1px solid var(--border-strong);
+  }
+
+  /* На головній лінії тільки між кроками: над першим її немає */
+  .process--home .step:first-child {
+    border-top: 0;
+  }
+
+  /* Текст на всю ширину стовпчика кроків (Figma) */
+  .process--home .step__text {
+    max-width: none;
+  }
+
+  /* Головна на комп'ютері: фото й стовпчик кроків 640 : 664, проміжок 48 (Figma) */
+  @media (min-width: 1101px) {
+    .process--home .process__grid {
+      grid-template-columns: minmax(0, 640fr) minmax(0, 664fr);
+      column-gap: var(--space-48);
+    }
+    .process--home .process__photo {
+      grid-column: 1;
+    }
+    .process--home .process__steps--side {
+      grid-column: 2;
+    }
+  }
+
+  /* Планшет: кроки по два, тож без лінії обидва кроки першого ряду */
+  @media (min-width: 641px) and (max-width: 1100px) {
+    .process--home .step:nth-child(2) {
+      border-top: 0;
+    }
+  }
+
+  /* Кнопки в рядок, поки вміщаються в стовпчик */
+  .process--home .step__actions {
+    align-self: stretch;
   }
 
   .step__num {

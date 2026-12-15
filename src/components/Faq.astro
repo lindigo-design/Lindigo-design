@@ -159,7 +159,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     text-transform: uppercase;
   }
 
-  /* ---------- Зміст: колонка 336 ліворуч, питання 888 праворуч ---------- */
+  /* ---------- Зміст: колонка на 4 колонки сітки ліворуч, питання 888 праворуч ---------- */
   .faq__body {
     display: flex;
     align-items: flex-start;
@@ -167,8 +167,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: var(--space-64);
   }
 
+  /* 4 колонки з 12 (рішення власниці, 15.12.2026) */
   .faq__ask {
-    flex: 0 1 336px;
+    flex: 0 0 calc((100% - 11 * var(--grid-gap)) / 3 + 3 * var(--grid-gap));
     min-width: 0;
     display: flex;
     flex-direction: column;

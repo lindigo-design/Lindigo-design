@@ -258,16 +258,14 @@ export const ui = {
     },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     process: {
-      eyebrow: 'Six étapes, de l’appel au lancement',
+      eyebrow: 'Quatre étapes, de l’appel au lancement',
       title: 'Notre méthode',
-      count: `06${NBSP}étapes`, // ЧЕРНЕТКА, на вичитку
+      count: `04${NBSP}étapes`, // ЧЕРНЕТКА, на вичитку
       steps: [
-        { title: 'Premier échange & Brief', text: 'Le premier appel est gratuit. Vous nous présentez votre projet et nous vous posons des questions sur votre activité et vos clients. Nous définissons ensemble les délais et la personne qui prendra les décisions de votre côté. Après l’appel, vous recevez un court récapitulatif écrit.' },
-        { title: 'Proposition', text: 'Nous détaillons ce que nous allons réaliser, le coût, les délais et l’ordre des étapes. Vous signez la proposition et versez un acompte. Nous pouvons alors commencer.' },
-        { title: 'Stratégie & Structure', text: `Nous commençons par bien comprendre votre projet. Nous étudions vos clients et votre marché pour définir la direction à prendre${NBSP}: la structure d’un site web, l’identité d’une marque ou le fonctionnement d’une application. Vous nous fournissez les éléments dont vous disposez déjà${NBSP}: textes, photos et accès nécessaires.` },
-        { title: 'Design', text: `Nous vous présentons les premières propositions${NBSP}: une page d’accueil, des écrans d’application ou des esquisses de logo. Vous choisissez une direction et nous développons le design jusqu’à sa version finale. Trois séries de modifications sont incluses. Une fois le design validé, vous effectuez le paiement suivant.` },
-        { title: 'Réalisation & Vérification', text: `Nous donnons vie au design validé${NBSP}: création du site web, préparation des fichiers de votre identité visuelle ou réalisation d’un prototype. Nous vérifions la qualité du résultat et sa conformité à ce que nous avons défini ensemble. Vous découvrez le travail finalisé avant sa livraison.` },
-        { title: 'Lancement & Livraison', text: 'Nous mettons votre site en ligne sur votre domaine ou vous remettons les fichiers finalisés en vous expliquant comment les utiliser. Vous effectuez le dernier paiement et recevez tous les éléments nécessaires pour poursuivre votre projet en toute autonomie.' },
+        { title: 'Premier échange & Brief', text: `Lors d’un appel gratuit, nous parlons de votre activité, de vos objectifs et de vos attentes. Nous préparons une proposition avec le périmètre, le coût et les délais. Une fois les conditions validées et l’acompte versé, nous commençons.` },
+        { title: 'Recherche & Stratégie', text: `Nous étudions votre activité, votre public et vos concurrents. Nous définissons la direction du projet${NBSP}: structure du site, caractère de la marque, logique de l’application ou concept du shooting. Nous rassemblons les éléments nécessaires.` },
+        { title: 'Design & Concept', text: `Nous présentons les premières pistes de design. Vous choisissez une direction, nous affinons les détails et intégrons vos retours. Une fois le résultat validé, nous passons à la réalisation et à l’étape de paiement suivante.` },
+        { title: 'Réalisation & Livraison', text: `Nous donnons vie au concept validé et vérifions sa qualité et sa conformité à ce que nous avons convenu. Après le paiement final, nous mettons le site en ligne ou vous remettons les fichiers finalisés avec les instructions nécessaires pour la suite.` },
       ],
     },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
@@ -632,16 +630,14 @@ export const ui = {
     },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
     process: {
-      eyebrow: 'Six steps from the first call to launch',
+      eyebrow: 'Four steps from the first call to launch',
       title: 'How we work',
-      count: `06${NBSP}steps`, // ЧЕРНЕТКА, на вичитку
+      count: `04${NBSP}steps`, // ЧЕРНЕТКА, на вичитку
       steps: [
-        { title: 'Introduction & Brief', text: 'The first call is free. You tell us about your project, and we ask questions about your business and your customers. We agree on timelines and who will make decisions on your side. After the call, you receive a short written summary.' },
-        { title: 'Proposal', text: 'We outline what we’ll do, how much it will cost, the timeline and the order of work. You sign the proposal and pay a deposit. Then we get started.' },
-        { title: 'Strategy & Structure', text: 'First, we get to the heart of your project. We study your customers and your market to define what the result should look like: a website structure, a brand identity or the logic behind an app. We’ll need the materials you already have, such as texts, photos and access details.' },
-        { title: 'Design', text: 'We show you the first options: a homepage, app screens or logo sketches. You choose a direction, and we develop the design through to completion. Three rounds of revisions are included. Once you approve the design, the next payment is due.' },
-        { title: 'Development & Testing', text: 'We bring the approved design to life: building your website, preparing brand files or creating a prototype. We check the quality and make sure everything matches what we’ve agreed on. You review the finished work before delivery.' },
-        { title: 'Launch & Handover', text: 'We launch your website on your domain or deliver the finished files and show you how to use them. You make the final payment and receive everything you need to continue working with your project.' },
+        { title: 'Introduction & Brief', text: 'On a free call, we discuss your business, goals and expectations. We prepare a proposal with the scope, cost and timeline. Once the terms are agreed and the deposit is paid, we get started.' },
+        { title: 'Research & Strategy', text: 'We study your business, audience and competitors. We define the direction of the project: the website structure, the brand character, the app logic or the photo shoot concept. We gather the materials we need.' },
+        { title: 'Design & Concept', text: 'We present the first design solutions. You choose a direction, and we refine the details and make revisions. Once the result is approved, we move on to development and the next payment.' },
+        { title: 'Development & Handover', text: 'We bring the approved concept to life and check its quality and that everything matches what we agreed. After the final payment, we launch the website or hand over the finished files with the instructions you need going forward.' },
       ],
     },
     // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
@@ -994,16 +990,14 @@ export const ui = {
       ],
     },
     process: {
-      eyebrow: 'Шість кроків від дзвінка до запуску',
+      eyebrow: 'Чотири кроки від дзвінка до запуску',
       title: 'Як ми працюємо',
-      count: `06${NBSP}кроків`,
+      count: `04${NBSP}кроків`,
       steps: [
-        { title: 'Знайомство і брифінг', text: 'Перший дзвінок безкоштовний. Ви розповідаєте про проєкт, а ми ставимо запитання про ваш бізнес і клієнтів. Домовляємося про строки й про те, хто з вашого боку ухвалює рішення. Після дзвінка ви отримуєте короткий письмовий підсумок.' },
-        { title: 'Пропозиція', text: 'Описуємо, що саме зробимо, скільки це коштуватиме, у які строки та в якій послідовності. Ви підписуєте пропозицію та вносите передоплату. Після цього починаємо роботу.' },
-        { title: 'Стратегія і структура', text: 'Спочатку розбираємося в завданні. Вивчаємо ваших клієнтів і ринок та визначаємо, яким має бути результат: структура сайту, характер бренду чи логіка застосунку. Від вас потрібні матеріали, які вже є: тексти, фото, доступи.' },
-        { title: 'Дизайн', text: 'Показуємо перші варіанти: стартову сторінку, екрани застосунку або ескізи логотипа. Ви обираєте напрям, і ми доводимо дизайн до кінця. У вартість входять три кола правок. Після затвердження дизайну – наступна частина оплати.' },
-        { title: 'Реалізація і перевірка', text: 'Втілюємо затверджений дизайн: збираємо сайт, готуємо файли бренду або прототип. Перевіряємо якість і те, чи все відповідає вашим очікуванням та нашим домовленостям. Ви переглядаєте готову роботу перед передачею.' },
-        { title: 'Запуск і передача', text: 'Запускаємо сайт на вашому домені або передаємо готові файли й показуємо, як ними користуватися. Ви вносите фінальну частину оплати й отримуєте все необхідне для подальшої роботи з вашим проєктом.' },
+        { title: 'Знайомство і брифінг', text: 'На безкоштовному дзвінку обговорюємо ваш бізнес, завдання та очікування. Готуємо пропозицію з обсягом робіт, вартістю та строками. Після узгодження умов і внесення передоплати розпочинаємо роботу.' },
+        { title: 'Дослідження і стратегія', text: 'Вивчаємо ваш бізнес, аудиторію та конкурентів. Визначаємо напрям проєкту: структуру сайту, характер бренду, логіку застосунку або концепцію зйомки. Збираємо необхідні матеріали.' },
+        { title: 'Дизайн і концепція', text: 'Презентуємо перші дизайнерські рішення. Ви обираєте напрям, а ми опрацьовуємо деталі та вносимо правки. Після затвердження результату переходимо до реалізації та наступного етапу оплати.' },
+        { title: 'Реалізація і передача', text: 'Втілюємо затверджену концепцію, перевіряємо якість та відповідність домовленостям. Після фінальної оплати запускаємо сайт або передаємо готові матеріали й необхідні інструкції для подальшої роботи.' },
       ],
     },
     works: {
