@@ -331,7 +331,11 @@ const card = { slug: 'founder', title: t.card.name, cover: founderCover, href: '
     .sth__tags {
       margin-top: 0;
     }
-    /* «with intent» — під словом праворуч, щоб не виходити за край екрана */
+    /* «with intent» — під словом, по правому краю екрана (рішення власниці, 15.12.2026):
+       слово на всю ширину рядка, напис прив'язаний до його правого краю */
+    .sth__word {
+      align-self: stretch;
+    }
     .sth__script {
       left: auto;
       right: 0;

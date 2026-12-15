@@ -588,9 +588,27 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .projects__intro {
       gap: var(--space-16);
     }
+    /* Фільтр — один рядок з горизонтальним прокручуванням від краю до краю екрана
+       (рішення власниці, 16.12.2026); смуга прокрутки прихована, запас знизу — для контуру фокусу */
     .projects__filters {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-16);
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: max-content;
+      gap: var(--space-24);
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 0 var(--gutter) var(--space-8);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .projects__filters::-webkit-scrollbar {
+      display: none;
+    }
+    .tab {
+      white-space: nowrap;
+      scroll-snap-align: start;
     }
     .projects__group {
       gap: var(--space-24);

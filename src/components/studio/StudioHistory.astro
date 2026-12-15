@@ -115,6 +115,10 @@ const fit: Record<Locale, number> = { uk: 7.8, fr: 9.5, en: 9.4 };
     letter-spacing: var(--text-script-m--letter-spacing);
     white-space: nowrap;
     pointer-events: none;
+    /* Розчерк «f» виходить за межі літер: Safari з opacity обрізає його по рамці напису.
+       Запас усередині рамки, напис лишається на місці */
+    padding: var(--space-16);
+    margin: calc(var(--space-16) * -1);
   }
 
   /* У світлій темі напис лежить на темному фото — світлий, як у Figma (палітра, однакова в обох темах) */

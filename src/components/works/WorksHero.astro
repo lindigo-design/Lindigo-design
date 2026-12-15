@@ -268,6 +268,10 @@ const { locale, content: t, fit = worksFit, actions, card } = Astro.props;
     .wh__head {
       gap: var(--space-24);
     }
+    /* «case by case» під заголовком — по правому краю (рішення власниці, 15.12.2026) */
+    .wh__script {
+      margin-left: auto;
+    }
     /* кнопки на всю ширину екрана, між ними 12 */
     .wh__intro {
       align-items: stretch;
