@@ -10,8 +10,9 @@
  */
 import { Image } from 'astro:assets';
 import portrait from '../assets/about/portrait.jpg';
-import ArrowCircle from '../assets/icons/arrow-circle.svg';
+import ArrowHand from './HandArrow.astro';
 import RevealWords from './RevealWords.astro';
+import DrawLine from './DrawLine.astro';
 import { keepLastWords, localePath, socialLinks, ui, type Locale } from '../i18n/ui';
 
 /** Тексти блоку, коли він стоїть не на головній */
@@ -100,7 +101,7 @@ const fit = content?.fit ?? chars * 0.78;
         !content && (
           <a class="about__more" href={localePath(locale, '/studio/')}>
             {t.more}
-            <ArrowCircle class="about__arrow" width="36" height="36" aria-hidden="true" />
+            <ArrowHand class="about__arrow" width="69" height="45" aria-hidden="true" />
           </a>
         )
       }
@@ -108,8 +109,9 @@ const fit = content?.fit ?? chars * 0.78;
         {
           socials.map((s) => (
             <li>
-              <a href={s.href} {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              <a href={s.href} {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} data-draw-line>
                 {s.label}
+                <DrawLine />
               </a>
             </li>
           ))
@@ -272,7 +274,7 @@ const fit = content?.fit ?? chars * 0.78;
   }
 
   /* «Про студію» (Figma «Кнопка · Текстова», як «Детальніше» в «Напрямах»):
-     наведення і фокус — лінія під текстом, стрілка зсувається вправо на 4 */
+     наведення і фокус — рукописна стрілка повертається на −4° (рішення власниці 15.12.2026) */
   .about__more {
     display: inline-flex;
     align-items: center;
@@ -280,7 +282,7 @@ const fit = content?.fit ?? chars * 0.78;
     padding: var(--space-4) 0 var(--space-4) var(--space-4);
     border-radius: var(--radius-8);
     color: var(--text-accent);
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-weight: var(--text-button-m--font-weight);
     font-size: var(--text-button-m);
     line-height: var(--text-button-m--line-height);
@@ -296,40 +298,33 @@ const fit = content?.fit ?? chars * 0.78;
     transition: transform var(--dur-btn) var(--ease-out-in);
   }
 
-  /* Соцмережі: Label великими літерами, 4 між рядками, 24 над ними */
+  /* Соцмережі: Label великими літерами, 12 між рядками (рішення власниці 15.12.2026, було 4), 24 над ними */
   .about__social {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    align-items: flex-start;
+    gap: var(--space-12);
     margin: 0;
     padding: var(--space-24) 0 0;
     list-style: none;
   }
 
+  /* Наведення й фокус — рукописне підкреслення (DrawLine), як у посилання на калькулятор у FAQ */
   .about__social a {
+    position: relative;
+    display: inline-block;
     color: var(--text-primary);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: var(--space-4);
+    text-decoration: none;
     border-radius: var(--radius-8);
-    transition: text-decoration-color var(--dur-btn) var(--ease-out-in);
   }
 
   @media (hover: hover) {
-    .about__more:hover,
-    .about__social a:hover {
-      text-decoration-color: currentColor;
-    }
     .about__more:hover :global(.about__arrow) {
-      transform: translateX(var(--space-4));
+      transform: rotate(-4deg);
     }
-  }
-  .about__more:focus-visible,
-  .about__social a:focus-visible {
-    text-decoration-color: currentColor;
   }
   .about__more:focus-visible :global(.about__arrow) {
-    transform: translateX(var(--space-4));
+    transform: rotate(-4deg);
   }
 
   .about__photo {
@@ -409,8 +404,7 @@ const fit = content?.fit ?? chars * 0.78;
 
   @media (prefers-reduced-motion: reduce) {
     .about__more,
-    .about__more :global(.about__arrow),
-    .about__social a {
+    .about__more :global(.about__arrow) {
       transition: none;
     }
   }
@@ -418,4 +412,5 @@ const fit = content?.fit ?? chars * 0.78;
 
 <script>
   import '../scripts/reveal-text';
+  import '../scripts/draw-line';
 </script>

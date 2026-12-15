@@ -10,7 +10,7 @@
  */
 import { Image } from 'astro:assets';
 import SliderNav from './SliderNav.astro';
-import ArrowCircle from '../assets/icons/arrow-circle.svg';
+import ArrowHand from './HandArrow.astro';
 import tulips from '../assets/backgrounds/tulips-reviews.jpg'; // горизонтальний кадр тюльпанів (Figma, 13.12.2026)
 import datatixx from '../assets/works/datatixx.jpg';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
@@ -63,7 +63,7 @@ const [open, close] = marks[locale];
         t.items.map((item, i) => (
           <a class="reviews__case" href={localePath(locale, `/realisations/${item.slug}/`)} hidden={i !== 0} data-case-link>
             {t.view}
-            <ArrowCircle class="reviews__arrow" width="36" height="36" aria-hidden="true" />
+            <ArrowHand class="reviews__arrow" width="69" height="45" aria-hidden="true" />
           </a>
         ))
       }
@@ -238,7 +238,7 @@ const [open, close] = marks[locale];
   }
 
   /* «Дивитися кейс» (Figma «Кнопка · Текстова», як «Детальніше» в «Напрямах»):
-     наведення і фокус — лінія під текстом, стрілка зсувається вправо на 4 */
+     наведення і фокус — рукописна стрілка повертається на −4° (рішення власниці 15.12.2026) */
   .reviews__case {
     display: inline-flex;
     align-items: center;
@@ -246,7 +246,7 @@ const [open, close] = marks[locale];
     padding: var(--space-4) 0 var(--space-4) var(--space-4);
     border-radius: var(--radius-8);
     color: var(--text-accent);
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-weight: var(--text-button-m--font-weight);
     font-size: var(--text-button-m);
     line-height: var(--text-button-m--line-height);
@@ -267,18 +267,12 @@ const [open, close] = marks[locale];
   }
 
   @media (hover: hover) {
-    .reviews__case:hover {
-      text-decoration-color: currentColor;
-    }
     .reviews__case:hover :global(.reviews__arrow) {
-      transform: translateX(var(--space-4));
+      transform: rotate(-4deg);
     }
-  }
-  .reviews__case:focus-visible {
-    text-decoration-color: currentColor;
   }
   .reviews__case:focus-visible :global(.reviews__arrow) {
-    transform: translateX(var(--space-4));
+    transform: rotate(-4deg);
   }
 
   /* ---------- Фото роботи: горизонтальне, на все місце праворуч, по центру тексту ---------- */

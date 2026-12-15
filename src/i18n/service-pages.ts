@@ -99,7 +99,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
             for: 'Для невеликого бізнесу: послуги, роботи, про вас і контакти.',
             price: eur('3 800'),
             items: ['До 5 сторінок', 'Дизайн для комп’ютера й телефона', 'Форма заявки й карта', 'Розробка, домен і аналітика', 'Інструкція, як оновлювати сайт самим', '3 раунди правок на кожному етапі'],
-            action: 'Обговорити візитівку',
+            action: 'Обговорити сайт-візитівку',
           },
           {
             title: 'Корпоративний сайт',
@@ -882,7 +882,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         crumb: 'Фото й контент',
         titleMain: 'Фото',
         titleSub: 'й контент',
-        counter: '05 / 05 напрямів',
+        counter: 'Фото · Відео · AI-контент',
         lead: 'Знімаємо товари, людей і простір для вашого сайту й соцмереж. Плануємо кожну зйомку під конкретне завдання.',
         tags: ['Товари', 'Портрети', 'Lifestyle', 'Соцмережі', 'Події'],
       },
@@ -975,7 +975,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         crumb: 'Photo et contenu',
         titleMain: 'Photo',
         titleSub: 'et contenu',
-        counter: '05 / 05 services',
+        counter: 'Photo · Vidéo · Contenu IA', // TODO relecture FR
         lead: 'Nous photographions vos produits, vos équipes et vos lieux pour votre site et vos réseaux sociaux. Chaque séance est préparée pour un objectif précis.',
         tags: ['Produits', 'Portraits', 'Lifestyle', 'Réseaux sociaux', 'Événements'],
       },
@@ -1068,7 +1068,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         crumb: 'Photo and content',
         titleMain: 'Photo',
         titleSub: 'and content',
-        counter: '05 / 05 services',
+        counter: 'Photo · Video · AI content', // TODO proofread EN
         lead: 'We photograph products, people and spaces for your website and social media. Every shoot is planned around a specific goal.',
         tags: ['Products', 'Portraits', 'Lifestyle', 'Social media', 'Events'],
       },

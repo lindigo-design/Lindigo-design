@@ -1,5 +1,7 @@
 export const locales = ['fr', 'en', 'uk'] as const;
 export type Locale = (typeof locales)[number];
+/** Підпис мови в перемикачах: українська — UA (код країни, рішення власниці 15.12.2026), решта — код мови */
+export const langCode = (l: Locale) => (l === 'uk' ? 'UA' : l.toUpperCase());
 export const defaultLocale: Locale = 'fr';
 
 /**

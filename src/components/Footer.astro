@@ -14,6 +14,7 @@ import { Image } from 'astro:assets';
 import ranunculus from '../assets/footer/ranunculus.jpg';
 import LangSwitch from './LangSwitch.astro';
 import Logo from './Logo.astro';
+import DrawLine from './DrawLine.astro';
 import { localePath, menuPaths, socialLinks, ui, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -22,6 +23,9 @@ interface Props {
 }
 
 const { locale, path = '/' } = Astro.props;
+// Поточна сторінка (як у меню): порівнюємо з адресою сторінки разом із base і мовним префіксом
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (p: string) => here === localePath(locale, p);
 const t = ui[locale];
 const f = t.footerNav;
 const year = new Date().getFullYear();
@@ -52,9 +56,16 @@ const contact = [
       <nav class="footer__col" aria-label={f.site}>
         <p class="footer__label">{f.site}</p>
         <ul>
-          {menuPaths.map((p, i) => <li><a href={localePath(locale, p)}>{t.menu.nav[i]}</a></li>)}
-          {/* калькулятора немає в меню, у футері — п'ятий пункт (рішення Яни 24.11.2026) */}
-          <li><a href={localePath(locale, '/calculator/')}>{f.calculator}</a></li>
+          {/* рукописне підкреслення (DrawLine): наведення й фокус — малюється, поточна сторінка — стоїть постійно */}
+          {[...menuPaths.map((p, i) => ({ p, label: t.menu.nav[i] })), { p: '/calculator/', label: f.calculator }].map(({ p, label }) => (
+            <li>
+              <a href={localePath(locale, p)} aria-current={current(p) ? 'page' : undefined} data-draw-line>
+                {label}
+                <DrawLine />
+              </a>
+            </li>
+          ))}
+          {/* калькулятора немає в меню, у футері — останній пункт (рішення Яни 24.11.2026) */}
         </ul>
       </nav>
     </div>
@@ -63,13 +74,13 @@ const contact = [
       <div class="footer__col">
         <p class="footer__label">{f.social}</p>
         <ul>
-          {socialLinks.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a></li>)}
+          {socialLinks.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer" data-draw-line>{s.name}<DrawLine /></a></li>)}
         </ul>
       </div>
       <div class="footer__col">
         <p class="footer__label">{f.contact}</p>
         <ul>
-          {contact.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+          {contact.map((c) => <li><a href={c.href} data-draw-line>{c.label}<DrawLine /></a></li>)}
         </ul>
       </div>
     </div>
@@ -268,6 +279,11 @@ const contact = [
     transition: color var(--dur-btn) var(--ease-out-in);
   }
 
+  .footer__col a[data-draw-line] {
+    position: relative;
+    display: inline-block;
+  }
+
   .footer__legal a {
     color: inherit;
     text-decoration: none;
@@ -416,6 +432,8 @@ const contact = [
 </style>
 
 <script>
+  import '../scripts/draw-line';
+
   // Рідину вантажимо, лише коли футер наближається до екрана: на початку сторінки вона не потрібна
   const footer = document.querySelector<HTMLElement>('[data-footer-fluid]');
   if (footer) {

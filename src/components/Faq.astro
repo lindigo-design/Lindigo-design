@@ -8,9 +8,10 @@
  * Акордеон на <details>/<summary>: працює з клавіатури й без JavaScript; відкрите одне питання за раз.
  */
 import { Image } from 'astro:assets';
-import ArrowCircle from '../assets/icons/arrow-circle.svg';
+import ArrowHand from './HandArrow.astro';
 import tulips from '../assets/backgrounds/tulips-dark.jpg';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
+import DrawLine from './DrawLine.astro';
 
 /** link — речення з посиланням після відповіді: «{lead} <a>{text}</a>.» (напр. на калькулятор) */
 type FaqItem = { q: string; a: string; link?: { lead: string; text: string; path: string } };
@@ -46,7 +47,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <p class="faq__ask-text">{keepLastWords(ask.text)}</p>
       <a class="faq__more" href={localePath(locale, '/contact/#message')}>
         {ask.link}
-        <ArrowCircle class="faq__arrow" width="36" height="36" aria-hidden="true" />
+        <ArrowHand class="faq__arrow" width="69" height="45" aria-hidden="true" />
       </a>
     </aside>
 
@@ -66,7 +67,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               {item.link && (
                 <>
                   {' '}
-                  {item.link.lead} <a href={localePath(locale, item.link.path)}>{item.link.text}</a>.
+                  {item.link.lead} <a href={localePath(locale, item.link.path)} data-draw-line>{item.link.text}<DrawLine /></a>.
                 </>
               )}
             </p>
@@ -193,7 +194,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   /* «Поставити питання» (Figma «Кнопка · Текстова», як «Детальніше» в «Напрямах»):
-     наведення і фокус — лінія під текстом, стрілка зсувається вправо на 4 */
+     наведення і фокус — рукописна стрілка повертається на −4° (рішення власниці 15.12.2026) */
   .faq__more {
     display: inline-flex;
     align-items: center;
@@ -201,7 +202,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     padding: var(--space-4) 0 var(--space-4) var(--space-4);
     border-radius: var(--radius-8);
     color: var(--text-accent);
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-weight: var(--text-button-m--font-weight);
     font-size: var(--text-button-m);
     line-height: var(--text-button-m--line-height);
@@ -218,18 +219,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   @media (hover: hover) {
-    .faq__more:hover {
-      text-decoration-color: currentColor;
-    }
     .faq__more:hover :global(.faq__arrow) {
-      transform: translateX(var(--space-4));
+      transform: rotate(-4deg);
     }
-  }
-  .faq__more:focus-visible {
-    text-decoration-color: currentColor;
   }
   .faq__more:focus-visible :global(.faq__arrow) {
-    transform: translateX(var(--space-4));
+    transform: rotate(-4deg);
   }
 
   /* ---------- Питання ---------- */
@@ -239,8 +234,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-bottom: 1px solid var(--border-strong);
   }
 
+  /* Відкрите питання, наведення і фокус — напівпрозорий фон поверхні (60 %), крізь нього видно фото
+     (рішення власниці 15.12.2026); бічні 24 у всіх рядків, щоб текст не стрибав */
   .faq__item {
+    padding-inline: var(--space-24);
     border-top: 1px solid var(--border-strong);
+    transition: background-color var(--dur-btn) var(--ease-out-in);
+  }
+  .faq__item[open],
+  .faq__item:has(.faq__q:focus-visible) {
+    background-color: color-mix(in srgb, var(--bg-surface) 60%, transparent);
+  }
+  @media (hover: hover) {
+    .faq__item:has(.faq__q:hover) {
+      background-color: color-mix(in srgb, var(--bg-surface) 60%, transparent);
+    }
   }
 
   /* Рядок: номер, питання, значок; 32 між ними, 32 згори й знизу */
@@ -331,15 +339,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
     line-height: var(--text-body-l--line-height);
   }
 
+  /* Посилання в тексті: у спокої лише акцентний колір, без лінії (рішення власниці 15.12.2026);
+     наведення й фокус — рукописна лінія (DrawLine) */
   .faq__a a {
+    position: relative;
     color: var(--text-accent);
-    text-underline-offset: var(--space-4);
-  }
-
-  @media (hover: hover) {
-    .faq__a a:hover {
-      text-decoration-thickness: 2px;
-    }
+    text-decoration: none;
+    white-space: nowrap;
   }
 
   /* Планшет і телефон: колонка «Не знайшли відповідь?» під питаннями */
@@ -381,6 +387,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
       line-height: var(--text-h1-mobile--line-height);
       letter-spacing: var(--text-h1-mobile--letter-spacing);
     }
+    .faq__item {
+      padding-inline: var(--space-16);
+    }
     .faq__q {
       gap: var(--space-16);
       padding: var(--space-20) 0;
@@ -400,6 +409,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .faq__item,
     .faq__q,
     .faq__more,
     .faq__more :global(.faq__arrow),
@@ -411,6 +421,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </style>
 
 <script>
+  import '../scripts/draw-line';
   // Відкрите одне питання за раз (у браузерах без атрибута name у <details>)
   document.querySelectorAll<HTMLElement>('[data-faq]').forEach((root) => {
     const items = Array.from(root.querySelectorAll<HTMLDetailsElement>('details'));
