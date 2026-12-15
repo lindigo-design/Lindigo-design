@@ -1,0 +1,233 @@
+---
+/**
+ * «Маніфест» сторінки «Студія» (Figma «Lindigo design new site», «03 Маніфест»: темна 109:51990, світла 109:52517;
+ * 15.12.2026). Будова як у «Філософії» головної: згори рукописне «our philosophy» і підпис, посередині маніфест
+ * Display L великими літерами з акцентними словами, знизу підпис. Без фону.
+ * Рядки з «|» (ідуть поспіль) діляться на дві половини: ліві притиснуті вправо, праві — вліво, а між ними
+ * овальне чорно-біле фото 240 × 152 (файл обрізаний за кадром макета) на всю висоту цих рядків. Половини мають різну ширину, тож фото, як у макеті,
+ * зсувається з центру. Шрифт зменшується, щоб найширший рядок умістився між полями.
+ * На планшеті й телефоні текст тече суцільно, фото — під ним.
+ */
+import { Image } from 'astro:assets';
+import photo from '../../assets/studio/manifest-photo.jpg';
+import type { Locale } from '../../i18n/ui';
+import type { StudioText } from '../../i18n/studio';
+
+interface Props {
+  locale: Locale;
+  content: StudioText['manifest'];
+}
+
+const { locale, content: t } = Astro.props;
+
+type Part = { accent: boolean; value: string };
+// *слово* — акцент
+const parse = (text: string): Part[] =>
+  text
+    .split(/(\*[^*]+\*)/)
+    .filter(Boolean)
+    .map((chunk) => (chunk.startsWith('*') ? { accent: true, value: chunk.slice(1, -1) } : { accent: false, value: chunk }));
+
+const lines = t.lines.map((line) => line.split('|').map((half) => parse(half.trim())));
+const firstSplit = lines.findIndex((halves) => halves.length > 1);
+const splitCount = lines.filter((halves) => halves.length > 1).length;
+const before = firstSplit < 0 ? lines : lines.slice(0, firstSplit);
+const split = firstSplit < 0 ? [] : lines.slice(firstSplit, firstSplit + splitCount);
+const after = firstSplit < 0 ? [] : lines.slice(firstSplit + splitCount);
+
+/** Ширина найширшого рядка в em (виміряно в браузері, з запасом) */
+const fit: Record<Locale, number> = { uk: 12.6, en: 15.1, fr: 15.3 };
+/** Найдовше слово в em: на планшеті й телефоні текст тече, і шрифт зменшується лише за словом */
+const fitWord: Record<Locale, number> = { uk: 9.8, en: 7, fr: 8 };
+---
+
+<section class="st-man" aria-label={t.label}>
+  <div class="st-man__meta">
+    <p class="st-man__script" data-script aria-hidden="true">our philosophy</p>
+    <p class="st-man__label">{t.studio}</p>
+  </div>
+
+  <p class="st-man__text" style={`--fit: ${fit[locale]}; --fit-word: ${fitWord[locale]}; --rows: ${split.length}`}>
+    {
+      before.map(([parts]) => (
+        <>
+          <span class="st-man__line">{parts.map((p) => (p.accent ? <span class="st-man__accent">{p.value}</span> : p.value))}</span>{' '}
+        </>
+      ))
+    }
+    {
+      split.length > 0 && (
+        <span class="st-man__split">
+          {split.map((halves, row) => (
+            <>
+              {halves.map((parts, h) => (
+                <>
+                  <span class:list={['st-man__half', h === 0 ? 'is-left' : 'is-right']} style={`grid-row: ${row + 1}`}>
+                    {parts.map((p) => (p.accent ? <span class="st-man__accent">{p.value}</span> : p.value))}
+                  </span>{' '}
+                </>
+              ))}
+            </>
+          ))}
+          <span class="st-man__photo" aria-hidden="true">
+            <Image src={photo} alt="" widths={[240, 480, 720]} sizes="240px" loading="lazy" />
+          </span>
+        </span>
+      )
+    }
+    {
+      after.map(([parts]) => (
+        <>
+          <span class="st-man__line">{parts.map((p) => (p.accent ? <span class="st-man__accent">{p.value}</span> : p.value))}</span>{' '}
+        </>
+      ))
+    }
+  </p>
+
+  <p class="st-man__label st-man__caption">{t.caption}</p>
+</section>
+
+<style>
+  .st-man {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-64);
+    padding: var(--space-96) var(--gutter);
+    background: var(--bg-page);
+  }
+
+  .st-man__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .st-man__script {
+    margin: 0;
+    color: var(--text-accent);
+    font-family: var(--font-script);
+    font-weight: var(--text-script-m--font-weight);
+    font-size: var(--text-script-m);
+    line-height: var(--text-script-m--line-height);
+    letter-spacing: var(--text-script-m--letter-spacing);
+    white-space: nowrap;
+  }
+
+  .st-man__label {
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .st-man__caption {
+    text-align: center;
+  }
+
+  /* ---------- Маніфест ---------- */
+  .st-man__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: min(var(--text-display-l), calc((100vw - 2 * var(--gutter)) / var(--fit)));
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .st-man__line {
+    white-space: nowrap;
+  }
+
+  /* Акцентні слова — малими літерами, кольору акценту (Figma) */
+  .st-man__accent {
+    color: var(--text-accent);
+    text-transform: none;
+  }
+
+  /* Рядки з фото: половини по боках, фото посередині на всю висоту цих рядків.
+     Фото 240 при шрифті 96 = 2.5em, від половин — по 24 (0.25em) */
+  .st-man__split {
+    display: grid;
+    grid-template-columns: auto 2.5em auto;
+    grid-template-rows: repeat(var(--rows), auto);
+    column-gap: 0.25em;
+    align-items: center;
+  }
+
+  .st-man__half {
+    white-space: nowrap;
+  }
+  .st-man__half.is-left {
+    grid-column: 1;
+    justify-self: end;
+  }
+  .st-man__half.is-right {
+    grid-column: 3;
+    justify-self: start;
+  }
+
+  /* Овал 240 × 152 (Figma: заокруглення на всю висоту) */
+  .st-man__photo {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--aspect-manifest-photo);
+    overflow: hidden;
+    border-radius: var(--radius-full);
+  }
+
+  .st-man__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Планшет і телефон: текст тече суцільно, фото — під текстом по центру */
+  @media (max-width: 1100px) {
+    .st-man__text {
+      display: block;
+      font-size: min(var(--text-display-l), calc((100vw - 2 * var(--gutter)) / var(--fit-word)));
+    }
+    .st-man__line,
+    .st-man__split,
+    .st-man__half {
+      display: inline;
+      white-space: normal;
+    }
+    .st-man__photo {
+      display: block;
+      width: 240px;
+      margin: var(--space-40) auto 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .st-man {
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
+    }
+    /* «our philosophy» і підпис — по центру, як текст маніфесту */
+    .st-man__meta {
+      flex-direction: column;
+      gap: var(--space-16);
+      text-align: center;
+    }
+    .st-man__photo {
+      width: 200px;
+    }
+  }
+</style>

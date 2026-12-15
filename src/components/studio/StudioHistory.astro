@@ -1,0 +1,187 @@
+---
+/**
+ * «Історія студії» (Figma «Lindigo design new site», «02 Історія студії»: темна 109:51922, світла 109:52500; 15.12.2026).
+ * Фон: темний ранункулюс на 20 % (однаковий в обох темах). Заголовок блоку — спільний StudioHead.
+ * Нижче дві колонки: ліворуч чорно-біле фото 435 × 582 (притиснуте донизу) з рукописним «first light»
+ * (Script M, акцент на 50 %; декор, однаковий для всіх мов), праворуч 664 — текст Body XL.
+ */
+import { Image } from 'astro:assets';
+import StudioHead from './StudioHead.astro';
+import bg from '../../assets/studio/history-ranunculus.jpg';
+import photo from '../../assets/studio/history-photo.jpg';
+import { keepLastWords, type Locale } from '../../i18n/ui';
+import type { StudioText } from '../../i18n/studio';
+
+interface Props {
+  locale: Locale;
+  content: StudioText['history'];
+}
+
+const { locale, content: t } = Astro.props;
+/** Найдовше слово заголовка блоку в em: на планшеті й телефоні за ним заголовок зменшується */
+const fit: Record<Locale, number> = { uk: 7.8, fr: 9.5, en: 9.4 };
+---
+
+<section class="st-hist" aria-labelledby="st-hist-title">
+  <div class="st-hist__bg" aria-hidden="true">
+    <Image src={bg} alt="" widths={[768, 1280, 1920, 2720]} sizes="100vw" loading="lazy" />
+  </div>
+
+  <StudioHead eyebrow={t.eyebrow} title={t.title} id="st-hist-title" fit={fit[locale]} />
+
+  <div class="st-hist__cols">
+    <div class="st-hist__figure">
+      <div class="st-hist__photo">
+        <Image src={photo} alt="" widths={[435, 870, 1305]} sizes="(max-width: 1100px) 100vw, 435px" loading="lazy" />
+      </div>
+      <span class="st-hist__script" data-script aria-hidden="true">first light</span>
+    </div>
+
+    <div class="st-hist__text">
+      <p>{keepLastWords(t.lead)}</p>
+      <div class="st-hist__more">
+        {t.text.map((p) => <p>{keepLastWords(p)}</p>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .st-hist {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-96);
+    padding: var(--space-96) var(--gutter);
+    overflow: hidden;
+    background: var(--bg-page);
+  }
+
+  .st-hist__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  /* Квітка праворуч, як у макеті */
+  .st-hist__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 59% 50%;
+  }
+
+  .st-hist__cols {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-48);
+  }
+
+  /* Фото притиснуте до низу колонки */
+  .st-hist__figure {
+    position: relative;
+    flex: 0 0 435px;
+    align-self: flex-end;
+  }
+
+  .st-hist__photo {
+    aspect-ratio: var(--aspect-principles-photo);
+    overflow: hidden;
+    border-radius: var(--radius-8);
+  }
+
+  .st-hist__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* «first light» — угорі над фото, праворуч */
+  .st-hist__script {
+    position: absolute;
+    top: var(--space-32);
+    right: 0;
+    color: var(--text-accent);
+    opacity: 0.5;
+    font-family: var(--font-script);
+    font-weight: var(--text-script-m--font-weight);
+    font-size: var(--text-script-m);
+    line-height: var(--text-script-m--line-height);
+    letter-spacing: var(--text-script-m--letter-spacing);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* У світлій темі напис лежить на темному фото — світлий, як у Figma (палітра, однакова в обох темах) */
+  :global(:root[data-theme='light']) .st-hist__script {
+    color: var(--milk-100);
+  }
+
+  .st-hist__text {
+    flex: 0 1 664px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+  }
+
+  .st-hist__more {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .st-hist__text p {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+  }
+
+  /* Планшет: текст угорі, фото під ним */
+  @media (max-width: 1100px) {
+    .st-hist {
+      gap: var(--space-64);
+    }
+    .st-hist__cols {
+      flex-direction: column-reverse;
+      gap: var(--space-56);
+    }
+    .st-hist__figure {
+      flex: none;
+      align-self: flex-start;
+      width: min(100%, 435px);
+    }
+    .st-hist__text {
+      flex: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .st-hist {
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
+    }
+    .st-hist__cols {
+      gap: var(--space-40);
+    }
+    .st-hist__figure {
+      width: 100%;
+    }
+    .st-hist__text {
+      gap: var(--space-24);
+    }
+    .st-hist__text p {
+      font-size: var(--text-body-l);
+      line-height: var(--text-body-l--line-height);
+      letter-spacing: var(--text-body-l--letter-spacing);
+    }
+  }
+</style>

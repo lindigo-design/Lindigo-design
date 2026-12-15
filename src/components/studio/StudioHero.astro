@@ -1,0 +1,342 @@
+---
+/**
+ * Перший екран сторінки «Студія» (Figma «Lindigo design new site», «01 Hero · Студія»: темна 109:51813,
+ * світла 109:52465; 15.12.2026).
+ * Фон: рожевий ранункулюс на зім'ятому папері (однаковий в обох темах; у світлій — 85 %) і затемнення зліва,
+ * як на головній. Будова — як в інших перших екранах: згори хлібні крихти й «Незалежна студія · Франція» (Label),
+ * заголовок «Дизайн» (Display XL великими літерами), під ним рядок H2 кольору акценту з 3-ї колонки сітки і рукописне
+ * «with intent» (Script XL; декор, однаковий для всіх мов), нижче — напрями (Label). Знизу опис Body L під пунктиром
+ * і дві кнопки, праворуч — картка засновниці (спільний WorkCard, варіант «підпис»), веде до блоку про неї.
+ * Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
+ */
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import HeroPaint from '../HeroPaint.astro';
+import WorkCard from '../WorkCard.astro';
+import bg from '../../assets/studio/hero-ranunculus.jpg';
+import founderCover from '../../assets/studio/founder-tulips.jpg';
+import { keepLastWords, localePath, ui, type Locale } from '../../i18n/ui';
+import type { StudioText } from '../../i18n/studio';
+
+interface Props {
+  locale: Locale;
+  content: StudioText['hero'];
+}
+
+const { locale, content: t } = Astro.props;
+const buttons = ui[locale].hero;
+/**
+ * Ширина найдовшого рядка заголовка в em шрифту Display XL (рядок H2 рахуємо у тих самих em, з відступом),
+ * з запасом: за нею заголовок зменшується, щоб уміститися між полями.
+ */
+const fit: Record<Locale, number> = { uk: 6.4, en: 6.4, fr: 6.6 };
+// Кадр обкладинки як у макеті: обличчя й тюльпани (Figma: верхня третина фото)
+const card = { slug: 'founder', title: t.card.name, cover: founderCover, href: '#founder', coverPosition: '50% 11%' };
+---
+
+<section class="sth" aria-labelledby="sth-title" style={`--fit: ${fit[locale]}`}>
+  <div class="sth__bg" aria-hidden="true">
+    <Image src={bg} alt="" widths={[768, 1280, 1920, 2720]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="sth__shade"></div>
+  </div>
+  <HeroPaint />
+
+  <div class="sth__head">
+    <div class="sth__meta">
+      <nav class="sth__crumbs" aria-label={t.crumbsLabel}>
+        <ol>
+          <li><a href={localePath(locale, '/')}>{t.crumbs[0]}</a></li>
+          <li aria-current="page">{t.crumbs[1]}</li>
+        </ol>
+      </nav>
+      <p class="sth__label sth__place">{t.place}</p>
+    </div>
+
+    <h1 class="sth__title" id="sth-title">
+      <span class="sth__word">{t.title[0]}<span class="sth__script" data-script aria-hidden="true">with intent</span></span>
+      {' '}
+      <span class="sth__sub">{t.title[1]}</span>
+    </h1>
+
+    <p class="sth__label sth__tags">{t.tags}</p>
+  </div>
+
+  <div class="sth__bottom">
+    <div class="sth__intro">
+      <p class="sth__lead">{keepLastWords(t.lead)}</p>
+      <div class="sth__actions">
+        <Button href={localePath(locale, '/contact/')} variant="primary">{buttons.primary}</Button>
+        <Button href={localePath(locale, '/realisations/')} variant="secondary">{buttons.secondary}</Button>
+      </div>
+    </div>
+    <WorkCard locale={locale} works={[card]} label={t.card.label} note={t.card.note} />
+  </div>
+</section>
+
+<style>
+  /* Як інші перші екрани: згори 104 (шапка лежить поверх), знизу 56; заголовок — посередині вільного місця */
+  .sth {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--space-96) + var(--space-8)) var(--gutter) var(--space-56);
+    overflow: hidden;
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .sth__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Квітка праворуч від середини, як у макеті (кадр трохи ширший за екран) */
+  .sth__bg :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+
+  :global(:root[data-theme='light']) .sth__bg :global(img) {
+    opacity: 0.85;
+  }
+
+  /* Затемнення зліва під текстом — як на головній */
+  .sth__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg-page) 75%, transparent) 0%,
+      color-mix(in srgb, var(--bg-page) 35%, transparent) 45%,
+      transparent 84.24%,
+      color-mix(in srgb, var(--bg-page) 8%, transparent) 96.27%
+    );
+  }
+
+  /* ---------- Заголовок ---------- */
+  .sth__head {
+    margin-block: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .sth__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .sth__crumbs ol,
+  .sth__label {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .sth__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .sth__crumbs li:not(:last-child)::after {
+    content: '/';
+    padding-inline: var(--space-4);
+  }
+
+  .sth__crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .sth__crumbs a:hover {
+      color: var(--text-accent);
+    }
+  }
+  .sth__crumbs a:focus-visible {
+    color: var(--text-accent);
+  }
+
+  .sth__place {
+    text-align: right;
+  }
+
+  /* Від заголовка до напрямів 28 (Figma: 40 мінус 12 нахлесту) */
+  .sth__tags {
+    margin-top: var(--space-12);
+  }
+
+  /* Display XL; рядок H2 — з відступом 136, як у макеті */
+  .sth__title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0;
+    font-size: min(var(--text-display-xl), calc((100vw - 2 * var(--gutter)) / var(--fit)));
+  }
+
+  .sth__word {
+    position: relative;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-xl--font-weight);
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--text-display-xl--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* «with intent» починається там, де закінчується слово, на рівні нижньої половини рядка */
+  .sth__script {
+    position: absolute;
+    left: 100%;
+    top: 0.5em;
+    color: var(--text-accent);
+    font-family: var(--font-script);
+    font-weight: var(--text-script-xl--font-weight);
+    font-size: 0.6875em; /* Script XL 88 при заголовку 128 */
+    line-height: var(--text-script-xl--line-height);
+    letter-spacing: var(--text-script-xl--letter-spacing);
+    text-transform: none;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* H2 у тих самих em, що й заголовок (на 1512 — 44); рядок починається з 3-ї колонки сітки
+     (рішення власниці, 15.12.2026): дві колонки й два проміжки */
+  .sth__sub {
+    padding-left: calc((100% + var(--grid-gap)) * 2 / var(--grid-columns));
+    color: var(--text-accent);
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: 0.34375em; /* H2 44 при заголовку 128 */
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  /* Великі екрани (ширші за макет 1512): знизу на 96 більше, щоб низ не прилипав до краю (рішення власниці 15.12.2026) */
+  @media (min-width: 1513px) {
+    .sth {
+      padding-bottom: calc(var(--space-56) + var(--space-96));
+    }
+  }
+
+  /* ---------- Низ: опис, кнопки, картка засновниці ---------- */
+  .sth__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-48);
+  }
+
+  .sth__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-32);
+  }
+
+  /* Пунктир над описом; опис не ширший за 548 (Figma) */
+  .sth__lead {
+    margin: 0;
+    max-width: 548px;
+    padding-top: var(--space-20);
+    border-top: 1px dashed var(--border-strong);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
+  }
+
+  .sth__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-20);
+  }
+
+  .sth__bottom > :global(.work-card) {
+    flex-shrink: 0;
+  }
+
+  /* ---------- Планшет ---------- */
+  @media (max-width: 1100px) {
+    .sth {
+      padding-top: var(--space-128);
+    }
+    .sth__bottom {
+      flex-direction: column;
+      align-items: stretch;
+      margin-top: var(--space-48);
+    }
+    .sth__lead {
+      max-width: none;
+    }
+    .sth__bottom > :global(.work-card) {
+      width: min(100%, 480px);
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .sth {
+      padding-top: var(--space-120);
+      padding-bottom: var(--space-96); /* плаваюча панель браузера на iPhone лежить поверх низу екрана */
+    }
+    /* хлібних крихт на телефоні немає (правило власниці 24.11.2026) */
+    .sth__crumbs {
+      display: none;
+    }
+    .sth__meta {
+      justify-content: flex-end;
+    }
+    .sth__head {
+      gap: var(--space-24);
+    }
+    .sth__tags {
+      margin-top: 0;
+    }
+    /* «with intent» — під словом праворуч, щоб не виходити за край екрана */
+    .sth__script {
+      left: auto;
+      right: 0;
+      top: 100%;
+    }
+    .sth__sub {
+      padding-left: 0;
+      padding-top: var(--space-32);
+      font-size: var(--text-h2);
+    }
+    /* кнопки на всю ширину екрана, між ними 12 */
+    .sth__intro {
+      align-items: stretch;
+    }
+    .sth__actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-12);
+    }
+    .sth__bottom > :global(.work-card) {
+      width: 100%;
+    }
+  }
+</style>

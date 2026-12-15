@@ -5,6 +5,8 @@
  * Display L великими літерами у два рядки (другий з відступом). Заголовок трохи заходить на фото.
  * Низ: ліворуч текст на все місце до фото (рукописне «our story», номер, вступ Body L, текст Body M, «Про студію»,
  * соцмережі), притиснутий до низу; праворуч портрет 720 × 922 до самого низу блоку.
+ * Той самий блок стоїть на сторінці «Студія» як «Засновниця студії» — з іншими текстами через `content`
+ * (рішення власниці 15.12.2026: дизайн як на головній, міняються лише тексти).
  */
 import { Image } from 'astro:assets';
 import portrait from '../assets/about/portrait.jpg';
@@ -12,14 +14,36 @@ import ArrowCircle from '../assets/icons/arrow-circle.svg';
 import RevealWords from './RevealWords.astro';
 import { keepLastWords, localePath, socialLinks, ui, type Locale } from '../i18n/ui';
 
-interface Props {
-  locale: Locale;
+/** Тексти блоку, коли він стоїть не на головній */
+export interface AboutContent {
+  /** id секції (якір) і префікс id заголовка */
+  id: string;
+  eyebrow: string;
+  muted: string;
+  lead: [string, string];
+  script: string;
+  intro: string;
+  text: string[];
+  links: { label: string; href: string; external: boolean }[];
+  alt: string;
+  /** найдовший рядок акценту (з відступом) в em, виміряно в браузері: кирилиця ширша за оцінку з кількості літер */
+  fit?: number;
 }
 
-const { locale } = Astro.props;
+interface Props {
+  locale: Locale;
+  content?: AboutContent;
+}
+
+const { locale, content } = Astro.props;
 const t = ui[locale].about;
 // соцмережі в порядку макета: Behance, Instagram, LinkedIn
-const socials = ['Behance', 'Instagram', 'LinkedIn'].map((n) => socialLinks.find((s) => s.name === n)!);
+const socials = content
+  ? content.links
+  : ['Behance', 'Instagram', 'LinkedIn']
+      .map((n) => socialLinks.find((s) => s.name === n)!)
+      .map((s) => ({ label: s.name, href: s.href, external: true }));
+const titleId = content ? `${content.id}-title` : 'about-title';
 
 // Акцентне речення у два рядки: після тире, а якщо його немає — посередині за довжиною
 function splitLead(text: string): [string, string] {
@@ -37,16 +61,25 @@ function splitLead(text: string): [string, string] {
   }
   return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
 }
-const [leadA, leadB] = splitLead(t.lead);
+const [leadA, leadB] = content?.lead ?? splitLead(t.lead);
 // найдовший рядок (з відступом другого) — щоб довгі мови зменшували шрифт і не виходили за край
 const chars = Math.max(leadA.length, leadB.length + 2);
+const fit = content?.fit ?? chars * 0.78;
 ---
 
-<section class="about" aria-labelledby="about-title" style={`--lead-chars: ${chars}`}>
+<section class="about" id={content?.id} aria-labelledby={titleId} style={`--lead-fit: ${fit}`}>
   <div class="about__top">
-    <p class="about__studio" aria-hidden="true">Lindigo Design Studio</p>
-    <h2 class="about__title" id="about-title">
-      <span class="about__muted">{t.leadMuted}</span>
+    {
+      content ? (
+        <p class="about__studio">{content.eyebrow}</p>
+      ) : (
+        <p class="about__studio" aria-hidden="true">
+          Lindigo Design Studio
+        </p>
+      )
+    }
+    <h2 class="about__title" id={titleId}>
+      <span class="about__muted">{content?.muted ?? t.leadMuted}</span>
       {' '}
       <span class="about__accent">
         <span class="about__line">{leadA}</span>
@@ -58,22 +91,25 @@ const chars = Math.max(leadA.length, leadB.length + 2);
 
   <div class="about__bottom grid">
     <div class="about__text">
-      <p class="about__script" aria-hidden="true">our story</p>
       <!-- вступ проявляється під час гортання (рішення Яни 23.11.2026) -->
-      <p class="about__intro" data-reveal-text><RevealWords text={keepLastWords(t.intro)} /></p>
+      <p class="about__intro" data-reveal-text><RevealWords text={keepLastWords(content?.intro ?? t.intro)} /></p>
       <div class="about__body">
-        {t.text.map((p) => <p data-reveal-text><RevealWords text={keepLastWords(p)} /></p>)}
+        {(content?.text ?? t.text).map((p) => <p data-reveal-text><RevealWords text={keepLastWords(p)} /></p>)}
       </div>
-      <a class="about__more" href={localePath(locale, '/studio/')}>
-        {t.more}
-        <ArrowCircle class="about__arrow" width="36" height="36" aria-hidden="true" />
-      </a>
+      {
+        !content && (
+          <a class="about__more" href={localePath(locale, '/studio/')}>
+            {t.more}
+            <ArrowCircle class="about__arrow" width="36" height="36" aria-hidden="true" />
+          </a>
+        )
+      }
       <ul class="about__social">
         {
           socials.map((s) => (
             <li>
-              <a href={s.href} target="_blank" rel="noopener noreferrer">
-                {s.name}
+              <a href={s.href} {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                {s.label}
               </a>
             </li>
           ))
@@ -81,8 +117,11 @@ const chars = Math.max(leadA.length, leadB.length + 2);
       </ul>
     </div>
 
+    <!-- рукописний напис унизу, заходить на портрет (рішення власниці 15.12.2026, як у макеті «Засновниці») -->
+    <p class="about__script" data-script aria-hidden="true">{content?.script ?? 'our story'}</p>
+
     <div class="about__photo">
-      <Image src={portrait} alt="" widths={[480, 720, 1440]} sizes="(max-width: 900px) 100vw, 45vw" loading="lazy" />
+      <Image src={portrait} alt={content?.alt ?? ''} widths={[480, 720, 1440]} sizes="(max-width: 900px) 100vw, 45vw" loading="lazy" />
     </div>
   </div>
 </section>
@@ -130,7 +169,7 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     --accent-size: min(
       var(--text-display-l),
       calc(var(--text-display-l) * 100vw / 1512px),
-      calc((100vw - 2 * var(--gutter)) / (var(--lead-chars) * 0.78))
+      calc((100vw - 2 * var(--gutter)) / var(--lead-fit))
     );
     display: flex;
     flex-direction: column;
@@ -184,15 +223,19 @@ const chars = Math.max(leadA.length, leadB.length + 2);
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-40);
-    padding: var(--space-120) 0 var(--space-96);
+    padding-top: var(--space-120);
   }
 
-  /* «our story» — Script M, праворуч у колонці тексту, над номером (Figma: не заходить на портрет) */
+  /* «our story» / «behind the lens» — Script M унизу, на 8 вище за низ портрета;
+     кінець напису заходить на портрет на 104 (Figma «Засновниця студії» 111:24066) */
   .about__script {
-    align-self: flex-end;
-    margin-right: var(--space-16);
-    /* Figma: низ напису на 20 вище за вступ; проміжок колонки 40, тож піднімаємо на 20 */
-    margin-bottom: calc(-1 * var(--space-20));
+    position: absolute;
+    z-index: 2;
+    bottom: var(--space-8);
+    left: calc((100% + var(--grid-gap)) / 2 + var(--space-96) + var(--space-8));
+    transform: translateX(-100%);
+    margin: 0;
+    pointer-events: none;
     color: var(--text-accent);
     font-family: var(--font-script);
     font-weight: var(--text-script-m--font-weight);
@@ -323,7 +366,7 @@ const chars = Math.max(leadA.length, leadB.length + 2);
       margin-bottom: var(--space-40);
     }
     .about__title {
-      --accent-size: calc((100vw - 2 * var(--gutter)) / (var(--lead-chars) * 0.78));
+      --accent-size: calc((100vw - 2 * var(--gutter)) / var(--lead-fit));
       align-self: stretch;
       align-items: flex-start;
     }
@@ -334,9 +377,16 @@ const chars = Math.max(leadA.length, leadB.length + 2);
       grid-column: 1 / -1;
       padding: var(--space-40) 0 var(--space-56);
     }
+    /* текст над портретом: напис — у правому нижньому куті портрета */
     .about__script {
-      align-self: flex-start;
-      margin: 0;
+      left: auto;
+      right: var(--space-16);
+      bottom: var(--space-16);
+      transform: none;
+    }
+    /* у світлій темі напис на темному фото — світлий */
+    :global(:root[data-theme='light']) .about__script {
+      color: var(--milk-100);
     }
     .about__photo {
       grid-column: 1 / -1;

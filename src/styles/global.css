@@ -281,6 +281,7 @@
   --aspect-project-tall: 435 / 592; /* картка «Інші зйомки» (фото й контент) */
   --aspect-solution: 548 / 360; /* фото рішення, «Ваша ситуація» сторінки «Послуги» */
   --aspect-about-photo: 664 / 922; /* портрет «Про студію» */
+  --aspect-manifest-photo: 240 / 152; /* овальне фото в «Маніфесті» сторінки «Студія» (Figma 111:23660) */
   --aspect-principles-photo: 435 / 582; /* фото «Принципи» (Figma «Lindigo design new site», 13.12.2026) */
   --aspect-review-photo: 3 / 2; /* фото роботи в «Відгуках», горизонтальне */
   --aspect-philosophy-photo: 200 / 320; /* фото маків у «Філософії» */

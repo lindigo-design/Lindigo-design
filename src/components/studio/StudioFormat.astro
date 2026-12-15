@@ -1,0 +1,135 @@
+---
+/**
+ * «Формат співпраці» сторінки «Студія» (Figma «Lindigo design new site», «07 Формат співпраці»: темна 109:52285,
+ * світла 109:52626; 15.12.2026). Заголовок блоку — спільний StudioHead.
+ * Тло — фото маків з прозорістю 20 % (як у Figma; власниця замінила фото 15.12.2026, щоб не повторювалося у футері).
+ * Нижче: ліворуч (435) «Франція · дистанційно» (H4) і короткий опис, праворуч (779) три абзаци; усі тексти Body L.
+ */
+import { Image } from 'astro:assets';
+import StudioHead from './StudioHead.astro';
+import bg from '../../assets/studio/format-poppies.jpg';
+import { keepLastWords, type Locale } from '../../i18n/ui';
+import type { StudioText } from '../../i18n/studio';
+
+interface Props {
+  locale: Locale;
+  content: StudioText['format'];
+}
+
+const { locale, content: t } = Astro.props;
+/** Найдовше слово заголовка блоку в em: на планшеті й телефоні за ним заголовок зменшується */
+const fit: Record<Locale, number> = { uk: 8.3, fr: 8.8, en: 8.6 };
+---
+
+<section class="st-fmt" aria-labelledby="st-fmt-title">
+  <div class="st-fmt__bg" aria-hidden="true">
+    <Image src={bg} alt="" widths={[768, 1280, 1530]} sizes="100vw" loading="lazy" />
+  </div>
+  <StudioHead eyebrow={t.eyebrow} title={t.title} id="st-fmt-title" fit={fit[locale]} />
+
+  <div class="st-fmt__cols">
+    <div class="st-fmt__place">
+      <h3 class="st-fmt__heading">{t.place}</h3>
+      <p class="st-fmt__p">{keepLastWords(t.placeText)}</p>
+    </div>
+    <div class="st-fmt__text">
+      {t.text.map((p) => <p class="st-fmt__p">{keepLastWords(p)}</p>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .st-fmt {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-96);
+    padding: var(--space-96) var(--gutter);
+    background: var(--bg-page);
+  }
+
+  .st-fmt__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .st-fmt__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  .st-fmt__cols {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-48);
+  }
+
+  .st-fmt__place {
+    flex: 0 1 435px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .st-fmt__text {
+    flex: 0 1 779px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .st-fmt__heading {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+
+  .st-fmt__p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
+  }
+
+  @media (max-width: 1100px) {
+    .st-fmt {
+      gap: var(--space-64);
+    }
+    .st-fmt__cols {
+      flex-direction: column;
+      gap: var(--space-40);
+    }
+    .st-fmt__place,
+    .st-fmt__text {
+      flex: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .st-fmt {
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
+    }
+    .st-fmt__cols {
+      gap: var(--space-32);
+    }
+    .st-fmt__heading {
+      font-size: var(--text-h4-mobile);
+      line-height: var(--text-h4-mobile--line-height);
+    }
+  }
+</style>

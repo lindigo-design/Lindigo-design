@@ -1,0 +1,39 @@
+---
+/**
+ * «Засновниця студії» (Figma «Lindigo design new site»: 111:24066 темна, 109:52574 світла).
+ * Дизайн — блок «Про студію» з головної (About.astro), змінюються лише тексти
+ * (рішення власниці 15.12.2026). На блок веде картка засновниці з першого екрана (#founder).
+ */
+import About from '../About.astro';
+import { localePath, socialLinks, type Locale } from '../../i18n/ui';
+import type { StudioText } from '../../i18n/studio';
+
+interface Props {
+  locale: Locale;
+  content: StudioText['founder'];
+}
+
+const { locale, content: t } = Astro.props;
+/** Найдовший рядок заголовка з відступом в em (виміряно в браузері, з запасом) */
+const fit: Record<Locale, number> = { uk: 12.2, fr: 11.6, en: 7.9 };
+const links = [
+  ...socialLinks.filter((l) => l.name !== 'Instagram').map((l) => ({ label: l.name, href: l.href, external: true })),
+  { label: t.portfolio, href: localePath(locale, '/realisations/'), external: false },
+];
+---
+
+<About
+  locale={locale}
+  content={{
+    id: 'founder',
+    eyebrow: t.eyebrow,
+    muted: t.role,
+    lead: t.title,
+    script: 'behind the lens',
+    intro: t.lead,
+    text: t.text,
+    links,
+    alt: t.alt,
+    fit: fit[locale],
+  }}
+/>

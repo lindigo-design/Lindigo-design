@@ -7,6 +7,8 @@
  * Перше фото можна замінити (photo, photoPosition): на сторінці UI/UX — тюльпан (Figma 12:4472).
  * Кнопки — як і раніше: головна «Обговорити проєкт» (повідомлення), друга — дзвінок (рішення Яни 24.11.2026).
  * Інша сторінка може дати свої адреси кнопок (links): на «Контактах» — калькулятор і роботи (Figma 67:38305).
+ * Рядки можна задати самому (content.rows) і додати четвертий рядок кольору акценту (content.accent):
+ * на «Студії» — «У кожної | співпраці є | початок – | розмова.» (Figma 109:52201, 15.12.2026).
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -22,7 +24,7 @@ interface Props {
    * Тексти для іншої сторінки (напр. «Заклик до дії» сторінки послуги); без них — тексти головної.
    * text — масив: кожен елемент з нового рядка. call і message — підписи кнопок.
    */
-  content?: { title: string; text: string[]; call: string; message: string };
+  content?: { title?: string; text: string[]; call: string; message: string; rows?: [string, string, string]; accent?: string };
   /** Фото першої пігулки замість ранункулуса */
   photo?: ImageMetadata;
   /** Яку частину фото показати в пігулці (object-position) */
@@ -38,13 +40,14 @@ const t = ui[locale].cta;
 const menu = ui[locale].menu;
 const lines = content ? content.text : [t.text];
 const title = content?.title ?? t.title;
+const accent = content?.accent;
 
 // Заголовок у три рядки: останнє слово — третій рядок, решта навпіл (перший рядок не довший)
 // «Розкажіть | про свій | проєкт», «Parlez-nous | de votre | projet», «Tell us | about your | project»
 const words = title.split(' ');
 const last = words.pop() ?? '';
 const firstCount = Math.max(1, Math.floor(words.length / 2));
-const [row1, row2, row3] = [words.slice(0, firstCount).join(' '), words.slice(firstCount).join(' '), last];
+const [row1, row2, row3] = content?.rows ?? [words.slice(0, firstCount).join(' '), words.slice(firstCount).join(' '), last];
 ---
 
 <section class="cta" aria-labelledby="cta-title">
@@ -63,6 +66,7 @@ const [row1, row2, row3] = [words.slice(0, firstCount).join(' '), words.slice(fi
       <span>{row3}</span>
       <span class="cta__pill" aria-hidden="true"><Image src={bouquet} alt="" widths={[240, 480, 720]} sizes="240px" loading="lazy" /></span>
     </span>
+    {accent && <>{' '}<span class="cta__row cta__accent">{accent}</span></>}
   </h2>
 
   <div class="cta__bottom">
@@ -123,6 +127,10 @@ const [row1, row2, row3] = [words.slice(0, firstCount).join(' '), words.slice(fi
     height: 100%;
     object-fit: cover;
     object-position: var(--pill-pos, 50% 50%);
+  }
+
+  .cta__accent {
+    color: var(--text-accent);
   }
 
   .cta__bottom {

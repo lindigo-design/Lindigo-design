@@ -1,0 +1,204 @@
+---
+/**
+ * «Принципи роботи» сторінки «Студія» (Figma «Lindigo design new site», «04 Принципи роботи»: темна 109:52032,
+ * світла 109:52539; 15.12.2026).
+ * Фон: тюльпани на 30 % (те саме фото, що в «Як ми працюємо»; однакове в обох темах). Згори 160, знизу 96.
+ * Заголовок блоку — спільний StudioHead. Нижче: ліворуч фото айдентики Fleurs de Matisa на всю висоту колонки,
+ * праворуч (664) чотири принципи: номер H1 (акцент), назва H3, опис Body M; між принципами 40 і лінія.
+ */
+import { Image } from 'astro:assets';
+import StudioHead from './StudioHead.astro';
+import bg from '../../assets/backgrounds/tulips-dark.jpg';
+import photo from '../../assets/studio/stationery.jpg';
+import { keepLastWords, type Locale } from '../../i18n/ui';
+import type { StudioText } from '../../i18n/studio';
+
+interface Props {
+  locale: Locale;
+  content: StudioText['principles'];
+}
+
+const { locale, content: t } = Astro.props;
+/** Найдовше слово заголовка блоку в em: на планшеті й телефоні за ним заголовок зменшується */
+const fit: Record<Locale, number> = { uk: 6.9, fr: 5, en: 5.5 };
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="st-pr" aria-labelledby="st-pr-title">
+  <div class="st-pr__bg" aria-hidden="true">
+    <Image src={bg} alt="" widths={[768, 1280, 1530]} sizes="100vw" loading="lazy" />
+  </div>
+
+  <StudioHead eyebrow={t.eyebrow} title={t.title} id="st-pr-title" fit={fit[locale]} />
+
+  <div class="st-pr__row">
+    <div class="st-pr__photo">
+      <Image src={photo} alt="" widths={[640, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" loading="lazy" />
+    </div>
+
+    <ol class="st-pr__list" data-reveal-soft>
+      {
+        t.items.map((item, i) => (
+          <li class="st-pr__item">
+            <span class="st-pr__num" aria-hidden="true">{pad(i + 1)}</span>
+            <h3 class="st-pr__title">{item.title}</h3>
+            <p class="st-pr__text">{keepLastWords(item.text)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .st-pr {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-96);
+    padding: var(--space-160) var(--gutter) var(--space-96);
+    overflow: hidden;
+    background: var(--bg-page);
+  }
+
+  .st-pr__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .st-pr__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 13%;
+  }
+
+  .st-pr__row {
+    display: flex;
+    gap: var(--space-48);
+  }
+
+  /* Фото на всю висоту колонки з принципами */
+  .st-pr__photo {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-8);
+  }
+
+  /* Фото не задає висоту ряду: її задає колонка з принципами */
+  .st-pr__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .st-pr__list {
+    flex: 0 1 664px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .st-pr__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-top: var(--space-24);
+  }
+
+  .st-pr__item + .st-pr__item {
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .st-pr__num {
+    color: var(--text-accent);
+    font-family: var(--font-display);
+    font-weight: var(--text-h1--font-weight);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+  }
+
+  .st-pr__title {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+  }
+
+  .st-pr__text {
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-body-m--letter-spacing);
+  }
+
+  /* Планшет і телефон: фото над принципами, широке */
+  @media (max-width: 1100px) {
+    .st-pr {
+      gap: var(--space-64);
+      padding-top: var(--space-120);
+    }
+    .st-pr__row {
+      flex-direction: column;
+      gap: var(--space-40);
+    }
+    .st-pr__photo {
+      flex: none;
+      aspect-ratio: var(--aspect-photo-wide);
+    }
+    .st-pr__list {
+      flex: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .st-pr {
+      gap: var(--space-40);
+      padding: var(--space-56) var(--gutter);
+    }
+    .st-pr__list {
+      gap: var(--space-32);
+    }
+  }
+
+  /* Поява під час прокрутки, як у «Принципах» головної (скрипт reveal-row ставить --n і is-visible):
+     принципи проявляються по черзі з кроком 0,15 с. Без JS і з «зменшити рух» видно одразу. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .st-pr__item {
+      opacity: 0;
+      translate: 0 var(--space-24);
+      transition:
+        opacity 0.8s var(--ease-out-in) calc(var(--n, 0) * 0.15s + 0.2s),
+        translate 0.8s var(--ease-out-in) calc(var(--n, 0) * 0.15s + 0.2s);
+    }
+    :global(html.js) .st-pr__list.is-visible .st-pr__item {
+      opacity: 1;
+      translate: none;
+    }
+  }
+</style>
+
+<script>
+  // Принципи з'являються по черзі, коли список піднявся до 60 % висоти екрана
+  import '../../scripts/reveal-row';
+</script>

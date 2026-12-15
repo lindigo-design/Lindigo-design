@@ -13,7 +13,7 @@ const readyPaths = new Set(['/realisations/fleurs-de-matisa/']);
  */
 export const stubPaths: string[] = [
   ...new Set([
-    ...menuPaths.filter((p) => p !== '/services/' && p !== '/contact/' && p !== '/realisations/' && p !== '/blog/'), // готові: «Послуги» (src/pages/services/index.astro), «Контакти» (src/pages/contact.astro), «Роботи» (src/pages/realisations/index.astro), «Блог» (src/pages/blog/index.astro)
+    ...menuPaths.filter((p) => p !== '/services/' && p !== '/contact/' && p !== '/realisations/' && p !== '/blog/' && p !== '/studio/'), // готові: «Послуги» (src/pages/services/index.astro), «Контакти» (src/pages/contact.astro), «Роботи» (src/pages/realisations/index.astro), «Блог» (src/pages/blog/index.astro), «Студія» (src/pages/studio.astro)
     ...featuredWorks.map((w) => `/realisations/${w.slug}/`),
     ...uiuxProjects.map((p) => `/realisations/${p.slug}/`),
     ...workPaths, // картки каталогу «Роботи»
