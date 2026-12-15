@@ -324,6 +324,17 @@ const total = t.items.length;
     transform-origin: 50% 0;
     will-change: transform;
   }
+  /* У стопці обводка помітніша, щоб картки відділялися одна від одної (рішення власниці, 15.12.2026) */
+  /* Обводка світліша за тон картки: у світлій темі — найсвітліший молочний,
+     у темній — молочний на 40 %. Затемнення накритої картки лягає всередину, обводку не ховає */
+  .directions.is-stacked .direction,
+  .directions__list.is-sticky .direction {
+    border-color: var(--border-strong);
+  }
+  :global(:root[data-theme='light']) .directions.is-stacked .direction,
+  :global(:root[data-theme='light']) .directions__list.is-sticky .direction {
+    border-color: var(--milk-50);
+  }
   /* фото на всю висоту картки */
   .directions.is-stacked .direction__media {
     height: auto;
@@ -333,9 +344,9 @@ const total = t.items.length;
   .directions__list.is-sticky .direction::after {
     content: '';
     position: absolute;
-    inset: -1px;
+    inset: 0;
     z-index: 3;
-    border-radius: inherit;
+    border-radius: calc(var(--radius-16) - 1px);
     background: color-mix(in srgb, var(--bg-page) 85%, var(--text-accent));
     opacity: calc(var(--cover, 0) * 0.8);
     pointer-events: none;
@@ -450,6 +461,7 @@ const total = t.items.length;
   const BIG = '(min-width: 1800px)';
   const MAX_H_BIG = 960;
   const PEEK_BIG = 28;
+  const STEP = 0.025; // на скільки менша кожна наступна картка вглиб стопки
   const MIN_MEDIA = 112; // картка в стовпчик: фото не нижче за це, інакше стопка не вмикається
   // (112, а не 140: з довшими текстами карток FR на 390 × 844 інакше випадав зі стопки)
   const HOLD = 160;
@@ -546,12 +558,17 @@ const total = t.items.length;
       if (!stacked) return;
       const s = Math.min(travel, Math.max(0, -section.getBoundingClientRect().top));
       const pos = cards.map((_, k) => posAt(k, s));
-      cards.forEach((card, k) => {
-        // скільки наступна картка вже накрила цю: 0 — ще внизу, 1 — стала на своє місце
+      // скільки наступна картка вже накрила цю: 0 — ще внизу, 1 — стала на своє місце
+      const covers = cards.map((_, k) => {
         const next = pos[k + 1];
-        const cover = next === undefined ? 0 : Math.min(1, Math.max(0, 1 - (next - (T + (k + 1) * P)) / H));
-        card.style.transform = `translate3d(0, ${pos[k] - L}px, 0)` + (cover ? ` scale(${1 - 0.05 * cover})` : '');
-        card.style.setProperty('--cover', cover.toFixed(3));
+        return next === undefined ? 0 : Math.min(1, Math.max(0, 1 - (next - (T + (k + 1) * P)) / H));
+      });
+      cards.forEach((card, k) => {
+        // Піраміда: що більше карток лягло зверху, то менша картка — краї стопки сходинками
+        // (рішення власниці, 15.12.2026)
+        const depth = covers.slice(k).reduce((a, c) => a + c, 0);
+        card.style.transform = `translate3d(0, ${pos[k] - L}px, 0)` + (depth ? ` scale(${1 - STEP * depth})` : '');
+        card.style.setProperty('--cover', covers[k].toFixed(3));
       });
       // заголовок згасає, поки перша картка піднімається на його місце
       const lift = L - T > 0 ? (L - pos[0]) / (L - T) : 1;

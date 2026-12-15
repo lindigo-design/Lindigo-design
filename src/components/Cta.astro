@@ -158,6 +158,13 @@ const [row1, row2, row3] = content?.rows ?? [words.slice(0, firstCount).join(' '
     gap: var(--space-16);
   }
 
+  /* Планшет: Display L планшета (64) без зменшення, але не ширше за екран (рішення власниці, 15.12.2026) */
+  @media (min-width: 641px) and (max-width: 1100px) {
+    .cta__title {
+      font-size: min(var(--text-display-l), calc((100vw - 2 * var(--gutter)) / 12));
+    }
+  }
+
   @media (max-width: 640px) {
     .cta {
       gap: var(--space-40);

@@ -53,8 +53,9 @@ const withPhoto = !content || !!photo;
 const photoSrc = photo ?? stationery;
 const heading = content?.heading;
 const steps: (Step & { n: number })[] = t.steps.map((step: Step, i: number) => ({ ...step, n: i + 1 }));
-// Головна (Figma 12:11189, 15.12.2026): фото ліворуч, усі кроки стовпчиком праворуч
-const home = !content;
+// Головна (Figma 12:11189, 15.12.2026) і сторінки послуг з чотирма кроками (Figma 15.12.2026):
+// фото ліворуч, усі кроки стовпчиком праворуч
+const home = !content || (withPhoto && t.steps.length <= 4);
 const groups = home || !withPhoto ? [steps] : [steps.slice(0, 3), steps.slice(3)];
 const photoGroup = home ? 0 : 1;
 ---
@@ -74,7 +75,7 @@ const photoGroup = home ? 0 : 1;
 
   <div class="process__body">
   {
-    heading && (
+    heading && t.title && (
       <div class="process__intro">
         <p class="process__slogan">{t.title}</p>
         {lead && <p class="process__intro-lead">{keepLastWords(lead)}</p>}
@@ -324,10 +325,10 @@ const photoGroup = home ? 0 : 1;
     }
   }
 
-  /* Планшет: кроки по два, тож без лінії обидва кроки першого ряду */
+  /* Головна на планшеті: кроки один під одним (рішення власниці, 15.12.2026) */
   @media (min-width: 641px) and (max-width: 1100px) {
-    .process--home .step:nth-child(2) {
-      border-top: 0;
+    .process--home .process__steps--side {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

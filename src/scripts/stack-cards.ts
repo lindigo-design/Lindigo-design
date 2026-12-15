@@ -1,7 +1,8 @@
 /**
  * Стос карток, що накладаються одна на одну під час прокрутки (position: sticky в CSS блоку).
  * - `cover`: де стос працює — там скрипт пише кожній картці --cover (0 … 1: скільки її накрила наступна),
- *   блок по ньому затемнює накриту картку.
+ *   блок по ньому затемнює накриту картку. І --depth — скільки карток уже лягло зверху (сума --cover від цієї
+ *   картки й далі): блок може зменшувати картки вглиб, щоб стос стояв пірамідою.
  * - `phone`: де скрипт сам ставить списку клас (`className`, типово is-stacked) і рахує top кожної картки: під шапкою
  *   (96 + 8 × номер), а картка, вища за екран, прилипає низом до краю екрана — її видно цілу.
  */
@@ -25,16 +26,23 @@ export function stackCards(list: HTMLElement, cards: HTMLElement[], opts: { cove
   const update = () => {
     raf = 0;
     if (!cover.matches) {
-      cards.forEach((c) => c.style.removeProperty('--cover'));
+      cards.forEach((c) => {
+        c.style.removeProperty('--cover');
+        c.style.removeProperty('--depth');
+      });
       return;
     }
-    cards.forEach((card, k) => {
+    const covers = cards.map((card, k) => {
       const next = cards[k + 1];
-      if (!next) return;
-      const r = card.getBoundingClientRect();
+      if (!next) return 0;
       const stickTop = parseFloat(getComputedStyle(next).top) || 0;
       const left = next.getBoundingClientRect().top - stickTop; // скільки наступній ще їхати до свого місця
-      card.style.setProperty('--cover', Math.min(1, Math.max(0, 1 - left / r.height)).toFixed(3));
+      // offsetHeight, а не getBoundingClientRect: зменшення картки (scale) не впливає на розрахунок
+      return Math.min(1, Math.max(0, 1 - left / card.offsetHeight));
+    });
+    cards.forEach((card, k) => {
+      card.style.setProperty('--cover', covers[k].toFixed(3));
+      card.style.setProperty('--depth', covers.slice(k).reduce((a, c) => a + c, 0).toFixed(3));
     });
   };
   const onScroll = () => {

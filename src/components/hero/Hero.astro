@@ -366,8 +366,16 @@ const bgWidths = [768, 1280, 1920, 2752];
     .hero__gap {
       display: none;
     }
+    /* «always» — під останнім словом, правим краєм по ньому, щоб не виходило за край екрана */
+    .hero__title {
+      padding-bottom: var(--space-24);
+    }
     .hero__script {
-      bottom: var(--space-24);
+      top: calc(100% - var(--space-24));
+      right: 0;
+      bottom: auto;
+      left: auto;
+      margin-left: 0;
     }
     .hero__bottom {
       flex-direction: column;
@@ -401,17 +409,6 @@ const bgWidths = [768, 1280, 1920, 2752];
     .hero__line {
       margin-bottom: 0;
     }
-    /* «always» — під останнім словом, правим краєм по ньому, щоб не виходило за край екрана */
-    .hero__title {
-      padding-bottom: var(--space-24);
-    }
-    .hero__script {
-      top: calc(100% - var(--space-24));
-      right: 0;
-      bottom: auto;
-      left: auto;
-      margin-left: 0;
-    }
     .hero__sub {
       flex-direction: column;
       gap: var(--space-16);
@@ -444,6 +441,32 @@ const bgWidths = [768, 1280, 1920, 2752];
     }
     .hero__bottom > :global(.work-card) {
       width: 100%;
+    }
+  }
+  /* Планшет: кнопки по центру, під ними картка останньої роботи на ширину ряду кнопок
+     (рішення власниці, 15.12.2026). Середня колонка сітки — за шириною кнопок, картка в неї
+     не впливає (contain), опис — на всю ширину */
+  @media (min-width: 641px) and (max-width: 1100px) {
+    .hero__bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) fit-content(100%) minmax(0, 1fr);
+      gap: var(--space-32) 0;
+    }
+    .hero__intro {
+      display: contents;
+    }
+    .hero__lead {
+      grid-column: 1 / -1;
+    }
+    .hero__actions {
+      grid-column: 2;
+      justify-content: center;
+    }
+    .hero__bottom > :global(.work-card) {
+      grid-column: 2;
+      width: 100%;
+      margin-top: var(--space-16);
+      contain: inline-size;
     }
   }
 </style>

@@ -246,6 +246,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-radius: var(--radius-8);
   }
 
+  /* Комп'ютер: колонка рішення заввишки зі список, фото забирає місце, що лишилося над текстом, —
+     низ рішення збігається з низом списку (рішення власниці, 15.12.2026) */
+  @media (min-width: 1101px) {
+    .situations__body {
+      align-items: stretch;
+    }
+    .solution :global(.solution__img) {
+      flex: 1 1 0;
+      min-height: var(--space-160);
+      aspect-ratio: auto;
+    }
+  }
+
   .solution__text {
     font-weight: var(--text-body-m--font-weight);
     font-size: var(--text-body-m);

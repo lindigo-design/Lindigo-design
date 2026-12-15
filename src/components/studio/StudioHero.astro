@@ -296,6 +296,22 @@ const card = { slug: 'founder', title: t.card.name, cover: founderCover, href: '
     }
   }
 
+  /* Планшет і вузький ноутбук: «with intent» не вміщається праворуч від слова — під словом,
+     біля правого краю (рішення власниці, 15.12.2026). Слово на всю ширину рядка */
+  @media (min-width: 641px) and (max-width: 1279px) {
+    .sth__word {
+      align-self: stretch;
+    }
+    .sth__script {
+      left: auto;
+      right: 0;
+      top: 100%;
+    }
+    .sth__sub {
+      padding-top: var(--space-48);
+    }
+  }
+
   /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .sth {
@@ -337,6 +353,32 @@ const card = { slug: 'founder', title: t.card.name, cover: founderCover, href: '
     }
     .sth__bottom > :global(.work-card) {
       width: 100%;
+    }
+  }
+  /* Планшет: кнопки по центру, під ними картка останньої роботи на ширину ряду кнопок
+     (рішення власниці, 15.12.2026). Середня колонка сітки — за шириною кнопок, картка в неї
+     не впливає (contain), опис — на всю ширину */
+  @media (min-width: 641px) and (max-width: 1100px) {
+    .sth__bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) fit-content(100%) minmax(0, 1fr);
+      gap: var(--space-32) 0;
+    }
+    .sth__intro {
+      display: contents;
+    }
+    .sth__lead {
+      grid-column: 1 / -1;
+    }
+    .sth__actions {
+      grid-column: 2;
+      justify-content: center;
+    }
+    .sth__bottom > :global(.work-card) {
+      grid-column: 2;
+      width: 100%;
+      margin-top: var(--space-16);
+      contain: inline-size;
     }
   }
 </style>

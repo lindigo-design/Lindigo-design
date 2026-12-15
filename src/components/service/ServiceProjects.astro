@@ -142,7 +142,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
 
     <div class="projects__group" data-group>
-      <h3 class="projects__group-title">{c.clientGroup}</h3>
+      {c.clientGroup && <h3 class="projects__group-title">{c.clientGroup}</h3>}
       {
         c.features.map((p) => (
           <article class="feature" data-category={p.category} data-card>
@@ -502,7 +502,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* ---------- «Більше проєктів» ---------- */
   .projects__more {
     font-family: var(--font-display);
-    align-self: flex-start;
+    align-self: center;
     display: inline-flex;
     align-items: center;
     gap: var(--space-8);

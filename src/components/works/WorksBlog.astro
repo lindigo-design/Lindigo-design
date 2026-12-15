@@ -1,17 +1,20 @@
 ---
 /**
- * Блок «Блог» на сторінці «Роботи» (Figma «Lindigo design new site», 03 Блог 78:40499; 14.12.2026).
- * Фон --bg-surface. Ліворуч фото статті на 4 колонки з 12, праворуч мітка, H2 (назва статті), опис Body M
- * і перелік посилань: номер (Label), назва (Body L), кутова стрілка (як у меню); лінії між рядками.
+ * Блок «Блог» на сторінці «Роботи» (Figma «Lindigo design new site», «03 Блог · у стилі Принципів»
+ * 147:29268 темна, 147:29305 світла; 15.12.2026). Як «Принципи»: фон сторінки з трояндою на 20 %,
+ * заголовок блоку (мітка й Display L) з лінією знизу. Ліворуч фото статті на 5 колонок з 12, праворуч
+ * на 6 колонок: H2 (назва статті), опис Body M, «Читати статтю» з рукописною стрілкою і перелік статей:
+ * номер (Label), назва (Body L), стрілка; лінії між рядками.
  * При наведенні й фокусі на статті праворуч у рядку з'являється її обкладинка (з src/data/blog.ts; рішення власниці
  * 15.12.2026); у «Усі статті» обкладинки немає. На планшеті й телефоні обкладинок немає.
- * Блогу ще немає — посилання ведуть на заглушки (blogPaths у src/i18n/works.ts).
  */
 import { Image } from 'astro:assets';
 import photo from '../../assets/works/blog.jpg';
-import ArrowCorner from '../../assets/icons/arrow-corner.svg';
+import rose from '../../assets/backgrounds/principles-rose.jpg';
+import ArrowRight from '../../assets/icons/arrow-right.svg';
+import ArrowLink from '../ArrowLink.astro';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
-import { blogPaths, type WorksText } from '../../i18n/works';
+import { blogPaths, blogReadPath, type WorksText } from '../../i18n/works';
 import { blogArticles } from '../../data/blog';
 
 interface Props {
@@ -25,48 +28,116 @@ const coverOf = (path: string) => blogArticles.find((a) => path === `/blog/${a.s
 ---
 
 <section class="wb" aria-labelledby="wb-title">
-  <div class="wb__photo">
-    <Image src={photo} alt="" widths={[480, 800, 1067]} sizes="(max-width: 1100px) 100vw, 664px" loading="lazy" />
+  <div class="wb__bg" aria-hidden="true">
+    <Image src={rose} alt="" widths={[1024, 1600, 1920]} sizes="100vw" loading="lazy" />
   </div>
 
-  <div class="wb__text">
-    <p class="wb__label">{t.label}</p>
-    <h2 class="wb__title" id="wb-title">{keepLastWords(t.title)}</h2>
-    <p class="wb__lead">{keepLastWords(t.text)}</p>
+  <header class="wb__head">
+    <p class="wb__eyebrow">{t.eyebrow}</p>
+    <h2 class="wb__heading" id="wb-title">{t.heading}</h2>
+  </header>
 
-    <ol class="wb__list" aria-label={t.listLabel}>
-      {
-        t.links.map((name, i) => (
-          <li>
-            <a class="wb__link" href={localePath(locale, blogPaths[i])}>
-              <span class="wb__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span class="wb__name">{keepLastWords(name)}</span>
-              {coverOf(blogPaths[i]) && (
-                <Image class="wb__preview" src={coverOf(blogPaths[i])!} alt="" widths={[240, 480]} sizes="240px" loading="lazy" />
-              )}
-              <ArrowCorner class="wb__arrow" width="29" height="28" aria-hidden="true" />
-            </a>
-          </li>
-        ))
-      }
-    </ol>
+  <div class="wb__cols grid">
+    <div class="wb__photo">
+      <Image src={photo} alt="" widths={[480, 800, 1067]} sizes="(max-width: 1100px) 100vw, 548px" loading="lazy" />
+    </div>
+
+    <div class="wb__text">
+      <div class="wb__article">
+        <h3 class="wb__title">{keepLastWords(t.title)}</h3>
+        <p class="wb__lead">{keepLastWords(t.text)}</p>
+        <ArrowLink href={localePath(locale, blogReadPath)}>{t.read}</ArrowLink>
+      </div>
+
+      <ol class="wb__list" aria-label={t.listLabel}>
+        {
+          t.links.map((name, i) => (
+            <li>
+              <a class="wb__link" href={localePath(locale, blogPaths[i])}>
+                <span class="wb__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="wb__name">{keepLastWords(name)}</span>
+                {coverOf(blogPaths[i]) && (
+                  <Image class="wb__preview" src={coverOf(blogPaths[i])!} alt="" widths={[240, 480]} sizes="240px" loading="lazy" />
+                )}
+                <ArrowRight class="wb__arrow" width="20" height="20" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </div>
 </section>
 
 <style>
-  /* 12 колонок: фото — 4, текст — решта з додатковим відступом 24 (разом із проміжком 48, як було) */
+  /* Як «Принципи»: фон сторінки, троянда на 20 %, між заголовком блоку й колонками 96 */
   .wb {
-    display: grid;
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-    align-items: center;
-    column-gap: var(--grid-gap);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-96);
     padding: var(--space-96) var(--gutter);
-    background: var(--bg-surface);
+    background: var(--bg-page);
     color: var(--text-primary);
+    overflow: hidden;
+  }
+
+  .wb__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .wb__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+
+  /* ---------- Заголовок блоку ---------- */
+  .wb__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .wb__eyebrow,
+  .wb__num {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .wb__heading {
+    margin: 0;
+    color: var(--text-accent);
+    font-family: var(--font-display);
+    font-weight: var(--text-display-l--font-weight);
+    font-size: var(--text-display-l);
+    line-height: var(--text-display-l--line-height);
+    letter-spacing: var(--text-display-l--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* ---------- Колонки: фото — 1–5, текст — 7–12 ---------- */
+  .wb__cols {
+    align-items: start;
   }
 
   .wb__photo {
-    grid-column: 1 / span 4;
+    grid-column: 1 / span 5;
     overflow: hidden;
     border-radius: var(--radius-12);
   }
@@ -82,33 +153,22 @@ const coverOf = (path: string) => blogArticles.find((a) => path === `/blog/${a.s
   }
 
   .wb__text {
-    grid-column: 5 / -1;
-    padding-left: var(--space-24);
+    grid-column: 7 / -1;
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
+    gap: var(--space-48);
     min-width: 0;
   }
 
-  .wb__label,
-  .wb__num {
-    font-family: var(--font-body);
-    font-weight: var(--text-label--font-weight);
-    font-size: var(--text-label);
-    line-height: var(--text-label--line-height);
-    letter-spacing: var(--text-label--letter-spacing);
-    text-transform: uppercase;
-    color: var(--text-tertiary);
+  .wb__article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-24);
   }
 
-  .wb__label,
-  .wb__lead {
-    margin: 0;
-  }
-
-  /* між міткою й заголовком у макеті 40 */
   .wb__title {
-    margin: var(--space-16) 0 0;
+    margin: 0;
     color: var(--text-heading);
     font-family: var(--font-display);
     font-weight: var(--text-h2--font-weight);
@@ -118,6 +178,7 @@ const coverOf = (path: string) => blogArticles.find((a) => path === `/blog/${a.s
   }
 
   .wb__lead {
+    margin: 0;
     color: var(--text-secondary);
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
@@ -136,8 +197,8 @@ const coverOf = (path: string) => blogArticles.find((a) => path === `/blog/${a.s
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  /* Наведення і фокус — напівпрозорий фон, як у FAQ (рішення власниці 15.12.2026). Блок уже на фоні поверхні,
-     тож тут колір сторінки 60 %; бічні 24 у всіх рядків, щоб текст не стрибав */
+  /* Наведення і фокус — напівпрозорий фон, як у FAQ (рішення власниці 15.12.2026): колір поверхні 60 %;
+     бічні 24 у всіх рядків, щоб текст не стрибав */
   .wb__link {
     position: relative;
     display: flex;
@@ -162,13 +223,11 @@ const coverOf = (path: string) => blogArticles.find((a) => path === `/blog/${a.s
     transition: color 0.2s ease;
   }
 
-  /* Кутова стрілка, та сама, що на кнопках, 29 × 28 (рішення власниці 15.12.2026): у спокої прихована;
-     наведення й фокус — з'являється; натискання — більша. Дивиться в правий нижній кут */
+  /* Стрілка 20 (Figma): видно завжди; наведення й фокус — зсувається праворуч; натискання — більша */
   .wb__arrow {
     flex: none;
     color: var(--text-accent);
-    opacity: 0;
-    transform: translateX(calc(var(--space-12) * -1));
+    transform: translateX(calc(var(--space-8) * -1));
     transition:
       opacity var(--dur-btn) var(--ease-out-in),
       transform var(--dur-btn) var(--ease-out-in);
@@ -203,30 +262,27 @@ const coverOf = (path: string) => blogArticles.find((a) => path === `/blog/${a.s
   }
 
   .wb__link:active .wb__arrow {
-    opacity: 1;
     transform: scale(1.4);
   }
 
   @media (hover: hover) {
     .wb__link:hover {
-      background-color: color-mix(in srgb, var(--bg-page) 60%, transparent);
+      background-color: color-mix(in srgb, var(--bg-surface) 60%, transparent);
     }
     .wb__link:hover .wb__name {
       color: var(--text-accent);
     }
     .wb__link:hover:not(:active) .wb__arrow {
-      opacity: 1;
       transform: none;
     }
   }
   .wb__link:focus-visible {
-    background-color: color-mix(in srgb, var(--bg-page) 60%, transparent);
+    background-color: color-mix(in srgb, var(--bg-surface) 60%, transparent);
   }
   .wb__link:focus-visible .wb__name {
     color: var(--text-accent);
   }
   .wb__link:focus-visible:not(:active) .wb__arrow {
-    opacity: 1;
     transform: none;
   }
 
@@ -241,37 +297,42 @@ const coverOf = (path: string) => blogArticles.find((a) => path === `/blog/${a.s
   /* ---------- Планшет і телефон: фото над текстом ---------- */
   @media (max-width: 1100px) {
     .wb {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-40);
+      gap: var(--space-64);
+    }
+    .wb__cols {
+      row-gap: var(--space-48);
     }
     .wb__photo,
     .wb__text {
       grid-column: 1 / -1;
     }
-    .wb__text {
-      padding-left: 0;
-    }
     .wb__link :global(.wb__preview) {
       display: none;
     }
+    /* фото вертикальне у власній пропорції, як на комп'ютері й телефоні (рішення власниці, 15.12.2026) */
     .wb__photo :global(img) {
-      aspect-ratio: var(--aspect-works-site);
-      object-position: 50% 20%;
+      aspect-ratio: var(--aspect-blog-photo);
+      object-position: 50% 0;
     }
   }
 
   @media (max-width: 640px) {
     .wb {
-      gap: var(--space-32);
+      gap: var(--space-40);
       padding-block: var(--space-56);
+    }
+    .wb__head {
+      gap: var(--space-16);
+      padding-bottom: var(--space-24);
+    }
+    .wb__cols {
+      row-gap: var(--space-32);
+    }
+    .wb__text {
+      gap: var(--space-40);
     }
     .wb__link {
       padding-inline: var(--space-16);
-    }
-    /* фото вертикальне — на телефоні показуємо його у власній пропорції, як на комп'ютері */
-    .wb__photo :global(img) {
-      aspect-ratio: var(--aspect-blog-photo);
-      object-position: 50% 0;
     }
   }
 </style>

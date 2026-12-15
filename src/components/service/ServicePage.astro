@@ -33,7 +33,7 @@ import fashionWeek from '../../assets/services/photo/fashion-week.jpg';
 import eventDecor from '../../assets/services/photo/event-decor.jpg';
 import photoStages from '../../assets/services/photo/stages.jpg';
 import { allWorks, workTitle } from '../../data/works';
-import { servicePagesText, type ServicePageKey } from '../../i18n/service-pages';
+import { serviceCommon, servicePagesText, type ServicePageKey } from '../../i18n/service-pages';
 import { localePath, ui, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -44,6 +44,7 @@ interface Props {
 const { locale, service } = Astro.props;
 const t = servicePagesText[service][locale];
 const base = ui[locale].uiux;
+const common = serviceCommon[locale];
 
 /** Проєкт у картці: назва з каталогу «Роботи» (там і перекладені назви) і шлях кейсу */
 const work = (slug: string) => {
@@ -64,7 +65,7 @@ interface Setup {
   stagesPhoto: ImageMetadata;
   /** «Більше проєктів» — каталог робіт із фільтром за типом */
   moreType?: string;
-  /** Посилання банера під цінами */
+  /** Посилання банера під цінами («Отримати розрахунок» → «Контакти») */
   bannerPath: string;
 }
 
@@ -81,7 +82,7 @@ const setups: Record<ServicePageKey, Setup> = {
     layout: 'wide',
     stagesPhoto: luigiSite,
     moreType: 'sites',
-    bannerPath: '/services/shops/',
+    bannerPath: '/contact/',
   },
   shops: {
     path: '/services/shops/',
@@ -95,7 +96,7 @@ const setups: Record<ServicePageKey, Setup> = {
     layout: 'wide',
     stagesPhoto: haulOffroad,
     moreType: 'shops',
-    bannerPath: '/services/sites/',
+    bannerPath: '/contact/',
   },
   branding: {
     path: '/services/branding/',
@@ -119,7 +120,7 @@ const setups: Record<ServicePageKey, Setup> = {
     cards: [{ cover: flowerShop }, { cover: fashionWeek }, { cover: eventDecor }],
     layout: 'tall',
     stagesPhoto: photoStages,
-    bannerPath: '/services/sites/',
+    bannerPath: '/contact/',
   },
 };
 
@@ -128,7 +129,7 @@ const path = s.path;
 const feature = work(s.feature.slug);
 
 const projects: ProjectsContent = {
-  eyebrow: base.projects.eyebrow,
+  eyebrow: common.projectsEyebrow,
   heading: base.projects.heading,
   title: t.projects.title,
   lead: t.projects.lead,
@@ -137,8 +138,8 @@ const projects: ProjectsContent = {
   whatLabel: base.projects.whatLabel,
   didLabel: base.projects.didLabel,
   industryLabel: base.projects.industryLabel,
-  viewCase: base.projects.viewCase,
-  more: base.projects.more,
+  viewCase: common.viewCase,
+  more: t.projects.more,
   moreHref: localePath(locale, '/realisations/') + (s.moreType ? `?type=${s.moreType}` : '') + '#works-catalog',
   features: [{ title: feature.title, cover: s.feature.cover, href: feature.href, ...t.projects.feature }],
   cards: s.cards.map((c, i) => {
@@ -156,20 +157,24 @@ const hero = {
   titleSub: t.hero.titleSub,
   counter: t.hero.counter,
   lead: t.hero.lead,
+  primary: common.heroPrimary,
+  secondary: common.heroSecondary,
 };
 
-const stages = { ...base.stages, title: t.stages.title, steps: t.stages.steps };
+// Без вступу й без своєї кнопки: в останньому кроці «Записатися на дзвінок» і «Написати повідомлення»
+const stages = { eyebrow: common.stagesEyebrow, heading: base.stages.heading, title: t.stages.title, resultLabel: base.stages.resultLabel, steps: t.stages.steps };
 
 const pricing = {
   ...base.pricing,
+  eyebrow: common.pricingEyebrow,
   lead: t.pricing.lead,
   plans: t.pricing.plans,
   notes: [t.pricing.note, base.pricing.notes[1]],
   banner: t.pricing.banner,
 };
 
-const faq = { eyebrow: base.faq.eyebrow, title: t.faq.title, items: t.faq.items };
-const cta = { ...base.cta, text: t.cta };
+const faq = { items: t.faq.items, ask: common.ask };
+const cta = { ...base.cta, text: t.cta, message: common.ctaPrimary, call: common.ctaSecondary };
 ---
 
 <Base locale={locale} title={t.meta.title} description={t.hero.lead} path={path}>
@@ -184,12 +189,12 @@ const cta = { ...base.cta, text: t.cta };
       works={[{ slug: s.hero.slug, title: work(s.hero.slug).title, cover: s.hero.cover }]}
     />
     <ServiceMarquee services={t.hero.tags} servicesLabel={base.hero.tagsLabel} industries={base.hero.industries} industriesLabel={base.hero.industriesLabel} />
-    <ServiceAudience content={{ eyebrow: base.audience.eyebrow, ...t.audience }} />
+    <ServiceAudience content={{ eyebrow: common.audienceEyebrow, ...t.audience }} />
     <ServiceProjects locale={locale} id="projects" content={projects} />
     <Process locale={locale} content={stages} photo={s.stagesPhoto} />
     <ServicePricing locale={locale} content={pricing} bannerHref={localePath(locale, s.bannerPath)} />
     <Faq locale={locale} content={faq} />
-    <Cta locale={locale} content={cta} photo={ctaTulip} photoPosition="50% 9%" />
+    <Cta locale={locale} content={cta} photo={ctaTulip} photoPosition="50% 9%" links={{ message: '/contact/', call: '/contact/#message' }} />
   </main>
   <Footer locale={locale} path={path} />
 </Base>

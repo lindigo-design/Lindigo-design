@@ -373,6 +373,23 @@ const contact = [
     }
   }
 
+  /* Планшет: логотип згори, під ним «Сайт», «Соцмережі» і «Зв'язок» в один ряд (рішення власниці, 15.12.2026) */
+  @media (min-width: 641px) and (max-width: 1100px) {
+    .footer__top {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, max-content));
+      justify-content: space-between;
+      gap: var(--space-48) var(--space-24);
+    }
+    .footer__left,
+    .footer__right {
+      display: contents;
+    }
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
   @media (max-width: 760px) {
     .footer {
       gap: var(--space-56);
