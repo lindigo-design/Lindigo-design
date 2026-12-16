@@ -2,6 +2,7 @@
 /**
  * Сторінка блогу /blog/ (Figma «Lindigo design new site»: «Блог · Editorial · Dark» 83:46338, світла 83:45957; 14.12.2026).
  * Блоки: перший екран (спільний з «Роботами» WorksHero), головна стаття й сітка статей з рубриками (BlogList),
+ * між ними — «the journal» (будова блоку «Філософія» головної, Figma «03 Editorial · вступ блогу» 156:29626, 16.12.2026),
  * Instagram (спільний WorksInstagram), «Заклик до дії» з текстами головної, футер.
  */
 import Base from '../../layouts/Base.astro';
@@ -12,6 +13,8 @@ import Footer from '../Footer.astro';
 import WorksHero from '../works/WorksHero.astro';
 import WorksInstagram from '../works/WorksInstagram.astro';
 import BlogList from './BlogList.astro';
+import Philosophy from '../Philosophy.astro';
+import journalBg from '../../assets/blog/journal-bg.png';
 import { blogText } from '../../i18n/blog';
 import { worksText } from '../../i18n/works';
 import { blogArticles, blogPath } from '../../data/blog';
@@ -40,7 +43,9 @@ const card = {
   <Menu locale={locale} path={path} />
   <main>
     <WorksHero locale={locale} content={t.hero} fit={fit} actions={[{ label: ui[locale].cta.message, href: localePath(locale, '/contact/') }]} card={card} />
-    <BlogList locale={locale} />
+    <BlogList locale={locale}>
+      <Philosophy locale={locale} content={t.journal} script="the journal" bg={journalBg} fit={2000} />
+    </BlogList>
     <WorksInstagram content={worksText[locale].instagram} />
     <Cta locale={locale} />
   </main>

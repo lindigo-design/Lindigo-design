@@ -2,7 +2,8 @@
 /**
  * Картка статті (Figma «Блог · Editorial», 03 Статті 83:46653 і 07 Читайте також 83:47321; 14.12.2026):
  * обкладинка 434 × 244 (радіус 12), рубрика · хвилини читання (Label), назва (H4), опис (Body M).
- * У «Читайте також» — без опису (compact).
+ * У «Читайте також» — без опису (compact). У сітці блогу (shaped) обкладинки різної висоти — article.shape
+ * (Figma «Блог · Editorial · v2», 16.12.2026).
  * Уся картка клікабельна через посилання в назві. Наведення й фокус з клавіатури однакові:
  * фото трохи збільшується, назва — акцентним кольором, навколо картки — контур фокусу.
  */
@@ -17,16 +18,23 @@ interface Props {
   compact?: boolean;
   /** Рівень заголовка картки (h3 у сітці, h3 і в «Читайте також») */
   headingLevel?: 'h2' | 'h3';
+  /** Обкладинка з висотою за article.shape (сітка блогу) */
+  shaped?: boolean;
 }
 
-const { locale, article: a, compact = false, headingLevel = 'h3' } = Astro.props;
+const { locale, article: a, compact = false, headingLevel = 'h3', shaped = false } = Astro.props;
 const t = blogText[locale];
 const text = t.articles[a.slug];
 const meta = `${t.categories[a.category]} · ${t.minutes.replace('{n}', String(a.minutes))}`;
 const Heading = headingLevel;
 ---
 
-<article class:list={['bc', compact && 'bc--compact']} data-blog-card data-category={a.category}>
+<article
+  class:list={['bc', compact && 'bc--compact']}
+  style={shaped ? `--bc-aspect: var(--aspect-blog-cover-${a.shape})` : undefined}
+  data-blog-card
+  data-category={a.category}
+>
   <div class="bc__media">
     <Image src={a.cover} alt="" widths={[480, 720, 960]} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 434px" loading="lazy" />
   </div>
@@ -54,7 +62,7 @@ const Heading = headingLevel;
   }
 
   .bc__media {
-    aspect-ratio: var(--aspect-blog-card);
+    aspect-ratio: var(--bc-aspect, var(--aspect-blog-card));
     overflow: hidden;
     border-radius: var(--radius-12);
   }

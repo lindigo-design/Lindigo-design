@@ -15,6 +15,9 @@ export interface BlogText {
   minutes: string;
   newLabel: string;
   read: string;
+  /** Блок «the journal» між головною статтею і сіткою (Figma «03 Editorial · вступ блогу», 16.12.2026).
+   *  Рядки як у ui.philosophy.lines: *слово* — акцент, {curious} — рукописне слово, «|» — місце фото */
+  journal: { label: string; studio: string; caption: string; lines: string[] };
   filterLabel: string;
   all: string;
   categories: Record<BlogCategory, string>;
@@ -60,6 +63,12 @@ export const blogText: Record<Locale, BlogText> = {
     minutes: '{n} хв читання',
     newLabel: 'Нова стаття',
     read: 'Читати статтю',
+    journal: {
+      label: 'Про блог',
+      studio: 'Блог Lindigo design',
+      caption: 'Сайти · Бренди · Фото · Процес роботи',
+      lines: ['Пишемо про дизайн', '*простими* словами:', '{curious} що|варто *знати*,', 'перш ніж|замовити', 'сайт,|бренд', 'чи зйомку. {enjoy}'],
+    },
     filterLabel: 'Рубрики',
     all: 'Усі',
     categories: { uiux: 'UI/UX', sites: 'Сайти', shops: 'Магазини', branding: 'Брендинг', photo: 'Фото й контент', process: 'Як ми працюємо' },
@@ -103,6 +112,13 @@ export const blogText: Record<Locale, BlogText> = {
     minutes: `${'{n}'}${NBSP}min de lecture`,
     newLabel: 'Nouvel article',
     read: 'Lire l’article',
+    // ЧЕРНЕТКА перекладу з української — на вичитку
+    journal: {
+      label: 'À propos du blog',
+      studio: 'Le blog Lindigo Design',
+      caption: 'Sites · Marques · Photo · Processus',
+      lines: ['On parle de design', '*simplement* :', '{curious} ce qu’il|faut *savoir*', 'avant de|commander', 'un site,|une marque', 'ou un shooting. {enjoy}'],
+    },
     filterLabel: 'Rubriques',
     all: 'Tous',
     categories: { uiux: 'UI/UX', sites: 'Sites web', shops: 'Boutiques', branding: 'Branding', photo: 'Photo et contenu', process: 'Notre méthode' },
@@ -146,6 +162,13 @@ export const blogText: Record<Locale, BlogText> = {
     minutes: '{n} min read',
     newLabel: 'New article',
     read: 'Read the article',
+    // ЧЕРНЕТКА перекладу з української — на вичитку
+    journal: {
+      label: 'About the blog',
+      studio: 'Lindigo Design blog',
+      caption: 'Websites · Brands · Photo · Process',
+      lines: ['We write about design', 'in *plain* words:', '{curious} what|to *know*', 'before|ordering', 'a website,|a brand', 'or a shoot. {enjoy}'],
+    },
     filterLabel: 'Topics',
     all: 'All',
     categories: { uiux: 'UI/UX', sites: 'Websites', shops: 'Shops', branding: 'Branding', photo: 'Photo & content', process: 'How we work' },

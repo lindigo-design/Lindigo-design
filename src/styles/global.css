@@ -302,6 +302,12 @@
   --aspect-blog-photo: 548 / 746; /* фото статті, блок «Блог» */
   --aspect-blog-card: 434 / 244; /* обкладинка статті в сітці блогу й «Читайте також» (Figma 83:46653) */
   --aspect-blog-featured: 664 / 560; /* головна стаття на сторінці блогу */
+  /* Обкладинки в сітці статей блогу — колонки різної висоти (Figma «Блог · Editorial · v2», 04 Статті, 16.12.2026) */
+  --aspect-blog-cover-m: 434 / 480;
+  --aspect-blog-cover-l: 434 / 548;
+  --aspect-blog-cover-s: 434 / 412;
+  --aspect-blog-cover-wide: 434 / 299;
+  --aspect-blog-cover-tall: 434 / 685;
   --aspect-article-caption: 272 / 340; /* стаття: фото з підписом у вступі */
   --aspect-article-goal: 352 / 460; /* стаття: фото над «Почніть із цілі» */
   --aspect-article-numbers: 360 / 420; /* стаття: фото над «Подивіться на цифри» */
