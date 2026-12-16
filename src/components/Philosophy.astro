@@ -7,8 +7,11 @@
  * Рядки посередині діляться навпіл і обтікають фото, під нього заходять лише краї літер.
  * Рядки маніфесту в ui[locale].philosophy.lines: на комп'ютері кожен з нового рядка (як у макеті),
  * на планшеті й телефоні текст тече суцільно.
+ * Той самий блок стоїть у блозі («the journal»): тексти — content, рукописний підпис — script,
+ * фон — bg (одна картинка для обох тем, на 20 %, як у макеті блогу).
  */
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import bgDark from '../assets/philosophy/bg-dark.jpg';
 import bgLight from '../assets/philosophy/bg-light.jpg';
 import photo from '../assets/philosophy/photo-light.jpg';
@@ -16,10 +19,18 @@ import { ui, type Locale } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
+  /** Тексти блоку; без них — «Філософія» з ui[locale].philosophy */
+  content?: { label: string; studio: string; caption: string; lines: string[] };
+  /** Рукописний підпис угорі */
+  script?: string;
+  /** Фон для обох тем; без нього — маки «Філософії», свої для кожної теми */
+  bg?: ImageMetadata;
+  /** Ширина екрана (px), від якої маніфест має повний розмір; на вужчих він зменшується разом з екраном */
+  fit?: number;
 }
 
-const { locale } = Astro.props;
-const t = ui[locale].philosophy;
+const { locale, content, script = 'our philosophy', bg, fit = 1680 } = Astro.props;
+const t = content ?? ui[locale].philosophy;
 
 type Part = { kind: 'text' | 'accent' | 'script'; value: string };
 // *слово* — акцент, {meaning} / {human} — рукописне слово
@@ -44,14 +55,22 @@ const splitRows = lines.flatMap((halves, n) => (halves.length > 1 ? [n + 1] : []
 const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}` : '1 / -1';
 ---
 
-<section class="philo" aria-label={t.label}>
+<section class:list={['philo', { 'philo--own-bg': bg }]} aria-label={t.label} style={`--philo-fit: ${fit}px`}>
   <div class="philo__bg" aria-hidden="true">
-    <Image src={bgDark} alt="" class="philo__bg-img philo__bg-img--dark" quality={95} loading="lazy" />
-    <Image src={bgLight} alt="" class="philo__bg-img philo__bg-img--light" quality={95} loading="lazy" />
+    {
+      bg ? (
+        <Image src={bg} alt="" class="philo__bg-img" quality={95} loading="lazy" />
+      ) : (
+        <>
+          <Image src={bgDark} alt="" class="philo__bg-img philo__bg-img--dark" quality={95} loading="lazy" />
+          <Image src={bgLight} alt="" class="philo__bg-img philo__bg-img--light" quality={95} loading="lazy" />
+        </>
+      )
+    }
   </div>
 
   <div class="philo__meta">
-    <p class="philo__script philo__script--m" aria-hidden="true">our philosophy</p>
+    <p class="philo__script philo__script--m" aria-hidden="true">{script}</p>
     <p class="philo__label">{t.studio}</p>
   </div>
 
@@ -117,6 +136,11 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
     z-index: -1;
     opacity: 0.6;
     pointer-events: none;
+  }
+
+  /* Блог: свій фон на 20 % (Figma «03 Editorial · вступ блогу», обидві теми) */
+  .philo--own-bg .philo__bg {
+    opacity: 0.2;
   }
 
   .philo__bg :global(.philo__bg-img) {
@@ -258,16 +282,16 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
     object-fit: cover;
   }
 
-  /* Екрани вужчі за 1680: маніфест, фото й проміжок зменшуються разом з екраном
-     (повний розмір — від 1680, щоб половини рядків уміщались і на 1512) */
-  @media (min-width: 1101px) and (max-width: 1679px) {
+  /* Екрани вужчі за --philo-fit (1680 у «Філософії»): маніфест, фото й проміжок зменшуються разом з екраном
+     (повний розмір — від цієї ширини, щоб половини рядків уміщались і на 1512) */
+  @media (min-width: 1101px) {
     .philo__text {
-      --photo-width: calc(168px * 100vw / 1680px);
-      --photo-gap: calc(var(--space-128) * 100vw / 1680px);
-      font-size: calc(var(--text-display-l) * 100vw / 1680px);
+      --photo-width: min(168px, calc(168px * 100vw / var(--philo-fit)));
+      --photo-gap: min(var(--space-128), calc(var(--space-128) * 100vw / var(--philo-fit)));
+      font-size: min(var(--text-display-l), calc(var(--text-display-l) * 100vw / var(--philo-fit)));
     }
     .philo__script--xl {
-      font-size: calc(var(--text-script-xl) * 100vw / 1680px);
+      font-size: min(var(--text-script-xl), calc(var(--text-script-xl) * 100vw / var(--philo-fit)));
     }
   }
 

@@ -3,7 +3,11 @@
  * Сторінка блогу, блоки 02 і 03 (Figma «Блог · Editorial · Dark» 83:46338, світла 83:45957; 14.12.2026).
  * 02 Головна стаття: на --bg-surface фото 664 × 560 і текст поруч — «Нова стаття · рубрика · хвилини» (Label),
  * назва (H2), опис (Body L), «Читати статтю» (ArrowLink).
- * 03 Статті: рубрики-пігулки (aria-pressed), сітка по три картки (BlogCard), «Показати ще статті».
+ * 03 Статті: рубрики-пігулки (aria-pressed), три колонки карток з обкладинками різної висоти (BlogCard shaped;
+ * Figma «Блог · Editorial · v2» 156:29544, 16.12.2026), «Показати ще статті».
+ * Колонки — окремі списки: стаття n (серед показаних) стоїть у колонці n % 3 (на планшеті % 2, на телефоні одна).
+ * На планшеті обкладинки вертикальні, дві висоти шаховим порядком (рішення власниці, 16.12.2026).
+ * На комп'ютері остання картка кожної колонки тягнеться до низу найдовшої колонки: низ колонок на одному рівні (рішення власниці, 16.12.2026).
  *
  * Фільтр: без JavaScript видно всі статті. Скрипт ховає статті інших рубрик і показує перші PAGE штук;
  * «Показати ще» відкриває наступні й ховається, коли показано все. Для порожньої рубрики — повідомлення.
@@ -28,6 +32,9 @@ const featuredMeta = [t.newLabel, t.categories[featured.category], t.minutes.rep
 /** Скільки статей показувати до «Показати ще» */
 const PAGE = 6;
 const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key: c, label: t.categories[c] }))];
+/** Колонки без скрипту (комп'ютер): стаття n — у колонці n % 3; скрипт перекладає їх під ширину екрана */
+const COLS = 3;
+const columns = Array.from({ length: COLS }, (_, c) => rest.filter((_, n) => n % COLS === c));
 ---
 
 <section class="bf" aria-labelledby="bf-title">
@@ -44,6 +51,8 @@ const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key
   </div>
 </section>
 
+<slot />
+
 <section class="bl" aria-label={t.filterLabel} data-blog-list data-page={PAGE}>
   <div class="bl__chips" role="group" aria-label={t.filterLabel}>
     {
@@ -55,15 +64,19 @@ const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key
     }
   </div>
 
-  <ul class="bl__grid" role="list">
+  <div class="bl__grid" data-grid>
     {
-      rest.map((a) => (
-        <li class="bl__item" data-category={a.category}>
-          <BlogCard locale={locale} article={a} />
-        </li>
+      columns.map((col) => (
+        <ul class="bl__col" role="list">
+          {col.map((a, i) => (
+            <li class:list={['bl__item', { 'is-last': i === col.length - 1 }]} data-category={a.category}>
+              <BlogCard locale={locale} article={a} shaped />
+            </li>
+          ))}
+        </ul>
       ))
     }
-  </ul>
+  </div>
 
   <p class="bl__empty type-body-l" data-empty hidden>{t.empty}</p>
 
@@ -138,7 +151,7 @@ const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key
     border-radius: var(--radius-full);
     background: none;
     color: var(--text-primary);
-    font-family: var(--font-body);
+    font-family: var(--font-display); /* Figma: Button M — Unbounded SemiBold */
     font-weight: var(--text-button-m--font-weight);
     font-size: var(--text-button-m);
     line-height: var(--text-button-m--line-height);
@@ -158,13 +171,36 @@ const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key
     color: var(--bg-page);
   }
 
+  /* Колонки: між картками по вертикалі 56, між колонками 24 (Figma). Колонки однакової висоти (stretch),
+     а остання картка кожної тягнеться: її обкладинка стає вищою, і низ карток вирівнюється */
   .bl__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-64) var(--space-24);
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-24);
+  }
+  .bl__col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-56);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .bl__col:empty {
+    display: none;
+  }
+  .bl__item.is-last {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .bl__item.is-last > :global(.bc) {
+    flex-grow: 1;
+  }
+  .bl__item.is-last :global(.bc__media) {
+    flex-grow: 1;
   }
   .bl__item[hidden] {
     display: none;
@@ -194,9 +230,21 @@ const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key
     .bf__media {
       flex: none;
     }
-    .bl__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-48) var(--space-24);
+    .bl__col {
+      gap: var(--space-48);
+    }
+    /* Обкладинки вертикальні, дві висоти шаховим порядком (is-tall ставить скрипт; рішення власниці, 16.12.2026) */
+    .bl__item :global(.bc__media) {
+      aspect-ratio: var(--aspect-blog-cover-m);
+    }
+    .bl__item.is-tall :global(.bc__media) {
+      aspect-ratio: var(--aspect-blog-cover-l);
+    }
+    /* Остання картка не тягнеться: ряди повторюють висоти 1-го і 2-го рядів (рішення власниці, 16.12.2026) */
+    .bl__item.is-last,
+    .bl__item.is-last > :global(.bc),
+    .bl__item.is-last :global(.bc__media) {
+      flex-grow: 0;
     }
   }
 
@@ -219,8 +267,16 @@ const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key
       padding: var(--space-8) var(--space-16);
     }
     .bl__grid {
-      grid-template-columns: minmax(0, 1fr);
+      flex-direction: column;
       gap: var(--space-40);
+    }
+    .bl__col {
+      flex: none;
+      gap: var(--space-40);
+    }
+    /* Телефон: знову висоти з макета (article.shape), як на комп'ютері */
+    .bl__item :global(.bc__media) {
+      aspect-ratio: var(--bc-aspect, var(--aspect-blog-card));
     }
   }
 
@@ -235,7 +291,16 @@ const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key
   document.querySelectorAll<HTMLElement>('[data-blog-list]').forEach((list) => {
     const page = Number(list.dataset.page) || 6;
     const chips = Array.from(list.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-    const items = Array.from(list.querySelectorAll<HTMLElement>('[data-category]')).filter((el) => el.tagName === 'LI');
+    // Статті в порядку макета (рядками): колонки без скрипту — n % 3, тож повертаємо порядок за номером
+    const cols = Array.from(list.querySelectorAll<HTMLUListElement>('.bl__col'));
+    const byCol = cols.map((c) => Array.from(c.querySelectorAll<HTMLElement>(':scope > li')));
+    const items: HTMLElement[] = [];
+    for (let n = 0; byCol.some((c) => c.length); n++) {
+      const li = byCol[n % cols.length].shift();
+      if (li) items.push(li);
+    }
+    const tablet = window.matchMedia('(max-width: 1100px)');
+    const phone = window.matchMedia('(max-width: 640px)');
     const empty = list.querySelector<HTMLElement>('[data-empty]')!;
     const more = list.querySelector<HTMLElement>('[data-more]')!;
     let key = 'all';
@@ -243,8 +308,23 @@ const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key
 
     const render = () => {
       const matching = items.filter((el) => key === 'all' || el.dataset.category === key);
-      items.forEach((el) => (el.hidden = true));
-      matching.slice(0, limit).forEach((el) => (el.hidden = false));
+      const shown = matching.slice(0, limit);
+      items.forEach((el) => {
+        el.hidden = !shown.includes(el);
+        el.classList.remove('is-last', 'is-tall');
+      });
+      // показані — по колонках n % count, приховані — в кінець першої колонки
+      const count = phone.matches ? 1 : tablet.matches ? 2 : 3;
+      shown.forEach((el, n) => {
+        cols[n % count].append(el);
+        // планшет: висоти обкладинок шаховим порядком — у ряду ліва нижча, у наступному навпаки
+        if (count === 2 && (Math.floor(n / 2) + (n % 2)) % 2 === 1) el.classList.add('is-tall');
+      });
+      items.filter((el) => el.hidden).forEach((el) => cols[0].append(el));
+      cols.forEach((c) => {
+        const visible = Array.from(c.children).filter((el) => !(el as HTMLElement).hidden);
+        visible.at(-1)?.classList.add('is-last');
+      });
       empty.hidden = matching.length > 0;
       more.hidden = matching.length <= limit;
     };
@@ -266,6 +346,8 @@ const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key
       items.filter((el) => !el.hidden)[before]?.querySelector<HTMLAnchorElement>('a')?.focus();
     });
 
+    tablet.addEventListener('change', render);
+    phone.addEventListener('change', render);
     render();
   });
 </script>
