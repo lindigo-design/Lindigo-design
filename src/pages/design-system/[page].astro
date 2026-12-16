@@ -8,6 +8,9 @@ import Base from '../../layouts/Base.astro';
 import Button from '../../components/Button.astro';
 import Field from '../../components/Field.astro';
 import WorkCard from '../../components/WorkCard.astro';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import compareBefore from '../../assets/blog/redesign/before.jpg';
+import compareAfter from '../../assets/blog/redesign/after.jpg';
 import Footer from '../../components/Footer.astro';
 import ThemeSwitch from '../../components/ThemeSwitch.astro';
 import { featuredWorks } from '../../data/featured';
@@ -57,6 +60,12 @@ export function getStaticPaths() {
       <div class="ds__card">
         <WorkCard locale="uk" works={featuredWorks} />
       </div>
+    </section>
+
+    <section class="ds__section">
+      <h2 class="type-h5">До / після</h2>
+      <p class="type-body-s ds__muted">Тягніть мишею по картинці або Tab на повзунок і стрілки ← →.</p>
+      <BeforeAfter before={compareBefore} after={compareAfter} label="Порівняння сайту до і після редизайну" sizes="(max-width: 1100px) 100vw, 1000px" />
     </section>
   </main>
 

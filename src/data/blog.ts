@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import redesignFlorist from '../assets/blog/redesign-florist.jpg';
+import redesignCover from '../assets/blog/redesign/cover.jpg';
 import luigiContessi from '../assets/works/covers/luigi-contessi.jpg';
 import fleursDeMatisa from '../assets/works/covers/fleurs-de-matisa.jpg';
 import haulOffroad from '../assets/works/covers/haul-offroad.jpg';
@@ -31,7 +31,7 @@ export interface BlogArticle {
 }
 
 export const blogArticles: BlogArticle[] = [
-  { slug: 'preparer-refonte-site', category: 'sites', minutes: 8, cover: redesignFlorist, shape: 'm', ready: true },
+  { slug: 'preparer-refonte-site', category: 'sites', minutes: 8, cover: redesignCover, shape: 'm', ready: true },
   { slug: 'prix-site-web', category: 'sites', minutes: 6, cover: luigiContessi, shape: 'm' },
   { slug: 'logobook', category: 'branding', minutes: 5, cover: fleursDeMatisa, shape: 'l' },
   { slug: 'shopify-ou-code', category: 'shops', minutes: 7, cover: haulOffroad, shape: 'wide' },

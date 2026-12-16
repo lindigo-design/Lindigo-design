@@ -1,30 +1,39 @@
 ---
 /**
- * Стаття «Як підготуватися до редизайну сайту» (Figma «Стаття · Editorial · Dark» 83:47030, світла 83:46718; 14.12.2026).
- * Журнальна верстка розворотами:
- * 01 Вступ — хлібні крихти й «8 хв читання · автор» (Label), рубрика (Label, акцент) і заголовок Display L великими
- *    літерами; три колонки: вступ (Body L) і фото з підписом; фото + «Почніть із цілі»; фото + «Подивіться на цифри» (нижче на 120).
- * 02 — широке фото й текст (Body L); праворуч порада (Body M) і заголовок розділу: рукописне «honest look» і H1 великими літерами.
- * 03 Цитата на --bg-surface: Display L великими літерами по центру й рукописний підпис.
- * 04 Чек-лист — порада, заголовок розділу; «Матеріали» з фото; фото з «Приклади».
- * 05 Пов’язана послуга між лініями, 06 «Читайте також» (три картки BlogCard без опису), «Заклик до дії» головної, футер.
- * Відступи блоків — 120 / 56 (правило проєкту), у макеті 96.
- * На телефоні хлібні крихти сховані (рішення власниці).
+ * Стаття «Як підготуватися до редизайну сайту» (Figma «Стаття · Editorial · Dark · виправлена» 179:25697; 16.12.2026).
+ * Будова:
+ *  Обкладинка — рубрика й час читання (Label), заголовок великими літерами сходинкою в три рядки з рукописним «the guide».
+ *    У макеті Display L + Script XL; на сайті H1 + Script M, щоб довгі назви (fr) вміщалися (рішення власниці 16.12.2026).
+ *    фото на всю ширину, вступ: мітка студії + колонка (Body L, цитата H3).
+ *  Кроки 01–06, «Чекліст» і «Підсумок» — однакова шапка: лінія, мітка кроку (Label, акцент) і назва H2.
+ *    Сітка шапки й вузьких колонок: 192 · 888 · 192 з проміжками 40 (як у макеті, 1352).
+ *    Повторювані частини: лід (H3, акцент), «Наприклад» (лінія акценту ліворуч), «Ваш крок» (лінія акценту згори),
+ *    таблиці «два стовпці» (Label у шапці, Body L у рядках).
+ *  Крок 01 — слайдер «до / після» (BeforeAfter). Чекліст — Checkbox (можна відмічати, ніде не зберігається).
+ *  Цитата Design Council по центру з рукописним «listen first».
+ *  Підсумок — кнопка «Обговорити редизайн» на сторінку контактів; далі «Читайте також» (BlogCard) і футер.
+ * Відступи блоків — 120 / 56 за правилом проєкту (у макеті 80; рішення власниці 16.12.2026).
+ * Тексти — src/i18n/blog.ts (redesignArticleText), трьома мовами. У fr і en немає «Ваш крок» у кроках 03 і 06,
+ * а в кроці 01 є додатковий абзац (extra).
  */
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Menu from '../Menu.astro';
-import Cta from '../Cta.astro';
 import Footer from '../Footer.astro';
+import Button from '../Button.astro';
 import ArrowLink from '../ArrowLink.astro';
+import Checkbox from '../Checkbox.astro';
+import BeforeAfter from '../BeforeAfter.astro';
 import BlogCard from './BlogCard.astro';
-import florist from '../../assets/blog/redesign-florist.jpg';
-import datatixx from '../../assets/services/ui-ux/datatixx.jpg';
-import luigi from '../../assets/works/covers/luigi-contessi.jpg';
-import haul from '../../assets/works/covers/haul-offroad.jpg';
-import fleurs from '../../assets/works/covers/fleurs-de-matisa.jpg';
-import bouquet from '../../assets/services/photo/flower-shop.jpg';
+import cover from '../../assets/blog/redesign/cover.jpg';
+import before from '../../assets/blog/redesign/before.jpg';
+import after from '../../assets/blog/redesign/after.jpg';
+import checklistPhoto from '../../assets/blog/redesign/checklist.jpg';
+import goalsPhoto from '../../assets/blog/redesign/goals.jpg';
+import materialsPhoto from '../../assets/blog/redesign/materials.jpg';
+import seoPhoto from '../../assets/blog/redesign/seo.jpg';
+import teamPhoto from '../../assets/blog/redesign/team.jpg';
 import { blogArticles, blogPath } from '../../data/blog';
 import { blogText, redesignArticleText } from '../../i18n/blog';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
@@ -38,141 +47,360 @@ const slug = 'preparer-refonte-site';
 const path = blogPath(slug);
 const t = blogText[locale];
 const a = redesignArticleText[locale];
-const article = blogArticles.find((x) => x.slug === slug)!;
 const title = t.articles[slug].title;
-const category = t.categories[article.category];
-const minutes = t.minutes.replace('{n}', String(article.minutes));
 /** «Читайте також» — як у макеті */
 const also = ['prix-site-web', 'logobook', 'difference-ux-ui'].map((s) => blogArticles.find((x) => x.slug === s)!);
+
+/** Типографіка: однолітерні слова не лишаються в кінці рядка, останнє слово абзацу — не саме;
+ *  французька — нерозривний пробіл перед : ; ? ! » і після « */
+const nb = (s: string) =>
+  keepLastWords(
+    s
+      .replace(/(?<=^|[\s«(])(\p{L})\s/gu, '$1\u00A0')
+      .replace(/ ([:;?!»])/g, '\u00A0$1')
+      .replace(/« /g, '«\u00A0'),
+  );
+/** «Крок {n} / 06» */
+const step = (n: number) => a.stepLabel.replace('{n}', String(n).padStart(2, '0'));
+/** Назва кроку: «|» — перенос рядка, як у макеті */
+const lines = (s: string) => s.split('|').map(nb);
 ---
 
 <Base locale={locale} title={`${title} – Lindigo Design Studio`} description={t.articles[slug].excerpt} path={path}>
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
-  <main>
+  <main class:list={{ 'ar-compact': a.compactPhone }}>
     <article class="ar" aria-labelledby="ar-title">
-      <!-- 01 Вступ -->
-      <section class="ar__intro">
+      <!-- Обкладинка -->
+      <header class="ar__cover">
         <div class="ar__meta type-label">
-          <nav class="ar__crumbs" aria-label={t.article.crumbsLabel}>
-            <ol>
-              <li><a href={localePath(locale, '/blog/')}>{t.hero.title}</a></li>
-              <li aria-current="page">{category}</li>
-            </ol>
-          </nav>
-          <p>{minutes} · {t.article.author}</p>
+          <p>{a.meta.rubric}</p>
+          <p>{a.meta.read}</p>
         </div>
 
-        <header class="ar__heading">
-          <p class="ar__category type-label">{category}</p>
-          <h1 class="ar__title type-display-l" id="ar-title">{title}</h1>
-        </header>
+        <h1 class="ar__title type-h1" id="ar-title">
+          {
+            a.titleLines.map((line, i, all) => (
+              <span class:list={['ar__title-line', { 'ar__title-line--2': i === 1, 'ar__title-line--3': i >= 2, 'ar__title-line--last': i === all.length - 1 }]}>
+                <span class="ar__title-text">{line}</span>
+                {i === all.length - 1 && (
+                  <span class="ar__script type-script-m" data-script aria-hidden="true">
+                    {a.script}
+                  </span>
+                )}
+              </span>
+            ))
+          }
+        </h1>
 
-        <div class="ar__spread1">
-          <div class="ar__col1">
-            <p class="ar__lead type-body-l">{keepLastWords(a.lead)}</p>
-            <figure class="ar__caption">
-              <div class="ar__photo ar__photo--caption">
-                <Image src={florist} alt="" widths={[400, 600]} sizes="(max-width: 640px) 50vw, 272px" loading="eager" />
-              </div>
-              <figcaption>
-                <span class="ar__caption-label type-label">{a.caption.label}</span>
-                <span class="ar__caption-text type-body-m">{keepLastWords(a.caption.text)}</span>
-              </figcaption>
-            </figure>
+        <div class="ar__photo ar__photo--cover">
+          <Image src={cover} alt={a.coverAlt} widths={[700, 1400, 2100, 2800]} sizes="(max-width: 1512px) 100vw, 1352px" loading="eager" />
+        </div>
+
+        <div class="ar__grid">
+          <p class="ar__aside type-label">{a.intro.label}</p>
+          <div class="ar__col ar__text">
+            {a.intro.paragraphs.map((p) => <p class="type-body-l ar__secondary">{nb(p)}</p>)}
+            <p class="type-h3 ar__heading-color">{nb(a.intro.quote)}</p>
+            <p class="type-body-l ar__secondary">{nb(a.intro.outro)}</p>
           </div>
+        </div>
+      </header>
 
-          <div class="ar__col2">
-            <div class="ar__photo ar__photo--goal">
-              <Image src={datatixx} alt="" widths={[400, 720]} sizes="(max-width: 640px) 100vw, 352px" loading="eager" />
+      <!-- Крок 01 -->
+      <section class="ar__step" aria-labelledby="ar-step1">
+        <div class="ar__head">
+          <p class="ar__step-label type-label">{step(1)}</p>
+          <h2 class="ar__step-title type-h2" id="ar-step1">{nb(a.step1.title)}</h2>
+        </div>
+        <div class="ar__split ar__split--end">
+          <div class="ar__stack ar__stack--16">
+            <p class="ar__lead type-h3">{nb(a.step1.lead)}</p>
+            <ul class="ar__list type-body-l">
+              {a.step1.items.map((x) => <li>{nb(x)}</li>)}
+            </ul>
+          </div>
+          <div class="ar__example ar__example--loose">
+            <p class="ar__accent type-label">{a.exampleLabel}</p>
+            <p class="type-body-l">{nb(a.step1.example)}</p>
+          </div>
+        </div>
+        <div class="ar__stack ar__stack--16 ar__measure">
+          <h3 class="ar__sub type-h3">{nb(a.step1.subtitle)}</h3>
+          <p class="type-body-l ar__secondary">{nb(a.step1.text)}</p>
+          {a.step1.extra && <p class="type-body-l ar__secondary">{nb(a.step1.extra)}</p>}
+        </div>
+        <BeforeAfter
+          class="ar__compare"
+          before={before}
+          after={after}
+          label={a.step1.compareLabel}
+          beforeAlt={a.step1.beforeAlt}
+          afterAlt={a.step1.afterAlt}
+          sizes="(max-width: 1512px) 100vw, 1352px"
+        />
+        {
+          a.step1.yourStep && (
+            <div class="ar__your-step">
+              <p class="ar__accent type-label">{a.step1.yourStep.label}</p>
+              <p class="type-body-l">{nb(a.step1.yourStep.text)}</p>
             </div>
-            <div class="ar__sub">
-              <h2 class="ar__sub-title type-h5">{a.goal.title}</h2>
-              <p class="ar__sub-text type-body-m">{keepLastWords(a.goal.text)}</p>
+          )
+        }
+      </section>
+
+      <!-- Чекліст -->
+      <section class="ar__step" aria-labelledby="ar-checklist">
+        <div class="ar__head">
+          <p class="ar__step-label type-label">{a.checklist.label}</p>
+          <h2 class="ar__step-title type-h2" id="ar-checklist">{nb(a.checklist.title)}</h2>
+        </div>
+        <div class="ar__split ar__split--stretch">
+          <div class="ar__stack ar__stack--48">
+            <p class="ar__lead type-h3">{nb(a.checklist.lead)}</p>
+            <div class="ar__stack ar__stack--24">
+              <ul class="ar__checks" role="list">
+                {
+                  a.checklist.items.map((x, i) => (
+                    <li>
+                      <Checkbox id={`ar-check-${i + 1}`} name="ar-checklist">
+                        {nb(x)}
+                      </Checkbox>
+                    </li>
+                  ))
+                }
+              </ul>
+              <p class="type-body-l ar__secondary">{nb(a.checklist.note)}</p>
             </div>
           </div>
+          <div class="ar__photo ar__photo--framed ar__photo--checklist">
+            <Image src={checklistPhoto} alt="" widths={[540, 1080, 1620]} sizes="(max-width: 1100px) 100vw, 538px" loading="lazy" />
+          </div>
+        </div>
+      </section>
 
-          <div class="ar__col3">
-            <div class="ar__photo ar__photo--numbers">
-              <Image src={luigi} alt="" widths={[400, 720]} sizes="(max-width: 640px) 100vw, 360px" loading="lazy" />
-            </div>
-            <div class="ar__sub">
-              <h2 class="ar__sub-title type-h5">{a.numbers.title}</h2>
-              <p class="ar__sub-text type-body-m">{keepLastWords(a.numbers.text)}</p>
+      <!-- Крок 02 -->
+      <section class="ar__step" aria-labelledby="ar-step2">
+        <div class="ar__head">
+          <p class="ar__step-label type-label">{step(2)}</p>
+          <h2 class="ar__step-title type-h2" id="ar-step2">{nb(a.step2.title)}</h2>
+        </div>
+        <div class="ar__split ar__split--photo-left">
+          <div class="ar__photo ar__photo--framed ar__photo--tall">
+            <Image src={goalsPhoto} alt="" widths={[424, 848, 1272]} sizes="(max-width: 1100px) 100vw, 424px" loading="lazy" />
+          </div>
+          <div class="ar__stack ar__stack--48">
+            <p class="ar__lead type-h3">{nb(a.step2.lead)}</p>
+            <div class="ar__stack ar__stack--20">
+              <p class="type-body-l ar__secondary">{nb(a.step2.text)}</p>
+              <table class="ar__table">
+                <thead>
+                  <tr class="type-label">
+                    {a.step2.table.head.map((h) => <th scope="col">{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody class="type-body-l">
+                  {
+                    a.step2.table.rows.map(([k, v]) => (
+                      <tr>
+                        <th scope="row">{nb(k)}</th>
+                        <td>{nb(v)}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+              <p class="type-body-l ar__secondary">{nb(a.step2.after)}</p>
+              {
+                a.step2.yourStep && (
+                  <div class="ar__your-step">
+                    <p class="ar__accent type-label">{a.step2.yourStep.label}</p>
+                    <p class="type-body-l">{nb(a.step2.yourStep.text)}</p>
+                  </div>
+                )
+              }
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 02 Що не так зі старим сайтом -->
-      <section class="ar__spread2" aria-labelledby="ar-test">
-        <div class="ar__s2-left">
-          <div class="ar__photo ar__photo--wide">
-            <Image src={haul} alt="" widths={[760, 1140, 1520]} sizes="(max-width: 1100px) 100vw, 760px" loading="lazy" />
-          </div>
-          <p class="ar__s2-text type-body-l">{keepLastWords(a.test.text)}</p>
-        </div>
-        <div class="ar__s2-right">
-          <p class="ar__s2-note type-body-m">{keepLastWords(a.test.note)}</p>
-          <h2 class="ar__section-title" id="ar-test">
-            <span class="ar__script type-script-xl" data-script aria-hidden="true">{a.test.script}</span>
-            <span class="ar__section-line ar__section-line--accent type-h1">{a.test.titleAccent}</span>
-            <span class="ar__section-line type-h1">{a.test.titleRest}</span>
+      <!-- Крок 03 -->
+      <section class="ar__step" aria-labelledby="ar-step3">
+        <div class="ar__head">
+          <p class="ar__step-label type-label">{step(3)}</p>
+          <h2 class="ar__step-title type-h2" id="ar-step3">
+            {lines(a.step3.title).map((l, i) => (i ? [<br />, l] : l))}
           </h2>
         </div>
+        <div class="ar__grid">
+          <div class="ar__col ar__text">
+            <p class="type-body-l ar__secondary">{nb(a.step3.text)}</p>
+            <div class="ar__example">
+              <p class="ar__accent type-label">{a.exampleLabel}</p>
+              <p class="type-body-l">{nb(a.step3.example)}</p>
+            </div>
+            <div class="ar__stack ar__stack--16 ar__block">
+              <h3 class="ar__sub type-h3">{nb(a.step3.subtitle)}</h3>
+              <ul class="ar__list type-body-l">
+                {a.step3.items.map((x) => <li>{nb(x)}</li>)}
+              </ul>
+            </div>
+            <p class="type-body-l ar__secondary">{nb(a.step3.after)}</p>
+            {
+              a.step3.yourStep && (
+                <div class="ar__your-step">
+                  <p class="ar__accent type-label">{a.step3.yourStep.label}</p>
+                  <p class="type-body-l">{nb(a.step3.yourStep.text)}</p>
+                </div>
+              )
+            }
+          </div>
+        </div>
       </section>
 
-      <!-- 03 Цитата -->
+      <!-- Цитата -->
       <figure class="ar__quote">
-        <blockquote class="type-display-l">
-          <p>{keepLastWords(a.quote.text)}</p>
+        <blockquote class="type-h3">
+          <p>{nb(a.quote.text)}</p>
         </blockquote>
-        <span class="ar__script type-script-xl" aria-hidden="true">{a.quote.script}</span>
+        <figcaption class="type-body-m">{a.quote.source}</figcaption>
+        <span class="ar__script type-script-m" aria-hidden="true">{a.quote.script}</span>
       </figure>
 
-      <!-- 04 Чек-лист -->
-      <section class="ar__spread3" aria-labelledby="ar-checklist">
-        <div class="ar__s3-left">
-          <p class="ar__s3-tip type-body-m">{keepLastWords(a.checklist.tip)}</p>
-          <div class="ar__s3-heading">
-            <p class="ar__category type-label">{a.checklist.label}</p>
-            <h2 class="ar__section-title" id="ar-checklist">
-              {a.checklist.title.map((line) => <span class="ar__section-line type-h1">{line}</span>)}
-            </h2>
+      <!-- Крок 04 -->
+      <section class="ar__step" aria-labelledby="ar-step4">
+        <div class="ar__head">
+          <p class="ar__step-label type-label">{step(4)}</p>
+          <h2 class="ar__step-title type-h2" id="ar-step4">{nb(a.step4.title)}</h2>
+        </div>
+        <div class="ar__split">
+          <div class="ar__photo ar__photo--framed ar__photo--wide">
+            <Image src={materialsPhoto} alt="" widths={[765, 1530, 2295]} sizes="(max-width: 1100px) 100vw, 765px" loading="lazy" />
+          </div>
+          <div class="ar__stack ar__stack--40">
+            <div class="ar__stack ar__stack--16">
+              <p class="type-body-l ar__secondary">{nb(a.step4.text)}</p>
+              <ul class="ar__list ar__list--small type-body-m">
+                {a.step4.items.map((x) => <li>{nb(x)}</li>)}
+              </ul>
+            </div>
+            <p class="type-body-l ar__secondary">{nb(a.step4.refs)}</p>
           </div>
         </div>
-        <div class="ar__s3-center">
-          <div class="ar__sub">
-            <h3 class="ar__sub-title type-h5">{a.checklist.materials.title}</h3>
-            <p class="ar__sub-text type-body-m">{keepLastWords(a.checklist.materials.text)}</p>
+        <div class="ar__split">
+          <div class="ar__stack ar__stack--16">
+            <h3 class="ar__sub ar__accent type-h3">{nb(a.step4.subtitle)}</h3>
+            <p class="type-body-l ar__secondary ar__narrow">{nb(a.step4.subtext)}</p>
           </div>
-          <div class="ar__photo ar__photo--materials">
-            <Image src={fleurs} alt="" widths={[420, 840]} sizes="(max-width: 640px) 100vw, 420px" loading="lazy" />
+          <div class="ar__your-step">
+            <p class="ar__accent type-label">{a.step4.noteLabel}</p>
+            <p class="type-body-l">{nb(a.step4.note)}</p>
           </div>
         </div>
-        <div class="ar__s3-right">
-          <div class="ar__photo ar__photo--examples">
-            <Image src={bouquet} alt="" widths={[432, 864]} sizes="(max-width: 640px) 100vw, 432px" loading="lazy" />
+      </section>
+
+      <!-- Крок 05 -->
+      <section class="ar__step" aria-labelledby="ar-step5">
+        <div class="ar__head">
+          <p class="ar__step-label type-label">{step(5)}</p>
+          <h2 class="ar__step-title type-h2" id="ar-step5">{nb(a.step5.title)}</h2>
+        </div>
+        <div class="ar__split ar__split--narrow-left">
+          <div class="ar__text">
+            <p class="type-body-l ar__secondary">{nb(a.step5.text)}</p>
+            <div class="ar__example">
+              <p class="ar__accent type-label">{a.exampleLabel}</p>
+              <p class="type-body-l">{nb(a.step5.example)}</p>
+            </div>
+            <p class="type-body-l ar__secondary">{nb(a.step5.after)}</p>
+            <div class="ar__stack ar__stack--16 ar__block">
+              <h3 class="ar__sub type-h3">{nb(a.step5.subtitle)}</h3>
+              <p class="type-body-l ar__secondary">{nb(a.step5.subtext)}</p>
+            </div>
           </div>
-          <div class="ar__sub">
-            <h3 class="ar__sub-title type-h5">{a.checklist.examples.title}</h3>
-            <p class="ar__sub-text type-body-m">{keepLastWords(a.checklist.examples.text)}</p>
+          <div class="ar__text">
+            <h3 class="ar__sub type-h3">{nb(a.step5.seoTitle)}</h3>
+            <p class="type-body-l ar__secondary">{nb(a.step5.seoText)}</p>
+            {
+              a.step5.yourStep && (
+                <div class="ar__your-step">
+                  <p class="ar__accent type-label">{a.step5.yourStep.label}</p>
+                  <p class="type-body-l ar__narrow">{nb(a.step5.yourStep.text)}</p>
+                </div>
+              )
+            }
+            <div class="ar__photo ar__photo--framed ar__photo--seo">
+              <Image src={seoPhoto} alt="" widths={[773, 1546, 2319]} sizes="(max-width: 1100px) 100vw, 773px" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Крок 06 -->
+      <section class="ar__step" aria-labelledby="ar-step6">
+        <div class="ar__head">
+          <p class="ar__step-label type-label">{step(6)}</p>
+          <h2 class="ar__step-title type-h2" id="ar-step6">{nb(a.step6.title)}</h2>
+        </div>
+        <div class="ar__grid">
+          <div class="ar__col ar__text">
+            <p class="type-body-l ar__secondary">{nb(a.step6.text)}</p>
+            <div class="ar__stack ar__stack--16 ar__block">
+              <h3 class="ar__sub type-h3">{nb(a.step6.subtitle)}</h3>
+              <table class="ar__table">
+                <thead>
+                  <tr class="type-label">
+                    {a.step6.table.head.map((h) => <th scope="col">{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody class="type-body-l">
+                  {
+                    a.step6.table.rows.map(([k, v]) => (
+                      <tr>
+                        <th scope="row">{nb(k)}</th>
+                        <td>{nb(v)}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+            <p class="type-body-l ar__secondary">{nb(a.step6.after)}</p>
+            {
+              a.step6.yourStep && (
+                <div class="ar__your-step">
+                  <p class="ar__accent type-label">{a.step6.yourStep.label}</p>
+                  <p class="type-body-l">{nb(a.step6.yourStep.text)}</p>
+                </div>
+              )
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Підсумок -->
+      <section class="ar__step" aria-labelledby="ar-closing">
+        <div class="ar__head">
+          <p class="ar__step-label type-label">{a.closing.label}</p>
+          <h2 class="ar__step-title type-h2" id="ar-closing">{nb(a.closing.title)}</h2>
+        </div>
+        <div class="ar__split ar__split--closing">
+          <div class="ar__text">
+            <p class="ar__lead type-h3">{nb(a.closing.lead)}</p>
+            {a.closing.paragraphs.map((p) => <p class="type-body-l ar__secondary">{nb(p)}</p>)}
+            <div class="ar__cta">
+              <p class="type-body-xl ar__heading-color">{nb(a.closing.cta)}</p>
+              <Button href={localePath(locale, '/contact/')}>{a.closing.button}</Button>
+            </div>
+          </div>
+          <div class="ar__photo ar__photo--framed ar__photo--closing">
+            <Image src={teamPhoto} alt="" widths={[548, 1096, 1644]} sizes="(max-width: 1100px) 100vw, 548px" loading="lazy" />
           </div>
         </div>
       </section>
     </article>
 
-    <!-- 05 Пов’язана послуга -->
-    <aside class="ar__related" aria-labelledby="ar-related">
-      <div class="ar__related-text">
-        <p class="ar__related-label type-label">{t.article.relatedLabel}</p>
-        <h2 class="ar__related-title type-h2" id="ar-related">{a.related.title}</h2>
-        <p class="ar__related-desc type-body-m">{keepLastWords(a.related.text)}</p>
-      </div>
-      <ArrowLink href={localePath(locale, '/services/sites/')}>{t.article.relatedMore}</ArrowLink>
-    </aside>
-
-    <!-- 06 Читайте також -->
+    <!-- Читайте також -->
     <section class="ar__also" aria-labelledby="ar-also">
       <div class="ar__also-head">
         <h2 class="type-h2" id="ar-also">{t.article.alsoTitle}</h2>
@@ -188,8 +416,6 @@ const also = ['prix-site-web', 'logobook', 'difference-ux-ui'].map((s) => blogAr
         }
       </ul>
     </section>
-
-    <Cta locale={locale} />
   </main>
   <Footer locale={locale} path={path} />
 </Base>
@@ -198,10 +424,74 @@ const also = ['prix-site-web', 'logobook', 'difference-ux-ui'].map((s) => blogAr
   .ar {
     color: var(--text-primary);
   }
+  .ar p,
+  .ar h2,
+  .ar h3 {
+    margin: 0;
+  }
+
+  /* ---------- Спільне ---------- */
+  .ar__secondary {
+    color: var(--text-secondary);
+  }
+  .ar__heading-color {
+    color: var(--text-heading);
+  }
+  .ar__accent {
+    color: var(--text-accent);
+  }
+  .ar__lead {
+    color: var(--text-accent);
+  }
+  .ar__sub {
+    color: var(--text-heading);
+  }
+  .ar__sub.ar__accent {
+    color: var(--text-accent);
+  }
+  .ar__script {
+    color: var(--text-accent);
+    white-space: nowrap;
+  }
+
+  .ar__stack,
+  .ar__text {
+    display: flex;
+    flex-direction: column;
+  }
+  .ar__text {
+    gap: var(--space-24);
+  }
+  .ar__stack--16 {
+    gap: var(--space-16);
+  }
+  .ar__stack--20 {
+    gap: var(--space-20);
+  }
+  .ar__stack--24 {
+    gap: var(--space-24);
+  }
+  .ar__stack--40 {
+    gap: var(--space-40);
+  }
+  .ar__stack--48 {
+    gap: var(--space-48);
+  }
+  /* Підблок із підзаголовком H3 усередині колонки — додатковий відступ згори */
+  .ar__block {
+    padding-top: var(--space-24);
+  }
+  /* Абзаци й підзаголовки, вужчі за колонку: у макеті 890 з 1352 і 656 з 765 */
+  .ar__measure {
+    max-width: calc(100% * 890 / 1352);
+  }
+  .ar__narrow {
+    max-width: calc(100% * 656 / 765);
+  }
 
   .ar__photo {
     overflow: hidden;
-    border-radius: var(--radius-12);
+    border-radius: var(--radius-8);
   }
   .ar__photo :global(img) {
     display: block;
@@ -209,190 +499,263 @@ const also = ['prix-site-web', 'logobook', 'difference-ux-ui'].map((s) => blogAr
     height: 100%;
     object-fit: cover;
   }
-  .ar__photo--caption {
-    flex: 0 0 272px;
-    aspect-ratio: var(--aspect-article-caption);
+  .ar__photo--framed {
+    border: 1px solid var(--border-subtle);
   }
-  .ar__photo--goal {
-    aspect-ratio: var(--aspect-article-goal);
+  .ar__photo--cover {
+    border-radius: var(--radius-4);
+    aspect-ratio: var(--aspect-article-cover);
   }
-  .ar__photo--numbers {
-    aspect-ratio: var(--aspect-article-numbers);
+  .ar__photo--checklist {
+    aspect-ratio: var(--aspect-article-checklist);
+  }
+  /* Десктоп: фото чекліста заввишки з текст ліворуч (рішення власниці 16.12.2026) */
+  .ar__split.ar__split--stretch {
+    align-items: stretch;
+  }
+  .ar__split--stretch .ar__photo--checklist {
+    position: relative;
+    aspect-ratio: auto;
+  }
+  .ar__split--stretch .ar__photo--checklist :global(img) {
+    position: absolute;
+    inset: 0;
+  }
+  .ar__photo--tall {
+    aspect-ratio: var(--aspect-article-tall);
   }
   .ar__photo--wide {
+    border-radius: var(--radius-12);
     aspect-ratio: var(--aspect-article-wide);
   }
-  .ar__photo--materials {
-    aspect-ratio: var(--aspect-article-materials);
+  .ar__photo--seo {
+    aspect-ratio: var(--aspect-article-seo);
   }
-  .ar__photo--examples {
-    aspect-ratio: var(--aspect-article-examples);
+  .ar__photo--closing {
+    aspect-ratio: var(--aspect-article-closing);
   }
 
-  .ar__sub {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12);
+  /* Сітка 192 · 888 · 192 (проміжки 40): шапка кроку, вступ, вузькі кроки 03 і 06 */
+  .ar__head,
+  .ar__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 192fr) minmax(0, 888fr) minmax(0, 192fr);
+    column-gap: var(--space-40);
+    align-items: start;
   }
-  .ar__sub-title {
-    margin: 0;
+  .ar__col {
+    grid-column: 2;
+  }
+
+  /* Шапка кроку: лінія згори, мітка, назва H2 на дві колонки */
+  .ar__head {
+    /* від лінії до тексту — 40 (рішення власниці 16.12.2026; у макеті 12) */
+    padding-top: var(--space-40);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .ar__step-label {
+    padding-top: var(--space-8);
+    color: var(--text-accent);
+  }
+  .ar__step-title {
+    grid-column: 2 / -1;
     color: var(--text-heading);
   }
-  .ar__sub-text {
+
+  /* Дві колонки 765 · 539 (проміжок 48); варіанти — інші пропорції з макета */
+  .ar__split {
+    display: grid;
+    grid-template-columns: minmax(0, 765fr) minmax(0, 539fr);
+    gap: var(--space-48);
+    align-items: start;
+  }
+  .ar__split--end {
+    align-items: end;
+  }
+  .ar__split--photo-left {
+    grid-template-columns: minmax(0, 424fr) minmax(0, 888fr);
+    gap: var(--space-40);
+  }
+  .ar__split--narrow-left {
+    grid-template-columns: minmax(0, 539fr) minmax(0, 773fr);
+    gap: var(--space-40);
+  }
+  .ar__split--closing {
+    grid-template-columns: minmax(0, 764fr) minmax(0, 548fr);
+    gap: var(--space-40);
+  }
+
+  /* Списки з крапками */
+  .ar__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
     margin: 0;
+    padding-inline-start: var(--space-28);
+    color: var(--text-primary);
+  }
+  .ar__list--small {
+    padding-inline-start: var(--space-24);
+  }
+
+  /* «Наприклад» — лінія акценту ліворуч */
+  .ar__example {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-inline-start: var(--space-24);
+    border-inline-start: 1px solid var(--text-accent);
+  }
+  .ar__example--loose {
+    gap: var(--space-12);
+  }
+
+  /* «Ваш крок» — лінія акценту згори */
+  .ar__your-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--text-accent);
+  }
+
+  /* Таблиця у два стовпці (308 · 540, проміжок 40) */
+  .ar__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .ar__table th,
+  .ar__table td {
+    padding: var(--space-16) 0;
+    text-align: start;
+    vertical-align: top;
+    font-weight: inherit;
+  }
+  .ar__table :is(th, td):first-child {
+    width: calc(100% * 348 / 888);
+    padding-inline-end: var(--space-40);
+  }
+  .ar__table thead th {
+    padding-top: 0;
+    color: var(--text-tertiary);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .ar__table tbody tr {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .ar__table tbody th {
+    color: var(--text-heading);
+  }
+  .ar__table tbody td {
     color: var(--text-secondary);
   }
 
-  .ar__category {
-    margin: 0;
-    color: var(--text-accent);
-  }
-
-  .ar__script {
-    display: block;
-    color: var(--text-accent);
-    white-space: nowrap;
-  }
-
-  .ar__section-title {
+  /* ---------- Обкладинка: шапка лежить поверх (28 + 77), далі 48 до мета-рядка ---------- */
+  .ar__cover {
     display: flex;
     flex-direction: column;
-    margin: 0;
-    font: inherit;
+    gap: var(--space-48);
+    padding: calc(var(--space-96) + var(--space-56)) var(--gutter) var(--space-120);
   }
-  .ar__section-line {
-    display: block;
-    color: var(--text-heading);
-    text-transform: uppercase;
-  }
-  .ar__section-line--accent {
-    color: var(--text-accent);
-  }
-
-  /* ---------- 01 Вступ: шапка лежить поверх (28 + 77), далі 64 до мета-рядка ---------- */
-  .ar__intro {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-64);
-    padding: calc(var(--space-96) + var(--space-80)) var(--gutter) var(--space-120);
-  }
-
   .ar__meta {
     display: flex;
     justify-content: space-between;
     gap: var(--space-24);
     color: var(--text-tertiary);
   }
-  .ar__meta p {
-    margin: 0;
-  }
-  .ar__crumbs ol {
+
+  .ar__title {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin: 0;
+    color: var(--text-heading);
+    text-transform: uppercase;
+  }
+  /* Рядок заголовка: порожній відступ-сходинка (::before) + текст, що не переноситься.
+     Відступ стискається, коли рядку бракує місця, тож «до редизайну» і «сайту the guide» лишаються в один рядок
+     (рішення власниці 16.12.2026). Сходинка за макетом: другий рядок з 271 / 1352, третій і далі — з 497 / 1352. */
+  .ar__title-line {
+    display: flex;
+    align-items: center;
+    column-gap: var(--space-40);
+  }
+  .ar__title-line::before {
+    content: '';
+    flex: 0 1 0;
+    min-width: 0;
+    margin-inline-end: calc(-1 * var(--space-40));
+  }
+  .ar__title-line--2::before {
+    flex-basis: calc(100% * 271 / 1352);
+  }
+  .ar__title-line--3::before {
+    flex-basis: calc(100% * 497 / 1352);
+  }
+  /* Останній рядок (з рукописним) — по правому краю (рішення власниці 16.12.2026) */
+  .ar__title-line--last {
+    justify-content: flex-end;
+  }
+  /* Другий рядок — по центру (рішення власниці 16.12.2026) */
+  .ar__title-line--2:not(.ar__title-line--last) {
+    justify-content: center;
+  }
+  .ar__title-line--last::before,
+  .ar__title-line--2::before {
+    display: none;
+  }
+  .ar__title-text,
+  .ar__title .ar__script {
+    flex: none;
+    white-space: nowrap;
+  }
+  .ar__title .ar__script {
+    text-transform: none;
+  }
+
+  .ar__aside {
+    color: var(--text-tertiary);
+  }
+
+  /* ---------- Кроки ---------- */
+  .ar__step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+    /* над лінією шапки (рішення власниці 16.12.2026): комп'ютер і планшет 40, телефон 16; від лінії до тексту — 40 */
+    padding: var(--space-40) var(--gutter) var(--space-120);
+  }
+
+  .ar__compare {
+    margin-block: var(--space-24);
+  }
+
+  /* Чекліст: рядок 40 заввишки, як у макеті */
+  .ar__checks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    max-width: calc(100% * 656 / 764);
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .ar__crumbs li:not(:last-child)::after {
-    content: '/';
-    padding-inline: var(--space-4);
-  }
-  .ar__crumbs a {
-    color: inherit;
-    text-decoration: none;
-    border-radius: var(--radius-4);
-  }
-  .ar__crumbs a:hover,
-  .ar__crumbs a:focus-visible {
-    color: var(--text-accent);
+  .ar__checks li {
+    display: flex;
+    align-items: center;
+    min-height: var(--space-40);
   }
 
-  .ar__heading {
+  .ar__cta {
     display: flex;
     flex-direction: column;
-    gap: var(--space-16);
-  }
-  .ar__title {
-    margin: 0;
-    color: var(--text-heading);
-    text-transform: uppercase;
-    overflow-wrap: break-word;
-  }
-
-  .ar__spread1 {
-    display: grid;
-    grid-template-columns: minmax(0, 560fr) minmax(0, 352fr) minmax(0, 360fr);
-    gap: var(--space-40);
-    align-items: start;
-  }
-  .ar__col1 {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-64);
-  }
-  .ar__lead {
-    margin: 0;
-  }
-  .ar__caption {
-    display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: var(--space-24);
-    margin: 0;
-  }
-  .ar__caption figcaption {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-  }
-  .ar__caption-label {
-    color: var(--text-heading);
-  }
-  .ar__caption-text {
-    color: var(--text-secondary);
-  }
-  .ar__col2,
-  .ar__col3 {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-24);
-  }
-  .ar__col3 {
-    padding-top: var(--space-120);
+    padding-top: var(--space-32);
   }
 
-  /* ---------- 02 ---------- */
-  .ar__spread2 {
-    display: grid;
-    grid-template-columns: minmax(0, 760fr) minmax(0, 528fr);
-    gap: var(--space-64);
-    padding: var(--space-120) var(--gutter);
-    border-top: 1px solid var(--border-subtle);
-  }
-  .ar__s2-left {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-32);
-  }
-  .ar__s2-text {
-    margin: 0;
-  }
-  .ar__s2-right {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--space-64);
-  }
-  .ar__s2-note {
-    margin: 0;
-    color: var(--text-secondary);
-  }
-  .ar__s2-right .ar__section-title {
-    align-items: flex-end;
-    gap: var(--space-8);
-    text-align: right;
-  }
-
-  /* ---------- 03 Цитата ---------- */
+  /* ---------- Цитата ---------- */
   .ar__quote {
     display: flex;
     flex-direction: column;
@@ -400,81 +763,21 @@ const also = ['prix-site-web', 'logobook', 'difference-ux-ui'].map((s) => blogAr
     gap: var(--space-24);
     margin: 0;
     padding: var(--space-120) var(--gutter);
-    background: var(--bg-surface);
     text-align: center;
   }
   .ar__quote blockquote {
-    max-width: 1100px;
+    max-width: calc(100% * 1116 / 1352);
     margin: 0;
     color: var(--text-heading);
-    text-transform: uppercase;
   }
-  .ar__quote blockquote p {
-    margin: 0;
-  }
-
-  /* ---------- 04 Чек-лист ---------- */
-  .ar__spread3 {
-    display: grid;
-    grid-template-columns: minmax(0, 420fr) minmax(0, 420fr) minmax(0, 432fr);
-    gap: var(--space-40);
-    padding: var(--space-120) var(--gutter);
-  }
-  .ar__s3-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--space-48);
-  }
-  .ar__s3-tip {
-    max-width: 300px;
-    margin: 0;
-    color: var(--text-secondary);
-  }
-  .ar__s3-heading {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12);
-  }
-  .ar__s3-center,
-  .ar__s3-right {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-24);
-  }
-  .ar__s3-center {
-    padding-top: var(--space-160);
-  }
-
-  /* ---------- 05 Пов’язана послуга ---------- */
-  .ar__related {
-    display: flex;
-    align-items: center;
-    gap: var(--space-64);
-    padding: var(--space-120) var(--gutter);
-    border-block: 1px solid var(--border-subtle);
-  }
-  .ar__related-text {
-    flex: 1 1 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12);
-  }
-  .ar__related-label {
-    margin: 0;
+  .ar__quote figcaption {
     color: var(--text-tertiary);
   }
-  .ar__related-title {
-    margin: 0;
-    color: var(--text-heading);
-  }
-  .ar__related-desc {
-    max-width: 640px;
-    margin: 0;
-    color: var(--text-secondary);
+  .ar__quote .ar__script {
+    margin-top: var(--space-4);
   }
 
-  /* ---------- 06 Читайте також ---------- */
+  /* ---------- Читайте також ---------- */
   .ar__also {
     display: flex;
     flex-direction: column;
@@ -501,35 +804,70 @@ const also = ['prix-site-web', 'logobook', 'difference-ux-ui'].map((s) => blogAr
     list-style: none;
   }
 
+  /* ---------- Невеликий десктоп і планшет (641–1280): H3 статті на крок менший — розміром H4 (24 px),
+     вага лишається 400 (рішення власниці 16.12.2026) ---------- */
+  @media (min-width: 641px) and (max-width: 1280px) {
+    main .type-h3 {
+      font-size: var(--text-h4);
+      line-height: var(--text-h4--line-height);
+      letter-spacing: var(--text-h4--letter-spacing);
+    }
+  }
+
   /* ---------- Планшет ---------- */
   @media (max-width: 1100px) {
-    .ar__spread1 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .ar__head {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-12);
     }
-    .ar__col1 {
-      grid-column: 1 / -1;
+    .ar__grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-24);
+    }
+    .ar__col,
+    .ar__step-title {
+      grid-column: 1;
+    }
+    .ar__step-label {
+      padding-top: 0;
+    }
+    .ar__split,
+    .ar__split--photo-left,
+    .ar__split--narrow-left,
+    .ar__split--closing {
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-40);
     }
-    .ar__col3 {
-      padding-top: var(--space-80);
+    /* Планшет: менші відступи між секціями (рішення власниці 16.12.2026) — над лінією 40, знизу 80 */
+    .ar__step {
+      padding-block: var(--space-40) var(--space-80);
     }
-    .ar__spread2 {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-48);
+    .ar__cover {
+      padding-bottom: var(--space-80);
     }
-    .ar__spread3 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .ar__quote,
+    .ar__also {
+      padding-block: var(--space-80);
     }
-    .ar__s3-left {
-      grid-column: 1 / -1;
+    /* Планшет і телефон: фото під текстом — знову за пропорцією */
+    .ar__split--stretch .ar__photo--checklist {
+      aspect-ratio: var(--aspect-article-checklist);
     }
-    .ar__s3-center {
-      padding-top: var(--space-80);
+    .ar__split--end {
+      align-items: start;
     }
-    .ar__related {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-24);
+    .ar__measure,
+    .ar__narrow,
+    .ar__checks,
+    .ar__quote blockquote {
+      max-width: none;
+    }
+    /* Високе вузьке фото кроку 02 на всю ширину стало б надто довгим — ширше кадрування */
+    .ar__photo--tall {
+      aspect-ratio: var(--aspect-article-wide);
+    }
+    .ar__photo--tall :global(img) {
+      object-position: top;
     }
     .ar__also-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -538,49 +876,66 @@ const also = ['prix-site-web', 'logobook', 'difference-ux-ui'].map((s) => blogAr
 
   /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
-    .ar__intro {
-      gap: var(--space-40);
+    .ar__cover {
+      gap: var(--space-32);
       padding-bottom: var(--space-56);
     }
     .ar__meta {
-      justify-content: flex-start;
-    }
-    .ar__caption {
       flex-direction: column;
-      align-items: flex-start;
+      gap: var(--space-4);
     }
-    /* хлібні крихти на телефоні не показуємо (рішення власниці 24.11.2026) */
-    .ar__crumbs {
+    /* Сходинку заголовка на вузькому екрані прибираємо — рядки не вмістилися б */
+    .ar__title-line {
+      flex-wrap: wrap;
+      column-gap: var(--space-16);
+    }
+    .ar__title-line::before {
       display: none;
     }
-    .ar__spread1,
-    .ar__spread3,
-    .ar__also-list {
-      grid-template-columns: minmax(0, 1fr);
+    .ar__title-line--last,
+    .ar__title-line--2:not(.ar__title-line--last) {
+      justify-content: flex-start;
     }
-    .ar__spread1,
-    .ar__spread3 {
-      gap: var(--space-48);
+    .ar__title-text {
+      flex: 0 1 auto;
+      min-width: 0;
+      white-space: normal;
     }
-    .ar__col3,
-    .ar__s3-center {
-      padding-top: 0;
+    /* Телефон: заголовок розміром H2 (28 px), щоб довгі назви вміщалися (рішення власниці 16.12.2026) */
+    .ar__title {
+      font-size: var(--text-h2);
+      line-height: var(--text-h2--line-height);
+      letter-spacing: var(--text-h2--letter-spacing);
     }
-    .ar__photo--caption {
-      flex: none;
-      width: 60%;
+    /* Довгі тексти (fr): заголовки на крок менші за шкалою — H2 → H3, H3 → H4 (вага лишається 400) */
+    .ar-compact .ar__title,
+    .ar-compact .type-h2 {
+      font-size: var(--text-h3);
+      line-height: var(--text-h3--line-height);
+      letter-spacing: var(--text-h3--letter-spacing);
     }
-    .ar__spread2,
+    .ar-compact .type-h3 {
+      font-size: var(--text-h4);
+      line-height: var(--text-h4--line-height);
+      letter-spacing: var(--text-h4--letter-spacing);
+    }
+    .ar__step,
     .ar__quote,
-    .ar__spread3,
-    .ar__related,
     .ar__also {
       padding-block: var(--space-56);
     }
-    .ar__s2-right {
-      gap: var(--space-40);
+    .ar__step {
+      gap: var(--space-32);
+      padding-top: calc(var(--space-56) - var(--space-40));
+    }
+    .ar__compare {
+      margin-block: 0;
+    }
+    .ar__table :is(th, td):first-child {
+      padding-inline-end: var(--space-16);
     }
     .ar__also-list {
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-40);
     }
   }
