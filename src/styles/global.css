@@ -308,12 +308,13 @@
   --aspect-blog-cover-s: 434 / 412;
   --aspect-blog-cover-wide: 434 / 299;
   --aspect-blog-cover-tall: 434 / 685;
-  --aspect-article-caption: 272 / 340; /* стаття: фото з підписом у вступі */
-  --aspect-article-goal: 352 / 460; /* стаття: фото над «Почніть із цілі» */
-  --aspect-article-numbers: 360 / 420; /* стаття: фото над «Подивіться на цифри» */
-  --aspect-article-wide: 760 / 428; /* стаття: широке фото другого розвороту */
-  --aspect-article-materials: 420 / 520; /* стаття: фото під «Матеріали» */
-  --aspect-article-examples: 432 / 540; /* стаття: фото над «Приклади» */
+  --aspect-article-cover: 1352 / 800; /* стаття: обкладинка під заголовком */
+  --aspect-article-compare: 1350 / 787; /* стаття: слайдер «до / після» */
+  --aspect-article-checklist: 538 / 552; /* стаття: фото поруч із чеклістом */
+  --aspect-article-tall: 424 / 763; /* стаття: вузьке високе фото (крок 02) */
+  --aspect-article-wide: 765 / 476; /* стаття: широке фото (крок 04) */
+  --aspect-article-seo: 773 / 509; /* стаття: фото під «Ваш крок» (крок 05) */
+  --aspect-article-closing: 548 / 504; /* стаття: фото в підсумку */
   --aspect-instagram-post: 1 / 1; /* пост, блок Instagram */
 
   /* ---------- Темна тема (основна) ----------

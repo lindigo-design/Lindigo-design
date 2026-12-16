@@ -8,6 +8,7 @@ import fieldSrc from '../../src/components/Field.astro?raw';
 import workCardSrc from '../../src/components/WorkCard.astro?raw';
 import sliderNavSrc from '../../src/components/SliderNav.astro?raw';
 import logoSrc from '../../src/components/Logo.astro?raw';
+import beforeAfterSrc from '../../src/components/BeforeAfter.astro?raw';
 
 const sources = {
   Button: buttonSrc,
@@ -15,6 +16,7 @@ const sources = {
   WorkCard: workCardSrc,
   SliderNav: sliderNavSrc,
   Logo: logoSrc,
+  BeforeAfter: beforeAfterSrc,
 };
 
 /** :global(X) → X (з урахуванням дужок усередині, наприклад :global(:root[data-theme='light'])) */
