@@ -32,6 +32,14 @@ const id = `hand-arrow-${Math.random().toString(36).slice(2, 9)}`;
 </svg>
 
 <style>
+  /* Телефон: стрілка менша — 48 замість 69, пропорції ті самі (рішення власниці, 15.12.2026) */
+  @media (max-width: 640px) {
+    .hand-arrow {
+      width: var(--space-48);
+      height: auto;
+    }
+  }
+
   .hand-arrow__trace {
     fill: none;
     stroke: #fff; /* колір маски (біле — видно), не колір стрілки */

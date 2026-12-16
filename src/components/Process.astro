@@ -60,7 +60,7 @@ const groups = home || !withPhoto ? [steps] : [steps.slice(0, 3), steps.slice(3)
 const photoGroup = home ? 0 : 1;
 ---
 
-<section class:list={['process', { 'process--photo': withPhoto, 'process--home': home }]} aria-labelledby="process-title">
+<section class:list={['process', { 'process--photo': withPhoto, 'process--home': home, 'process--service': !!content }]} aria-labelledby="process-title">
   <div class="process__bg" aria-hidden="true">
     <Image src={tulips} alt="" widths={[800, 1200, 1600]} sizes="100vw" loading="lazy" />
   </div>
@@ -459,6 +459,10 @@ const photoGroup = home ? 0 : 1;
       flex-direction: column;
       align-items: stretch;
       width: 100%;
+    }
+    /* сторінки послуг: фото етапів вертикальне, як «Принципи» (рішення власниці, 16.12.2026) */
+    .process--service .process__photo {
+      aspect-ratio: var(--aspect-principles-photo);
     }
   }
 </style>

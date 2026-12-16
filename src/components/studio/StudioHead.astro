@@ -68,6 +68,13 @@ const { eyebrow, title, id, fit } = Astro.props;
     }
   }
 
+  /* Телефон: рядок великими літерами трохи менший — розмір H1 (36) замість Display L (40) (рішення власниці, 15.12.2026) */
+  @media (max-width: 640px) {
+    .st-head__main {
+      font-size: min(var(--text-h1), calc((100vw - 2 * var(--gutter)) / var(--fit-word, 1)));
+    }
+  }
+
   .st-head__sub {
     font-weight: var(--text-h2--font-weight);
     font-size: var(--text-h2);

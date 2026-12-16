@@ -185,6 +185,7 @@ const cta = { ...base.cta, text: t.cta, message: common.ctaPrimary, call: common
       locale={locale}
       content={hero}
       script={s.script}
+      subOneLine={service === 'branding'}
       worksHref="#projects"
       works={[{ slug: s.hero.slug, title: work(s.hero.slug).title, cover: s.hero.cover }]}
     />

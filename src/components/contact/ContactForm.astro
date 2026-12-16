@@ -51,12 +51,18 @@ const texts = {
   labels: { interest: f.interest.title, budget: f.budget.title, company: f.company, site: f.site },
 };
 const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` : '';
+// Заголовок у два рядки для телефона: перша половина слів і решта, друга — праворуч
+// («Розкажіть | про проєкт», «Parlez-nous de | votre projet», «Tell us | about your project»)
+const titleWords = f.title.split(' ');
+const titleSplit = Math.max(1, Math.floor(titleWords.length / 2));
+const titleA = titleWords.slice(0, titleSplit).join(' ');
+const titleB = titleWords.slice(titleSplit).join(' ');
 ---
 
 <section class="contact" id="contact-form" aria-labelledby="contact-title">
   <header class="contact__head">
     <p class="contact__eyebrow">{f.eyebrow}</p>
-    <h2 class="contact__title" id="contact-title">{f.title}</h2>
+    <h2 class="contact__title" id="contact-title"><span>{titleA}</span> <span class="contact__title-end">{titleB}</span></h2>
     <p class="contact__lead">{keepLastWords(f.lead)}</p>
   </header>
 
@@ -247,6 +253,17 @@ const telegram = contactInfo.telegram ? `https://t.me/${contactInfo.telegram}` :
     font-size: var(--text-h2);
     line-height: var(--text-h2--line-height);
     letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  /* Телефон: «про проєкт» — окремим рядком по правому краю (рішення власниці, 15.12.2026) */
+  @media (max-width: 640px) {
+    .contact__title {
+      display: flex;
+      flex-direction: column;
+    }
+    .contact__title-end {
+      align-self: flex-end;
+    }
   }
 
   .contact__lead {
