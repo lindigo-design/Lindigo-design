@@ -360,7 +360,7 @@
     --text-body-xl--line-height: 142.8571%;
     --text-display-xl: 5.5rem; /* 88px */
     --text-display-xl--line-height: 95.4545%;
-    /* «404»: у Figma планшета й телефона ще немає — пропозиція */
+    /* «404»: у Figma планшета ще немає — пропозиція */
     --text-display-404: 13.75rem; /* 220px */
     --text-display-l: 4rem; /* 64px */
     --text-display-l--line-height: 100%;
@@ -387,7 +387,8 @@
     --text-body-xl: 1.25rem; /* 20px */
     --text-body-xl--line-height: 140%;
     --text-display-xl: 2.75rem; /* 44px */
-    --text-display-404: 7.5rem; /* 120px */
+    --text-display-404: 9rem; /* 144px — Figma «404 · телефон 390»: 144 / 128 */
+    --text-display-404--line-height: 88.8889%;
     /* заголовки h1 на телефоні — з трохи більшим інтерліньяжем, щоб великі літери не злипалися (рішення власниці, 14.12.2026) */
     --text-display-xl--line-height: 110%;
     --text-display-l: 2.25rem; /* 36px */

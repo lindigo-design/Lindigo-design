@@ -8,6 +8,7 @@
  *  - від 720 px: усе;
  *  - 600–719 px: без посилання на дзвінок (воно є в меню);
  *  - до 599 px: лише логотип і «Меню», мова й тема — у меню.
+ * minimal — лише логотип (сторінка 503 «Сайт на оновленні», Figma 17.12.2026: меню й перемикачів там немає).
  *
  * «Записатися на дзвінок»: наведення й фокус — рукописне підкреслення малюється зліва направо, при виході
  * стирається до кінця (DrawLine.astro, пробний варіант 15.12.2026).
@@ -22,9 +23,11 @@ import { contactInfo } from '../i18n/contact';
 interface Props {
   locale: Locale;
   path?: string;
+  /** Лише логотип, без мови, теми, дзвінка й меню */
+  minimal?: boolean;
 }
 
-const { locale, path = '/' } = Astro.props;
+const { locale, path = '/', minimal = false } = Astro.props;
 const t = ui[locale].header;
 const menuLabel = ui[locale].menu.label;
 
@@ -36,11 +39,12 @@ const menuLabel = ui[locale].menu.label;
       <Logo />
     </a>
 
+    {!minimal && (
     <div class="header__actions">
       <div class="header__lang"><LangMenu locale={locale} path={path} /></div>
       <div class="header__theme"><ThemeSwitch locale={locale} /></div>
 
-      <!-- Запис на дзвінок: календар Google (нова вкладка), поки його немає — сторінка «Контакти» -->
+      {/* Запис на дзвінок: календар Google (нова вкладка), поки його немає — сторінка «Контакти» */}
       <a
         class="header__call"
         href={contactInfo.callUrl || localePath(locale, '/contact/')}
@@ -69,6 +73,7 @@ const menuLabel = ui[locale].menu.label;
         </span>
       </button>
     </div>
+    )}
   </div>
 </header>
 
