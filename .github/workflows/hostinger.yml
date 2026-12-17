@@ -45,6 +45,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
-          protocol: ftps
+          # FTPS на Hostinger обриває канал передавання файлів (ECONNRESET, data socket) — звичайний FTP
+          protocol: ftp
           local-dir: ./dist/
           server-dir: public_html/preview/
