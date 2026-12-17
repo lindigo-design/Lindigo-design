@@ -291,7 +291,7 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     <div class="calc-sum__actions">
       <!-- Дублює «Далі» і називає наступний крок; текст ставить скрипт -->
       <span data-panel-next hidden><Button type="button">{t.flow.next}</Button></span>
-      <span data-call><Button href={contact} variant="secondary">{t.summary.call}</Button></span>
+      <span data-call><Button href={`${contact}#contact-call`} variant="secondary">{t.summary.call}</Button></span>
     </div>
     <button class="calc-sum__restart" type="button" data-restart>{t.summary.restart}</button>
   </aside>

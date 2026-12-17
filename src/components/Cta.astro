@@ -73,7 +73,7 @@ const [row1, row2, row3] = content?.rows ?? [words.slice(0, firstCount).join(' '
     <p class:list={['cta__lead', { 'cta__lead--narrow': narrow }]}>{lines.map((line, i) => <>{i > 0 && <br />}{keepLastWords(line)}</>)}</p>
     <div class="cta__actions">
       <Button href={localePath(locale, links?.message ?? '/contact/#contact-form')} variant="primary">{content?.message ?? t.message}</Button>
-      <Button href={localePath(locale, links?.call ?? '/contact/')} variant="secondary">{content?.call ?? menu.call}</Button>
+      <Button href={localePath(locale, links?.call ?? '/contact/#contact-call')} variant="secondary">{content?.call ?? menu.call}</Button>
     </div>
   </div>
 </section>
