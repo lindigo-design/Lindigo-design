@@ -75,8 +75,8 @@ const total = t.items.length;
               <Image
                 src={media[i].src}
                 alt=""
-                widths={[480, 800, 1248, 1600].filter((w) => w <= media[i].src.width)}
-                sizes="(max-width: 1100px) 100vw, 42vw"
+                widths={[480, 640, 800, 960, 1248, 1600].filter((w) => w <= media[i].src.width)}
+                sizes="(max-width: 640px) calc(100vw - 88px), (max-width: 1100px) calc(100vw - 160px), 42vw"
                 style={`object-position: ${media[i].position}`}
               />
             </div>

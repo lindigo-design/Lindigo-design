@@ -19,8 +19,6 @@ export const stubPaths: string[] = [
     ...workPaths, // картки каталогу «Роботи»
     '/realisations/marishami/', // «Наступний проєкт» у кейсі Fleurs de Matisa
     ...blogStubPaths, // статті блогу, яких ще немає (готові: /blog/ і стаття про редизайн)
-    '/mentions-legales/',
-    '/confidentialite/',
   ]),
 ].filter((p) => !readyPaths.has(p));
 

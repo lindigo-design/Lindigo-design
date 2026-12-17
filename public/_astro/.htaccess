@@ -1,0 +1,5 @@
+# Hostinger: файли збірки Astro мають відбиток вмісту в назві (напр. Hero.BqqhEiTA.js),
+# тож після оновлення сайту назва зміниться — браузер може зберігати їх рік і не перепитувати
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

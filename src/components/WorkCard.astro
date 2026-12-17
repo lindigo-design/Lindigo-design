@@ -55,8 +55,8 @@ const total = works.length;
             <Image
               src={work.cover}
               alt=""
-              widths={[320, 640, 960]}
-              sizes="(max-width: 1100px) 100vw, 315px"
+              widths={[320, 480, 720, 960]}
+              sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1100px) 100vw, 315px"
               loading={i === 0 ? 'eager' : 'lazy'}
               class="work-card__img"
               style={work.coverPosition ? `object-position: ${work.coverPosition}` : undefined}

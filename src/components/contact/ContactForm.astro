@@ -18,7 +18,7 @@ import FileField from '../FileField.astro';
 import ArrowHand from '../HandArrow.astro';
 import DrawLine from '../DrawLine.astro';
 import { contactInfo, contactText } from '../../i18n/contact';
-import { keepLastWords, localePath, socialLinks, type Locale } from '../../i18n/ui';
+import { keepLastWords, localePath, socialLinks, ui, type Locale } from '../../i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -40,6 +40,8 @@ const texts = {
   errFileSize: f.errFileSize,
   errFileType: f.errFileType,
   errMessageLong: f.errMessageLong,
+  errMessageShort: f.errMessageShort,
+  messageMin: contactInfo.messageMin,
   fileChosen: f.fileChosen,
   failed: f.failed,
   subject: f.subject,
@@ -102,7 +104,7 @@ const titleB = titleWords.slice(titleSplit).join(' ');
           <Pills name="budget" options={f.budget.options} class="contact-form__pills" />
         </fieldset>
 
-        <Field id="contact-message" name="message" type="textarea" label={f.message} placeholder={f.messagePlaceholder} hint={f.messageHint} counter={contactInfo.messageMax} liveError hideLabel />
+        <Field id="contact-message" name="message" type="textarea" label={`${f.message} *`} placeholder={`${f.messagePlaceholder} *`} hint={f.messageHint} counter={contactInfo.messageMax} required liveError hideLabel />
 
         <FileField id="contact-file" name="attachment" label={keepLastWords(f.file)} action={f.fileAction} accept={contactInfo.fileAccept} removeLabel={f.fileRemove} liveError />
 
@@ -110,6 +112,8 @@ const titleB = titleWords.slice(titleSplit).join(' ');
         <div class="contact-form__trap" aria-hidden="true">
           <label>Ne pas remplir <input type="text" name="ld_extra" tabindex="-1" autocomplete="off" /></label>
         </div>
+        <!-- Для сервера: у цій формі повідомлення обов'язкове (contact-request.php) -->
+        <input type="hidden" name="form" value="contact" />
 
         <Checkbox id="contact-consent" name="consent" required liveError>
           {f.consent}{' '}<a href={privacy}>{f.privacy}</a>
@@ -138,7 +142,7 @@ const titleB = titleWords.slice(titleSplit).join(' ');
         <div class="contact-thanks__actions">
           {
             contactInfo.callUrl && (
-              <Button href={contactInfo.callUrl}>
+              <Button href={contactInfo.callUrl} external>
                 {t.thanks.call}
               </Button>
             )
@@ -171,6 +175,19 @@ const titleB = titleWords.slice(titleSplit).join(' ');
             <p class="contact-aside__label">{a.messenger}</p>
             <a class="contact-aside__link" href={telegram} target="_blank" rel="noopener noreferrer" data-draw-line>
               Telegram<span class="visually-hidden"> ({a.newTab})</span>
+              <DrawLine />
+            </a>
+          </div>
+        )
+      }
+
+      {
+        contactInfo.callUrl && (
+          <div class="contact-aside__item">
+            <p class="contact-aside__label">{a.call}</p>
+            <a class="contact-aside__link" href={contactInfo.callUrl} target="_blank" rel="noopener noreferrer" data-draw-line>
+              {ui[locale].menu.call}
+              <span class="visually-hidden"> ({a.newTab})</span>
               <DrawLine />
             </a>
           </div>

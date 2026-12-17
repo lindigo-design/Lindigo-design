@@ -15,6 +15,8 @@ const TO = 'contact@lindigo-design.com';
 /** Відправник — адреса на домені сайту, інакше пошта хостингу лист не прийме */
 const FROM = 'noreply@lindigo-design.com';
 const MAX_LEN = 5000;
+/** Повідомлення обов'язкове: щонайменше стільки символів (як contactInfo.messageMin у src/i18n/contact.ts) */
+const MESSAGE_MIN = 20;
 const MAX_FILE = 10 * 1024 * 1024;
 const FILE_TYPES = ['application/pdf' => 'pdf', 'image/jpeg' => 'jpg', 'image/png' => 'png'];
 
@@ -68,7 +70,10 @@ if (isset($_POST['interest']) && is_array($_POST['interest'])) {
     }
 }
 
-if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || field('consent', 10) === '') {
+// Повідомлення обов'язкове (щонайменше MESSAGE_MIN символів) лише у формі «Контактів» (поле form=contact);
+// у формі кейса (CaseForm) воно необов'язкове
+$messageRequired = field('form', 20) === 'contact';
+if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || ($messageRequired && mb_strlen($message) < MESSAGE_MIN) || field('consent', 10) === '') {
     reply(422, ['ok' => false, 'error' => 'invalid']);
 }
 

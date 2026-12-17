@@ -6,7 +6,7 @@
 
 - Astro 7, статична збірка. Команди: `npm run dev`, `npm run build`, `npm run preview`, `npm run check`.
 - Стилі — звичайний CSS: компоненти `.astro` з власними стилями і CSS-змінні в `src/styles/global.css`. Tailwind і `@theme` у проєкті немає.
-- Шрифти з `@fontsource-variable`: Unbounded (заголовки), Mulish (текст), Martian Mono (підписи).
+- Шрифти з `@fontsource-variable`: Unbounded (заголовки), Mulish (текст і підписи).
 - Блоки головної — `src/components/*.astro`, тексти трьома мовами — `src/i18n/ui.ts`, картинки — `src/assets/`.
 - План сайту, тексти й рішення власниці: [docs/plan.md](docs/plan.md). Мобільний дизайн: [docs/figma-mobile-brief.md](docs/figma-mobile-brief.md).
 
@@ -19,12 +19,15 @@
 
 ## Публікація і адреси
 
-- Сайт публікується на GitHub Pages через GitHub Actions (`.github/workflows/deploy.yml`): пуш у `main` або ручний запуск.
-- Кінцева адреса — власний домен https://lindigo-design.com. Зараз там заглушка на WordPress; домен підключимо до GitHub Pages пізніше, коли сайт буде готовий.
-- Для власного домену: `site` у `astro.config.mjs` = `https://lindigo-design.com`, `base` не потрібен, у `public/` має лежати файл `CNAME` з цим доменом.
-- Тимчасове прев'ю до підключення домену: https://lindigo-design.github.io/Lindigo-design/ (`site: https://lindigo-design.github.io`, `base: /Lindigo-design`).
-- Режимом прев'ю керує змінна `PUBLIC_PREVIEW`: workflow збирає сайт з `PUBLIC_PREVIEW=true`. У цьому режимі `src/layouts/Base.astro` додає `<meta name="robots" content="noindex, nofollow">`.
-- Налаштування `site`, `base`, `CNAME` і workflow не змінювати без дозволу.
+- **Кінцевий хостинг — Hostinger** (рішення власниці): там працює PHP, тож форми надсилають листи самі, без сторонніх сервісів. Кінцева адреса — https://lindigo-design.com. Зараз там заглушка на WordPress; основний домен перемкнемо на новий сайт, коли він буде готовий.
+- Форми «Контакти» і калькулятора надсилають заявки PHP-скриптами з `public/api/` (`contact-request.php`, `calc-request.php`) через `mail()` хостингу: на contact@lindigo-design.com, від noreply@lindigo-design.com. Там, де PHP не працює (GitHub Pages), форма пропонує надіслати лист зі своєї пошти.
+- Збірки керуються змінними в `astro.config.mjs`:
+  - **кінцевий сайт** — без змінних: `site: https://lindigo-design.com`, без `base`, без noindex;
+  - **тестова копія на Hostinger** — `npm run build:hostinger` (`scripts/build-hostinger.mjs` ставить `PUBLIC_HOSTINGER_PREVIEW=true`): https://preview.lindigo-design.com, тека `/public_html/preview`, без `base`. Вміст `dist/` завантажується туди вручну;
+  - **тимчасова копія на GitHub Pages** — `PUBLIC_PREVIEW=true`, її збирає workflow (`.github/workflows/deploy.yml`) після пушу в `main` або ручного запуску: https://lindigo-design.github.io/Lindigo-design/ (`site: https://lindigo-design.github.io`, `base: /Lindigo-design`).
+- **Google Analytics 4** (`G-X3QT4QV8X2`, `src/data/analytics.ts`) — тільки після згоди відвідувача: банер і вікно налаштувань `src/components/CookieConsent.astro` за макетом Figma «Cookies · банер і налаштування (CNIL)» (вимоги CNIL: «Відхилити» й «Прийняти» однакові, вибір пам'ятаємо 6 місяців, cookies _ga — до 13 місяців), змінити рішення — «Налаштування cookies» у футері. Працює на кінцевому сайті й тестовій копії Hostinger, на GitHub Pages і в `npm run dev` вимкнено. Зміни в аналітиці — оновити й Політику конфіденційності (`src/i18n/legal.ts`).
+- В обох тестових копіях `src/layouts/Base.astro` додає `<meta name="robots" content="noindex, nofollow">`.
+- Налаштування `site`, `base`, збірок і workflow не змінювати без дозволу.
 
 ## Робота з Git
 
@@ -52,7 +55,7 @@
 
 ### Типографіка
 
-- Шрифти: Unbounded (`--font-display`) — Display, Heading, кнопки й навігація; Mulish (`--font-body`) — текст, мітки й підписи; Rockidate (`--font-script`) — рукописні акценти, тільки латиницею. Martian Mono (`--font-mono`) лишився тільки в старих мітках (перемикач мов, стрілки слайдера).
+- Шрифти: Unbounded (`--font-display`) — Display, Heading, кнопки й навігація; Mulish (`--font-body`) — текст, мітки й підписи; Rockidate (`--font-script`) — рукописні акценти, тільки латиницею.
 - Стилі тексту — токени `--text-<стиль>` з частинами `--line-height`, `--font-weight`, `--letter-spacing` і готові класи `.type-<стиль>`. На планшеті (до 1100 px) і телефоні (до 640 px) ті самі змінні мають менші значення.
 - Нова система: `display-xl`, `display-l`, `h1`–`h5`, `script-xl`, `script-m`, `body-xl`, `body-l`, `body-m`, `body-s`, `button-l`, `button-m`, `nav`, `label`, `caption`.
 - Старі стилі, поки є в неперенесених блоках: `display`, `body-lead`, `title-16`, `label-m`, `label-s`, `h1-mobile`, `h2-mobile`, `h4-mobile`, `title-18`.
@@ -94,6 +97,7 @@
 - Робота над історіями з живим оновленням: `npm run storybook` → http://localhost:6006.
 - `npm run dev` і `npm run build` спершу збирають його в `public/storybook` (тека в `.gitignore`), тож він відкривається як окрема сторінка сайту `/storybook/index.html` — і локально, і на опублікованому сайті (з `noindex`). Окремо зібрати: `npm run build-storybook`.
 - У меню сайту — п'ятий пункт «05 Storybook» (`src/components/Menu.astro`). Через нього пункти меню на телефоні стиснуто до 48 px заввишки без проміжків, щоб меню вміщалося на 390 × 667.
+- На тестовій копії Hostinger (`npm run build:hostinger`) Storybook немає: пункт меню прихований, тека `storybook` у збірку не потрапляє.
 - Налаштування — `.storybook/`, історії — `stories/`. Розмітка в історіях — звичайний HTML, стилі беруться з тих самих файлів `.astro` (`stories/lib/astro.js`), токени — прямо з `global.css` (`stories/lib/tokens.js`).
 - Тимчасово: потім приберемо. Для цього видалити пункт меню (і повернути на телефоні проміжок `--space-4` між пунктами й `padding: var(--space-8) 0`), теки `.storybook/`, `stories/`, скрипти `storybook` і `build-storybook`, повернути `"dev": "astro dev"` і `"build": "astro build"`, видалити `public/storybook/` і видалити пакети `storybook` та `@storybook/*`.
 - Новий компонент зі станами додаємо в Storybook і на службову сторінку станів.

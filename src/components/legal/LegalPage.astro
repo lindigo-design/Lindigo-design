@@ -1,0 +1,320 @@
+---
+/**
+ * Юридичні сторінки: «Mentions légales» і «Politique de confidentialité» (тексти — src/i18n/legal.ts).
+ * Макета у Figma немає — вигляд як у статті блогу: заголовок H1, далі розділи з лінією згори,
+ * сітка 192 · 888 · 192 (номер розділу ліворуч, текст у середній колонці). Таблиці й пари «назва — значення» —
+ * як таблиця статті. Ще не заповнені місця ({{…}}, «À COMPLÉTER») видно як позначку з пунктирною рамкою.
+ */
+import Base from '../../layouts/Base.astro';
+import Header from '../Header.astro';
+import Menu from '../Menu.astro';
+import Footer from '../Footer.astro';
+import { legalPaths, legalText, type LegalSlug } from '../../i18n/legal';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  page: LegalSlug;
+}
+
+const { locale, page } = Astro.props;
+const doc = legalText[locale][page];
+const path = legalPaths[page];
+
+/** Типографіка: однолітерні слова не лишаються в кінці рядка, останнє слово — не саме;
+ *  французька — нерозривний пробіл перед : ; ? ! » і після « (як у статті блогу) */
+const nb = (s: string) =>
+  keepLastWords(
+    s
+      .replace(/(?<=^|[\s«(])(\p{L})\s/gu, '$1 ')
+      .replace(/ ([:;?!»])/g, ' $1')
+      .replace(/« /g, '« '),
+  );
+
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Рядок із розміткою legal.ts → HTML: посилання, жирний, позначка «ще не заповнено» */
+const html = (s: string) =>
+  escape(nb(s))
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text: string, href: string) => {
+      const url = href.startsWith('/') ? localePath(locale, href) : href;
+      return `<a href="${url}">${text}</a>`;
+    })
+    .replace(/\{\{(.+?)\}\}/g, '<mark class="lg__todo">$1</mark>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<Base locale={locale} title={`${doc.title} – Lindigo Design Studio`} description={doc.description} path={path}>
+  <Header locale={locale} path={path} />
+  <Menu locale={locale} path={path} />
+  <main>
+    <article class="lg" aria-labelledby="lg-title">
+      <header class="lg__cover">
+        <h1 class="lg__title type-h1" id="lg-title">{doc.title}</h1>
+        {
+          (doc.updated || doc.intro) && (
+            <div class="lg__grid">
+              {doc.updated && <p class="lg__aside type-label">{doc.updated}</p>}
+              {doc.intro && (
+                <div class="lg__col lg__text">
+                  {doc.intro.map((p) => (
+                    <p class="type-body-l lg__secondary" set:html={html(p)} />
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        }
+      </header>
+
+      <div class="lg__sections">
+        {
+          doc.sections.map((s, i) => (
+            <section class="lg__section" aria-labelledby={`lg-s${i + 1}`}>
+              <p class="lg__num type-label" aria-hidden="true">
+                {num(i)}
+              </p>
+              <div class="lg__col lg__text">
+                <h2 class="lg__heading type-h3" id={`lg-s${i + 1}`}>
+                  {nb(s.title)}
+                </h2>
+                {s.blocks.map((b) => {
+                  if ('p' in b) return <p class="type-body-l lg__secondary" set:html={html(b.p)} />;
+                  if ('h3' in b) return <h3 class="lg__sub type-h5">{nb(b.h3)}</h3>;
+                  if ('dl' in b)
+                    return (
+                      <dl class="lg__dl type-body-l">
+                        {b.dl.map(([term, value]) => (
+                          <div class="lg__row">
+                            <dt set:html={html(term)} />
+                            <dd set:html={html(value)} />
+                          </div>
+                        ))}
+                      </dl>
+                    );
+                  return (
+                    <div class="lg__table-wrap">
+                      <table class="lg__table type-body-l">
+                        <thead>
+                          <tr class="type-label">
+                            {b.table.head.map((h) => (
+                              <th scope="col">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {b.table.rows.map(([a, c]) => (
+                            <tr>
+                              <th scope="row" set:html={html(a)} />
+                              <td set:html={html(c)} />
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </article>
+  </main>
+  <Footer locale={locale} path={path} />
+</Base>
+
+<style>
+  .lg {
+    color: var(--text-primary);
+  }
+  .lg p,
+  .lg h1,
+  .lg h2,
+  .lg h3,
+  .lg dl,
+  .lg dd {
+    margin: 0;
+  }
+  .lg__secondary {
+    color: var(--text-secondary);
+  }
+
+  /* Сітка 192 · 888 · 192 (проміжки 40), як у статті блогу */
+  .lg__grid,
+  .lg__section {
+    display: grid;
+    grid-template-columns: minmax(0, 192fr) minmax(0, 888fr) minmax(0, 192fr);
+    column-gap: var(--space-40);
+    align-items: start;
+  }
+  .lg__col {
+    grid-column: 2;
+  }
+  .lg__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+
+  /* ---------- Заголовок сторінки: шапка лежить поверх, як у статті ---------- */
+  .lg__cover {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+    padding: calc(var(--space-96) + var(--space-56)) var(--gutter) var(--space-80);
+  }
+  .lg__title {
+    color: var(--text-heading);
+  }
+  .lg__aside,
+  .lg__num {
+    color: var(--text-tertiary);
+  }
+  /* Без вступу дата стоїть у першій колонці сама */
+  .lg__aside {
+    padding-top: var(--space-8);
+  }
+
+  /* ---------- Розділи: лінія згори, номер ліворуч ---------- */
+  .lg__sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-64);
+    padding: 0 var(--gutter) var(--space-120);
+  }
+  .lg__section {
+    padding-top: var(--space-40);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .lg__num {
+    padding-top: var(--space-8);
+    color: var(--text-accent);
+  }
+  .lg__heading {
+    padding-bottom: var(--space-8);
+    color: var(--text-heading);
+  }
+  .lg__sub {
+    padding-top: var(--space-16);
+    color: var(--text-heading);
+  }
+
+  .lg :global(a) {
+    color: var(--text-accent);
+    text-underline-offset: 0.2em;
+  }
+  .lg :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+  .lg :global(strong) {
+    color: var(--text-heading);
+    font-weight: 600;
+  }
+
+  /* Ще не заповнене місце («À COMPLÉTER») — видно одразу, в обох темах */
+  .lg :global(.lg__todo) {
+    padding: 0 var(--space-4);
+    border: 1px dashed var(--text-accent);
+    border-radius: var(--radius-4);
+    background: none;
+    color: var(--text-accent);
+  }
+
+  /* ---------- Пари «назва — значення» і таблиці (як таблиця статті) ---------- */
+  .lg__row {
+    display: grid;
+    grid-template-columns: minmax(0, 348fr) minmax(0, 540fr);
+    column-gap: var(--space-40);
+    padding: var(--space-16) 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .lg__row:first-child {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .lg__dl dt {
+    color: var(--text-heading);
+  }
+  .lg__dl dd {
+    color: var(--text-secondary);
+  }
+
+  .lg__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .lg__table th,
+  .lg__table td {
+    padding: var(--space-16) 0;
+    text-align: start;
+    vertical-align: top;
+    font-weight: inherit;
+  }
+  .lg__table :is(th, td):first-child {
+    width: calc(100% * 348 / 888);
+    padding-inline-end: var(--space-40);
+  }
+  .lg__table thead th {
+    padding-top: 0;
+    color: var(--text-tertiary);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .lg__table tbody tr {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .lg__table tbody th {
+    color: var(--text-heading);
+  }
+  .lg__table tbody td {
+    color: var(--text-secondary);
+  }
+
+  /* ---------- Планшет: одна колонка ---------- */
+  @media (max-width: 1100px) {
+    .lg__grid,
+    .lg__section {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-12);
+    }
+    .lg__col {
+      grid-column: 1;
+    }
+    .lg__aside,
+    .lg__num {
+      padding-top: 0;
+    }
+    .lg__sections {
+      gap: var(--space-48);
+      padding-bottom: var(--space-80);
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .lg__cover {
+      gap: var(--space-32);
+      padding-bottom: var(--space-56);
+    }
+    .lg__sections {
+      gap: var(--space-40);
+      padding-bottom: var(--space-56);
+    }
+    .lg__section {
+      padding-top: var(--space-24);
+    }
+    .lg__text {
+      gap: var(--space-16);
+    }
+    /* Пари й таблиці: назва над значенням */
+    .lg__row {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-4);
+    }
+    .lg__table :is(th, td):first-child {
+      padding-inline-end: var(--space-16);
+    }
+  }
+</style>

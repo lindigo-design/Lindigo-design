@@ -16,6 +16,8 @@ interface Texts {
   errFileSize: string;
   errFileType: string;
   errMessageLong: string;
+  errMessageShort: string;
+  messageMin: number;
   fileChosen: string;
   failed: string;
   subject: string;
@@ -74,15 +76,19 @@ export function initContact(root: HTMLElement) {
   const emailOk = () => EMAIL_RE.test(field('email').value.trim());
   const consentOk = () => field('consent').checked;
 
-  // повідомлення: межа з лічильника під полем (data-field-count); попередження — щойно текст став задовгим
+  // повідомлення: обов'язкове, від t.messageMin символів (рішення власниці 17.12.2026) і до межі з лічильника (data-field-count).
+  // «Задовге» — одразу під час введення; «закоротке» — після спроби надіслати, зникає, щойно тексту досить
   const message = field('message');
   const messageMax = Number(message.closest('.field')?.querySelector<HTMLElement>('[data-field-count]')?.dataset.fieldCount || 0);
-  const messageOk = () => !messageMax || message.value.length <= messageMax;
-  let messageWasOk = true;
+  const messageLongOk = () => !messageMax || message.value.length <= messageMax;
+  const messageShortOk = () => message.value.trim().length >= (t.messageMin || 0);
+  const messageOk = () => messageLongOk() && messageShortOk();
+  const messageError = () => (!messageLongOk() ? t.errMessageLong : !messageShortOk() ? t.errMessageShort : '');
+  let messageShown = '';
   message.addEventListener('input', () => {
-    const ok = messageOk();
-    if (ok !== messageWasOk) setError(message, ok ? '' : t.errMessageLong);
-    messageWasOk = ok;
+    const next = !messageLongOk() ? t.errMessageLong : messageShown === t.errMessageShort && !messageShortOk() ? t.errMessageShort : '';
+    if (next !== messageShown) setError(message, next);
+    messageShown = next;
   });
 
   // помилка зникає, щойно поле виправлено
@@ -171,7 +177,8 @@ export function initContact(root: HTMLElement) {
     setError(field('name'), nameOk() ? '' : t.errName);
     setError(field('email'), emailOk() ? '' : t.errEmail);
     setError(field('consent'), consentOk() ? '' : t.errConsent);
-    setError(message, messageOk() ? '' : t.errMessageLong);
+    messageShown = messageError();
+    setError(message, messageShown);
     const firstBad = !nameOk() ? field('name') : !emailOk() ? field('email') : !messageOk() ? message : fileError ? fileInput : !consentOk() ? field('consent') : null;
     firstBad?.focus();
     return !firstBad;

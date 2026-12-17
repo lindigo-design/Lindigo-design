@@ -35,8 +35,6 @@ const titles: Record<string, string> = {
   '/services/shops/': dir[2].title,
   '/services/branding/': dir[3].title,
   '/services/photo/': dir[4].title,
-  '/mentions-legales/': t.footerNav.legal,
-  '/confidentialite/': t.footerNav.privacy,
 };
 for (const w of featuredWorks) titles[`/realisations/${w.slug}/`] = w.title;
 for (const p of uiuxProjects) titles[`/realisations/${p.slug}/`] = projectTitle(p, locale);

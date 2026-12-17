@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "npm run build-storybook && astro dev",
     "build": "npm run build-storybook && astro build",
+    "build:hostinger": "node scripts/build-hostinger.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "storybook": "storybook dev -p 6006",
@@ -14,7 +15,6 @@
     "calc:drafts": "node scripts/calc-drafts.ts"
   },
   "dependencies": {
-    "@fontsource-variable/martian-mono": "^5.3.0",
     "@fontsource-variable/mulish": "^5.3.0",
     "@fontsource-variable/unbounded": "^5.3.0",
     "astro": "^7.4.11"

@@ -19,6 +19,7 @@ import roseLight from '../assets/menu/menu-rose-light.jpg';
 import roseDarkS from '../assets/menu/menu-rose-dark-s.jpg';
 import roseLightS from '../assets/menu/menu-rose-light-s.jpg';
 import { localePath, menuPaths, socialLinks, ui, type Locale } from '../i18n/ui';
+import { contactInfo } from '../i18n/contact';
 
 interface Props {
   locale: Locale;
@@ -33,6 +34,8 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (p: string) => here === localePath(locale, p);
 // Storybook — демонстрація дизайн-системи (тимчасово, окрема сторінка /storybook/ без мовного префікса)
 const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/storybook/index.html`;
+// На тестовій копії Hostinger (preview.lindigo-design.com) Storybook не показуємо (рішення власниці, 17.12.2026)
+const showStorybook = import.meta.env.PUBLIC_HOSTINGER_PREVIEW !== 'true';
 const vars = [
   `--arrow-corner: url(${arrowCorner.src})`,
   `--arrow-ext: url(${arrowExt.src})`,
@@ -88,20 +91,22 @@ const vars = [
               </li>
             ))
           }
-          <li style={`--i: ${menuPaths.length}`}>
-            <a href={storybookHref} data-menu-link>
-              <span class="menu__num">{pad(menuPaths.length + 1)}</span>
-              <span class="menu__word">Storybook</span>
-              <span class="menu__go" aria-hidden="true"></span>
-            </a>
-          </li>
+          {showStorybook && (
+            <li style={`--i: ${menuPaths.length}`}>
+              <a href={storybookHref} data-menu-link>
+                <span class="menu__num">{pad(menuPaths.length + 1)}</span>
+                <span class="menu__word">Storybook</span>
+                <span class="menu__go" aria-hidden="true"></span>
+              </a>
+            </li>
+          )}
         </ul>
       </nav>
 
       <div class="menu__aside">
         <div class="menu__group menu__group--contact">
           <p class="menu__label">{t.menu.contactTitle}</p>
-          <Button href={localePath(locale, '/contact/')} variant="primary" class="menu__btn">{t.menu.call}</Button>
+          <Button href={contactInfo.callUrl || localePath(locale, '/contact/')} external={!!contactInfo.callUrl} variant="primary" class="menu__btn">{t.menu.call}</Button>
           <Button href={localePath(locale, '/contact/#message')} variant="secondary" class="menu__btn">{t.menu.message}</Button>
         </div>
 
