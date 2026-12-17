@@ -70,7 +70,10 @@ if (isset($_POST['interest']) && is_array($_POST['interest'])) {
     }
 }
 
-if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($message) < MESSAGE_MIN || field('consent', 10) === '') {
+// Повідомлення обов'язкове (щонайменше MESSAGE_MIN символів) лише у формі «Контактів» (поле form=contact);
+// у формі кейса (CaseForm) воно необов'язкове
+$messageRequired = field('form', 20) === 'contact';
+if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || ($messageRequired && mb_strlen($message) < MESSAGE_MIN) || field('consent', 10) === '') {
     reply(422, ['ok' => false, 'error' => 'invalid']);
 }
 
