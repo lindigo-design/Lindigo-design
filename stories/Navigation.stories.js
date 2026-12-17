@@ -113,7 +113,7 @@ export const LogoLink = {
 /* ---------- Меню бургера ---------- */
 
 const menuItems = ['Роботи', 'Послуги', 'Студія', 'Блог', 'Контакт'];
-const services = ['UI/UX та прототипи', 'Сайти під ключ', 'Інтернет-магазини', 'Брендинг і логотипи', 'Фото та контент'];
+const services = ['Усі послуги', 'UI/UX та прототипи', 'Сайти під ключ', 'Інтернет-магазини', 'Брендинг і логотипи', 'Фото та контент'];
 
 /** Обгортка меню без кола й фону-фото: лише пункти, на місці, а не на весь екран */
 function menuShell(inner) {
@@ -135,7 +135,7 @@ function hitAreaStyle(on) {
     document.head.append(style);
   }
   style.textContent = on
-    ? `.sb-hit .langs a::before, .sb-hit .theme-switch::after, .sb-hit .menu__toggle { outline: 1px dashed var(--text-accent); }`
+    ? `.sb-hit .langs a::before, .sb-hit .theme-switch::after { outline: 1px dashed var(--text-accent); }`
     : '';
 }
 
@@ -146,24 +146,23 @@ export const MenuItems = {
       description: {
         story:
           'Необрані пункти приглушені, поточний — акцент і стрілка кутом униз праворуч; наведення й фокус — акцент і стрілка кутом праворуч. ' +
-          'Біля «Послуг» замість стрілки «+»: розгортає п’ять послуг, «−» згортає (aria-expanded); слово веде на /services/. ' +
-          'Зона натискання «+» не менша за 44 × 44. На телефоні (до 599 px) — рядки 64 px з лініями, стрілка лише в поточного пункту.',
+          'Увесь рядок «Послуги +» — одна кнопка: розгортає список, «+» стає «−» (aria-expanded). Перший рядок списку — «Усі послуги» ' +
+          '(сторінка /services/), далі п’ять напрямів. У розділі послуг рядок акцентний, список розгорнутий одразу. ' +
+          'На телефоні (до 599 px) — рядки 64 px з лініями, стрілка лише в поточного пункту.',
       },
     },
   },
   argTypes: {
     current: {
       control: { type: 'select' },
-      options: ['Студія', 'Послуги', 'UI/UX та прототипи', 'немає'],
+      options: ['Студія', 'Усі послуги', 'UI/UX та прототипи', 'немає'],
       description: 'Поточна сторінка; на сторінці послуги список розгорнутий одразу',
     },
     expanded: { control: 'boolean', description: 'Список послуг розгорнутий («−»)' },
-    hitArea: { control: 'boolean', description: 'Показати зону натискання «+» пунктиром' },
   },
-  args: { current: 'Студія', expanded: false, hitArea: false },
-  render: ({ current, expanded, hitArea }) => {
+  args: { current: 'Студія', expanded: false },
+  render: ({ current, expanded }) => {
     useStyles('Menu');
-    hitAreaStyle(hitArea);
     const cur = (label) => (label === current ? ' aria-current="page"' : '');
     const open = expanded || services.includes(current);
     const items = menuItems
@@ -174,17 +173,14 @@ export const MenuItems = {
         }
         const subs = services.map((s) => `<li><a href="#"${cur(s)}>${s}</a></li>`).join('');
         return `<li style="--i: ${i}" class="menu__item--sub${open ? ' is-expanded' : ''}" data-menu-sub>
-          <div class="menu__row">
-            <a href="#"${cur(label)}>${num}</a>
-            <button class="menu__toggle" type="button" aria-expanded="${open}" aria-controls="sb-menu-services" aria-label="Список послуг" data-menu-toggle>
-              <span class="menu__plus" aria-hidden="true"></span>
-            </button>
-          </div>
+          <button class="menu__toggle${services.includes(current) ? ' is-current' : ''}" type="button" aria-expanded="${open}" aria-controls="sb-menu-services" data-menu-toggle>
+            ${num}<span class="menu__plus" aria-hidden="true"></span>
+          </button>
           <div class="menu__sub" id="sb-menu-services"><ul>${subs}</ul></div>
         </li>`;
       })
       .join('');
-    const root = menuShell(`<nav class="menu__nav sb-hit" aria-label="Меню"><ul>${items}</ul></nav>`);
+    const root = menuShell(`<nav class="menu__nav" aria-label="Меню"><ul>${items}</ul></nav>`);
     const btn = root.querySelector('[data-menu-toggle]');
     btn.addEventListener('click', () => {
       const next = btn.getAttribute('aria-expanded') !== 'true';
@@ -198,7 +194,7 @@ export const MenuItems = {
 export const MenuServicesOpen = {
   ...MenuItems,
   name: 'Меню: сторінка послуги, список розгорнутий',
-  args: { current: 'UI/UX та прототипи', expanded: true, hitArea: false },
+  args: { current: 'UI/UX та прототипи', expanded: true },
 };
 
 export const MenuSettings = {
