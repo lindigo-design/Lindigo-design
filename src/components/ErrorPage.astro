@@ -9,7 +9,9 @@
  *  - 500: на головну · написати нам;
  *  - 503: написати нам · оновити сторінку; шапка лише з логотипом (сайт на оновленні — меню не потрібне).
  * Телефон: підпис лише «Lindigo Design Studio», титр і низ разом посередині екрана, кнопки стовпчиком.
- * Сторінки не індексуються (noindex). Сервер віддає їх через public/.htaccess (ErrorDocument).
+ * Сторінки не індексуються (noindex). Сервер віддає їх через public/.htaccess (ErrorDocument) — завжди французьку:
+ * Hostinger (LiteSpeed) не розуміє ErrorDocument усередині <If>. Тому французька сторінка, відкрита на адресі
+ * /en/… або /uk/…, сама підміняє себе версією тією мовою (адреса й код помилки лишаються).
  */
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -46,9 +48,37 @@ const { digits, word } = look[code];
 /** Однолітерні слова не в кінці рядка, останнє слово не саме; французька — нерозривний пробіл перед : ; ? ! */
 const nb = (s: string) => keepLastWords(s.replace(/(?<=^|[\s«(])(\p{L})\s/gu, '$1 ').replace(/ ([:;?!»])/g, ' $1'));
 const [textBefore, textAfter = ''] = nb(t.text).split('{email}');
+const base = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '');
 ---
 
 <Base locale={locale} title={`${t.docTitle} – Lindigo Design Studio`} description={t.description} path="/" noindex>
+  {
+    locale === 'fr' && (
+      <script is:inline define:vars={{ code, base }}>
+        // Помилка на /en/… чи /uk/…: показати сторінку тією мовою (сервер завжди віддає французьку)
+        (function () {
+          var path = location.pathname.slice(base.length);
+          var m = path.match(/^\/(en|uk)\//);
+          var url = m && base + '/' + m[1] + '/' + code + '/';
+          if (!m || location.pathname === url) return;
+          var root = document.documentElement;
+          root.style.visibility = 'hidden';
+          fetch(url)
+            .then(function (r) {
+              return r.ok ? r.text() : Promise.reject();
+            })
+            .then(function (html) {
+              document.open();
+              document.write(html);
+              document.close();
+            })
+            .catch(function () {
+              root.style.visibility = '';
+            });
+        })();
+      </script>
+    )
+  }
   <Header locale={locale} path="/" minimal={code === '503'} />
   {code !== '503' && <Menu locale={locale} path="/" />}
   <main>

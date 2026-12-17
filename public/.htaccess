@@ -16,25 +16,14 @@
   AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml application/manifest+json
 </IfModule>
 
-# Сторінки помилок своєю мовою: французька — за замовчуванням, /en/… і /uk/… — свої.
-# <If> розуміють LiteSpeed (Hostinger) і Apache 2.4. Якщо після завантаження сайт віддає помилку 500 —
-# прибрати обидва блоки <If>: лишиться французька сторінка для всіх адрес.
+# Сторінки помилок. Hostinger (LiteSpeed) не розуміє ErrorDocument усередині <If>, тож сервер завжди віддає
+# французьку; на адресах /en/… і /uk/… вона сама підміняє себе потрібною мовою (ErrorPage.astro).
 ErrorDocument 404 /404.html
 ErrorDocument 500 /500.html
 ErrorDocument 503 /503/index.html
-<If "%{REQUEST_URI} =~ m#^/en/#">
-  ErrorDocument 404 /en/404/index.html
-  ErrorDocument 500 /en/500/index.html
-  ErrorDocument 503 /en/503/index.html
-</If>
-<If "%{REQUEST_URI} =~ m#^/uk/#">
-  ErrorDocument 404 /uk/404/index.html
-  ErrorDocument 500 /uk/500/index.html
-  ErrorDocument 503 /uk/503/index.html
-</If>
 
 # Режим оновлення: усі сторінки віддають 503 «Сайт на оновленні» (файли /_astro/, картинки й самі сторінки 503 —
-# як завжди; мову сторінки 503 вибирають блоки <If> вище). Увімкнути — прибрати «# » на початку трьох рядків
+# як завжди). Увімкнути — прибрати «# » на початку трьох рядків
 # нижче; вимкнути — повернути.
 # RewriteEngine On
 # RewriteCond %{REQUEST_URI} !^/((en/|uk/)?503/|_astro/|favicon|apple-touch-icon)
