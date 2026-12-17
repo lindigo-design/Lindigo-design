@@ -62,7 +62,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               <p class="plan__price">
                 <span class="plan__from">{t.from}</span>
                 <span class="plan__amount">{plan.price}</span>
-                <span class="plan__tax">{t.tax}</span>
+                {t.tax && <span class="plan__tax">{t.tax}</span>}
               </p>
               <div class="plan__included">
                 <p class="plan__label">{t.includedLabel}</p>

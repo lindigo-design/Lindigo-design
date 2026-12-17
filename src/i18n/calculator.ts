@@ -225,7 +225,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
         platform: {
           title: 'На чому зробити магазин?',
           options: {
-            shopify: { title: 'Shopify', text: 'Готова платформа для продажів онлайн' },
+            shopify_start: { title: 'Shopify Старт', text: 'Готова тема під ваш бренд, до 30 товарів' },
+            shopify: { title: 'Shopify з індивідуальним дизайном', text: 'Головна, каталог і картка товару у стилі вашого бренду' },
             custom: { title: 'Власний код', text: 'Магазин, зроблений саме під вас' },
             unsure: { title: 'Не знаю – порадьте', text: 'Підкажемо на дзвінку, що вам краще' },
           },
@@ -257,8 +258,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
         type: {
           title: 'Що саме потрібно?',
           options: {
-            logo: { title: 'Логотип з логобуком', text: 'Логотип і правила, як ним користуватися' },
-            identity: { title: 'Логотип і фірмовий стиль', text: 'Логотип, кольори, шрифти й графіка' },
+            logo: { title: 'Логотип', text: 'Логотип і логобук з правилами, як ним користуватися' },
+            identity: { title: 'Візуальна айдентика', text: 'Логотип, кольори, шрифти й графіка' },
             full: { title: 'Повний брендинг', text: 'Логотип, стиль і брендбук' },
             logobook: { title: 'Логобук для готового логотипа', text: 'У вас уже є логотип, але немає правил, як ним користуватися' },
             brandbook: { title: 'Брендбук для готового стилю', text: 'У вас уже є логотип і стиль, але кожен підрядник застосовує їх по-своєму' },
@@ -279,7 +280,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
           title: 'Що саме потрібно?',
           options: {
             shoot: { title: 'Зйомка', text: 'Fashion, товари, портрет' },
-            social: { title: 'Контент для соцмереж', text: 'Пакет публікацій' },
+            creative: { title: 'Предметна зйомка', text: 'До 15 товарів у студії і 10 AI-сцен з вашим товаром' },
+            products: { title: 'Фото товарів', text: 'До 25 товарів, по 3 ракурси на однаковому фоні' },
           },
         },
         duration: {
@@ -382,7 +384,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
     },
     summary: {
       label: 'Орієнтовна вартість',
-      tax: 'HT',
+      // без «HT» біля суми (прайс 17.12.2026): ПДВ не нараховується, рядок TVA — під сумою
+      tax: '',
       breakdown: 'З чого складається',
       empty: 'Оберіть напрям, і тут з’явиться орієнтовна вартість.',
       custom: 'Потрібна індивідуальна оцінка',
@@ -392,7 +395,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       advice: 'Платформу підкажемо на дзвінку.',
       call: 'Записатися на дзвінок',
       restart: 'Почати спочатку',
-      range: 'Орієнтовно: від {low} до {high} HT',
+      range: 'Орієнтовно: від {low} до {high}',
     },
     included: {
       eyebrow: 'Що входить',
@@ -604,6 +607,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
         platform: {
           title: `Sur quelle plateforme${N}?`,
           options: {
+            shopify_start: { title: 'Shopify Starter', text: `Un thème prêt, adapté à votre marque, jusqu’à 30${N}produits` },
             shopify: { title: 'Shopify', text: 'Une plateforme prête pour la vente en ligne' },
             custom: { title: 'Développement sur mesure', text: 'Une boutique conçue spécialement pour vous' },
             unsure: { title: 'Je ne sais pas – conseillez-moi', text: 'Nous en parlerons lors de l’appel' },
@@ -636,8 +640,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
         type: {
           title: `De quoi avez-vous besoin exactement${N}?`,
           options: {
-            logo: { title: 'Logo avec logobook', text: 'Le logo et les règles pour l’utiliser' },
-            identity: { title: 'Logo et identité visuelle', text: 'Logo, couleurs, typographies et éléments graphiques' },
+            logo: { title: 'Création de logo', text: 'Le logo et les règles pour l’utiliser' },
+            identity: { title: 'Identité visuelle', text: 'Logo, couleurs, typographies et éléments graphiques' },
             full: { title: 'Branding complet', text: 'Logo, identité visuelle et charte graphique' },
             logobook: { title: 'Logobook pour un logo existant', text: 'Vous avez déjà un logo, mais pas de règles pour l’utiliser' },
             brandbook: { title: 'Charte graphique pour une identité existante', text: 'Vous avez déjà un logo et un style, mais chaque prestataire les applique à sa façon' },
@@ -658,7 +662,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
           title: `De quoi avez-vous besoin exactement${N}?`,
           options: {
             shoot: { title: 'Shooting', text: 'Mode, produits, portrait' },
-            social: { title: 'Contenu pour les réseaux sociaux', text: 'Un pack de publications' },
+            creative: { title: 'Photographie créative de produits', text: `Jusqu’à 15${N}produits en studio et 10${N}mises en scène par IA` },
+            products: { title: 'Photographie de produits pour catalogue', text: `Jusqu’à 25${N}produits, 3${N}angles par produit, sur fond uniforme` },
           },
         },
         duration: {
@@ -761,7 +766,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
     },
     summary: {
       label: 'Coût estimé',
-      tax: 'HT',
+      // без «HT» біля суми (прайс 17.12.2026): ПДВ не нараховується, рядок TVA — під сумою
+      tax: '',
       breakdown: 'Détail',
       empty: 'Choisissez un domaine pour voir le coût estimé.',
       custom: 'Estimation sur mesure nécessaire',
@@ -771,7 +777,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       advice: 'Nous vous conseillerons sur la plateforme lors de l’appel.',
       call: 'Réserver un appel',
       restart: 'Recommencer',
-      range: `Coût estimé${N}: de {low} à {high} HT`,
+      range: `Coût estimé${N}: de {low} à {high}`,
     },
     included: {
       eyebrow: 'Ce qui est inclus',
@@ -983,6 +989,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
         platform: {
           title: 'Which platform?',
           options: {
+            shopify_start: { title: 'Shopify Starter', text: 'A ready theme styled for your brand, up to 30 products' },
             shopify: { title: 'Shopify', text: 'A ready platform for selling online' },
             custom: { title: 'Custom code', text: 'A store built just for you' },
             unsure: { title: 'Not sure – advise me', text: 'We’ll help you choose on the call' },
@@ -1015,8 +1022,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
         type: {
           title: 'What exactly do you need?',
           options: {
-            logo: { title: 'Logo with a logo book', text: 'A logo and rules on how to use it' },
-            identity: { title: 'Logo and visual identity', text: 'Logo, colours, fonts and graphics' },
+            logo: { title: 'Logo design', text: 'A logo and rules on how to use it' },
+            identity: { title: 'Visual identity', text: 'Logo, colours, fonts and graphics' },
             full: { title: 'Full branding', text: 'Logo, visual identity and brand book' },
             logobook: { title: 'Logo book for an existing logo', text: 'You already have a logo, but no rules on how to use it' },
             brandbook: { title: 'Brand book for an existing identity', text: 'You already have a logo and style, but every contractor uses them differently' },
@@ -1037,7 +1044,8 @@ export const calcUi: Record<Locale, CalcTexts> = {
           title: 'What exactly do you need?',
           options: {
             shoot: { title: 'Photo shoot', text: 'Fashion, products, portrait' },
-            social: { title: 'Social media content', text: 'A pack of posts' },
+            creative: { title: 'Creative product photography', text: 'Up to 15 products in the studio and 10 AI-generated scenes' },
+            products: { title: 'Catalogue product photography', text: 'Up to 25 products, 3 angles each, on a consistent background' },
           },
         },
         duration: {
@@ -1140,7 +1148,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
     },
     summary: {
       label: 'Estimated cost',
-      tax: 'excl. VAT',
+      tax: '',
       breakdown: 'What it’s made of',
       empty: 'Choose a service to see the estimated cost here.',
       custom: 'Custom quote needed',
@@ -1150,7 +1158,7 @@ export const calcUi: Record<Locale, CalcTexts> = {
       advice: 'We’ll help you choose the platform on the call.',
       call: 'Book a call',
       restart: 'Start over',
-      range: 'Estimated: {low} to {high}, excl. VAT',
+      range: 'Estimated: {low} to {high}',
     },
     included: {
       eyebrow: 'What’s included',
