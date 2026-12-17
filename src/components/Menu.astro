@@ -636,7 +636,19 @@ const vars = [
       line-height: var(--text-nav--line-height);
     }
     .menu__settings--bottom :global(.langs a) {
+      position: relative;
       color: var(--text-secondary);
+    }
+    /* Зона натискання 44 × 44 (код мови вужчий, близько 34): невидимий шар по центру коду,
+       вигляд і відстані не змінюються; між сусідніми зонами лишається проміжок */
+    .menu__settings--bottom :global(.langs a)::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: max(100%, calc(var(--space-40) + var(--space-4)));
+      transform: translateX(-50%);
     }
     .menu__settings--bottom :global(.langs a[aria-current='page']) {
       color: var(--text-primary);
