@@ -316,14 +316,16 @@ const fit = content?.fit ?? chars * 0.78;
     transition: transform var(--dur-btn) var(--ease-out-in);
   }
 
-  /* Соцмережі: Label великими літерами, 12 між рядками (рішення власниці 15.12.2026, було 4), 24 над ними */
+  /* Соцмережі: Label великими літерами, 12 між рядками (рішення власниці 15.12.2026, було 4), 24 над ними.
+     Посилання 24 заввишки (ціль натискання, WCAG 2.5.8): по 4 згори й знизу тексту — тож проміжок 4, а відступ згори 20,
+     щоб на око лишилися ті самі 12 між рядками і 24 над ними */
   .about__social {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-12);
+    gap: var(--space-4);
     margin: 0;
-    padding: var(--space-24) 0 0;
+    padding: var(--space-20) 0 0;
     list-style: none;
   }
 
@@ -331,9 +333,15 @@ const fit = content?.fit ?? chars * 0.78;
   .about__social a {
     position: relative;
     display: inline-block;
+    padding-block: var(--space-4);
     color: var(--text-primary);
     text-decoration: none;
     border-radius: var(--radius-8);
+  }
+
+  /* Підкреслення під текстом, а не під нижнім краєм посилання */
+  .about__social a :global(.draw-line) {
+    top: calc(100% - var(--space-8));
   }
 
   @media (hover: hover) {
