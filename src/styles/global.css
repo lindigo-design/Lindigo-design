@@ -147,6 +147,11 @@
   --text-display-xl--line-height: 93.75%;
   --text-display-xl--font-weight: 400;
   --text-display-xl--letter-spacing: -0.04em;
+  /* Цифри «404» на сторінці помилки (Figma «404 · варіант B», 17.12.2026): Unbounded Regular 320 / 288, −4 % */
+  --text-display-404: 20rem; /* 320px */
+  --text-display-404--line-height: 90%;
+  --text-display-404--font-weight: 400;
+  --text-display-404--letter-spacing: -0.04em;
   --text-display-l: 6rem; /* 96px */
   --text-display-l--line-height: 95.8333%;
   --text-display-l--font-weight: 400;
@@ -299,6 +304,7 @@
   --aspect-works-thumb: 320 / 180; /* 3 колонки, малі картки «Застосунків» */
   --aspect-works-phone: 4 / 3; /* усі картки «Робіт» на телефоні — вищі за планшетні */
   --aspect-works-featured: 664 / 856; /* великий проєкт DataTixx на всю висоту ряду */
+  --aspect-404-zero: 208 / 288; /* фото квітів замість нуля в «404» (Figma «404 · варіант B», 17.12.2026) */
   --aspect-blog-photo: 548 / 746; /* фото статті, блок «Блог» */
   --aspect-blog-card: 434 / 244; /* обкладинка статті в сітці блогу й «Читайте також» (Figma 83:46653) */
   --aspect-blog-featured: 664 / 560; /* головна стаття на сторінці блогу */
@@ -354,6 +360,8 @@
     --text-body-xl--line-height: 142.8571%;
     --text-display-xl: 5.5rem; /* 88px */
     --text-display-xl--line-height: 95.4545%;
+    /* «404»: у Figma планшета ще немає — пропозиція */
+    --text-display-404: 13.75rem; /* 220px */
     --text-display-l: 4rem; /* 64px */
     --text-display-l--line-height: 100%;
     --text-h1: 3rem; /* 48px */
@@ -379,6 +387,8 @@
     --text-body-xl: 1.25rem; /* 20px */
     --text-body-xl--line-height: 140%;
     --text-display-xl: 2.75rem; /* 44px */
+    --text-display-404: 9rem; /* 144px — Figma «404 · телефон 390»: 144 / 128 */
+    --text-display-404--line-height: 88.8889%;
     /* заголовки h1 на телефоні — з трохи більшим інтерліньяжем, щоб великі літери не злипалися (рішення власниці, 14.12.2026) */
     --text-display-xl--line-height: 110%;
     --text-display-l: 2.25rem; /* 36px */
