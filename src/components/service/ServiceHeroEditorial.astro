@@ -82,7 +82,7 @@ const { locale, content: t, script, scriptPlace = 'after', worksHref, works = fe
     <div class="sh__intro">
       <p class="sh__lead" data-intro="lead" data-intro-line data-split>{keepLastWords(t.lead)}</p>
       <div class="sh__actions" data-intro="actions">
-        <Button href={localePath(locale, '/contact/')} variant="primary">{t.primary}</Button>
+        <Button href={localePath(locale, '/contact/#contact-form')} variant="primary">{t.primary}</Button>
         <Button href={worksHref} variant="secondary">{t.secondary}</Button>
       </div>
     </div>

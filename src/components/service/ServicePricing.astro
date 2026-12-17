@@ -70,7 +70,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   {plan.items.map((item) => <li>{keepLastWords(item)}</li>)}
                 </ul>
               </div>
-              <Button href={localePath(locale, '/contact/')} variant="secondary" class="plan__action">
+              <Button href={localePath(locale, '/contact/#contact-form')} variant="secondary" class="plan__action">
                 {plan.action}
               </Button>
             </li>
