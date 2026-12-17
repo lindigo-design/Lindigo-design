@@ -28,12 +28,13 @@
 </style>
 
 <script>
-  // Рідину вантажимо пізно, щоб не гальмувала перший показ
+  import { onFirstInteraction } from '../scripts/on-first-interaction';
+
+  // Рідину вантажимо лише після першої дії людини, щоб не гальмувала перший показ
   const canvas = document.querySelector<HTMLCanvasElement>('.hero-paint');
   const root = canvas?.parentElement ?? null;
   if (root && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const start = () => import('./fluid/fluid').then((m) => m.initFluid(root, { paint: true, mask: true }));
-    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2000 });
-    else setTimeout(start, 200);
+    onFirstInteraction(start);
   }
 </script>

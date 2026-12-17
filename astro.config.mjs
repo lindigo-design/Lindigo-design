@@ -18,6 +18,10 @@ const site = githubPreview
 export default defineConfig({
   site,
   ...(githubPreview ? { base: '/Lindigo-design' } : {}),
+  // Стилі вбудовані в сторінку: без окремих CSS-файлів, що затримують перший показ (PageSpeed; дозвіл власниці 17.12.2026)
+  build: {
+    inlineStylesheets: 'always',
+  },
   i18n: {
     locales: ['fr', 'en', 'uk'],
     defaultLocale: 'fr',
