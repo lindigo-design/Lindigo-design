@@ -1,0 +1,184 @@
+---
+/**
+ * Банер згоди на cookies Google Analytics (вимоги CNIL):
+ *  - до згоди скрипт Google не вантажиться і cookies не ставляться;
+ *  - «Відмовитися» і «Прийняти» — однакові кнопки, відмовитися так само легко, як погодитися;
+ *  - вибір зберігається в localStorage ('lindigo-consent') на CONSENT_DAYS, потім питаємо знову;
+ *  - змінити рішення — кнопка «Налаштування cookies» у футері (data-consent-open);
+ *  - відмова після згоди вимикає GA і видаляє cookies _ga*.
+ * Без JavaScript банер не показується (і аналітики теж немає).
+ */
+import Button from './Button.astro';
+import { consentText } from '../i18n/consent';
+import { localePath, type Locale } from '../i18n/ui';
+import { GA_ID, CONSENT_DAYS, GA_COOKIE_SECONDS } from '../data/analytics';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = consentText[locale];
+---
+
+<section
+  class="consent"
+  aria-labelledby="consent-title"
+  data-consent-banner
+  data-ga-id={GA_ID}
+  data-days={CONSENT_DAYS}
+  data-cookie-seconds={GA_COOKIE_SECONDS}
+  hidden
+>
+  <p class="consent__title type-h5" id="consent-title">{t.title}</p>
+  <p class="consent__text type-body-s">
+    {t.text}{' '}
+    <a href={localePath(locale, '/confidentialite/')}>{t.more}</a>
+  </p>
+  <div class="consent__actions">
+    <span data-consent="denied"><Button variant="secondary" size="sm" arrow={false}>{t.deny}</Button></span>
+    <span data-consent="granted"><Button variant="secondary" size="sm" arrow={false}>{t.accept}</Button></span>
+  </div>
+</section>
+
+<script>
+  const KEY = 'lindigo-consent';
+  const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+
+  if (banner) {
+    const id = banner.dataset.gaId!;
+    const days = Number(banner.dataset.days);
+    const cookieSeconds = Number(banner.dataset.cookieSeconds);
+    const w = window as unknown as Record<string, unknown> & { dataLayer?: unknown[] };
+    let loaded = false;
+
+    const read = (): 'granted' | 'denied' | null => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved && (saved.v === 'granted' || saved.v === 'denied') && Date.now() - saved.t < days * 864e5) return saved.v;
+      } catch {}
+      return null;
+    };
+
+    const save = (v: 'granted' | 'denied') => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ v, t: Date.now() }));
+      } catch {}
+    };
+
+    const loadGA = () => {
+      w[`ga-disable-${id}`] = false;
+      if (loaded) return;
+      loaded = true;
+      w.dataLayer = w.dataLayer || [];
+      // gtag має передавати саме arguments, не масив
+      const gtag = function () {
+        // eslint-disable-next-line prefer-rest-params
+        w.dataLayer!.push(arguments);
+      } as (...args: unknown[]) => void;
+      w.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', id, { cookie_expires: cookieSeconds });
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+      document.head.appendChild(s);
+    };
+
+    // Відмова після згоди: вимкнути GA і стерти cookies _ga, _ga_<ID> на всіх рівнях домену
+    const stopGA = () => {
+      w[`ga-disable-${id}`] = true;
+      const parts = location.hostname.split('.');
+      const domains = [''];
+      for (let i = 0; i < parts.length - 1; i++) domains.push(`; domain=.${parts.slice(i).join('.')}`);
+      document.cookie.split(';').forEach((c) => {
+        const name = c.split('=')[0].trim();
+        if (!name.startsWith('_ga')) return;
+        domains.forEach((d) => (document.cookie = `${name}=; Max-Age=0; path=/${d}`));
+      });
+    };
+
+    const open = (focus: boolean) => {
+      banner.hidden = false;
+      if (focus) banner.querySelector<HTMLElement>('[data-consent] .btn')?.focus();
+    };
+
+    banner.querySelectorAll<HTMLElement>('[data-consent]').forEach((wrap) => {
+      wrap.querySelector('.btn')?.addEventListener('click', () => {
+        const v = wrap.dataset.consent as 'granted' | 'denied';
+        save(v);
+        if (v === 'granted') loadGA();
+        else stopGA();
+        banner.hidden = true;
+      });
+    });
+
+    document.querySelectorAll('[data-consent-open]').forEach((btn) => btn.addEventListener('click', () => open(true)));
+
+    const choice = read();
+    if (choice === 'granted') loadGA();
+    else if (choice === null) open(false);
+  }
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    inset-inline-start: var(--gutter);
+    inset-block-end: var(--space-24);
+    z-index: 200;
+    display: grid;
+    gap: var(--space-12);
+    width: min(calc(100% - 2 * var(--gutter)), calc(var(--space-160) * 3));
+    padding: var(--space-24);
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-16);
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent__title {
+    margin: 0;
+    color: var(--text-heading);
+  }
+
+  .consent__text {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .consent__text a {
+    color: var(--text-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    border-radius: var(--radius-4);
+  }
+
+  .consent__actions {
+    display: flex;
+    gap: var(--space-12);
+    margin-top: var(--space-4);
+  }
+
+  /* Обидві кнопки однакові й ділять ширину навпіл */
+  .consent__actions > span {
+    display: flex;
+    flex: 1;
+  }
+
+  .consent__actions :global(.btn) {
+    flex: 1;
+    justify-content: center;
+  }
+
+  @media (max-width: 640px) {
+    .consent {
+      inset-block-end: var(--space-12);
+      padding: var(--space-20);
+    }
+  }
+</style>
