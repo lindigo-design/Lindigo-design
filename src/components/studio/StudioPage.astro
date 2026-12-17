@@ -3,7 +3,7 @@
  * Сторінка «Студія» (/studio/). Figma «Lindigo design new site»: «Студія · Editorial · Dark» 109:51808,
  * «Студія · Editorial · Light» 109:52460 (15.12.2026).
  * Блоки: перший екран (StudioHero), історія студії, маніфест, принципи роботи, засновниця, формат співпраці,
- * «Заклик до дії» (спільний Cta: свої рядки з акцентним «розмова.»), футер.
+ * «Заклик до дії» (спільний Cta: свої рядки з акцентним «розмова.»; кнопки «Розкажіть про свій проєкт» → «Контакти», «Дивитися роботи» → «Роботи»), футер.
  * Тексти — src/i18n/studio.ts.
  */
 import Base from '../../layouts/Base.astro';
@@ -39,7 +39,7 @@ const path = '/studio/';
     <StudioPrinciples locale={locale} content={t.principles} />
     <StudioFounder locale={locale} content={t.founder} />
     <StudioFormat locale={locale} content={t.format} />
-    <Cta locale={locale} content={t.cta} links={{ message: '/contact/', call: '/contact/#contact-form' }} />
+    <Cta locale={locale} content={t.cta} links={{ message: '/contact/', call: '/realisations/' }} />
   </main>
   <Footer locale={locale} path={path} />
 </Base>
