@@ -64,13 +64,13 @@ const u = t.usage.slides;
     <CaseHero locale={locale} content={t.hero} fit={fit} fitPhone={fitPhone} />
 
     <div class="kp-media">
-      <Image class="kp-media__img" src={cover} alt={t.alt.cover} widths={[768, 1352, 2048]} sizes="(max-width: 1512px) 94vw, 1352px" loading="eager" />
+      <Image class="kp-media__img" src={cover} alt={t.alt.cover} widths={[768, 1352, 2048, 2704]} quality={90} sizes="(max-width: 1512px) 94vw, 1352px" loading="eager" />
     </div>
 
     <CaseAbout id="kp-about" content={t.about} />
 
     <div class="kp-media">
-      <Image class="kp-media__img" src={moodboard} alt={t.alt.moodboard} data-reveal-clip widths={[768, 1352, 2048]} sizes="(max-width: 1512px) 94vw, 1352px" />
+      <Image class="kp-media__img" src={moodboard} alt={t.alt.moodboard} data-reveal-clip widths={[768, 1352, 2048, 2704]} quality={90} sizes="(max-width: 1512px) 94vw, 1352px" />
     </div>
 
     <CaseSection id="kp-concept" content={t.concept}>
@@ -125,7 +125,7 @@ const u = t.usage.slides;
     </CaseSection>
 
     <div class="kp-wide">
-      <Image class="kp-wide__img" src={wide} alt={t.alt.wide} data-reveal-clip widths={[768, 1512, 2752]} sizes="100vw" />
+      <Image class="kp-wide__img" src={wide} alt={t.alt.wide} data-reveal-clip widths={[768, 1512, 2752, 3840]} quality={90} sizes="100vw" />
     </div>
 
     <CaseSection id="kp-usage" content={t.usage}>

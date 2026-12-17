@@ -18,12 +18,12 @@ const { slides } = Astro.props;
     slides.map((s) =>
       s.caption ? (
         <figure class="kslide">
-          <Image class="kslide__img" src={s.src} alt="" widths={[768, 1352, 2048]} sizes="(max-width: 1512px) 94vw, 1352px" />
+          <Image class="kslide__img" src={s.src} alt="" widths={[768, 1352, 2048, 2704]} quality={90} sizes="(max-width: 1512px) 94vw, 1352px" />
           <figcaption class="kslide__caption">{s.alt}</figcaption>
         </figure>
       ) : (
         <div class="kslide">
-          <Image class="kslide__img" src={s.src} alt={s.alt} widths={[768, 1352, 2048]} sizes="(max-width: 1512px) 94vw, 1352px" />
+          <Image class="kslide__img" src={s.src} alt={s.alt} widths={[768, 1352, 2048, 2704]} quality={90} sizes="(max-width: 1512px) 94vw, 1352px" />
         </div>
       ),
     )
