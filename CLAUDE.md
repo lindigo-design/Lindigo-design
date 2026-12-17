@@ -6,7 +6,7 @@
 
 - Astro 7, статична збірка. Команди: `npm run dev`, `npm run build`, `npm run preview`, `npm run check`.
 - Стилі — звичайний CSS: компоненти `.astro` з власними стилями і CSS-змінні в `src/styles/global.css`. Tailwind і `@theme` у проєкті немає.
-- Шрифти з `@fontsource-variable`: Unbounded (заголовки), Mulish (текст), Martian Mono (підписи).
+- Шрифти з `@fontsource-variable`: Unbounded (заголовки), Mulish (текст і підписи).
 - Блоки головної — `src/components/*.astro`, тексти трьома мовами — `src/i18n/ui.ts`, картинки — `src/assets/`.
 - План сайту, тексти й рішення власниці: [docs/plan.md](docs/plan.md). Мобільний дизайн: [docs/figma-mobile-brief.md](docs/figma-mobile-brief.md).
 
@@ -54,7 +54,7 @@
 
 ### Типографіка
 
-- Шрифти: Unbounded (`--font-display`) — Display, Heading, кнопки й навігація; Mulish (`--font-body`) — текст, мітки й підписи; Rockidate (`--font-script`) — рукописні акценти, тільки латиницею. Martian Mono (`--font-mono`) лишився тільки в старих мітках (перемикач мов, стрілки слайдера).
+- Шрифти: Unbounded (`--font-display`) — Display, Heading, кнопки й навігація; Mulish (`--font-body`) — текст, мітки й підписи; Rockidate (`--font-script`) — рукописні акценти, тільки латиницею.
 - Стилі тексту — токени `--text-<стиль>` з частинами `--line-height`, `--font-weight`, `--letter-spacing` і готові класи `.type-<стиль>`. На планшеті (до 1100 px) і телефоні (до 640 px) ті самі змінні мають менші значення.
 - Нова система: `display-xl`, `display-l`, `h1`–`h5`, `script-xl`, `script-m`, `body-xl`, `body-l`, `body-m`, `body-s`, `button-l`, `button-m`, `nav`, `label`, `caption`.
 - Старі стилі, поки є в неперенесених блоках: `display`, `body-lead`, `title-16`, `label-m`, `label-s`, `h1-mobile`, `h2-mobile`, `h4-mobile`, `title-18`.

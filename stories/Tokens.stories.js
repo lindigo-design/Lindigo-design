@@ -40,11 +40,10 @@ export const Roles = {
         .join('')}</div>`),
 };
 
-/** Unbounded — Display, Heading, кнопки й навігація; Rockidate — Script; Martian Mono — старі мітки Label M/S; Mulish — решта */
+/** Unbounded — Display, Heading, кнопки й навігація; Rockidate — Script; Mulish — решта (Martian Mono прибрано 17.12.2026) */
 function family(name) {
   if (/^(h\d|display|button-l|nav)/.test(name)) return 'var(--font-display)';
   if (/^script/.test(name)) return 'var(--font-script)';
-  if (/^label-/.test(name)) return 'var(--font-mono)';
   return 'var(--font-body)';
 }
 

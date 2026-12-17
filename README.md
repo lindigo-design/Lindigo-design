@@ -26,7 +26,7 @@ Les pages « Réalisations », « Services », « Studio » et « Contact » ne 
 - CSS natif avec variables (palette Lindigo, thèmes sombre et clair)
 - TypeScript pour les scripts
 - WebGL 2 pour le fluide du premier écran
-- Polices auto-hébergées : Unbounded (titres) et Mulish (texte, libellés) via Fontsource, Rockidate (accents manuscrits, `src/assets/fonts/`) ; Martian Mono reste seulement dans le sélecteur de langue et les flèches du slider
+- Polices auto-hébergées : Unbounded (titres) et Mulish (texte, libellés) via Fontsource, Rockidate (accents manuscrits, `src/assets/fonts/`)
 
 ## Démarrer
 
@@ -104,5 +104,5 @@ La copie de prévisualisation est publiée sur GitHub Pages par [`.github/workfl
 ## Licences et crédits
 
 - Le fluide du premier écran s’appuie sur [WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) de Pavel Dobryakov (licence MIT). La mention de licence est conservée dans [`shaders.ts`](src/components/hero/fluid/shaders.ts).
-- Polices Unbounded, Mulish et Martian Mono : SIL Open Font License.
+- Polices Unbounded et Mulish : SIL Open Font License.
 - Design, textes, logo et images : © Lindigo Design Studio. Tous droits réservés.

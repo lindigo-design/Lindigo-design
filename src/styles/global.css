@@ -1,6 +1,5 @@
 @import '@fontsource-variable/unbounded';
 @import '@fontsource-variable/mulish';
-@import '@fontsource-variable/martian-mono';
 
 /* Rockidate — рукописні акценти латиницею (Envato Elements, ліцензія власниці) */
 @font-face {
@@ -97,7 +96,6 @@
   /* Шрифти */
   --font-display: 'Unbounded Variable', system-ui, sans-serif;
   --font-body: 'Mulish Variable', system-ui, sans-serif;
-  --font-mono: 'Martian Mono Variable', ui-monospace, monospace;
 
   /* Рух */
   --ease-out-in: cubic-bezier(0.76, 0, 0.24, 1);
@@ -223,7 +221,7 @@
      --text-<стиль> — розмір; --text-<стиль>--line-height, --font-weight, --letter-spacing — пари до нього.
      Розмір — у rem (1rem = 16px), інтервал між рядками — у відсотках від розміру (рішення власниці 21.11.2026);
      у коментарях — те саме в px.
-     Шрифт — --font-display (Heading), --font-body (Body, Title, Button), --font-mono (Label). */
+     Шрифт — --font-display (Heading), --font-body (Body, Title, Button, Label). Martian Mono прибрано 17.12.2026 (рішення власниці). */
   --text-display: 4.5rem; /* 72px */
   --text-display--line-height: 119.4444%; /* 86px */
   --text-display--font-weight: 600;
@@ -789,10 +787,10 @@ a {
 .type-body-s { font: var(--text-body-s--font-weight) var(--text-body-s)/var(--text-body-s--line-height) var(--font-body); letter-spacing: var(--text-body-s--letter-spacing); }
 .type-title-16 { font: var(--text-title-16--font-weight) var(--text-title-16)/var(--text-title-16--line-height) var(--font-body); letter-spacing: var(--text-title-16--letter-spacing); }
 .type-button-m { font: var(--text-button-m--font-weight) var(--text-button-m)/var(--text-button-m--line-height) var(--font-body); letter-spacing: var(--text-button-m--letter-spacing); }
-.type-label-m { font: var(--text-label-m--font-weight) var(--text-label-m)/var(--text-label-m--line-height) var(--font-mono); letter-spacing: var(--text-label-m--letter-spacing); }
-.type-label-s { font: var(--text-label-s--font-weight) var(--text-label-s)/var(--text-label-s--line-height) var(--font-mono); letter-spacing: var(--text-label-s--letter-spacing); }
+.type-label-m { font: var(--text-label-m--font-weight) var(--text-label-m)/var(--text-label-m--line-height) var(--font-body); letter-spacing: var(--text-label-m--letter-spacing); }
+.type-label-s { font: var(--text-label-s--font-weight) var(--text-label-s)/var(--text-label-s--line-height) var(--font-body); letter-spacing: var(--text-label-s--letter-spacing); }
 /* Label/S Caps: у Figma ті самі параметри, що й Label/S; великі літери — за назвою стилю */
-.type-label-s-caps { font: var(--text-label-s--font-weight) var(--text-label-s)/var(--text-label-s--line-height) var(--font-mono); letter-spacing: var(--text-label-s--letter-spacing); text-transform: uppercase; }
+.type-label-s-caps { font: var(--text-label-s--font-weight) var(--text-label-s)/var(--text-label-s--line-height) var(--font-body); letter-spacing: var(--text-label-s--letter-spacing); text-transform: uppercase; }
 
 /* Перемикач тем у розмітці: показуємо лише варіант поточної теми */
 :root:not([data-theme='light']) [data-theme-only='light'],
