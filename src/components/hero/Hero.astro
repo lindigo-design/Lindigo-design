@@ -28,7 +28,7 @@ const t = ui[locale].hero;
 const line2 = t.title[1].split('|');
 // Ширина найдовших рядків заголовка в em (рядок 1; рядок 2 без відступу), з невеликим запасом.
 // На планшеті й телефоні заголовок зменшується, щоб найдовший рядок вміщався між полями.
-const titleFit: Record<Locale, [number, number]> = { fr: [5.4, 8.5], uk: [6.7, 6.45], en: [6.25, 4.6] };
+const titleFit: Record<Locale, [number, number]> = { fr: [5.4, 8.5], uk: [6.7, 6.45], en: [6.25, 8.15] };
 const bgWidths = [768, 1280, 1920, 2752];
 // Підзаголовок у два рядки для телефона: останнє «слово» (з нерозривним пробілом — «який працює.») окремо, праворуч
 const taglineWords = titleCase(t.tagline, locale).split(' ');
@@ -71,7 +71,7 @@ const taglineA = taglineWords.join(' ');
 
     <h1 class="hero__title">
       <span class="hero__line" data-intro="title">{t.title[0]}</span>
-      <span class:list={['hero__line hero__line--indent', { 'hero__line--split': line2.length > 1 }]} data-intro="title-2">{line2.slice(0, -1).map((w) => <>{w}<span class="hero__gap"> </span><br class="hero__br" /></>)}<span class="hero__last">{line2.at(-1)}<span class="hero__script" data-script aria-hidden="true" data-intro="script">always</span></span></span>
+      <span class="hero__line hero__line--indent" data-intro="title-2">{line2.slice(0, -1).map((w) => <>{w}<span class="hero__gap"> </span><br class="hero__br" /></>)}<span class="hero__last">{line2.at(-1)}<span class="hero__script" data-script aria-hidden="true" data-intro="script">always</span></span></span>
       <span class="visually-hidden"> {t.tagline}</span>
     </h1>
 
@@ -226,7 +226,7 @@ const taglineA = taglineWords.join(' ');
     padding-left: var(--space-96);
   }
 
-  /* «|» у другому рядку — місце, де на планшеті й телефоні рядок ділиться на два (англійське «comes|first.») */
+  /* «|» у другому рядку — місце, де на планшеті й телефоні рядок ділиться на два (зараз жодна мова цього не використовує: англійське «comes first.» з 17.12.2026 не ділиться) */
   .hero__br {
     display: none;
   }
@@ -420,18 +420,6 @@ const taglineA = taglineWords.join(' ');
     .hero__line {
       margin-bottom: 0;
     }
-    /* Розділений другий рядок (англійське «comes|first.»): останнє слово з «always» — по правому краю (рішення власниці, 17.12.2026) */
-    .hero__line--split {
-      align-self: stretch;
-      /* «COMES» — по центру (рішення власниці, 17.12.2026) */
-      padding-left: 0;
-      text-align: center;
-    }
-    .hero__line--split .hero__last {
-      display: block;
-      width: fit-content;
-      margin-left: auto;
-    }
     /* «always» трохи нижче, у всіх мовах (рішення власниці, 17.12.2026) */
     .hero__script {
       top: calc(100% - var(--space-12));
@@ -477,12 +465,24 @@ const taglineA = taglineWords.join(' ');
       width: 100%;
     }
   }
-  /* Телефон, англійська: «Then a Design That Works.» в один рядок, якщо вміщається (рішення власниці, 17.12.2026).
-     Фраза в H2 телефона (22) — 341 px, з проміжком 8 — 343; на вужчих екранах лишається у два рядки, кінець праворуч.
+  /* Телефон: підзаголовок в один рядок, якщо вміщається; інакше кінець — нижче праворуч (рішення власниці, 17.12.2026).
+     Ширина фрази в H2 телефона (22) з проміжком 8, виміряно в браузері: en 341, uk 380, fr 425.
      Контейнер — .hero__head (container-type на планшеті й телефоні) */
   @media (max-width: 640px) {
     @container (min-width: 344px) {
       :global(html[lang='en']) .hero__tagline {
+        flex-direction: row;
+        column-gap: var(--space-8);
+      }
+    }
+    @container (min-width: 382px) {
+      :global(html[lang='uk']) .hero__tagline {
+        flex-direction: row;
+        column-gap: var(--space-8);
+      }
+    }
+    @container (min-width: 427px) {
+      :global(html[lang='fr']) .hero__tagline {
         flex-direction: row;
         column-gap: var(--space-8);
       }
