@@ -52,11 +52,12 @@ const { locale } = Astro.props;
     outline-offset: 3px;
   }
 
-  /* Невидима зона натискання не менша за 44 px */
+  /* Невидима зона натискання не менша за 44 px заввишки: шар рахується від внутрішнього краю рамки (32 − 2 × 1,5 = 29),
+     тож згори й знизу по 8 → 45; з боків по 6 */
   .theme-switch::after {
     content: '';
     position: absolute;
-    inset: -6px;
+    inset: calc(-1 * var(--space-8)) -6px;
   }
 
   .theme-switch__knob {

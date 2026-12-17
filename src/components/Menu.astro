@@ -6,6 +6,8 @@
  * унизу великі пункти (Display L) і стовпчик 360 px (зв'язок, соцмережі, місце).
  * Телефон: пункти рядками з лініями (H1 mobile), кнопки, унизу мови з темою і соцмережі.
  * Необрані пункти на комп'ютері приглушені (45 %), поточна сторінка — акцент і стрілка в колі.
+ * Біля «Послуг» замість стрілки «+»: розгортає список п'яти послуг («−» згортає); слово веде на /services/.
+ * На сторінці послуги список розгорнутий одразу.
  */
 import Button from './Button.astro';
 import LangMenu from './LangMenu.astro';
@@ -18,7 +20,7 @@ import roseDark from '../assets/menu/menu-rose-dark.jpg';
 import roseLight from '../assets/menu/menu-rose-light.jpg';
 import roseDarkS from '../assets/menu/menu-rose-dark-s.jpg';
 import roseLightS from '../assets/menu/menu-rose-light-s.jpg';
-import { localePath, menuPaths, socialLinks, ui, type Locale } from '../i18n/ui';
+import { directionPaths, localePath, menuPaths, socialLinks, ui, type Locale } from '../i18n/ui';
 import { contactInfo } from '../i18n/contact';
 
 interface Props {
@@ -32,6 +34,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 // Поточна сторінка: порівнюємо з адресою сторінки (разом із base і мовним префіксом)
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (p: string) => here === localePath(locale, p);
+// Підменю «Послуги»: п'ять послуг (назви як у блоці «Напрями»); на сторінці послуги розгорнуте одразу
+const services = directionPaths.map((p, i) => ({ href: localePath(locale, p), label: t.directions.items[i].title, current: current(p) }));
+const servicesOpen = services.some((s) => s.current);
 // Storybook — демонстрація дизайн-системи (тимчасово, окрема сторінка /storybook/ без мовного префікса)
 const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/storybook/index.html`;
 // На тестовій копії Hostinger (preview.lindigo-design.com) Storybook не показуємо (рішення власниці, 17.12.2026)
@@ -81,15 +86,47 @@ const vars = [
       <nav class="menu__nav" aria-label={t.menu.label}>
         <ul>
           {
-            menuPaths.map((p, i) => (
-              <li style={`--i: ${i}`}>
-                <a href={localePath(locale, p)} aria-current={current(p) ? 'page' : undefined} data-menu-link>
-                  <span class="menu__num">{pad(i + 1)}</span>
-                  <span class="menu__word">{t.menu.nav[i]}</span>
-                  <span class="menu__go" aria-hidden="true"></span>
-                </a>
-              </li>
-            ))
+            menuPaths.map((p, i) =>
+              p === '/services/' ? (
+                <li style={`--i: ${i}`} class:list={['menu__item--sub', { 'is-expanded': servicesOpen }]} data-menu-sub>
+                  <div class="menu__row">
+                    <a href={localePath(locale, p)} aria-current={current(p) ? 'page' : undefined} data-menu-link>
+                      <span class="menu__num">{pad(i + 1)}</span>
+                      <span class="menu__word">{t.menu.nav[i]}</span>
+                    </a>
+                    <button
+                      class="menu__toggle"
+                      type="button"
+                      aria-expanded={servicesOpen ? 'true' : 'false'}
+                      aria-controls="menu-services"
+                      aria-label={t.menu.servicesList}
+                      data-menu-toggle
+                    >
+                      <span class="menu__plus" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="menu__sub" id="menu-services">
+                    <ul>
+                      {services.map((s) => (
+                        <li>
+                          <a href={s.href} aria-current={s.current ? 'page' : undefined} data-menu-link>
+                            {s.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ) : (
+                <li style={`--i: ${i}`}>
+                  <a href={localePath(locale, p)} aria-current={current(p) ? 'page' : undefined} data-menu-link>
+                    <span class="menu__num">{pad(i + 1)}</span>
+                    <span class="menu__word">{t.menu.nav[i]}</span>
+                    <span class="menu__go" aria-hidden="true"></span>
+                  </a>
+                </li>
+              ),
+            )
           }
           {showStorybook && (
             <li style={`--i: ${menuPaths.length}`}>
@@ -212,7 +249,7 @@ const vars = [
       visibility 0s;
   }
 
-  .menu__nav li {
+  .menu__nav > ul > li {
     opacity: 0;
     transform: translateY(var(--space-40));
     transition:
@@ -220,7 +257,7 @@ const vars = [
       transform 0s 0.2s;
   }
 
-  .menu.is-open .menu__nav li {
+  .menu.is-open .menu__nav > ul > li {
     opacity: 1;
     transform: none;
     transition:
@@ -451,6 +488,140 @@ const vars = [
     transform: rotate(-45deg);
   }
 
+  /* ---------- Підменю «Послуги» (рішення власниці, 17.12.2026) ----------
+     Слово «Послуги» веде на /services/, «+» праворуч розгортає п'ять послуг, «−» згортає.
+     Плюс заввишки з великі літери пункту (1cap), лінії тієї ж товщини, що й у стрілки (3 з 23,5) */
+  .menu__row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-24);
+  }
+
+  .menu__toggle {
+    --hit: max(0px, calc((var(--space-40) + var(--space-4) - 1cap) / 2));
+    display: flex;
+    flex-shrink: 0;
+    /* зона натискання не менша за 44 × 44; від'ємне поле, щоб плюс стояв там, де й стрілка */
+    margin: calc(-1 * var(--hit));
+    padding: var(--hit);
+    font-family: var(--font-display);
+    font-size: var(--text-display-l);
+    color: color-mix(in srgb, var(--text-primary) 45%, transparent);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-8);
+    cursor: pointer;
+    transition: color 0.3s var(--ease-out-in);
+  }
+
+  .menu__plus {
+    position: relative;
+    align-self: baseline;
+    width: 1cap;
+    height: 1cap;
+  }
+
+  .menu__plus::before,
+  .menu__plus::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: calc(1cap * 3 / 23.5);
+    background: currentColor;
+    translate: 0 -50%;
+    transition: scale 0.3s var(--ease-out-in);
+  }
+
+  /* вертикальна лінія; у розгорнутому стані стискається — лишається «−» */
+  .menu__plus::after {
+    rotate: 90deg;
+  }
+
+  .is-expanded .menu__plus::after {
+    scale: 0 1;
+  }
+
+  .is-expanded .menu__toggle {
+    color: var(--text-accent);
+  }
+
+  @media (hover: hover) {
+    .menu__toggle:hover {
+      color: var(--text-accent);
+    }
+  }
+
+  .menu__toggle:focus-visible {
+    color: var(--text-accent);
+  }
+
+  /* Список послуг розгортається плавно; згорнутий — прихований і від фокуса, і від читалок (visibility) */
+  .menu__sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.4s var(--ease-out-in),
+      visibility 0s 0.4s;
+  }
+
+  .is-expanded > .menu__sub {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.4s var(--ease-out-in),
+      visibility 0s;
+  }
+
+  /* під словом, від його початку: номер 16 + проміжок 24 */
+  .menu__nav .menu__sub ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 0 0 var(--space-40);
+  }
+
+  .menu__nav .menu__sub li:first-child {
+    padding-top: var(--space-8);
+  }
+
+  .menu__nav .menu__sub li:last-child {
+    padding-bottom: var(--space-16);
+  }
+
+  .menu__nav .menu__sub a {
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(var(--space-40) + var(--space-4));
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+    color: var(--text-secondary);
+    /* довга назва переноситься рівними рядками, без одного слова в рядку */
+    text-wrap: balance;
+    border-radius: var(--radius-8);
+  }
+
+  .menu__nav .menu__sub a[aria-current='page'] {
+    color: var(--text-accent);
+  }
+
+  @media (hover: hover) {
+    .menu__nav .menu__sub a:hover {
+      color: var(--text-accent);
+    }
+  }
+
+  .menu__nav .menu__sub a:focus-visible {
+    color: var(--text-accent);
+  }
+
   /* Стовпчик 360 px */
   .menu__aside {
     display: flex;
@@ -571,7 +742,7 @@ const vars = [
     .menu__nav ul {
       gap: 0;
     }
-    /* Пункт 64 px з лінією знизу; на телефоні всі пункти кольору тексту, стрілка ↗ завжди видна */
+    /* Пункт 64 px з лінією знизу; на телефоні всі пункти кольору тексту */
     .menu__nav a {
       gap: var(--space-16);
       min-height: 64px;
@@ -585,13 +756,13 @@ const vars = [
       line-height: var(--text-h1--line-height);
       letter-spacing: var(--text-h1--letter-spacing);
     }
-    /* Телефон: стрілка видна завжди — кутом праворуч (вторинний колір), у поточного пункту — кутом униз праворуч */
+    /* Телефон, як на комп'ютері (рішення власниці, 17.12.2026): стрілка кутом униз праворуч лише в поточного пункту;
+       з клавіатури (фокус) — кутом праворуч. У «Послуг» замість стрілки «+» */
     .menu__go,
     .menu__nav a:hover .menu__go,
     .menu__nav a:focus-visible .menu__go {
       font-size: var(--text-h1);
       background: var(--text-secondary);
-      opacity: 1;
       /* повернута стрілка ширша за свою рамку на 21 %: зсуваємо, щоб кінчик стояв на краю лінії */
       transform: translateX(-21%) rotate(-45deg);
     }
@@ -601,6 +772,46 @@ const vars = [
     }
     .menu__nav a:focus-visible .menu__go {
       background: currentColor;
+    }
+    /* Підменю «Послуги» на телефоні: лінія під рядком «Послуги + », плюс праворуч, як стрілки */
+    .menu__row {
+      align-items: center;
+      gap: var(--space-16);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .menu__row > a {
+      flex: 1;
+      border-bottom: 0;
+    }
+    .menu__toggle {
+      font-size: var(--text-h1);
+      color: var(--text-primary);
+    }
+    /* під словом: номер 16 + проміжок 16 */
+    .menu__nav .menu__sub ul {
+      padding-left: var(--space-32);
+    }
+    .menu__nav .menu__sub a {
+      min-height: calc(var(--space-40) + var(--space-4));
+      border-bottom: 0;
+      font-size: var(--text-h4);
+      color: var(--text-secondary);
+    }
+    .menu__nav .menu__sub a[aria-current='page'] {
+      color: var(--text-accent);
+    }
+    /* Номер, слово й стрілка на одній осі — по центру великих літер: рамки номера й слова обрізані
+       до висоти великих літер (text-box), тож усі три стоять по центру пункту.
+       Де text-box не підтримується (Firefox), лишається вирівнювання по базовій лінії */
+    @supports (text-box: trim-both cap alphabetic) {
+      .menu__num,
+      .menu__word {
+        align-self: center;
+        text-box: trim-both cap alphabetic;
+      }
+      .menu__go {
+        align-self: center;
+      }
     }
     .menu__group--contact {
       gap: var(--space-12);
@@ -636,7 +847,19 @@ const vars = [
       line-height: var(--text-nav--line-height);
     }
     .menu__settings--bottom :global(.langs a) {
+      position: relative;
       color: var(--text-secondary);
+    }
+    /* Зона натискання 44 × 44 (код мови вужчий, близько 34): невидимий шар по центру коду,
+       вигляд і відстані не змінюються; між сусідніми зонами лишається проміжок */
+    .menu__settings--bottom :global(.langs a)::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: max(100%, calc(var(--space-40) + var(--space-4)));
+      transform: translateX(-50%);
     }
     .menu__settings--bottom :global(.langs a[aria-current='page']) {
       color: var(--text-primary);
@@ -691,7 +914,7 @@ const vars = [
         opacity 0.2s ease,
         visibility 0s;
     }
-    .menu .menu__nav li,
+    .menu .menu__nav > ul > li,
     .menu .menu__logo,
     .menu .menu__settings--top,
     .menu .menu__aside,
@@ -702,7 +925,11 @@ const vars = [
       transition: none !important;
     }
     .menu__go,
-    .menu__nav a {
+    .menu__nav a,
+    .menu__toggle,
+    .menu__plus::before,
+    .menu__plus::after,
+    .menu__sub {
       transition: none !important;
     }
     .menu .menu__close span {
@@ -749,7 +976,7 @@ const vars = [
     function focusables() {
       return Array.from(
         menu!.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
-      ).filter((el) => el.offsetParent !== null || el === closeBtn);
+      ).filter((el) => (el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden') || el === closeBtn);
     }
 
     function open() {
@@ -818,6 +1045,15 @@ const vars = [
     if ('requestIdleCallback' in window) requestIdleCallback(preload, { timeout: 3000 });
     else window.setTimeout(preload, 1500);
     closeBtn.addEventListener('click', close);
+
+    // «+» біля «Послуг» розгортає і згортає список послуг («−»)
+    menu.querySelectorAll<HTMLButtonElement>('[data-menu-toggle]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(expanded));
+        btn.closest('[data-menu-sub]')?.classList.toggle('is-expanded', expanded);
+      }),
+    );
 
     // Клік по будь-якому посиланню меню закриває його
     menu.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', close));
