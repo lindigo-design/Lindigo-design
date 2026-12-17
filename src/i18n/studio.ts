@@ -114,8 +114,8 @@ export const studioText: Record<Locale, StudioText> = {
       rows: ['Chaque', 'collaboration', 'commence par'],
       accent: 'une conversation.',
       text: ['Parlez-nous de votre entreprise, de votre idée ou du projet sur lequel vous travaillez. Voyons ensemble comment Lindigo peut vous être utile.'],
-      message: 'Faisons connaissance',
-      call: 'Envoyer un message',
+      message: 'Parlez-nous de votre projet',
+      call: 'Voir nos réalisations',
     },
   },
   // TODO: вичитати переклад
@@ -187,8 +187,8 @@ export const studioText: Record<Locale, StudioText> = {
       rows: ['Every', 'collaboration', 'starts with'],
       accent: 'a conversation.',
       text: ['Tell us about your business, your idea or the task you’re working on. Let’s discuss how Lindigo can be useful to you.'],
-      message: 'Let’s talk',
-      call: 'Send a message',
+      message: 'Tell us about your project',
+      call: 'View our work',
     },
   },
   uk: {
@@ -259,8 +259,8 @@ export const studioText: Record<Locale, StudioText> = {
       rows: ['У кожної', 'співпраці є', 'початок –'],
       accent: 'розмова.',
       text: ['Розкажіть про свій бізнес, ідею або завдання, над яким працюєте. Обговоримо, чим Lindigo може бути вам корисною.'],
-      message: 'Познайомимося',
-      call: 'Надіслати повідомлення',
+      message: 'Розкажіть про свій проєкт',
+      call: 'Дивитися роботи',
     },
   },
 };
