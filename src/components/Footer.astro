@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
 const contact = [
   // Запис на дзвінок: календар Google (нова вкладка), поки його немає — сторінка «Контакти»
   { label: t.menu.call, href: contactInfo.callUrl || localePath(locale, '/contact/'), external: !!contactInfo.callUrl },
-  { label: t.menu.message, href: localePath(locale, '/contact/#message') },
+  { label: t.menu.message, href: localePath(locale, '/contact/#contact-form') },
   { label: f.email, href: localePath(locale, '/contact/') },
   { label: f.messenger, href: localePath(locale, '/contact/') },
 ];

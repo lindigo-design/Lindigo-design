@@ -46,7 +46,7 @@ const cta = { ...t.cta, message: common.ctaPrimary, call: common.ctaSecondary };
     <Process locale={locale} content={t.stages} photo={stagesPhoto} motion />
     <ServicePricing locale={locale} content={pricing} bannerHref={localePath(locale, '/contact/')} />
     <Faq locale={locale} content={t.faq} motion />
-    <Cta locale={locale} content={cta} photo={ctaTulip} photoPosition="50% 9%" links={{ message: '/contact/', call: '/contact/#message' }} />
+    <Cta locale={locale} content={cta} photo={ctaTulip} photoPosition="50% 9%" links={{ message: '/contact/', call: '/contact/#contact-form' }} />
   </main>
   <Footer locale={locale} path={path} />
 </Base>
