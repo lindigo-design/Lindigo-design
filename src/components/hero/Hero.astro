@@ -465,12 +465,24 @@ const taglineA = taglineWords.join(' ');
       width: 100%;
     }
   }
-  /* Телефон, англійська: «Then a Design That Works.» в один рядок, якщо вміщається (рішення власниці, 17.12.2026).
-     Фраза в H2 телефона (22) — 341 px, з проміжком 8 — 343; на вужчих екранах лишається у два рядки, кінець праворуч.
+  /* Телефон: підзаголовок в один рядок, якщо вміщається; інакше кінець — нижче праворуч (рішення власниці, 17.12.2026).
+     Ширина фрази в H2 телефона (22) з проміжком 8, виміряно в браузері: en 341, uk 380, fr 425.
      Контейнер — .hero__head (container-type на планшеті й телефоні) */
   @media (max-width: 640px) {
     @container (min-width: 344px) {
       :global(html[lang='en']) .hero__tagline {
+        flex-direction: row;
+        column-gap: var(--space-8);
+      }
+    }
+    @container (min-width: 382px) {
+      :global(html[lang='uk']) .hero__tagline {
+        flex-direction: row;
+        column-gap: var(--space-8);
+      }
+    }
+    @container (min-width: 427px) {
+      :global(html[lang='fr']) .hero__tagline {
         flex-direction: row;
         column-gap: var(--space-8);
       }
