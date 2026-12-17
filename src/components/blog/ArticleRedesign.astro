@@ -918,14 +918,13 @@ const lines = (s: string) => s.split('|').map(nb);
       min-width: 0;
       white-space: normal;
     }
-    /* Телефон: заголовок розміром H2 (22 px), щоб довгі назви вміщалися (рішення власниці 16.12.2026) */
-    .ar__title {
+    /* Телефон: заголовок — звичайний H1 (32 px): шкалу телефона зменшено (рішення власниці 17.12.2026; було H2) */
+    /* Довгі тексти (fr): заголовки на крок менші за шкалою — H1 → H2, H2 → H3, H3 → H4 (вага лишається 400) */
+    .ar-compact .ar__title {
       font-size: var(--text-h2);
       line-height: var(--text-h2--line-height);
       letter-spacing: var(--text-h2--letter-spacing);
     }
-    /* Довгі тексти (fr): заголовки на крок менші за шкалою — H2 → H3, H3 → H4 (вага лишається 400) */
-    .ar-compact .ar__title,
     .ar-compact .type-h2 {
       font-size: var(--text-h3);
       line-height: var(--text-h3--line-height);
