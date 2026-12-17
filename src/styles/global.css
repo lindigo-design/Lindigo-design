@@ -251,7 +251,7 @@
   --text-h1-mobile--font-weight: 600;
   --text-h1-mobile--letter-spacing: 0;
   /* заголовки блоків, назва кейса, заклик до дії на телефоні (Heading/H2 Mobile) */
-  --text-h2-mobile: 1.5rem; /* 24px */
+  --text-h2-mobile: 1.375rem; /* 22px */
   --text-h2-mobile--line-height: 130%;
   --text-h2-mobile--font-weight: 600;
   --text-h2-mobile--letter-spacing: 0;
