@@ -42,7 +42,7 @@ const card = {
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main>
-    <WorksHero locale={locale} content={t.hero} fit={fit} actions={[{ label: ui[locale].cta.message, href: localePath(locale, '/contact/') }]} card={card} />
+    <WorksHero locale={locale} content={t.hero} fit={fit} actions={[{ label: ui[locale].cta.message, href: localePath(locale, '/contact/#contact-form') }]} card={card} />
     <BlogList locale={locale}>
       <Philosophy locale={locale} content={t.journal} script="the journal" bg={journalBg} fit={2000} />
     </BlogList>

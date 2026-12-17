@@ -82,7 +82,7 @@ const setups: Record<ServicePageKey, Setup> = {
     layout: 'wide',
     stagesPhoto: luigiSite,
     moreType: 'sites',
-    bannerPath: '/contact/',
+    bannerPath: '/contact/#contact-form',
   },
   shops: {
     path: '/services/shops/',
@@ -96,7 +96,7 @@ const setups: Record<ServicePageKey, Setup> = {
     layout: 'wide',
     stagesPhoto: haulOffroad,
     moreType: 'shops',
-    bannerPath: '/contact/',
+    bannerPath: '/contact/#contact-form',
   },
   branding: {
     path: '/services/branding/',
@@ -110,7 +110,7 @@ const setups: Record<ServicePageKey, Setup> = {
     layout: 'wide',
     stagesPhoto: coeurDeCafe,
     moreType: 'branding',
-    bannerPath: '/contact/',
+    bannerPath: '/contact/#contact-form',
   },
   photo: {
     path: '/services/photo/',
@@ -120,7 +120,7 @@ const setups: Record<ServicePageKey, Setup> = {
     cards: [{ cover: flowerShop }, { cover: fashionWeek }, { cover: eventDecor }],
     layout: 'tall',
     stagesPhoto: photoStages,
-    bannerPath: '/contact/',
+    bannerPath: '/contact/#contact-form',
   },
 };
 
@@ -195,7 +195,7 @@ const cta = { ...base.cta, text: t.cta, message: common.ctaPrimary, call: common
     <Process locale={locale} content={stages} photo={s.stagesPhoto} motion />
     <ServicePricing locale={locale} content={pricing} bannerHref={localePath(locale, s.bannerPath)} />
     <Faq locale={locale} content={faq} motion />
-    <Cta locale={locale} content={cta} photo={ctaTulip} photoPosition="50% 9%" links={{ message: '/contact/', call: '/contact/#contact-form' }} />
+    <Cta locale={locale} content={cta} photo={ctaTulip} photoPosition="50% 9%" links={{ message: '/contact/#contact-form', call: '/contact/#contact-form' }} />
   </main>
   <Footer locale={locale} path={path} />
 </Base>

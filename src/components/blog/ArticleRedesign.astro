@@ -390,7 +390,7 @@ const lines = (s: string) => s.split('|').map(nb);
             {a.closing.paragraphs.map((p) => <p class="type-body-l ar__secondary">{nb(p)}</p>)}
             <div class="ar__cta">
               <p class="type-body-xl ar__heading-color">{nb(a.closing.cta)}</p>
-              <Button href={localePath(locale, '/contact/')}>{a.closing.button}</Button>
+              <Button href={localePath(locale, '/contact/#contact-form')}>{a.closing.button}</Button>
             </div>
           </div>
           <div class="ar__photo ar__photo--framed ar__photo--closing">
