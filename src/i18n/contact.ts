@@ -22,6 +22,8 @@ export const contactInfo = {
   maxFileMb: 10,
   /** Найбільша довжина повідомлення, символів (так само обрізає public/api/contact-request.php) */
   messageMax: 1500,
+  /** Найменша довжина повідомлення, символів: поле обов'язкове (рішення власниці, 17.12.2026; так само перевіряє contact-request.php) */
+  messageMin: 20,
   /** Запис на дзвінок (календар). Поки порожній — кнопки «Записатися на дзвінок, не чекаючи» в подяці немає */
   callUrl: '',
   fileAccept: '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png',
@@ -73,6 +75,8 @@ export interface ContactText {
     errFileType: string;
     /** Повідомлення довше за contactInfo.messageMax */
     errMessageLong: string;
+    /** Повідомлення порожнє або коротше за contactInfo.messageMin */
+    errMessageShort: string;
     /** Над заголовком збою (Label) і кнопка «Спробувати ще раз» — новий макет «Стани форми» 14.12.2026 */
     failedEyebrow: string;
     retry: string;
@@ -120,7 +124,7 @@ const uk: ContactText = {
   form: {
     eyebrow: 'Написати нам',
     title: 'Розкажіть про проєкт',
-    lead: 'Обов’язкові лише ім’я та email. Решта допоможе нам підготуватися до розмови.',
+    lead: 'Обов’язкові ім’я, email і кілька слів про проєкт. Решта допоможе нам підготуватися до розмови.',
     interest: {
       title: 'Мене цікавить',
       hint: 'Можна обрати кілька.',
@@ -166,6 +170,7 @@ const uk: ContactText = {
     errFileSize: `Файл більший за 10${N}МБ. Оберіть менший або додайте посилання в повідомлення.`,
     errFileType: 'Підходять лише PDF, JPG і PNG.',
     errMessageLong: `Перевищено допустиму кількість символів. Скоротіть, будь ласка, текст до 1500${N}символів.`,
+    errMessageShort: `Напишіть кілька слів про проєкт (щонайменше 20${N}символів).`,
     failedEyebrow: 'Запит не надіслався',
     retry: 'Спробувати ще раз',
     failedTitle: 'Не вдалося надіслати запит',
@@ -239,7 +244,7 @@ const fr: ContactText = {
   form: {
     eyebrow: 'Nous écrire',
     title: 'Parlez-nous de votre projet', // TODO: перевірити (новий макет 14.12.2026)
-    lead: 'Seuls le nom et l’e-mail sont obligatoires. Le reste nous aide à préparer notre échange.',
+    lead: 'Le nom, l’e-mail et quelques mots sur votre projet sont obligatoires. Le reste nous aide à préparer notre échange.',
     interest: {
       title: 'Ce qui m’intéresse',
       hint: 'Plusieurs choix possibles.',
@@ -285,6 +290,7 @@ const fr: ContactText = {
     errFileSize: `Le fichier dépasse 10${N}Mo. Choisissez-en un plus léger ou ajoutez un lien dans le message.`,
     errFileType: 'Seuls les fichiers PDF, JPG et PNG sont acceptés.',
     errMessageLong: `Le nombre de caractères autorisé est dépassé. Merci de raccourcir le texte à 1${N}500${N}caractères.`, // TODO: перевірити
+    errMessageShort: `Écrivez quelques mots sur votre projet (20${N}caractères minimum).`,
     failedEyebrow: 'Demande non envoyée', // TODO: перевірити
     retry: 'Réessayer',
     failedTitle: 'La demande n’a pas pu être envoyée',
@@ -359,7 +365,7 @@ const en: ContactText = {
   form: {
     eyebrow: 'Write to us',
     title: 'Tell us about your project', // TODO: перевірити (новий макет 14.12.2026)
-    lead: 'Only your name and email are required. The rest helps us prepare for the conversation.',
+    lead: 'Your name, email and a few words about your project are required. The rest helps us prepare for the conversation.',
     interest: {
       title: 'I’m interested in',
       hint: 'You can choose several.',
@@ -405,6 +411,7 @@ const en: ContactText = {
     errFileSize: `The file is larger than 10${N}MB. Choose a smaller one or add a link in the message.`,
     errFileType: 'Only PDF, JPG and PNG files are accepted.',
     errMessageLong: `The character limit has been exceeded. Please shorten the text to 1,500${N}characters.`, // TODO: перевірити
+    errMessageShort: `Write a few words about your project (at least 20${N}characters).`,
     failedEyebrow: 'Request not sent', // TODO: перевірити
     retry: 'Try again',
     failedTitle: 'We couldn’t send your request',

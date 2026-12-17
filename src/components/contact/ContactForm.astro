@@ -40,6 +40,8 @@ const texts = {
   errFileSize: f.errFileSize,
   errFileType: f.errFileType,
   errMessageLong: f.errMessageLong,
+  errMessageShort: f.errMessageShort,
+  messageMin: contactInfo.messageMin,
   fileChosen: f.fileChosen,
   failed: f.failed,
   subject: f.subject,
@@ -102,7 +104,7 @@ const titleB = titleWords.slice(titleSplit).join(' ');
           <Pills name="budget" options={f.budget.options} class="contact-form__pills" />
         </fieldset>
 
-        <Field id="contact-message" name="message" type="textarea" label={f.message} placeholder={f.messagePlaceholder} hint={f.messageHint} counter={contactInfo.messageMax} liveError hideLabel />
+        <Field id="contact-message" name="message" type="textarea" label={`${f.message} *`} placeholder={`${f.messagePlaceholder} *`} hint={f.messageHint} counter={contactInfo.messageMax} required liveError hideLabel />
 
         <FileField id="contact-file" name="attachment" label={keepLastWords(f.file)} action={f.fileAction} accept={contactInfo.fileAccept} removeLabel={f.fileRemove} liveError />
 
