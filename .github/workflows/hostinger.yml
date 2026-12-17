@@ -1,6 +1,6 @@
 # Тестова копія на Hostinger: https://preview.lindigo-design.com (тека public_html/preview).
 # Після кожного пушу в main (тобто після мерджа PR) GitHub збирає її (npm run build:hostinger)
-# і вивантажує вміст dist/ по FTP — лише змінені файли. Основний сайт (public_html) не чіпаємо.
+# і вивантажує вміст dist/ по FTP (lftp): нові й змінені файли, HTML — щоразу. Основний сайт (public_html) не чіпаємо.
 # Дані FTP — у секретах репозиторію: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (Settings → Secrets → Actions).
 # Коли кінцевий сайт переїде на Hostinger, тут зміниться збірка (npm run build) і тека (./ — корінь FTP, тобто public_html).
 name: Deploy to Hostinger (preview)
@@ -38,16 +38,30 @@ jobs:
       - name: Build preview
         run: npm run build:hostinger
 
+      # lftp, а не FTP-Deploy-Action: Hostinger час від часу рве з'єднання (ECONNRESET, Timeout control socket),
+      # а FTP-Deploy-Action після обриву починав усе спочатку. lftp сам перепідключається і докладає решту.
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # Звичайний FTP (FTPS на Hostinger обриває канал передавання файлів).
+      # FTP-акаунт відкривається всередині public_html: тека тестової копії — preview/.
+      # 1) усе, крім HTML, — лише нові файли й ті, що змінили розмір (назви в _astro/ з хешем, тож змінений файл = нова назва);
+      # 2) HTML — завжди заново: правка тексту може не змінити розмір файла.
       - name: Upload to Hostinger (FTP)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 21
-          # FTPS на Hostinger обриває канал передавання файлів (ECONNRESET, data socket) — звичайний FTP
-          protocol: ftp
-          local-dir: ./dist/
-          # FTP-акаунт уже відкривається всередині public_html: тека тестової копії — preview/
-          # (з public_html/preview/ файли лягали в public_html/public_html/preview)
-          server-dir: preview/
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_SERVER" <<'LFTP'
+          set cmd:fail-exit yes
+          set ftp:ssl-allow no
+          set ftp:passive-mode on
+          set net:timeout 30
+          set net:max-retries 20
+          set net:reconnect-interval-base 5
+          set net:reconnect-interval-max 60
+          mirror --reverse --ignore-time --no-perms --parallel=2 --exclude-glob *.html dist/ preview/
+          mirror --reverse --no-perms --parallel=2 --include-glob *.html dist/ preview/
+          bye
+          LFTP
