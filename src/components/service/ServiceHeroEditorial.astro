@@ -57,7 +57,7 @@ const { locale, content: t, script, scriptPlace = 'after', worksHref, works = fe
   <HeroPaint />
 
   <div class="sh__head">
-    <div class="sh__meta">
+    <div class="sh__meta" data-intro="meta">
       <nav class="sh__crumbs" aria-label={t.crumbsLabel}>
         <ol>
           <li><a href={localePath(locale, '/services/')}>{t.crumbs[0]}</a></li>
@@ -68,20 +68,20 @@ const { locale, content: t, script, scriptPlace = 'after', worksHref, works = fe
     </div>
 
     <!-- Для читачів екрана заголовок — обидва рядки; видимий другий рядок — окремо, без Title Case -->
-    <h1 class="sh__title" id="sh-title">
+    <h1 class="sh__title" id="sh-title" data-intro="title">
       {t.titleMain}<span class="visually-hidden"> {t.titleSub}</span>
-      {script && scriptPlace === 'top' && <span class="sh__script sh__script--top" data-script aria-hidden="true">{script}</span>}
+      {script && scriptPlace === 'top' && <span class="sh__script sh__script--top" data-script aria-hidden="true" data-intro="script">{script}</span>}
     </h1>
-    <p class:list={['sh__sub', `sh__sub--${scriptPlace}`, { 'sh__sub--one-line': subOneLine }]} aria-hidden="true">
+    <p class:list={['sh__sub', `sh__sub--${scriptPlace}`, { 'sh__sub--one-line': subOneLine }]} aria-hidden="true" data-intro="title-2">
       <span>{t.titleSub}</span>
-      {script && <span class:list={['sh__script', { 'sh__script--line': scriptPlace === 'top' }]}>{script}</span>}
+      {script && <span class:list={['sh__script', { 'sh__script--line': scriptPlace === 'top' }]} data-intro="script">{script}</span>}
     </p>
   </div>
 
-  <div class="sh__bottom">
+  <div class="sh__bottom" data-intro-card>
     <div class="sh__intro">
-      <p class="sh__lead">{keepLastWords(t.lead)}</p>
-      <div class="sh__actions">
+      <p class="sh__lead" data-intro="lead" data-intro-line data-split>{keepLastWords(t.lead)}</p>
+      <div class="sh__actions" data-intro="actions">
         <Button href={localePath(locale, '/contact/')} variant="primary">{t.primary}</Button>
         <Button href={worksHref} variant="secondary">{t.secondary}</Button>
       </div>
@@ -424,3 +424,8 @@ const { locale, content: t, script, scriptPlace = 'after', worksHref, works = fe
     }
   }
 </style>
+
+<script>
+  // Поява першого екрана: опис по словах ([data-intro] у global.css)
+  import '../../scripts/reveal-in';
+</script>

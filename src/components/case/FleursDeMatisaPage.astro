@@ -5,6 +5,7 @@
  * Блоки: перший екран, обкладинка, «Про проєкт», мудборд, «Концепт» (ідеї + сітка знака), «Логотип», «Колір»,
  * «Типографіка», «Графічний елемент», фото на всю ширину, «Застосування», «Підсумок», «Наступний проєкт»,
  * коротка форма, футер. Слайди однакові в обох темах. Тексти — src/i18n/cases/fleurs-de-matisa.ts.
+ * Поява: окремі фото (обкладинка, мудборд, фото на всю ширину) відкриваються знизу вгору (reveal-in.ts).
  */
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
@@ -69,7 +70,7 @@ const u = t.usage.slides;
     <CaseAbout id="kp-about" content={t.about} />
 
     <div class="kp-media">
-      <Image class="kp-media__img" src={moodboard} alt={t.alt.moodboard} widths={[768, 1352, 2048]} sizes="(max-width: 1512px) 94vw, 1352px" />
+      <Image class="kp-media__img" src={moodboard} alt={t.alt.moodboard} data-reveal-clip widths={[768, 1352, 2048]} sizes="(max-width: 1512px) 94vw, 1352px" />
     </div>
 
     <CaseSection id="kp-concept" content={t.concept}>
@@ -124,7 +125,7 @@ const u = t.usage.slides;
     </CaseSection>
 
     <div class="kp-wide">
-      <Image class="kp-wide__img" src={wide} alt={t.alt.wide} widths={[768, 1512, 2752]} sizes="100vw" />
+      <Image class="kp-wide__img" src={wide} alt={t.alt.wide} data-reveal-clip widths={[768, 1512, 2752]} sizes="100vw" />
     </div>
 
     <CaseSection id="kp-usage" content={t.usage}>
@@ -152,6 +153,10 @@ const u = t.usage.slides;
   </main>
   <Footer locale={locale} path={path} />
 </Base>
+
+<script>
+  import '../../scripts/reveal-in';
+</script>
 
 <style>
   /* Великі фото без заголовка (обкладинка, мудборд): на ширину сітки, радіус 8 */

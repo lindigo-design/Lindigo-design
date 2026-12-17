@@ -9,6 +9,9 @@
  * на планшеті й телефоні текст тече суцільно.
  * Той самий блок стоїть у блозі («the journal»): тексти — content, рукописний підпис — script,
  * фон — bg (одна картинка для обох тем, на 20 %, як у макеті блогу).
+ * Поява (як на bbf.com, src/scripts/reveal-in.ts): підписи — по словах, маніфест — рядок за рядком,
+ * останнім відкривається фото. З pin (головна) блок, показавшись повністю, ще трохи стоїть на місці
+ * під час прокрутки, щоб текст встигли прочитати (рішення власниці, 17.12.2026).
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -27,9 +30,11 @@ interface Props {
   bg?: ImageMetadata;
   /** Ширина екрана (px), від якої маніфест має повний розмір; на вужчих він зменшується разом з екраном */
   fit?: number;
+  /** Пауза: показавшись повністю, блок ще трохи стоїть на місці під час прокрутки */
+  pin?: boolean;
 }
 
-const { locale, content, script = 'our philosophy', bg, fit = 1680 } = Astro.props;
+const { locale, content, script = 'our philosophy', bg, fit = 1680, pin = false } = Astro.props;
 const t = content ?? ui[locale].philosophy;
 
 type Part = { kind: 'text' | 'accent' | 'script'; value: string };
@@ -55,6 +60,7 @@ const splitRows = lines.flatMap((halves, n) => (halves.length > 1 ? [n + 1] : []
 const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}` : '1 / -1';
 ---
 
+<div class:list={['philo-stage', { 'philo-stage--pin': pin }]} data-philo-stage={pin ? '' : undefined}>
 <section class:list={['philo', { 'philo--own-bg': bg }]} aria-label={t.label} style={`--philo-fit: ${fit}px`}>
   <div class="philo__bg" aria-hidden="true">
     {
@@ -70,12 +76,12 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
   </div>
 
   <div class="philo__meta">
-    <p class="philo__script philo__script--m" aria-hidden="true">{script}</p>
-    <p class="philo__label">{t.studio}</p>
+    <p class="philo__script philo__script--m" aria-hidden="true" data-split>{script}</p>
+    <p class="philo__label" data-split>{t.studio}</p>
   </div>
 
   <div class="philo__manifest">
-    <p class="philo__text">
+    <p class="philo__text" data-split="lines">
       {
         lines.map((halves, n) => (
           <>
@@ -113,8 +119,10 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
     </p>
   </div>
 
-  <p class="philo__label philo__caption">{t.caption}</p>
+  <p class="philo__label philo__caption" data-split>{t.caption}</p>
 </section>
+  {pin && <div class="philo-stage__pause" aria-hidden="true"></div>}
+</div>
 
 <style>
   .philo {
@@ -215,7 +223,9 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
     font-family: var(--font-display);
     font-weight: var(--text-display-l--font-weight);
     font-size: var(--text-display-l);
-    line-height: var(--text-display-l--line-height);
+    /* Виняток: інтервал 110 % (як Display L на телефоні) замість 96 / 100 % — на комп'ютері й планшеті
+       великі рядки злипались (рішення власниці, 17.12.2026) */
+    line-height: 110%;
     letter-spacing: var(--text-display-l--letter-spacing);
     text-align: center;
     text-transform: uppercase;
@@ -282,6 +292,44 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
     object-fit: cover;
   }
 
+  /* ---------- Поява: фото відкривається останнім — від середини до країв капсули,
+     коли проявились усі рядки (--split-lines ставить reveal-in.ts) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .philo__text[data-split] .philo__photo {
+      clip-path: inset(50% 0 50% 0 round var(--radius-full));
+      opacity: 0;
+      transition:
+        clip-path 1s var(--ease-reveal),
+        opacity 0.6s var(--ease-reveal);
+      transition-delay: calc(var(--split-lines, 6) * 0.12s + 0.2s);
+    }
+    :global(html.js) .philo__text[data-split] .philo__photo :global(img) {
+      scale: 1.15;
+      transition: scale 1.4s var(--ease-reveal) calc(var(--split-lines, 6) * 0.12s + 0.2s);
+    }
+    :global(html.js) .philo__text[data-split]:global(.is-in) .philo__photo {
+      clip-path: inset(0 round var(--radius-full));
+      opacity: 1;
+    }
+    :global(html.js) .philo__text[data-split]:global(.is-in) .philo__photo :global(img) {
+      scale: none;
+    }
+
+    /* Пауза (pin): блок «прилипає», коли видно його повністю (низ біля низу екрана, а невисокий —
+       по центру екрана), і стоїть, поки прокручується порожній проміжок під ним (40 % висоти екрана).
+       Висоту блоку --philo-h ставить скрипт нижче */
+    :global(html.js) .philo-stage--pin {
+      background: var(--bg-page);
+    }
+    :global(html.js) .philo-stage--pin .philo {
+      position: sticky;
+      top: min(calc((100svh - var(--philo-h, 100svh)) / 2), calc(100svh - var(--philo-h, 100svh)));
+    }
+    :global(html.js) .philo-stage__pause {
+      height: 40svh;
+    }
+  }
+
   /* Екрани вужчі за --philo-fit (1680 у «Філософії»): маніфест, фото й проміжок зменшуються разом з екраном
      (повний розмір — від цієї ширини, щоб половини рядків уміщались і на 1512) */
   @media (min-width: 1101px) {
@@ -328,3 +376,14 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
     }
   }
 </style>
+
+<script>
+  import '../scripts/reveal-in';
+
+  // Висота блоку для паузи (pin): від неї залежить, де він «прилипає»
+  document.querySelectorAll<HTMLElement>('[data-philo-stage]').forEach((stage) => {
+    const section = stage.querySelector<HTMLElement>('.philo');
+    if (!section) return;
+    new ResizeObserver(() => stage.style.setProperty('--philo-h', `${section.offsetHeight}px`)).observe(section);
+  });
+</script>

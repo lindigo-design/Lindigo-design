@@ -5,6 +5,7 @@
  * Заголовок блоку як на «Послугах»: мітка над великим заголовком Display L акцентом, лінія знизу.
  * Нижче вступ (H3 і Body XL), вирівняний по другій колонці кроків, і три кроки в ряд: лінія зверху, великий номер (H1, акцент),
  * назва (H3) і текст (Body M).
+ * Поява: заголовки стоять, вступ з'являється по словах, кроки піднімаються цілим блоком (reveal-in.ts).
  */
 import { keepLastWords, type Locale } from '../../i18n/ui';
 import { contactText } from '../../i18n/contact';
@@ -27,10 +28,10 @@ const t = contactText[locale].next;
   <div class="next__main">
     <div class="next__intro">
       <h3 class="next__intro-title">{t.title}</h3>
-      <p class="next__lead">{keepLastWords(t.lead)}</p>
+      <p class="next__lead" data-split>{keepLastWords(t.lead)}</p>
     </div>
 
-    <ol class="next__steps">
+    <ol class="next__steps" data-reveal-block>
       {
         t.items.map((item, i) => (
           <li class="next__step">
@@ -45,6 +46,10 @@ const t = contactText[locale].next;
     </ol>
   </div>
 </section>
+
+<script>
+  import '../../scripts/reveal-in';
+</script>
 
 <style>
   .next {

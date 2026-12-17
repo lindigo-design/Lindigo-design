@@ -12,6 +12,7 @@
  * Модулі: шапка (мітка + H2 ліворуч, опис і посилання «Усі …» праворуч) і картки в сітці з 12 колонок
  * (розміри — у src/data/works.ts). Модуль без видимих карток ховається. Картка — посилання на кейс.
  * Великий проєкт (DataTixx): фото на всю висоту ряду, затемнення graphite-a 16 → 80 %, світлий текст в обох темах.
+ * Поява під час прокрутки: заголовки модулів статичні, опис і «Усі …» піднімаються; картки й фільтри без появи (src/scripts/reveal-in.ts).
  */
 import { Image } from 'astro:assets';
 import Button from '../Button.astro';
@@ -157,7 +158,7 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
                 <p class="wc__label">{m.label}</p>
                 <h2 class="wc__title" id={titleId}>{keepLastWords(m.title)}</h2>
               </div>
-              <div class="wc__head-side">
+              <div class="wc__head-side" data-reveal-block>
                 <p class="wc__text">{keepLastWords(m.text)}</p>
                 <ArrowLink href={`${catalogPath}?type=${mod.linkTypes.join(',')}#works-catalog`} data-filter-link={mod.linkTypes.join(',')}>
                   {m.link}
@@ -165,7 +166,9 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
               </div>
             </div>
 
-            <ul class="wc__grid" role="list">
+            <!-- Картки з'являються по одній, коли до кожної доходить прокрутка (data-reveal-each, src/scripts/reveal-row.ts);
+                 сусідні картки — з кроком 0,35 с, на 50 мс довше за звичайний (рішення власниці 17.12.2026) -->
+            <ul class="wc__grid" role="list" data-reveal-each data-reveal-at="0.85" style="--reveal-stagger: 0.35s">
               {mod.featured && (
                 <li class="wc__featured" {...cardData(mod.featured)}>
                   <a class="wc__featured-link" href={href(mod.featured)}>
@@ -213,6 +216,8 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
 </section>
 
 <script>
+  import '../../scripts/reveal-in';
+  import '../../scripts/reveal-row';
   import { initWorksCatalog } from './works-client';
   initWorksCatalog();
 </script>

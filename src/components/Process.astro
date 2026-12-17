@@ -18,6 +18,8 @@ import Button from './Button.astro';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
 
 interface Props {
+  /** Поява під час прокрутки (src/scripts/reveal-in.ts); поки тільки на головній — рішення власниці 17.12.2026 */
+  motion?: boolean;
   locale: Locale;
   /**
    * Тексти блоку для іншої сторінки (напр. «Етапи і результат» на сторінці послуги).
@@ -41,7 +43,9 @@ interface Props {
 
 type Step = { title: string; text: string; result?: string };
 
-const { locale, content, photo } = Astro.props;
+const { locale, content, photo, motion = false } = Astro.props;
+// атрибути появи — тільки з motion
+const mv = (attrs: Record<string, string>) => (motion ? attrs : {});
 const t = content ?? ui[locale].process;
 const lead = content?.lead;
 const resultLabel = content?.resultLabel;
@@ -69,7 +73,7 @@ const photoGroup = home ? 0 : 1;
     <div class="process__name">
       <p class="process__eyebrow">{t.eyebrow}</p>
       <h2 class="process__title" id="process-title">{heading ?? t.title}</h2>
-      {lead && !heading && <p class="process__lead">{keepLastWords(lead)}</p>}
+      {lead && !heading && <p class="process__lead" {...mv({ 'data-split': '' })}>{keepLastWords(lead)}</p>}
     </div>
   </header>
 
@@ -78,7 +82,7 @@ const photoGroup = home ? 0 : 1;
     heading && t.title && (
       <div class="process__intro">
         <p class="process__slogan">{t.title}</p>
-        {lead && <p class="process__intro-lead">{keepLastWords(lead)}</p>}
+        {lead && <p class="process__intro-lead" {...mv({ 'data-split': '' })}>{keepLastWords(lead)}</p>}
       </div>
     )
   }
@@ -468,5 +472,6 @@ const photoGroup = home ? 0 : 1;
 </style>
 
 <script>
+  import '../scripts/reveal-in';
   import '../scripts/reveal-row';
 </script>

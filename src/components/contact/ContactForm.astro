@@ -8,6 +8,7 @@
  * Підписи полів — усередині поля (видимий підпис схований для очей, лишається для скрінрідерів).
  * Після відправки на місці форми — подяка («02б Стани форми»); збій — повідомлення під кнопкою з листом на пошту.
  * Логіка — contact-client.ts. Лист надсилає public/api/contact-request.php.
+ * Поява: вступ під заголовком з'являється по словах, «Інші способи» піднімаються цілим блоком; форма стоїть (reveal-in.ts).
  */
 import Button from '../Button.astro';
 import Field from '../Field.astro';
@@ -63,7 +64,7 @@ const titleB = titleWords.slice(titleSplit).join(' ');
   <header class="contact__head">
     <p class="contact__eyebrow">{f.eyebrow}</p>
     <h2 class="contact__title" id="contact-title"><span>{titleA}</span> <span class="contact__title-end">{titleB}</span></h2>
-    <p class="contact__lead">{keepLastWords(f.lead)}</p>
+    <p class="contact__lead" data-split>{keepLastWords(f.lead)}</p>
   </header>
 
   <div class="contact__body">
@@ -150,7 +151,7 @@ const titleB = titleWords.slice(titleSplit).join(' ');
       </div>
     </div>
 
-    <aside class="contact-aside" aria-labelledby="contact-aside-title">
+    <aside class="contact-aside" data-reveal-block aria-labelledby="contact-aside-title">
       <h3 class="contact-aside__title" id="contact-aside-title">{a.title}</h3>
 
       <div class="contact-aside__item">
@@ -211,6 +212,7 @@ const titleB = titleWords.slice(titleSplit).join(' ');
   import { initContact } from './contact-client';
   document.querySelectorAll<HTMLElement>('[data-contact]').forEach(initContact);
   import '../../scripts/draw-line';
+  import '../../scripts/reveal-in';
 </script>
 
 <style>

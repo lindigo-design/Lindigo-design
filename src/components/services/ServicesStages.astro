@@ -7,6 +7,7 @@
  * опис Body L, під лінією — що відбувається на етапі (Label, через «·»). Фото 560 × 360 по черзі праворуч і ліворуч.
  * Опис — перший пункт етапу, рядок під лінією — назви всіх пунктів (як у макеті; повні тексти пунктів лишаються в services.ts).
  * Картки накладаються одна на одну на комп'ютері й телефоні (рішення Яни 26.11.2026, спільний stackCards).
+ * Поява під час прокрутки (reveal-in.ts): тільки вступний абзац — по словах; заголовок, гасло й картки статичні.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
@@ -38,7 +39,7 @@ const total = pad(t.items.length);
   <div class="sv-stages__main">
     <div class="sv-stages__intro">
       <p class="sv-stages__slogan">{t.title}</p>
-      <p class="sv-stages__lead">{keepLastWords(t.lead)}</p>
+      <p class="sv-stages__lead" data-split>{keepLastWords(t.lead)}</p>
     </div>
 
     <ol class="sv-stages__list">
@@ -326,6 +327,7 @@ const total = pad(t.items.length);
 
 <script>
   import { stackCards } from '../../scripts/stack-cards';
+  import '../../scripts/reveal-in';
 
   /* Стос етапів: на комп'ютері й телефоні картки накладаються одна на одну */
   document.querySelectorAll<HTMLElement>('.sv-stages__list').forEach((list) => {

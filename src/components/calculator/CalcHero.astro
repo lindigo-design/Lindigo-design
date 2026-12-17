@@ -38,7 +38,7 @@ const fitPhone: Record<Locale, number> = { uk: 5.8, en: 5.8, fr: 5.9 };
   <HeroPaint />
 
   <div class="clh__head">
-    <div class="clh__meta">
+    <div class="clh__meta" data-intro="meta">
       <nav class="clh__crumbs" aria-label={t.crumbsLabel}>
         <ol>
           <li><a href={localePath(locale, '/')}>{t.crumbs[0]}</a></li>
@@ -49,14 +49,14 @@ const fitPhone: Record<Locale, number> = { uk: 5.8, en: 5.8, fr: 5.9 };
     </div>
 
     <h1 class="clh__title" id="clh-title">
-      <span class="clh__line">{t.title[0]}</span>
-      <span class="clh__line clh__line--end"><span class="clh__script" data-script aria-hidden="true">let’s see</span>{t.title[1]}</span>
+      <span class="clh__line" data-intro="title">{t.title[0]}</span>
+      <span class="clh__line clh__line--end" data-intro="title-2"><span class="clh__script" data-script aria-hidden="true" data-intro="script">let’s see</span>{t.title[1]}</span>
     </h1>
   </div>
 
   <div class="clh__intro">
-    <p class="clh__lead">{keepLastWords(t.lead)}</p>
-    <div class="clh__actions">
+    <p class="clh__lead" data-intro="lead" data-intro-line data-split>{keepLastWords(t.lead)}</p>
+    <div class="clh__actions" data-intro="actions">
       <Button href={localePath(locale, '/contact/')} variant="primary">{actions.primary}</Button>
       <Button href={localePath(locale, '/realisations/')} variant="secondary">{actions.secondary}</Button>
     </div>
@@ -279,3 +279,8 @@ const fitPhone: Record<Locale, number> = { uk: 5.8, en: 5.8, fr: 5.9 };
     }
   }
 </style>
+
+<script>
+  // Поява першого екрана: опис по словах ([data-intro] у global.css)
+  import '../../scripts/reveal-in';
+</script>

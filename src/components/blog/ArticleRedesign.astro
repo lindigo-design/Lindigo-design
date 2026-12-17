@@ -524,6 +524,23 @@ const lines = (s: string) => s.split('|').map(nb);
   .ar__photo--tall {
     aspect-ratio: var(--aspect-article-tall);
   }
+  /* Великий десктоп: низ високого фото (крок 02) — по низу останнього рядка тексту праворуч
+     (рішення власниці 17.12.2026); фото обрізається по висоті тексту */
+  @media (min-width: 1513px) {
+    .ar__split.ar__split--photo-left {
+      align-items: stretch;
+    }
+    .ar__split--photo-left .ar__photo--tall {
+      position: relative;
+      aspect-ratio: auto;
+    }
+    /* обрізається знизу: верх скріншота сайту лишається на місці */
+    .ar__split--photo-left .ar__photo--tall :global(img) {
+      position: absolute;
+      inset: 0;
+      object-position: 50% 0;
+    }
+  }
   .ar__photo--wide {
     border-radius: var(--radius-12);
     aspect-ratio: var(--aspect-article-wide);

@@ -3,6 +3,7 @@
  * Блок «03 Коли потрібен» сторінки послуги (Figma «Lindigo design new site»: темна 12:4017, світла 12:4768).
  * Мітка й великий заголовок (Display L) над лінією; вступ (Body XL) праворуч; три ситуації в ряд:
  * лінія згори, номер (H1), назва (H3), текст (Body M). Фон — фон сторінки, без карток і картинок.
+ * Поява під час прокрутки: заголовок статичний, вступ проявляється по словах (src/scripts/reveal-in.ts).
  */
 import { keepLastWords } from '../../i18n/ui';
 
@@ -26,7 +27,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </header>
 
   <div class="audience__body">
-    <p class="audience__lead">{keepLastWords(t.lead)}</p>
+    <p class="audience__lead" data-split>{keepLastWords(t.lead)}</p>
 
     <ol class="audience__list" data-reveal-row data-reveal-at="0.85">
       {
@@ -181,4 +182,5 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <script>
   import '../../scripts/reveal-row';
+  import '../../scripts/reveal-in';
 </script>

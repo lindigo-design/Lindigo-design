@@ -5,6 +5,7 @@
  * «Клієнтські проєкти» — велике фото й опис поруч (що це, що зробили, сфера, кнопка «Дивитися кейс»);
  * «Власні проєкти та концепти» — по три в ряд: фото, номер, назва (H4), сфера · платформа, опис;
  * унизу посилання «Більше проєктів». Фон — фон сторінки.
+ * Поява під час прокрутки: заголовок і гасло статичні, вступ — по словах, «Більше проєктів» піднімається (src/scripts/reveal-in.ts).
  *
  * Фільтр: кнопки з aria-pressed; скрипт ховає проєкти іншої сфери й групу, де нічого не лишилось.
  * Без JavaScript видно всі проєкти. Лічильники рахуються з даних (src/data/uiux-projects.ts).
@@ -125,7 +126,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="projects__body">
     <div class="projects__intro">
       <p class="projects__slogan">{c.title}</p>
-      <p class="projects__lead">{keepLastWords(c.lead)}</p>
+      <p class="projects__lead" data-split>{keepLastWords(c.lead)}</p>
     </div>
 
     {
@@ -210,7 +211,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       }
     </ul>
   </div>
-    <a class="projects__more" href={c.moreHref}>
+    <a class="projects__more" href={c.moreHref} data-reveal-block>
       <span>{c.more}</span>
       <ArrowHand class="projects__more-arrow" width="69" height="45" aria-hidden="true" />
     </a>
@@ -637,6 +638,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <script>
   import '../../scripts/reveal-row';
+  import '../../scripts/reveal-in';
 
   document.querySelectorAll<HTMLElement>('[data-projects]').forEach((section) => {
     const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-filter]'));

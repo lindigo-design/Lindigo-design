@@ -36,7 +36,7 @@ const fitPhone: Record<Locale, number> = { uk: 9, en: 5.2, fr: 9.4 }; // fr і u
   <HeroPaint />
 
   <div class="ch__head">
-    <div class="ch__meta">
+    <div class="ch__meta" data-intro="meta">
       <nav class="ch__crumbs" aria-label={t.crumbsLabel}>
         <ol>
           <li><a href={localePath(locale, '/')}>{t.crumbs[0]}</a></li>
@@ -48,18 +48,18 @@ const fitPhone: Record<Locale, number> = { uk: 9, en: 5.2, fr: 9.4 }; // fr і u
 
     <div class="ch__lines">
       <h1 class="ch__title" id="ch-title">
-        <span class="ch__line">{t.title[0]}</span>
-        <span class="ch__line ch__line--end">{t.title[1]}</span>
+        <span class="ch__line" data-intro="title">{t.title[0]}</span>
+        <span class="ch__line ch__line--end" data-intro="title-2">{t.title[1]}</span>
       </h1>
-      <span class="ch__script" aria-hidden="true">together</span>
+      <span class="ch__script" aria-hidden="true" data-intro="script">together</span>
     </div>
   </div>
 
   <!-- Знизу: опис під пунктиром, кнопки «Розповісти про проєкт» (до форми) і «Калькулятор вартості»
        (оновлення 14.12.2026, Figma «Hero · оновлено · Контакти» 98:51120) -->
   <div class="ch__intro">
-    <p class="ch__lead">{keepLastWords(t.lead)}</p>
-    <div class="ch__actions">
+    <p class="ch__lead" data-intro="lead" data-intro-line data-split>{keepLastWords(t.lead)}</p>
+    <div class="ch__actions" data-intro="actions">
       <Button href="#contact-form" variant="primary">{t.tell}</Button>
       <Button href={localePath(locale, '/calculator/')} variant="secondary">{t.calc.link}</Button>
     </div>
@@ -282,3 +282,8 @@ const fitPhone: Record<Locale, number> = { uk: 9, en: 5.2, fr: 9.4 }; // fr і u
     }
   }
 </style>
+
+<script>
+  // Поява першого екрана: опис по словах ([data-intro] у global.css)
+  import '../../scripts/reveal-in';
+</script>

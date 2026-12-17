@@ -3,6 +3,7 @@
  * Текстовий блок кейса «Про проєкт» / «Підсумок» (Figma «Кейс … · Editorial», 03 і 13; 14.12.2026).
  * Ліворуч мітка (Label), праворуч з відступом 456: заголовок H2, абзац Body XL і, якщо є, примітка
  * з лінією згори (Label + Body M).
+ * Поява: мітка й заголовок стоять, абзац з'являється по словах, примітка піднімається цілою (reveal-in.ts).
  */
 import { keepLastWords } from '../../i18n/ui';
 
@@ -18,10 +19,10 @@ const { id, content: t } = Astro.props;
   <p class="ka__label">{t.label}</p>
   <div class="ka__body">
     <h2 class="ka__title" id={`${id}-title`}>{t.title}</h2>
-    <p class="ka__text">{keepLastWords(t.text)}</p>
+    <p class="ka__text" data-split>{keepLastWords(t.text)}</p>
     {
       t.note && (
-        <div class="ka__note">
+        <div class="ka__note" data-reveal-block>
           <p class="ka__label">{t.note.label}</p>
           <p class="ka__note-text">{keepLastWords(t.note.text)}</p>
         </div>
@@ -29,6 +30,10 @@ const { id, content: t } = Astro.props;
     }
   </div>
 </section>
+
+<script>
+  import '../../scripts/reveal-in';
+</script>
 
 <style>
   /* Дві колонки: мітка (424) і текст (896), між ними 32 */

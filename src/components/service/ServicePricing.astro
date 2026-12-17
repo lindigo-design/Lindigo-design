@@ -6,6 +6,7 @@
  * Три картки цін (--bg-surface, радіус 16): номер, назва (H4) і для кого, ціна «від … € HT» (H1),
  * що входить у стартову ціну, кнопка внизу на всю ширину. Рядки карток вирівняні між собою (subgrid).
  * Під картками — три примітки в колонки, далі «Сайти під ключ»: назва, текст і посилання зі стрілкою.
+ * Поява під час прокрутки: заголовок статичний, вступ — по словах, примітки й «Сайти під ключ» піднімаються (src/scripts/reveal-in.ts).
  */
 import Button from '../Button.astro';
 import ArrowHand from '../HandArrow.astro';
@@ -44,7 +45,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </header>
 
   <div class="pricing__body">
-    <p class="pricing__lead">{keepLastWords(t.lead)}</p>
+    <p class="pricing__lead" data-split>{keepLastWords(t.lead)}</p>
 
     <div class="pricing__offer">
       <ul class="pricing__plans" data-reveal-row data-reveal-at="0.75">
@@ -77,14 +78,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
         }
       </ul>
 
-      <div class="pricing__notes">
+      <div class="pricing__notes" data-reveal-block>
         {t.notes.map((note) => (typeof note === 'string' ? <p>{keepLastWords(note)}</p> : <p><strong class="pricing__note-lead">{note.strong}</strong> {keepLastWords(note.text)}</p>))}
         <p>{keepLastWords(t.small)}</p>
       </div>
 
       {
         t.banner && bannerHref && (
-          <div class="pricing__sites">
+          <div class="pricing__sites" data-reveal-block>
             <div class="pricing__sites-text">
               <h3 class="pricing__sites-title">{t.banner.title}</h3>
               <p class="pricing__sites-lead">{keepLastWords(t.banner.text)}</p>
@@ -395,4 +396,5 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <script>
   import '../../scripts/reveal-row';
+  import '../../scripts/reveal-in';
 </script>

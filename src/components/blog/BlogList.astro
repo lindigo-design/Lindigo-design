@@ -11,6 +11,9 @@
  *
  * Фільтр: без JavaScript видно всі статті. Скрипт ховає статті інших рубрик і показує перші PAGE штук;
  * «Показати ще» відкриває наступні й ховається, коли показано все. Для порожньої рубрики — повідомлення.
+ *
+ * Поява під час прокрутки (src/scripts/reveal-in.ts): у головній статті фото відкривається знизу вгору, мітка й назва
+ * статичні, опис — по словах, «Читати статтю» піднімається; рубрики й картки статей без появи.
  */
 import { Image } from 'astro:assets';
 import ArrowLink from '../ArrowLink.astro';
@@ -46,8 +49,8 @@ const columns = Array.from({ length: COLS }, (_, c) => rest.filter((_, n) => n %
       <p class="bf__meta type-label">{featuredMeta}</p>
       <h2 class="bf__title type-h2" id="bf-title">{f.title}</h2>
     </div>
-    <p class="bf__lead type-body-l">{keepLastWords(f.excerpt)}</p>
-    <ArrowLink href={localePath(locale, blogPath(featured.slug))}>{t.read}</ArrowLink>
+    <p class="bf__lead type-body-l" data-split>{keepLastWords(f.excerpt)}</p>
+    <ArrowLink href={localePath(locale, blogPath(featured.slug))} data-reveal-block>{t.read}</ArrowLink>
   </div>
 </section>
 
@@ -64,12 +67,14 @@ const columns = Array.from({ length: COLS }, (_, c) => rest.filter((_, n) => n %
     }
   </div>
 
-  <div class="bl__grid" data-grid>
+  <!-- Картки з'являються по одній, коли до кожної доходить прокрутка, як у «Роботах»
+       (data-reveal-group / data-reveal-item, src/scripts/reveal-row.ts; крок 0,35 с) -->
+  <div class="bl__grid" data-grid data-reveal-group data-reveal-at="0.85" style="--reveal-stagger: 0.35s">
     {
       columns.map((col) => (
         <ul class="bl__col" role="list">
           {col.map((a, i) => (
-            <li class:list={['bl__item', { 'is-last': i === col.length - 1 }]} data-category={a.category}>
+            <li class:list={['bl__item', { 'is-last': i === col.length - 1 }]} data-category={a.category} data-reveal-item>
               <BlogCard locale={locale} article={a} shaped />
             </li>
           ))}
@@ -288,6 +293,9 @@ const columns = Array.from({ length: COLS }, (_, c) => rest.filter((_, n) => n %
 </style>
 
 <script>
+  import '../../scripts/reveal-in';
+  import '../../scripts/reveal-row';
+
   document.querySelectorAll<HTMLElement>('[data-blog-list]').forEach((list) => {
     const page = Number(list.dataset.page) || 6;
     const chips = Array.from(list.querySelectorAll<HTMLButtonElement>('[data-filter]'));

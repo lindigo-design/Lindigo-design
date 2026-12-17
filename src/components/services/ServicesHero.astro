@@ -41,7 +41,7 @@ const { locale, content: t, script } = Astro.props;
   <HeroPaint />
 
   <div class="svh__head">
-    <div class="svh__meta">
+    <div class="svh__meta" data-intro="meta">
       <nav class="svh__crumbs" aria-label={t.crumbsLabel}>
         <ol>
           <li><a href={localePath(locale, '/')}>{t.crumbs[0]}</a></li>
@@ -52,14 +52,14 @@ const { locale, content: t, script } = Astro.props;
     </div>
 
     <div class="svh__row">
-      <h1 class="svh__title" id="svh-title">{t.title}</h1>
-      {script && <span class="svh__script" aria-hidden="true">{script}</span>}
+      <h1 class="svh__title" id="svh-title" data-intro="title">{t.title}</h1>
+      {script && <span class="svh__script" aria-hidden="true" data-intro="script">{script}</span>}
     </div>
   </div>
 
   <div class="svh__intro">
-    <p class="svh__lead">{keepLastWords(t.lead)}</p>
-    <div class="svh__actions">
+    <p class="svh__lead" data-intro="lead" data-intro-line data-split>{keepLastWords(t.lead)}</p>
+    <div class="svh__actions" data-intro="actions">
       <Button href={localePath(locale, '/contact/')} variant="primary">{t.primary}</Button>
       <Button href={localePath(locale, '/calculator/')} variant="secondary">{t.secondary}</Button>
     </div>
@@ -274,3 +274,8 @@ const { locale, content: t, script } = Astro.props;
     }
   }
 </style>
+
+<script>
+  // Поява першого екрана: опис по словах ([data-intro] у global.css)
+  import '../../scripts/reveal-in';
+</script>

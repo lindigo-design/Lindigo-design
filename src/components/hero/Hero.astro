@@ -5,6 +5,9 @@
  * Шари: картинка → полотно → затемнення зліва → текст. Картинка лишається завжди: швидкий перший показ і запас без WebGL.
  * Заголовок: два рядки Display XL великими літерами, рукописне «always» (декор, однакове для всіх мов),
  * підзаголовок H2 кольору акценту. Для програм читання з екрана підзаголовок — частина h1.
+ * Поява після завантаження (рішення власниці, 17.12.2026): спершу видно тільки фон і шапку, потім з'являється титр
+ * (підписи, два рядки заголовка, «always», підзаголовок), за ним низ: пунктир прокреслюється зліва направо,
+ * опис проявляється по словах, за ним кнопки, останньою відкривається картка роботи ([data-intro] у global.css).
  */
 import { Image } from 'astro:assets';
 import Button from '../Button.astro';
@@ -61,28 +64,28 @@ const taglineA = taglineWords.join(' ');
   </div>
 
   <div class="hero__head" style={`--fit-1: ${titleFit[locale][0]}; --fit-2: ${titleFit[locale][1]}`}>
-    <div class="hero__meta">
+    <div class="hero__meta" data-intro="meta">
       <p>{t.studio}</p>
       <p>{t.place}</p>
     </div>
 
     <h1 class="hero__title">
-      <span class="hero__line">{t.title[0]}</span>
-      <span class="hero__line hero__line--indent">{line2.slice(0, -1).map((w) => <>{w}<span class="hero__gap"> </span><br class="hero__br" /></>)}<span class="hero__last">{line2.at(-1)}<span class="hero__script" data-script aria-hidden="true">always</span></span></span>
+      <span class="hero__line" data-intro="title">{t.title[0]}</span>
+      <span class="hero__line hero__line--indent" data-intro="title-2">{line2.slice(0, -1).map((w) => <>{w}<span class="hero__gap"> </span><br class="hero__br" /></>)}<span class="hero__last">{line2.at(-1)}<span class="hero__script" data-script aria-hidden="true" data-intro="script">always</span></span></span>
       <span class="visually-hidden"> {t.tagline}</span>
     </h1>
 
-    <div class="hero__sub">
+    <div class="hero__sub" data-intro="sub">
       <p class="hero__services">{t.services}</p>
       <!-- Title Case, як другий рядок першого екрана «Студії» (рішення власниці 15.12.2026) -->
       <p class="hero__tagline" aria-hidden="true"><span>{taglineA}</span> <span class="hero__tagline-end">{taglineB}</span></p>
     </div>
   </div>
 
-  <div class="hero__bottom">
+  <div class="hero__bottom" data-intro-card>
     <div class="hero__intro">
-      <p class="hero__lead">{t.lead}</p>
-      <div class="hero__actions">
+      <p class="hero__lead" data-intro="lead" data-intro-line data-split>{t.lead}</p>
+      <div class="hero__actions" data-intro="actions">
         <Button href={localePath(locale, '/contact/')} variant="primary">{t.primary}</Button>
         <Button href={localePath(locale, '/realisations/')} variant="secondary">{t.secondary}</Button>
       </div>
@@ -487,6 +490,8 @@ const taglineA = taglineWords.join(' ');
 </style>
 
 <script>
+  import '../../scripts/reveal-in';
+
   // Рідину вантажимо окремо й пізно, щоб вона не гальмувала перший показ
   const start = () =>
     import('../fluid/fluid').then((m) =>
