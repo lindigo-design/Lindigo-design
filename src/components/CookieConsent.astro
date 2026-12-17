@@ -8,7 +8,8 @@
  *  - змінити рішення — кнопка «Налаштування cookies» у футері (data-consent-open) відкриває вікно;
  *  - відмова після згоди вимикає GA і видаляє cookies _ga*.
  * Банер: комп'ютер — праворуч унизу, 672, кнопки в ряд; телефон — на всю ширину, кнопки стовпчиком.
- * Вікно: <dialog> (фокус усередині, Esc закриває), затемнення --bg-overlay; телефон — притиснуте донизу.
+ * Вікно налаштувань (оновлення макета 17.12.2026): на місці банера, без затемнення сторінки — <dialog> без модальності,
+ *   фокус переходить на галочку «Аналітика», Esc закриває; три кнопки однакової ширини, «Зберегти вибір» без стрілки.
  * Без JavaScript нічого не показується (і аналітики теж немає).
  */
 import Button from './Button.astro';
@@ -56,7 +57,8 @@ const tick = 'M6 10.5l2.6 2.5L14 7.5';
 
 <dialog class="cset" aria-labelledby="cset-title" data-consent-dialog data-lenis-prevent>
   <div class="cset__head">
-    <p class="cset__title type-h4" id="cset-title">{t.settingsTitle}</p>
+    <p class="cset__eyebrow type-label">{t.eyebrow}</p>
+    <p class="cset__title type-h5" id="cset-title">{t.settingsTitle}</p>
     <p class="cset__intro type-body-m">{nb(t.settingsIntro)}</p>
   </div>
 
@@ -93,7 +95,7 @@ const tick = 'M6 10.5l2.6 2.5L14 7.5';
   <div class="cset__actions">
     <span data-consent-action="denied"><Button variant="secondary" arrow={false}>{t.denyAll}</Button></span>
     <span data-consent-action="granted"><Button variant="secondary" arrow={false}>{t.acceptAll}</Button></span>
-    <span data-consent-action="save"><Button>{t.save}</Button></span>
+    <span data-consent-action="save"><Button arrow={false}>{t.save}</Button></span>
   </div>
 </dialog>
 
@@ -168,8 +170,14 @@ const tick = 'M6 10.5l2.6 2.5L14 7.5';
     const openSettings = () => {
       analyticsBox.checked = read() === 'granted';
       banner.hidden = true;
-      dialog.showModal();
+      dialog.show();
+      analyticsBox.focus();
     };
+
+    // Вікно не модальне (сторінку видно й без затемнення), тож Esc закриваємо самі
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') dialog.close();
+    });
 
     document.querySelectorAll<HTMLElement>('[data-consent-action]').forEach((wrap) => {
       wrap.querySelector('.btn')?.addEventListener('click', () => {
@@ -222,6 +230,7 @@ const tick = 'M6 10.5l2.6 2.5L14 7.5';
   }
 
   .consent__eyebrow,
+  .cset__eyebrow,
   .cset__tag {
     margin: 0;
     color: var(--text-tertiary);
@@ -280,15 +289,18 @@ const tick = 'M6 10.5l2.6 2.5L14 7.5';
     background-color: transparent;
   }
 
-  /* ---------- Вікно налаштувань ---------- */
+  /* ---------- Вікно налаштувань: те саме місце й розмір, що в банера ---------- */
   .cset {
+    position: fixed;
+    inset: auto var(--space-32) var(--space-32) auto;
+    z-index: 200;
     flex-direction: column;
-    gap: var(--space-32);
-    width: min(calc(100% - 2 * var(--space-32)), calc(var(--space-40) * 19));
+    gap: var(--space-24);
+    width: min(calc(100% - 2 * var(--space-32)), calc(var(--space-96) * 7));
     max-width: none;
-    max-height: calc(100% - 2 * var(--space-32));
-    margin: auto;
-    padding: var(--space-40);
+    max-height: calc(100dvh - 2 * var(--space-32));
+    margin: 0;
+    padding: var(--space-32);
     overflow-y: auto;
     overscroll-behavior: contain;
     color: var(--text-primary);
@@ -299,10 +311,6 @@ const tick = 'M6 10.5l2.6 2.5L14 7.5';
 
   .cset[open] {
     display: flex;
-  }
-
-  .cset::backdrop {
-    background: var(--bg-overlay);
   }
 
   .cset__intro {
@@ -407,14 +415,20 @@ const tick = 'M6 10.5l2.6 2.5L14 7.5';
     line-height: var(--text-body-m--line-height);
   }
 
+  /* Три кнопки однакової ширини */
   .cset__actions {
     display: flex;
-    justify-content: flex-end;
-    gap: var(--space-12);
+    gap: var(--space-8);
   }
 
   .cset__actions > span {
     display: flex;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cset__actions :global(.btn) {
+    padding-inline: var(--space-16);
   }
 
   /* ---------- Телефон ---------- */
@@ -432,16 +446,22 @@ const tick = 'M6 10.5l2.6 2.5L14 7.5';
       flex-direction: column;
     }
 
-    .cset__actions {
-      gap: var(--space-8);
+    .cset {
+      inset: auto var(--space-16) var(--space-16);
+      gap: var(--space-20);
+      width: auto;
+      max-height: calc(100dvh - 2 * var(--space-16));
+      padding: var(--space-24);
     }
 
-    .cset {
-      gap: var(--space-20);
-      width: calc(100% - 2 * var(--space-16));
-      max-height: calc(100% - 2 * var(--space-16));
-      margin: auto auto var(--space-16);
-      padding: var(--space-24);
+    /* Телефон: мітки «Cookies» немає, заголовок — H4 (20 / 28) */
+    .cset__eyebrow {
+      display: none;
+    }
+
+    .cset__title {
+      font-size: var(--text-h4);
+      line-height: var(--text-h4--line-height);
     }
 
     .cset__cat {
