@@ -47,8 +47,10 @@ const scripts: Record<DirectionKey, string> = { uiux: 'clear', sites: 'ready', s
           return (
             <li class="sv-dir" id={directionAnchors[key]}>
               <div class="sv-dir__side">
-                <p class="sv-dir__script" aria-hidden="true">{scripts[key]}</p>
-                <p class="sv-dir__num" aria-hidden="true">{pad(i + 1)} / {total}</p>
+                <div class="sv-dir__top" aria-hidden="true">
+                  <p class="sv-dir__num">{pad(i + 1)} / {total}</p>
+                  <p class="sv-dir__script">{scripts[key]}</p>
+                </div>
                 <h3 class="sv-dir__title">{d.title}</h3>
                 <a class="sv-dir__more" href={localePath(locale, directionPath(key))}>
                   <span>{d.more}</span>
@@ -187,8 +189,16 @@ const scripts: Record<DirectionKey, string> = { uiux: 'clear', sites: 'ready', s
     gap: var(--space-24);
   }
 
-  .sv-dir__script {
+  /* «01 / 05» і рукописне слово — в один рядок, на одній базовій лінії (рішення власниці, 17.12.2026) */
+  .sv-dir__top {
     align-self: stretch;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-16);
+  }
+
+  .sv-dir__script {
     text-align: right;
     color: var(--text-accent);
     font-family: var(--font-script);

@@ -67,6 +67,9 @@ function splitLead(text: string): [string, string] {
   return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
 }
 const [leadA, leadB] = content?.lead ?? splitLead(t.lead);
+// Головна, fr і en: на телефоні обидва речення заголовка — у два рядки, перший ліворуч, другий праворуч (рішення власниці, 17.12.2026)
+const splitMobile = !content && (locale === 'fr' || locale === 'en');
+const [mutedA, mutedB] = splitLead(t.leadMuted);
 // найдовший рядок (з відступом другого) — щоб довгі мови зменшували шрифт і не виходили за край
 const chars = Math.max(leadA.length, leadB.length + 2);
 const fit = content?.fit ?? chars * 0.78;
@@ -84,9 +87,17 @@ const fit = content?.fit ?? chars * 0.78;
       )
     }
     <h2 class="about__title" id={titleId}>
-      <span class="about__muted">{content?.muted ?? t.leadMuted}</span>
+      {
+        splitMobile ? (
+          <span class="about__muted about__muted--split">
+            <span>{mutedA}</span> <span class="about__end">{mutedB}</span>
+          </span>
+        ) : (
+          <span class="about__muted">{content?.muted ?? t.leadMuted}</span>
+        )
+      }
       {' '}
-      <span class="about__accent">
+      <span class:list={['about__accent', { 'about__accent--split': splitMobile }]}>
         <span class="about__line">{leadA}</span>
         {' '}
         <span class="about__line about__line--indent">{leadB}</span>
@@ -409,12 +420,26 @@ const fit = content?.fit ?? chars * 0.78;
       padding-block: var(--space-56);
     }
     .about__muted {
-      font-size: var(--text-h2-mobile);
-      line-height: var(--text-h2-mobile--line-height);
+      /* H2 телефона, 22 (рішення власниці, 17.12.2026) */
+      font-size: var(--text-h2);
+      line-height: var(--text-h2--line-height);
       letter-spacing: 0;
     }
     .about__text {
       gap: var(--space-32);
+    }
+    /* Головна, fr і en: перший рядок кожного речення ліворуч, другий — праворуч (рішення власниці, 17.12.2026) */
+    .about__muted--split,
+    .about__accent--split {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .about__muted--split .about__end,
+    .about__accent--split .about__line--indent {
+      align-self: flex-end;
+      padding-left: 0;
     }
   }
 

@@ -71,7 +71,7 @@ const taglineA = taglineWords.join(' ');
 
     <h1 class="hero__title">
       <span class="hero__line" data-intro="title">{t.title[0]}</span>
-      <span class="hero__line hero__line--indent" data-intro="title-2">{line2.slice(0, -1).map((w) => <>{w}<span class="hero__gap"> </span><br class="hero__br" /></>)}<span class="hero__last">{line2.at(-1)}<span class="hero__script" data-script aria-hidden="true" data-intro="script">always</span></span></span>
+      <span class:list={['hero__line hero__line--indent', { 'hero__line--split': line2.length > 1 }]} data-intro="title-2">{line2.slice(0, -1).map((w) => <>{w}<span class="hero__gap"> </span><br class="hero__br" /></>)}<span class="hero__last">{line2.at(-1)}<span class="hero__script" data-script aria-hidden="true" data-intro="script">always</span></span></span>
       <span class="visually-hidden"> {t.tagline}</span>
     </h1>
 
@@ -420,6 +420,22 @@ const taglineA = taglineWords.join(' ');
     .hero__line {
       margin-bottom: 0;
     }
+    /* Розділений другий рядок (англійське «comes|first.»): останнє слово з «always» — по правому краю (рішення власниці, 17.12.2026) */
+    .hero__line--split {
+      align-self: stretch;
+      /* «COMES» — по центру (рішення власниці, 17.12.2026) */
+      padding-left: 0;
+      text-align: center;
+    }
+    .hero__line--split .hero__last {
+      display: block;
+      width: fit-content;
+      margin-left: auto;
+    }
+    /* «always» трохи нижче, у всіх мовах (рішення власниці, 17.12.2026) */
+    .hero__script {
+      top: calc(100% - var(--space-12));
+    }
     .hero__sub {
       flex-direction: column;
       gap: var(--space-16);
@@ -459,6 +475,17 @@ const taglineA = taglineWords.join(' ');
     }
     .hero__bottom > :global(.work-card) {
       width: 100%;
+    }
+  }
+  /* Телефон, англійська: «Then a Design That Works.» в один рядок, якщо вміщається (рішення власниці, 17.12.2026).
+     Фраза в H2 телефона (22) — 341 px, з проміжком 8 — 343; на вужчих екранах лишається у два рядки, кінець праворуч.
+     Контейнер — .hero__head (container-type на планшеті й телефоні) */
+  @media (max-width: 640px) {
+    @container (min-width: 344px) {
+      :global(html[lang='en']) .hero__tagline {
+        flex-direction: row;
+        column-gap: var(--space-8);
+      }
     }
   }
   /* Планшет: кнопки по центру, під ними картка останньої роботи на ширину ряду кнопок

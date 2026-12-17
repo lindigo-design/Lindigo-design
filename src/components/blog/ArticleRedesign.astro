@@ -918,7 +918,7 @@ const lines = (s: string) => s.split('|').map(nb);
       min-width: 0;
       white-space: normal;
     }
-    /* Телефон: заголовок розміром H2 (28 px), щоб довгі назви вміщалися (рішення власниці 16.12.2026) */
+    /* Телефон: заголовок розміром H2 (22 px), щоб довгі назви вміщалися (рішення власниці 16.12.2026) */
     .ar__title {
       font-size: var(--text-h2);
       line-height: var(--text-h2--line-height);
@@ -954,6 +954,10 @@ const lines = (s: string) => s.split('|').map(nb);
     .ar__also-list {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-40);
+    }
+    /* Кнопка під закликом — на всю ширину екрана (рішення власниці, 17.12.2026) */
+    .ar__cta {
+      align-items: stretch;
     }
   }
 </style>
