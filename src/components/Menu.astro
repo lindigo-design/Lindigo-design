@@ -6,8 +6,8 @@
  * унизу великі пункти (Display L) і стовпчик 360 px (зв'язок, соцмережі, місце).
  * Телефон: пункти рядками з лініями (H1 mobile), кнопки, унизу мови з темою і соцмережі.
  * Необрані пункти на комп'ютері приглушені (45 %), поточна сторінка — акцент і стрілка в колі.
- * Біля «Послуг» замість стрілки «+»: розгортає список п'яти послуг («−» згортає); слово веде на /services/.
- * На сторінці послуги список розгорнутий одразу.
+ * «Послуги +» — кнопка: розгортає список («−» згортає): «Усі послуги» (/services/) і п'ять напрямів.
+ * У розділі послуг список розгорнутий одразу.
  */
 import Button from './Button.astro';
 import LangMenu from './LangMenu.astro';
@@ -35,7 +35,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (p: string) => here === localePath(locale, p);
 // Підменю «Послуги»: п'ять послуг (назви як у блоці «Напрями»); на сторінці послуги розгорнуте одразу
-const services = directionPaths.map((p, i) => ({ href: localePath(locale, p), label: t.directions.items[i].title, current: current(p) }));
+// Перший рядок підменю — «Усі послуги» (сторінка /services/), далі п'ять напрямів
+const services = [
+  { href: localePath(locale, '/services/'), label: t.menu.servicesAll, current: current('/services/') },
+  ...directionPaths.map((p, i) => ({ href: localePath(locale, p), label: t.directions.items[i].title, current: current(p) })),
+];
 const servicesOpen = services.some((s) => s.current);
 // Storybook — демонстрація дизайн-системи (тимчасово, окрема сторінка /storybook/ без мовного префікса)
 const storybookHref = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/storybook/index.html`;
@@ -89,22 +93,17 @@ const vars = [
             menuPaths.map((p, i) =>
               p === '/services/' ? (
                 <li style={`--i: ${i}`} class:list={['menu__item--sub', { 'is-expanded': servicesOpen }]} data-menu-sub>
-                  <div class="menu__row">
-                    <a href={localePath(locale, p)} aria-current={current(p) ? 'page' : undefined} data-menu-link>
-                      <span class="menu__num">{pad(i + 1)}</span>
-                      <span class="menu__word">{t.menu.nav[i]}</span>
-                    </a>
-                    <button
-                      class="menu__toggle"
-                      type="button"
-                      aria-expanded={servicesOpen ? 'true' : 'false'}
-                      aria-controls="menu-services"
-                      aria-label={t.menu.servicesList}
-                      data-menu-toggle
-                    >
-                      <span class="menu__plus" aria-hidden="true"></span>
-                    </button>
-                  </div>
+                  <button
+                    class:list={['menu__toggle', { 'is-current': servicesOpen }]}
+                    type="button"
+                    aria-expanded={servicesOpen ? 'true' : 'false'}
+                    aria-controls="menu-services"
+                    data-menu-toggle
+                  >
+                    <span class="menu__num">{pad(i + 1)}</span>
+                    <span class="menu__word">{t.menu.nav[i]}</span>
+                    <span class="menu__plus" aria-hidden="true"></span>
+                  </button>
                   <div class="menu__sub" id="menu-services">
                     <ul>
                       {services.map((s) => (
@@ -489,34 +488,34 @@ const vars = [
   }
 
   /* ---------- Підменю «Послуги» (рішення власниці, 17.12.2026) ----------
-     Слово «Послуги» веде на /services/, «+» праворуч розгортає п'ять послуг, «−» згортає.
+     Увесь рядок «02 Послуги +» — одна кнопка: розгортає список, «+» стає «−». Сторінка /services/ —
+     перший рядок списку «Усі послуги». В розділі послуг рядок акцентний, а список розгорнутий одразу.
      Плюс заввишки з великі літери пункту (1cap), лінії тієї ж товщини, що й у стрілки (3 з 23,5) */
-  .menu__row {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-24);
-  }
-
   .menu__toggle {
-    --hit: max(0px, calc((var(--space-40) + var(--space-4) - 1cap) / 2));
     display: flex;
-    flex-shrink: 0;
-    /* зона натискання не менша за 44 × 44; від'ємне поле, щоб плюс стояв там, де й стрілка */
-    margin: calc(-1 * var(--hit));
-    padding: var(--hit);
-    font-family: var(--font-display);
-    font-size: var(--text-display-l);
+    align-items: center;
+    gap: var(--space-24);
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    text-align: left;
     color: color-mix(in srgb, var(--text-primary) 45%, transparent);
     background: none;
     border: 0;
-    border-radius: var(--radius-8);
     cursor: pointer;
     transition: color 0.3s var(--ease-out-in);
   }
 
+  .menu__toggle.is-current {
+    color: var(--text-accent);
+  }
+
   .menu__plus {
     position: relative;
+    flex-shrink: 0;
     align-self: baseline;
+    font-family: var(--font-display);
+    font-size: var(--text-display-l);
     width: 1cap;
     height: 1cap;
   }
@@ -543,7 +542,7 @@ const vars = [
     scale: 0 1;
   }
 
-  .is-expanded .menu__toggle {
+  .is-expanded .menu__plus {
     color: var(--text-accent);
   }
 
@@ -773,19 +772,17 @@ const vars = [
     .menu__nav a:focus-visible .menu__go {
       background: currentColor;
     }
-    /* Підменю «Послуги» на телефоні: лінія під рядком «Послуги + », плюс праворуч, як стрілки */
-    .menu__row {
-      align-items: center;
+    /* Підменю «Послуги» на телефоні: рядок 64 px з лінією, як інші пункти; «+» праворуч, на місці стрілки */
+    .menu__toggle {
+      width: 100%;
+      min-height: 64px;
       gap: var(--space-16);
       border-bottom: 1px solid var(--border-subtle);
-    }
-    .menu__row > a {
-      flex: 1;
-      border-bottom: 0;
-    }
-    .menu__toggle {
-      font-size: var(--text-h1);
       color: var(--text-primary);
+    }
+    .menu__plus {
+      align-self: center;
+      font-size: var(--text-h1);
     }
     /* під словом: номер 16 + проміжок 16 */
     .menu__nav .menu__sub ul {
@@ -880,7 +877,8 @@ const vars = [
 
   /* Невисокий телефон (п'ять пунктів з Storybook мають вміститися на 390 × 667): пункт 48 px */
   @media (max-width: 599px) and (max-height: 760px) {
-    .menu__nav a {
+    .menu__nav a,
+    .menu__toggle {
       min-height: 48px;
     }
     .menu__body {

@@ -9,6 +9,9 @@ import workCardSrc from '../../src/components/WorkCard.astro?raw';
 import sliderNavSrc from '../../src/components/SliderNav.astro?raw';
 import logoSrc from '../../src/components/Logo.astro?raw';
 import beforeAfterSrc from '../../src/components/BeforeAfter.astro?raw';
+import menuSrc from '../../src/components/Menu.astro?raw';
+import themeSwitchSrc from '../../src/components/ThemeSwitch.astro?raw';
+import langSwitchSrc from '../../src/components/LangSwitch.astro?raw';
 
 const sources = {
   Button: buttonSrc,
@@ -17,6 +20,9 @@ const sources = {
   SliderNav: sliderNavSrc,
   Logo: logoSrc,
   BeforeAfter: beforeAfterSrc,
+  Menu: menuSrc,
+  ThemeSwitch: themeSwitchSrc,
+  LangSwitch: langSwitchSrc,
 };
 
 /** :global(X) → X (з урахуванням дужок усередині, наприклад :global(:root[data-theme='light'])) */
