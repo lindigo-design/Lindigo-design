@@ -19,6 +19,7 @@ import Pills from '../Pills.astro';
 import { calculator, type CalcQuestion, type ServiceId } from '../../data/calculator';
 import { calcUi, fill } from '../../i18n/calculator';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+import { contactInfo } from '../../i18n/contact';
 
 interface Props {
   locale: Locale;
@@ -251,7 +252,7 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
         <div class="calc-thanks__call">
           <h3 class="calc-thanks__call-title">{t.contact.callTitle}</h3>
           <p class="calc-q__hint">{keepLastWords(t.contact.callHint)}</p>
-          <Button href={contact} variant="secondary">{t.contact.callLink}</Button>
+          <Button href={contactInfo.callUrl || contact} external={!!contactInfo.callUrl} variant="secondary">{t.contact.callLink}</Button>
         </div>
       </div>
     </div>
@@ -291,7 +292,7 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
     <div class="calc-sum__actions">
       <!-- Дублює «Далі» і називає наступний крок; текст ставить скрипт -->
       <span data-panel-next hidden><Button type="button">{t.flow.next}</Button></span>
-      <span data-call><Button href={contact} variant="secondary">{t.summary.call}</Button></span>
+      <span data-call><Button href={contactInfo.callUrl || contact} external={!!contactInfo.callUrl} variant="secondary">{t.summary.call}</Button></span>
     </div>
     <button class="calc-sum__restart" type="button" data-restart>{t.summary.restart}</button>
   </aside>
