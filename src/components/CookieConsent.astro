@@ -1,16 +1,19 @@
 ---
 /**
- * Банер згоди на cookies Google Analytics (вимоги CNIL):
- *  - до згоди скрипт Google не вантажиться і cookies не ставляться;
- *  - «Відмовитися» і «Прийняти» — однакові кнопки, відмовитися так само легко, як погодитися;
+ * Cookies: банер згоди і вікно «Налаштування cookies» (Figma «Lindigo design new site» →
+ * «Cookies · банер і налаштування (CNIL)», 17.12.2026). Вимоги CNIL:
+ *  - до згоди скрипт Google Analytics не вантажиться і cookies не ставляться;
+ *  - «Відхилити» і «Прийняти» — однакові кнопки поруч, відмовитися так само легко, як погодитися;
  *  - вибір зберігається в localStorage ('lindigo-consent') на CONSENT_DAYS, потім питаємо знову;
- *  - змінити рішення — кнопка «Налаштування cookies» у футері (data-consent-open);
+ *  - змінити рішення — кнопка «Налаштування cookies» у футері (data-consent-open) відкриває вікно;
  *  - відмова після згоди вимикає GA і видаляє cookies _ga*.
- * Без JavaScript банер не показується (і аналітики теж немає).
+ * Банер: комп'ютер — праворуч унизу, 672, кнопки в ряд; телефон — на всю ширину, кнопки стовпчиком.
+ * Вікно: <dialog> (фокус усередині, Esc закриває), затемнення --bg-overlay; телефон — притиснуте донизу.
+ * Без JavaScript нічого не показується (і аналітики теж немає).
  */
 import Button from './Button.astro';
 import { consentText } from '../i18n/consent';
-import { localePath, type Locale } from '../i18n/ui';
+import { keepLastWords, localePath, type Locale } from '../i18n/ui';
 import { GA_ID, CONSENT_DAYS, GA_COOKIE_SECONDS } from '../data/analytics';
 
 interface Props {
@@ -19,6 +22,12 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = consentText[locale];
+
+/** Однолітерні слова не в кінці рядка, останнє слово не саме; французька — нерозривний пробіл перед : ; ? ! */
+const nb = (s: string) =>
+  keepLastWords(s.replace(/(?<=^|[\s«(])(\p{L})\s/gu, '$1 ').replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« '));
+
+const tick = 'M6 10.5l2.6 2.5L14 7.5';
 ---
 
 <section
@@ -30,29 +39,79 @@ const t = consentText[locale];
   data-cookie-seconds={GA_COOKIE_SECONDS}
   hidden
 >
-  <p class="consent__title type-h5" id="consent-title">{t.title}</p>
-  <p class="consent__text type-body-s">
-    {t.text}{' '}
+  <div class="consent__head">
+    <p class="consent__eyebrow type-label">{t.eyebrow}</p>
+    <p class="consent__title type-h5" id="consent-title">{nb(t.title)}</p>
+  </div>
+  <div class="consent__body type-body-m">
+    <p>{nb(t.text)}</p>
     <a href={localePath(locale, '/confidentialite/')}>{t.more}</a>
-  </p>
+  </div>
   <div class="consent__actions">
-    <span data-consent="denied"><Button variant="secondary" size="sm" arrow={false}>{t.deny}</Button></span>
-    <span data-consent="granted"><Button variant="secondary" size="sm" arrow={false}>{t.accept}</Button></span>
+    <span class="consent__ghost" data-consent-action="settings"><Button variant="secondary" arrow={false}>{t.configure}</Button></span>
+    <span data-consent-action="denied"><Button variant="secondary" arrow={false}>{t.deny}</Button></span>
+    <span data-consent-action="granted"><Button variant="secondary" arrow={false}>{t.accept}</Button></span>
   </div>
 </section>
 
+<dialog class="cset" aria-labelledby="cset-title" data-consent-dialog data-lenis-prevent>
+  <div class="cset__head">
+    <p class="cset__title type-h4" id="cset-title">{t.settingsTitle}</p>
+    <p class="cset__intro type-body-m">{nb(t.settingsIntro)}</p>
+  </div>
+
+  <div class="cset__list">
+    <div class="cset__cat">
+      <div class="cset__row">
+        <label class="cset__option is-locked">
+          <input class="cset__check" type="checkbox" checked disabled aria-describedby="cset-necessary" />
+          <svg class="cset__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d={tick} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="cset__name">{t.necessary}</span>
+        </label>
+        <span class="cset__tag type-label">{t.necessaryTag}</span>
+      </div>
+      <p class="cset__text" id="cset-necessary">{nb(t.necessaryText)}</p>
+    </div>
+
+    <div class="cset__cat">
+      <div class="cset__row">
+        <label class="cset__option">
+          <input class="cset__check" type="checkbox" data-consent-analytics aria-describedby="cset-analytics" />
+          <svg class="cset__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d={tick} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="cset__name">{t.analytics}</span>
+        </label>
+        <span class="cset__tag type-label">{t.analyticsTag}</span>
+      </div>
+      <p class="cset__text" id="cset-analytics">{nb(t.analyticsText)}</p>
+    </div>
+  </div>
+
+  <div class="cset__actions">
+    <span data-consent-action="denied"><Button variant="secondary" arrow={false}>{t.denyAll}</Button></span>
+    <span data-consent-action="granted"><Button variant="secondary" arrow={false}>{t.acceptAll}</Button></span>
+    <span data-consent-action="save"><Button>{t.save}</Button></span>
+  </div>
+</dialog>
+
 <script>
+  type Choice = 'granted' | 'denied';
   const KEY = 'lindigo-consent';
   const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-consent-dialog]');
 
-  if (banner) {
+  if (banner && dialog) {
     const id = banner.dataset.gaId!;
     const days = Number(banner.dataset.days);
     const cookieSeconds = Number(banner.dataset.cookieSeconds);
+    const analyticsBox = dialog.querySelector<HTMLInputElement>('[data-consent-analytics]')!;
     const w = window as unknown as Record<string, unknown> & { dataLayer?: unknown[] };
     let loaded = false;
 
-    const read = (): 'granted' | 'denied' | null => {
+    const read = (): Choice | null => {
       try {
         const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
         if (saved && (saved.v === 'granted' || saved.v === 'denied') && Date.now() - saved.t < days * 864e5) return saved.v;
@@ -60,7 +119,7 @@ const t = consentText[locale];
       return null;
     };
 
-    const save = (v: 'granted' | 'denied') => {
+    const save = (v: Choice) => {
       try {
         localStorage.setItem(KEY, JSON.stringify({ v, t: Date.now() }));
       } catch {}
@@ -98,40 +157,54 @@ const t = consentText[locale];
       });
     };
 
-    const open = (focus: boolean) => {
-      banner.hidden = false;
-      if (focus) banner.querySelector<HTMLElement>('[data-consent] .btn')?.focus();
+    const decide = (v: Choice) => {
+      save(v);
+      if (v === 'granted') loadGA();
+      else stopGA();
+      banner.hidden = true;
+      if (dialog.open) dialog.close();
     };
 
-    banner.querySelectorAll<HTMLElement>('[data-consent]').forEach((wrap) => {
+    const openSettings = () => {
+      analyticsBox.checked = read() === 'granted';
+      banner.hidden = true;
+      dialog.showModal();
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-consent-action]').forEach((wrap) => {
       wrap.querySelector('.btn')?.addEventListener('click', () => {
-        const v = wrap.dataset.consent as 'granted' | 'denied';
-        save(v);
-        if (v === 'granted') loadGA();
-        else stopGA();
-        banner.hidden = true;
+        const action = wrap.dataset.consentAction;
+        if (action === 'settings') openSettings();
+        else if (action === 'save') decide(analyticsBox.checked ? 'granted' : 'denied');
+        else decide(action as Choice);
       });
     });
 
-    document.querySelectorAll('[data-consent-open]').forEach((btn) => btn.addEventListener('click', () => open(true)));
+    // Закрили вікно без вибору (Esc) — банер повертається, поки рішення немає
+    dialog.addEventListener('close', () => {
+      if (read() === null) banner.hidden = false;
+    });
+
+    document.querySelectorAll('[data-consent-open]').forEach((btn) => btn.addEventListener('click', openSettings));
 
     const choice = read();
     if (choice === 'granted') loadGA();
-    else if (choice === null) open(false);
+    else if (choice === null) banner.hidden = false;
   }
 </script>
 
 <style>
+  /* ---------- Банер ---------- */
   .consent {
     position: fixed;
-    inset-inline-start: var(--gutter);
-    inset-block-end: var(--space-24);
+    inset-inline-end: var(--space-32);
+    inset-block-end: var(--space-32);
     z-index: 200;
-    display: grid;
-    gap: var(--space-12);
-    width: min(calc(100% - 2 * var(--gutter)), calc(var(--space-160) * 3));
-    padding: var(--space-24);
-    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    width: min(calc(100% - 2 * var(--space-32)), calc(var(--space-96) * 7));
+    padding: var(--space-32);
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-16);
@@ -141,44 +214,244 @@ const t = consentText[locale];
     display: none;
   }
 
-  .consent__title {
+  .consent__head,
+  .cset__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .consent__eyebrow,
+  .cset__tag {
+    margin: 0;
+    color: var(--text-tertiary);
+  }
+
+  .consent__title,
+  .cset__title {
     margin: 0;
     color: var(--text-heading);
   }
 
-  .consent__text {
-    margin: 0;
+  .consent__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
     color: var(--text-secondary);
   }
 
-  .consent__text a {
+  .consent__body p {
+    margin: 0;
+  }
+
+  .consent__body a {
     color: var(--text-accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;
     border-radius: var(--radius-4);
   }
 
+  /* Кнопки банера однакової ваги: ділять ширину на три */
   .consent__actions {
     display: flex;
     gap: var(--space-12);
-    margin-top: var(--space-4);
   }
 
-  /* Обидві кнопки однакові й ділять ширину навпіл */
   .consent__actions > span {
     display: flex;
     flex: 1;
+    min-width: 0;
   }
 
-  .consent__actions :global(.btn) {
+  .consent__actions :global(.btn),
+  .cset__actions :global(.btn) {
     flex: 1;
     justify-content: center;
   }
 
+  /* Три кнопки в 672: французькі слова довші, тож бічні поля менші, ніж у звичайної кнопки */
+  .consent__actions :global(.btn) {
+    padding-inline: var(--space-16);
+  }
+
+  /* «Налаштувати» — тільки обводка, без заливки; заливка з'являється при наведенні й фокусі, як у secondary */
+  .consent__ghost :global(.btn--secondary:not(:hover, :focus-visible)) {
+    background-color: transparent;
+  }
+
+  /* ---------- Вікно налаштувань ---------- */
+  .cset {
+    flex-direction: column;
+    gap: var(--space-32);
+    width: min(calc(100% - 2 * var(--space-32)), calc(var(--space-40) * 19));
+    max-width: none;
+    max-height: calc(100% - 2 * var(--space-32));
+    margin: auto;
+    padding: var(--space-40);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-16);
+  }
+
+  .cset[open] {
+    display: flex;
+  }
+
+  .cset::backdrop {
+    background: var(--bg-overlay);
+  }
+
+  .cset__intro {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .cset__cat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-block: var(--space-20);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .cset__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+  }
+
+  /* Чекбокс як у фільтрі «Роботи» (Figma «Фільтр · Чекбокс»): увесь рядок 40 — зона натискання */
+  .cset__option {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--space-12);
+    min-height: var(--space-40);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    cursor: pointer;
+  }
+
+  .cset__option.is-locked {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  .cset__check {
+    appearance: none;
+    flex: none;
+    width: var(--space-20);
+    height: var(--space-20);
+    margin: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-4);
+    background: transparent;
+    cursor: inherit;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .cset__mark {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--text-on-action);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cset__check:checked {
+    border-color: var(--action-primary);
+    background: var(--action-primary);
+  }
+
+  .cset__check:checked ~ .cset__mark {
+    opacity: 1;
+  }
+
+  .cset__check:checked ~ .cset__name {
+    color: var(--text-primary);
+  }
+
+  @media (hover: hover) {
+    .cset__option:hover .cset__check:not(:checked, :disabled) {
+      border-color: var(--text-accent);
+    }
+  }
+
+  .cset__name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cset__tag {
+    flex: none;
+  }
+
+  /* Опис — під підписом, на рівні тексту після квадрата (20 + 12) */
+  .cset__text {
+    margin: 0;
+    padding-inline-start: var(--space-32);
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .cset__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-12);
+  }
+
+  .cset__actions > span {
+    display: flex;
+  }
+
+  /* ---------- Телефон ---------- */
   @media (max-width: 640px) {
     .consent {
-      inset-block-end: var(--space-12);
-      padding: var(--space-20);
+      inset-inline: var(--space-16);
+      inset-block-end: var(--space-16);
+      gap: var(--space-20);
+      width: auto;
+      padding: var(--space-24);
+    }
+
+    .consent__actions,
+    .cset__actions {
+      flex-direction: column;
+    }
+
+    .cset__actions {
+      gap: var(--space-8);
+    }
+
+    .cset {
+      gap: var(--space-20);
+      width: calc(100% - 2 * var(--space-16));
+      max-height: calc(100% - 2 * var(--space-16));
+      margin: auto auto var(--space-16);
+      padding: var(--space-24);
+    }
+
+    .cset__cat {
+      padding-block: var(--space-16);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cset__check {
+      transition: none;
     }
   }
 </style>
