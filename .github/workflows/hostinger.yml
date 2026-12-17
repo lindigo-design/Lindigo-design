@@ -1,0 +1,50 @@
+# Тестова копія на Hostinger: https://preview.lindigo-design.com (тека public_html/preview).
+# Після кожного пушу в main (тобто після мерджа PR) GitHub збирає її (npm run build:hostinger)
+# і вивантажує вміст dist/ по FTP — лише змінені файли. Основний сайт (public_html) не чіпаємо.
+# Дані FTP — у секретах репозиторію: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (Settings → Secrets → Actions).
+# Коли кінцевий сайт переїде на Hostinger, тут зміниться збірка (npm run build) і тека (public_html/).
+name: Deploy to Hostinger (preview)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Одне вивантаження за раз; поточне не скасовуємо
+concurrency:
+  group: hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # PUBLIC_HOSTINGER_PREVIEW=true: без base, noindex, без Storybook
+      - name: Build preview
+        run: npm run build:hostinger
+
+      - name: Upload to Hostinger (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: public_html/preview/
