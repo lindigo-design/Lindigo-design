@@ -122,14 +122,11 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           ],
         },
         {
-          title: 'Médiation de la consommation',
+          title: 'Clientèle professionnelle',
           blocks: [
-            { p: `Si vous êtes un particulier agissant en dehors de votre activité professionnelle et que vous rencontrez un problème avec l’une de nos prestations, vous pouvez nous adresser une réclamation écrite à ${MAIL}.` },
-            { p: 'Si notre réponse ne permet pas de résoudre le problème, ou en l’absence de réponse dans les conditions prévues par la loi, vous pouvez faire appel gratuitement à un médiateur de la consommation.' },
-            { p: '{{À COMPLÉTER : nom du médiateur désigné}}' },
-            { p: '{{À COMPLÉTER : adresse postale du médiateur}}' },
-            { p: '{{À COMPLÉTER : site internet du médiateur}}' },
-            { p: 'Votre demande de médiation doit être présentée dans un délai d’un an à compter de votre réclamation écrite auprès de notre entreprise.' },
+            { p: 'Nos prestations sont destinées exclusivement aux professionnels : entreprises, indépendants et micro-entrepreneurs, y compris les créateurs de contenu, qui nous confient un projet pour les besoins de leur activité. Nous ne concluons pas de contrats avec des consommateurs.' },
+            { p: 'Le dispositif de médiation de la consommation prévu par le Code de la consommation ne s’applique donc pas à nos prestations.' },
+            { p: `Pour toute réclamation, écrivez-nous à ${MAIL}.` },
           ],
         },
         {
@@ -385,14 +382,11 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           ],
         },
         {
-          title: 'Consumer mediation',
+          title: 'Business clients only',
           blocks: [
-            { p: `If you are a consumer acting outside your professional activity and experience a problem with one of our services, you can send a written complaint to ${MAIL}.` },
-            { p: 'If our response does not resolve the issue, or if you receive no response under the conditions established by law, you may contact a consumer mediator free of charge.' },
-            { p: '{{À COMPLÉTER : appointed mediator’s name}}' },
-            { p: '{{À COMPLÉTER : mediator’s postal address}}' },
-            { p: '{{À COMPLÉTER : mediator’s website}}' },
-            { p: 'You must submit your mediation request within one year of sending your written complaint to our business.' },
+            { p: 'Our services are intended exclusively for professionals: companies, freelancers and micro-entrepreneurs, including content creators, who commission a project for their business activity. We do not enter into contracts with consumers.' },
+            { p: 'The consumer mediation scheme provided for by the French Consumer Code therefore does not apply to our services.' },
+            { p: `For any complaint, please write to us at ${MAIL}.` },
           ],
         },
         {
@@ -648,14 +642,11 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           ],
         },
         {
-          title: 'Споживча медіація',
+          title: 'Лише професійні клієнти',
           blocks: [
-            { p: `Якщо ви замовляєте послуги як споживач для особистих потреб, у разі виникнення проблеми ви можете надіслати письмову претензію на ${MAIL}.` },
-            { p: 'Якщо наша відповідь не допомогла вирішити проблему або ви не отримали відповіді за передбачених законом умов, ви можете безкоштовно звернутися до споживчого медіатора (médiateur de la consommation).' },
-            { p: '{{À COMPLÉTER : назва обраного медіатора}}' },
-            { p: '{{À COMPLÉTER : поштова адреса медіатора}}' },
-            { p: '{{À COMPLÉTER : вебсайт медіатора}}' },
-            { p: 'Звернутися до медіатора потрібно протягом одного року з моменту подання письмової претензії нашому підприємству.' },
+            { p: 'Наші послуги призначені виключно для професіоналів: компаній, фрилансерів і мікропідприємців, зокрема авторів контенту, які замовляють проєкт для своєї професійної діяльності. Ми не укладаємо договорів зі споживачами.' },
+            { p: 'Тому процедура споживчої медіації (médiation de la consommation), передбачена Кодексом споживання Франції (Code de la consommation), на наші послуги не поширюється.' },
+            { p: `З будь-якою претензією пишіть нам на ${MAIL}.` },
           ],
         },
         {
