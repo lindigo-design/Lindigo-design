@@ -266,6 +266,19 @@ const titleB = titleWords.slice(titleSplit).join(' ');
     .contact__title-end {
       align-self: flex-end;
     }
+    .contact__head {
+      container-type: inline-size;
+    }
+  }
+  /* Телефон, англійська: «Tell Us About Your Project» в один рядок, якщо вміщається (рішення власниці, 17.12.2026).
+     Фраза в H2 телефона (22) з проміжком 8 — 334 px; на вужчих екранах лишається у два рядки */
+  @media (max-width: 640px) {
+    @container (min-width: 334px) {
+      :global(html[lang='en']) .contact__title {
+        flex-direction: row;
+        column-gap: var(--space-8);
+      }
+    }
   }
 
   .contact__lead {
