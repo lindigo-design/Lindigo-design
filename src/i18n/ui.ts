@@ -767,7 +767,7 @@ export const ui = {
       home: 'Lindigo Design Studio, home',
     },
     hero: {
-      title: ['Strategy', 'comes|first.'],
+      title: ['Strategy', 'comes first.'],
       tagline: `Then a design that${NBSP}works.`,
       // ЧЕРНЕТКА перекладу нових підписів — на вичитку
       studio: 'Design studio',
