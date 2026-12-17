@@ -380,16 +380,16 @@
   :root {
     --text-body-xl: 1.25rem; /* 20px */
     --text-body-xl--line-height: 140%;
-    --text-display-xl: 3rem; /* 48px */
+    --text-display-xl: 2.75rem; /* 44px */
     /* заголовки h1 на телефоні — з трохи більшим інтерліньяжем, щоб великі літери не злипалися (рішення власниці, 14.12.2026) */
     --text-display-xl--line-height: 110%;
-    --text-display-l: 2.5rem; /* 40px */
+    --text-display-l: 2.25rem; /* 36px */
     --text-display-l--line-height: 110%;
-    --text-h1: 2.25rem; /* 36px */
+    --text-h1: 2rem; /* 32px */
     --text-h1--line-height: 120%;
-    --text-h2: 1.75rem; /* 28px */
+    --text-h2: 1.375rem; /* 22px */
     --text-h2--line-height: 128.5714%;
-    --text-h3: 1.5rem; /* 24px */
+    --text-h3: 1.25rem; /* 20px */
     --text-h3--line-height: 133.3333%;
     --text-h4: 1.25rem; /* 20px */
     --text-h4--line-height: 140%;

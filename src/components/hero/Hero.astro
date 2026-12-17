@@ -71,7 +71,7 @@ const taglineA = taglineWords.join(' ');
 
     <h1 class="hero__title">
       <span class="hero__line" data-intro="title">{t.title[0]}</span>
-      <span class="hero__line hero__line--indent" data-intro="title-2">{line2.slice(0, -1).map((w) => <>{w}<span class="hero__gap"> </span><br class="hero__br" /></>)}<span class="hero__last">{line2.at(-1)}<span class="hero__script" data-script aria-hidden="true" data-intro="script">always</span></span></span>
+      <span class:list={['hero__line hero__line--indent', { 'hero__line--split': line2.length > 1 }]} data-intro="title-2">{line2.slice(0, -1).map((w) => <>{w}<span class="hero__gap"> </span><br class="hero__br" /></>)}<span class="hero__last">{line2.at(-1)}<span class="hero__script" data-script aria-hidden="true" data-intro="script">always</span></span></span>
       <span class="visually-hidden"> {t.tagline}</span>
     </h1>
 
@@ -419,6 +419,19 @@ const taglineA = taglineWords.join(' ');
     /* рядки не наїжджають один на одного: інтерліньяж — з токена (правило власниці для h1 на телефоні, 14.12.2026) */
     .hero__line {
       margin-bottom: 0;
+    }
+    /* Розділений другий рядок (англійське «comes|first.»): останнє слово з «always» — по правому краю (рішення власниці, 17.12.2026) */
+    .hero__line--split {
+      align-self: stretch;
+    }
+    .hero__line--split .hero__last {
+      display: block;
+      width: fit-content;
+      margin-left: auto;
+    }
+    /* «always» трохи нижче, у всіх мовах (рішення власниці, 17.12.2026) */
+    .hero__script {
+      top: calc(100% - var(--space-12));
     }
     .hero__sub {
       flex-direction: column;
