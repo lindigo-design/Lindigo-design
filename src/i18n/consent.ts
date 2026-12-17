@@ -46,7 +46,7 @@ export const consentText: Record<
     analyticsText: 'Ils indiquent les pages les plus consultées et d’où viennent les visiteurs. Cela nous aide à savoir quoi améliorer.',
     denyAll: 'Tout refuser',
     acceptAll: 'Tout accepter',
-    save: 'Enregistrer mon choix',
+    save: 'Enregistrer',
     manage: 'Gestion des cookies',
   },
   en: {
