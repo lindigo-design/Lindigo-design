@@ -42,6 +42,8 @@ const MAIL = '[contact@lindigo-design.com](mailto:contact@lindigo-design.com)';
 const SITE = '[lindigo-design.com](https://lindigo-design.com)';
 const SIRET = '953 350 394 00011';
 /** Реєстрація й телефон — з виписки Guichet unique (формальність J00248717886, 08.06.2026) */
+/** Шрифти: ліцензії з пакетів @fontsource-variable (OFL 1.1) і сертифіката Envato Elements 3D29CZ6PMK (13.12.2026) */
+const OFL = '[SIL Open Font License 1.1](https://openfontlicense.org)';
 const PHONE = '[+33 7 82 05 71 53](tel:+33782057153)';
 const ADDRESS_FR = '1625 rue de Coquereaumont, 76690 Saint-Georges-sur-Fontaine, France';
 const ADDRESS_UK = '1625 rue de Coquereaumont, 76690 Saint-Georges-sur-Fontaine, Франція';
@@ -70,7 +72,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                 ['Adresse', ADDRESS_FR],
                 ['E-mail', MAIL],
                 ['Téléphone', PHONE],
-                ['TVA', 'Franchise en base de TVA. {{À COMPLÉTER : numéro de TVA intracommunautaire, si attribué}}'],
+                ['TVA', 'Franchise en base de TVA : TVA non applicable, article 293 B du CGI.'],
               ],
             },
           ],
@@ -100,9 +102,16 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
         {
           title: 'Crédits',
           blocks: [
-            { dl: [['Conception et design du site', 'Lindigo Design Studio']] },
-            { p: '{{À COMPLÉTER : noms des polices, auteurs et licences applicables}}' },
-            { p: '{{À COMPLÉTER : photographies, images et illustrations — auteurs, sources et crédits requis par les licences}}' },
+            {
+              dl: [
+                ['Conception et design du site', 'Lindigo Design Studio'],
+                ['Police Unbounded', `The Unbounded Project Authors — ${OFL}`],
+                ['Police Mulish', `The Mulish Project Authors — ${OFL}`],
+                ['Police Martian Mono', `The Martian Mono Project Authors (Evil Martians) — ${OFL}`],
+                ['Police Rockidate', 'GranzCreative — licence commerciale Envato Elements'],
+                ['Photographies et images', 'Yana Levchenko, Lindigo Design'],
+              ],
+            },
           ],
         },
         {
@@ -326,7 +335,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                 ['Address', ADDRESS_FR],
                 ['Email', MAIL],
                 ['Telephone', PHONE],
-                ['VAT', 'French VAT exemption scheme (franchise en base de TVA). {{À COMPLÉTER : EU VAT number, if assigned}}'],
+                ['VAT', 'French VAT exemption scheme (franchise en base de TVA): VAT not applicable, Article 293 B of the French General Tax Code (CGI).'],
               ],
             },
           ],
@@ -356,9 +365,16 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
         {
           title: 'Credits',
           blocks: [
-            { dl: [['Website concept and design', 'Lindigo Design Studio']] },
-            { p: '{{À COMPLÉTER : font names, designers and applicable licences}}' },
-            { p: '{{À COMPLÉTER : photography, images and illustrations — creators, sources and credits required by licences}}' },
+            {
+              dl: [
+                ['Website concept and design', 'Lindigo Design Studio'],
+                ['Typeface Unbounded', `The Unbounded Project Authors — ${OFL}`],
+                ['Typeface Mulish', `The Mulish Project Authors — ${OFL}`],
+                ['Typeface Martian Mono', `The Martian Mono Project Authors (Evil Martians) — ${OFL}`],
+                ['Typeface Rockidate', 'GranzCreative — Envato Elements commercial licence'],
+                ['Photography and images', 'Yana Levchenko, Lindigo Design'],
+              ],
+            },
           ],
         },
         {
@@ -582,7 +598,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                 ['Адреса', ADDRESS_UK],
                 ['Email', MAIL],
                 ['Телефон', PHONE],
-                ['ПДВ (TVA)', 'Режим звільнення від нарахування ПДВ (franchise en base de TVA). {{À COMPLÉTER : внутрішньоєвропейський номер ПДВ, якщо присвоєно}}'],
+                ['ПДВ (TVA)', 'Режим звільнення від нарахування ПДВ (franchise en base de TVA): ПДВ не нараховується, стаття 293 B Податкового кодексу Франції (CGI).'],
               ],
             },
           ],
@@ -612,9 +628,16 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
         {
           title: 'Авторство та використані матеріали',
           blocks: [
-            { dl: [['Концепція та дизайн сайту', 'Lindigo Design Studio']] },
-            { p: '{{À COMPLÉTER : назви шрифтів, автори та ліцензії}}' },
-            { p: '{{À COMPLÉTER : фотографії, зображення та ілюстрації — автори, джерела й обов’язкові згадки за ліцензіями}}' },
+            {
+              dl: [
+                ['Концепція та дизайн сайту', 'Lindigo Design Studio'],
+                ['Шрифт Unbounded', `The Unbounded Project Authors — ${OFL}`],
+                ['Шрифт Mulish', `The Mulish Project Authors — ${OFL}`],
+                ['Шрифт Martian Mono', `The Martian Mono Project Authors (Evil Martians) — ${OFL}`],
+                ['Шрифт Rockidate', 'GranzCreative — комерційна ліцензія Envato Elements'],
+                ['Фотографії та зображення', 'Яна Левченко, Lindigo Design'],
+              ],
+            },
           ],
         },
         {
