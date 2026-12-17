@@ -252,7 +252,7 @@ const isPills = (q: CalcQuestion) => q.role === 'languages' || (q.role === 'cont
         <div class="calc-thanks__call">
           <h3 class="calc-thanks__call-title">{t.contact.callTitle}</h3>
           <p class="calc-q__hint">{keepLastWords(t.contact.callHint)}</p>
-          <Button href={contact} variant="secondary">{t.contact.callLink}</Button>
+          <Button href={contactInfo.callUrl || contact} external={!!contactInfo.callUrl} variant="secondary">{t.contact.callLink}</Button>
         </div>
       </div>
     </div>
