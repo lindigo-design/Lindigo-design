@@ -248,9 +248,9 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
   }
   .photos__strip.is-moving .photos__item {
     transition:
-      translate 0.9s var(--ease-out-in),
-      flex-basis 0.9s var(--ease-out-in),
-      height 0.9s var(--ease-out-in);
+      translate 0.85s var(--ease-out-in),
+      flex-basis 0.85s var(--ease-out-in),
+      height 0.85s var(--ease-out-in);
   }
 
   .photos__item :global(img) {
@@ -384,7 +384,7 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DELAY = 3500; // скільки стоїть кожне фото, мс
-  const DURATION = 900; // тривалість кроку, мс (як transition у стилях)
+  const DURATION = 850; // тривалість кроку, мс (як transition у стилях)
 
   document.querySelectorAll<HTMLElement>('[data-photo-strip]').forEach((strip) => {
     if (reduceMotion || strip.children.length < 2) return;
