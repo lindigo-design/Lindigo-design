@@ -41,6 +41,8 @@ export const legalPaths: Record<LegalSlug, string> = {
 const MAIL = '[contact@lindigo-design.com](mailto:contact@lindigo-design.com)';
 const SITE = '[lindigo-design.com](https://lindigo-design.com)';
 const SIRET = '953 350 394 00011';
+/** Реєстрація й телефон — з виписки Guichet unique (формальність J00248717886, 08.06.2026) */
+const PHONE = '[+33 7 82 05 71 53](tel:+33782057153)';
 const ADDRESS_FR = '1625 rue de Coquereaumont, 76690 Saint-Georges-sur-Fontaine, France';
 const ADDRESS_UK = '1625 rue de Coquereaumont, 76690 Saint-Georges-sur-Fontaine, Франція';
 const HOST = 'Hostinger International Limited';
@@ -64,10 +66,10 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                 ['Nom commercial', 'Lindigo Design'],
                 ['Nom utilisé sur le site', 'Lindigo Design Studio'],
                 ['SIRET', SIRET],
-                ['Immatriculation', '{{À COMPLÉTER : registre et numéro d’immatriculation applicable}}'],
+                ['Immatriculation', 'Registre national des entreprises (RNE), SIREN 953 350 394'],
                 ['Adresse', ADDRESS_FR],
                 ['E-mail', MAIL],
-                ['Téléphone', '{{À COMPLÉTER : numéro professionnel}}'],
+                ['Téléphone', PHONE],
                 ['TVA', 'Franchise en base de TVA. {{À COMPLÉTER : numéro de TVA intracommunautaire, si attribué}}'],
               ],
             },
@@ -320,10 +322,10 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                 ['Trading name', 'Lindigo Design'],
                 ['Name used on the website', 'Lindigo Design Studio'],
                 ['SIRET', SIRET],
-                ['Business registration', '{{À COMPLÉTER : applicable register and registration number}}'],
+                ['Business registration', 'French National Business Register (Registre national des entreprises, RNE), SIREN 953 350 394'],
                 ['Address', ADDRESS_FR],
                 ['Email', MAIL],
-                ['Telephone', '{{À COMPLÉTER : business telephone number}}'],
+                ['Telephone', PHONE],
                 ['VAT', 'French VAT exemption scheme (franchise en base de TVA). {{À COMPLÉTER : EU VAT number, if assigned}}'],
               ],
             },
@@ -576,10 +578,10 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                 ['Комерційна назва (nom commercial)', 'Lindigo Design'],
                 ['Назва на сайті', 'Lindigo Design Studio'],
                 ['SIRET', SIRET],
-                ['Реєстрація (immatriculation)', '{{À COMPLÉTER : назва реєстру та реєстраційний номер}}'],
+                ['Реєстрація (immatriculation)', 'Національний реєстр підприємств Франції (Registre national des entreprises, RNE), SIREN 953 350 394'],
                 ['Адреса', ADDRESS_UK],
                 ['Email', MAIL],
-                ['Телефон', '{{À COMPLÉTER : професійний номер телефону}}'],
+                ['Телефон', PHONE],
                 ['ПДВ (TVA)', 'Режим звільнення від нарахування ПДВ (franchise en base de TVA). {{À COMPLÉTER : внутрішньоєвропейський номер ПДВ, якщо присвоєно}}'],
               ],
             },
