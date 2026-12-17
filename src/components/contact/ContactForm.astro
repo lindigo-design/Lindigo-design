@@ -18,7 +18,7 @@ import FileField from '../FileField.astro';
 import ArrowHand from '../HandArrow.astro';
 import DrawLine from '../DrawLine.astro';
 import { contactInfo, contactText } from '../../i18n/contact';
-import { keepLastWords, localePath, socialLinks, type Locale } from '../../i18n/ui';
+import { keepLastWords, localePath, socialLinks, ui, type Locale } from '../../i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -142,7 +142,7 @@ const titleB = titleWords.slice(titleSplit).join(' ');
         <div class="contact-thanks__actions">
           {
             contactInfo.callUrl && (
-              <Button href={contactInfo.callUrl}>
+              <Button href={contactInfo.callUrl} external>
                 {t.thanks.call}
               </Button>
             )
@@ -175,6 +175,19 @@ const titleB = titleWords.slice(titleSplit).join(' ');
             <p class="contact-aside__label">{a.messenger}</p>
             <a class="contact-aside__link" href={telegram} target="_blank" rel="noopener noreferrer" data-draw-line>
               Telegram<span class="visually-hidden"> ({a.newTab})</span>
+              <DrawLine />
+            </a>
+          </div>
+        )
+      }
+
+      {
+        contactInfo.callUrl && (
+          <div class="contact-aside__item">
+            <p class="contact-aside__label">{a.call}</p>
+            <a class="contact-aside__link" href={contactInfo.callUrl} target="_blank" rel="noopener noreferrer" data-draw-line>
+              {ui[locale].menu.call}
+              <span class="visually-hidden"> ({a.newTab})</span>
               <DrawLine />
             </a>
           </div>

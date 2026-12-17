@@ -31,17 +31,21 @@ interface Props {
   describedBy?: string;
   /** Стрілка в колі. У primary є завжди, у secondary — за бажанням */
   arrow?: boolean;
+  /** Посилання на інший сайт: відкривається в новій вкладці (target="_blank", rel="noopener noreferrer") */
+  external?: boolean;
   class?: string;
 }
 
-const { href, type = 'button', variant = 'primary', size = 'md', disabled = false, describedBy, arrow, class: className } = Astro.props;
+const { href, type = 'button', variant = 'primary', size = 'md', disabled = false, describedBy, arrow, external = false, class: className } = Astro.props;
 const showArrow = arrow ?? variant === 'primary';
 const Tag = href ? 'a' : 'button';
 // Вимкнене посилання втрачає href (нікуди не веде), але лишається у фокусі завдяки tabindex
 const attrs = href
   ? disabled
     ? { role: 'link', tabindex: 0 }
-    : { href }
+    : external
+      ? { href, target: '_blank', rel: 'noopener noreferrer' }
+      : { href }
   : { type };
 ---
 

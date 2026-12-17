@@ -17,6 +17,7 @@ import ThemeSwitch from './ThemeSwitch.astro';
 import Logo from './Logo.astro';
 import DrawLine from './DrawLine.astro';
 import { localePath, ui, type Locale } from '../i18n/ui';
+import { contactInfo } from '../i18n/contact';
 
 interface Props {
   locale: Locale;
@@ -39,7 +40,14 @@ const menuLabel = ui[locale].menu.label;
       <div class="header__lang"><LangMenu locale={locale} path={path} /></div>
       <div class="header__theme"><ThemeSwitch locale={locale} /></div>
 
-      <a class="header__call" href={localePath(locale, '/contact/')} data-draw-line>
+      <!-- Запис на дзвінок: календар Google (нова вкладка), поки його немає — сторінка «Контакти» -->
+      <a
+        class="header__call"
+        href={contactInfo.callUrl || localePath(locale, '/contact/')}
+        target={contactInfo.callUrl ? '_blank' : undefined}
+        rel={contactInfo.callUrl ? 'noopener noreferrer' : undefined}
+        data-draw-line
+      >
         {t.bookCall}
         <DrawLine />
       </a>

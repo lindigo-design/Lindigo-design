@@ -16,6 +16,7 @@ import LangSwitch from './LangSwitch.astro';
 import Logo from './Logo.astro';
 import DrawLine from './DrawLine.astro';
 import { localePath, menuPaths, socialLinks, ui, type Locale } from '../i18n/ui';
+import { contactInfo } from '../i18n/contact';
 
 interface Props {
   locale: Locale;
@@ -31,7 +32,8 @@ const f = t.footerNav;
 const year = new Date().getFullYear();
 
 const contact = [
-  { label: t.menu.call, href: localePath(locale, '/contact/') },
+  // Запис на дзвінок: календар Google (нова вкладка), поки його немає — сторінка «Контакти»
+  { label: t.menu.call, href: contactInfo.callUrl || localePath(locale, '/contact/'), external: !!contactInfo.callUrl },
   { label: t.menu.message, href: localePath(locale, '/contact/#message') },
   { label: f.email, href: localePath(locale, '/contact/') },
   { label: f.messenger, href: localePath(locale, '/contact/') },
@@ -80,7 +82,7 @@ const contact = [
       <div class="footer__col">
         <p class="footer__label">{f.contact}</p>
         <ul>
-          {contact.map((c) => <li><a href={c.href} data-draw-line>{c.label}<DrawLine /></a></li>)}
+          {contact.map((c) => <li><a href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener noreferrer' : undefined} data-draw-line>{c.label}<DrawLine /></a></li>)}
         </ul>
       </div>
     </div>

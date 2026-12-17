@@ -19,6 +19,7 @@ import roseLight from '../assets/menu/menu-rose-light.jpg';
 import roseDarkS from '../assets/menu/menu-rose-dark-s.jpg';
 import roseLightS from '../assets/menu/menu-rose-light-s.jpg';
 import { localePath, menuPaths, socialLinks, ui, type Locale } from '../i18n/ui';
+import { contactInfo } from '../i18n/contact';
 
 interface Props {
   locale: Locale;
@@ -105,7 +106,7 @@ const vars = [
       <div class="menu__aside">
         <div class="menu__group menu__group--contact">
           <p class="menu__label">{t.menu.contactTitle}</p>
-          <Button href={localePath(locale, '/contact/')} variant="primary" class="menu__btn">{t.menu.call}</Button>
+          <Button href={contactInfo.callUrl || localePath(locale, '/contact/')} external={!!contactInfo.callUrl} variant="primary" class="menu__btn">{t.menu.call}</Button>
           <Button href={localePath(locale, '/contact/#message')} variant="secondary" class="menu__btn">{t.menu.message}</Button>
         </div>
 

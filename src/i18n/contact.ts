@@ -24,7 +24,9 @@ export const contactInfo = {
   messageMax: 1500,
   /** Найменша довжина повідомлення, символів: поле обов'язкове (рішення власниці, 17.12.2026; так само перевіряє contact-request.php) */
   messageMin: 20,
-  /** Запис на дзвінок (календар). Поки порожній — кнопки «Записатися на дзвінок, не чекаючи» в подяці немає */
+  /** Запис на дзвінок: сторінка бронювання Google Календаря (рішення власниці 17.12.2026), відкривається в новій вкладці.
+   *  Заповнена — на неї ведуть «Записатися на дзвінок» у шапці, меню, футері, на сторінці «Контакти» і в подяці після форми.
+   *  Порожня — ці посилання ведуть на сторінку «Контакти», а кнопки в подяці й рядка «Дзвінок» на «Контактах» немає */
   callUrl: '',
   fileAccept: '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png',
 };
@@ -93,6 +95,8 @@ export interface ContactText {
     copy: string;
     copied: string;
     messenger: string;
+    /** Рядок «Дзвінок» (запис через календар; є, коли заповнено contactInfo.callUrl) */
+    call: string;
     social: string;
     where: string;
     place: string;
@@ -190,6 +194,7 @@ const uk: ContactText = {
     copy: 'Скопіювати',
     copied: 'Скопійовано',
     messenger: 'Месенджер',
+    call: 'Дзвінок',
     social: 'Соцмережі',
     where: 'Де ми',
     place: 'Нормандія, Франція',
@@ -310,6 +315,7 @@ const fr: ContactText = {
     copy: 'Copier',
     copied: 'Copié',
     messenger: 'Messagerie',
+    call: 'Appel',
     social: 'Réseaux',
     where: 'Où nous trouver',
     place: 'Normandie, France',
@@ -431,6 +437,7 @@ const en: ContactText = {
     copy: 'Copy',
     copied: 'Copied',
     messenger: 'Messenger',
+    call: 'Call',
     social: 'Social',
     where: 'Where we are',
     place: 'Normandy, France',
