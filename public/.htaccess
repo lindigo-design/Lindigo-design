@@ -15,3 +15,14 @@
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml application/manifest+json
 </IfModule>
+
+# Сторінка 404 своєю мовою: французька — за замовчуванням, /en/… і /uk/… — свої.
+# <If> розуміють LiteSpeed (Hostinger) і Apache 2.4. Якщо після завантаження сайт віддає помилку 500 —
+# прибрати обидва блоки <If>: лишиться французька 404 для всіх адрес.
+ErrorDocument 404 /404.html
+<If "%{REQUEST_URI} =~ m#^/en/#">
+  ErrorDocument 404 /en/404/index.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/uk/#">
+  ErrorDocument 404 /uk/404/index.html
+</If>

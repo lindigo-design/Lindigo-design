@@ -26,6 +26,7 @@
   - **тестова копія на Hostinger** — `npm run build:hostinger` (`scripts/build-hostinger.mjs` ставить `PUBLIC_HOSTINGER_PREVIEW=true`): https://preview.lindigo-design.com, тека `/public_html/preview`, без `base`. Вміст `dist/` завантажується туди вручну;
   - **тимчасова копія на GitHub Pages** — `PUBLIC_PREVIEW=true`, її збирає workflow (`.github/workflows/deploy.yml`) після пушу в `main` або ручного запуску: https://lindigo-design.github.io/Lindigo-design/ (`site: https://lindigo-design.github.io`, `base: /Lindigo-design`).
 - **Google Analytics 4** (`G-X3QT4QV8X2`, `src/data/analytics.ts`) — тільки після згоди відвідувача: банер і вікно налаштувань `src/components/CookieConsent.astro` за макетом Figma «Cookies · банер і налаштування (CNIL)» (вимоги CNIL: «Відхилити» й «Прийняти» однакові, вибір пам'ятаємо 6 місяців, cookies _ga — до 13 місяців), змінити рішення — «Налаштування cookies» у футері. Працює на кінцевому сайті й тестовій копії Hostinger, на GitHub Pages і в `npm run dev` вимкнено. Зміни в аналітиці — оновити й Політику конфіденційності (`src/i18n/legal.ts`).
+- **Сторінка 404** — `src/components/NotFoundPage.astro`, сторінки `src/pages/404.astro`, `en/404.astro`, `uk/404.astro`. На Hostinger її віддає `public/.htaccess` (`ErrorDocument`, для `/en/` і `/uk/` — своя мова через `<If>`).
 - В обох тестових копіях `src/layouts/Base.astro` додає `<meta name="robots" content="noindex, nofollow">`.
 - Налаштування `site`, `base`, збірок і workflow не змінювати без дозволу.
 
