@@ -52,7 +52,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <aside class="faq__ask" {...mv({ 'data-reveal-block': '' })}>
       <p class="faq__ask-title">{ask.title}</p>
       <p class="faq__ask-text">{keepLastWords(ask.text)}</p>
-      <a class="faq__more" href={localePath(locale, '/contact/#message')}>
+      <a class="faq__more" href={localePath(locale, '/contact/#contact-form')}>
         {ask.link}
         <ArrowHand class="faq__arrow" width="69" height="45" aria-hidden="true" />
       </a>

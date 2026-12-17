@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
 const contact = [
   // Запис на дзвінок: календар Google (нова вкладка), поки його немає — сторінка «Контакти»
   { label: t.menu.call, href: contactInfo.callUrl || localePath(locale, '/contact/'), external: !!contactInfo.callUrl },
-  { label: t.menu.message, href: localePath(locale, '/contact/#message') },
+  { label: t.menu.message, href: localePath(locale, '/contact/#contact-form') },
   { label: f.email, href: localePath(locale, '/contact/') },
   { label: f.messenger, href: localePath(locale, '/contact/') },
 ];
@@ -309,6 +309,14 @@ const contact = [
     border-radius: var(--radius-8);
     cursor: pointer;
     transition: color var(--dur-btn) var(--ease-out-in);
+  }
+
+  /* Ціль натискання не менша за 24 px заввишки (WCAG 2.5.8): текст той самий, рамка вища */
+  .footer__legal a,
+  .footer__cookies {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-24);
   }
 
   .footer__legal a {
