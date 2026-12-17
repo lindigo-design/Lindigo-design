@@ -464,6 +464,16 @@ const taglineA = taglineWords.join(' ');
     .hero__tagline-end {
       align-self: flex-end;
     }
+    /* Англійська: «Then a Design That Works.» в один рядок, якщо вміщається; інакше «That Works.» — нижче праворуч
+       (рішення власниці, 17.12.2026) */
+    :global(html[lang='en']) .hero__tagline {
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: var(--space-8);
+    }
+    :global(html[lang='en']) .hero__tagline-end {
+      margin-left: auto;
+    }
     /* кнопки на всю ширину екрана, між ними 12 (Figma, телефон 390) */
     .hero__intro {
       align-items: stretch;
