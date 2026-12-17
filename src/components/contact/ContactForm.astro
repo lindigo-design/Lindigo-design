@@ -183,7 +183,7 @@ const titleB = titleWords.slice(titleSplit).join(' ');
 
       {
         contactInfo.callUrl && (
-          <div class="contact-aside__item" id="contact-call">
+          <div class="contact-aside__item">
             <p class="contact-aside__label">{a.call}</p>
             <a class="contact-aside__link" href={contactInfo.callUrl} target="_blank" rel="noopener noreferrer" data-draw-line>
               {ui[locale].menu.call}
@@ -571,11 +571,6 @@ const titleB = titleWords.slice(titleSplit).join(' ');
 
   .contact-aside__title {
     color: var(--text-primary);
-  }
-
-  /* Перехід за якорем #contact-call («Записатися на дзвінок» з інших сторінок): блок не ховається під закріпленою шапкою */
-  #contact-call {
-    scroll-margin-top: var(--space-128);
   }
 
   .contact-aside__item {

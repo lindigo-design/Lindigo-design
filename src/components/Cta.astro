@@ -17,6 +17,7 @@ import stationery from '../assets/cta/stationery.jpg';
 import bouquet from '../assets/cta/bouquet.jpg';
 import Button from './Button.astro';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
+import { contactInfo } from '../i18n/contact';
 
 interface Props {
   locale: Locale;
@@ -29,7 +30,7 @@ interface Props {
   photo?: ImageMetadata;
   /** Яку частину фото показати в пігулці (object-position) */
   photoPosition?: string;
-  /** Адреси кнопок (шлях без мови, напр. '/calculator/'); без них — повідомлення і дзвінок на «Контактах» */
+  /** Адреси кнопок (шлях без мови, напр. '/calculator/'); без них — форма на «Контактах» і запис на дзвінок у Google Календарі (як у шапці) */
   links?: { message: string; call: string };
   /** Підпис у колонку 760 (довгий текст одним абзацом, як на «Контактах») */
   narrow?: boolean;
@@ -73,7 +74,13 @@ const [row1, row2, row3] = content?.rows ?? [words.slice(0, firstCount).join(' '
     <p class:list={['cta__lead', { 'cta__lead--narrow': narrow }]}>{lines.map((line, i) => <>{i > 0 && <br />}{keepLastWords(line)}</>)}</p>
     <div class="cta__actions">
       <Button href={localePath(locale, links?.message ?? '/contact/#contact-form')} variant="primary">{content?.message ?? t.message}</Button>
-      <Button href={localePath(locale, links?.call ?? '/contact/#contact-call')} variant="secondary">{content?.call ?? menu.call}</Button>
+      {
+        links?.call ? (
+          <Button href={localePath(locale, links.call)} variant="secondary">{content?.call ?? menu.call}</Button>
+        ) : (
+          <Button href={contactInfo.callUrl || localePath(locale, '/contact/')} external={!!contactInfo.callUrl} variant="secondary">{content?.call ?? menu.call}</Button>
+        )
+      }
     </div>
   </div>
 </section>

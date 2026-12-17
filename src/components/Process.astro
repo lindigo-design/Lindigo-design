@@ -16,6 +16,7 @@ import tulips from '../assets/process/tulips-bg.jpg';
 import stationery from '../assets/process/stationery.jpg';
 import Button from './Button.astro';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
+import { contactInfo } from '../i18n/contact';
 
 interface Props {
   /** Поява під час прокрутки (src/scripts/reveal-in.ts); поки тільки на головній — рішення власниці 17.12.2026 */
@@ -123,7 +124,7 @@ const photoGroup = home ? 0 : 1;
                 )}
                 {step.n === steps.length && (
                   <div class="step__actions">
-                    <Button href={localePath(locale, '/contact/#contact-call')} variant="primary">
+                    <Button href={contactInfo.callUrl || localePath(locale, '/contact/')} external={!!contactInfo.callUrl} variant="primary">
                       {action ?? menu.call}
                     </Button>
                     <Button href={localePath(locale, '/contact/#contact-form')} variant="secondary">
