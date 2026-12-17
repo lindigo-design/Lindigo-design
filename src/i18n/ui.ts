@@ -122,7 +122,8 @@ export const ui = {
         lead: 'Le coût du design UI/UX dépend des fonctionnalités, du nombre d’écrans, de la profondeur des recherches et de la complexité des parcours. Ces tarifs de départ vous aident à prévoir votre budget.',
         includedLabel: `Inclus dans le prix de départ${NBSP}:`,
         from: 'À partir de',
-        tax: 'HT',
+        // без «HT» біля цін: клієнт сприймав би це як «плюс 20 %» (прайс 17.12.2026); ПДВ не нараховується
+        tax: '',
         plans: [
           {
             title: 'Prototype d’un parcours clé',
@@ -141,7 +142,7 @@ export const ui = {
           {
             title: 'Design d’une application web',
             for: 'Pour les plateformes en ligne, les espaces personnels et les outils internes des entreprises.',
-            price: `9${NBSP}500${NBSP}€`,
+            price: `11${NBSP}000${NBSP}€`,
             items: ['Entretiens avec les utilisateurs ou analyse des données existantes', 'Structure des écrans et principaux parcours utilisateurs', `Jusqu’à 25${NBSP}écrans pour ordinateur et versions mobiles des écrans clés`, `Bibliothèque de composants${NBSP}: boutons, formulaires, tableaux et leurs états`, 'Prototype interactif et fichiers de design pour les développeurs', `3${NBSP}séries de modifications à chaque étape`],
             action: 'Discuter d’une application web',
           },
@@ -169,7 +170,7 @@ export const ui = {
           text: 'Répondez à quelques questions et voyez tout de suite le budget estimé de votre projet.',
           action: 'Estimer le coût',
         },
-        small: 'Tous les prix sont indiqués hors taxes (HT). TVA non applicable, art. 293 B du CGI.',
+        small: 'Les prix sont définitifs : TVA non applicable, art. 293 B du CGI.',
       },
       faq: {
         eyebrow: 'FAQ',
@@ -499,7 +500,7 @@ export const ui = {
         lead: 'UI/UX design costs depend on product features, screen count, research depth and user journey complexity. These starting prices help you plan your budget.',
         includedLabel: 'Included in the starting price:',
         from: 'From',
-        tax: 'excl. VAT',
+        tax: '',
         plans: [
           {
             title: 'Key User Flow Prototype',
@@ -518,7 +519,7 @@ export const ui = {
           {
             title: 'Web Application Design',
             for: 'For online platforms, user dashboards and internal company systems.',
-            price: '€9,500',
+            price: '€11,000',
             items: ['User interviews or analysis of existing data', 'Screen structure and key user flows', 'Up to 25 desktop screens and mobile versions of key screens', 'Component library: buttons, forms, tables and their states', 'Interactive prototype and design files for developers', '3 rounds of revisions at each stage'],
             action: 'Discuss a Web Application',
           },
@@ -544,7 +545,7 @@ export const ui = {
           text: 'Answer a few questions and see the estimated budget for your project right away.',
           action: 'Estimate the cost',
         },
-        small: 'All prices exclude VAT. TVA non applicable, art. 293 B du CGI.',
+        small: 'Prices are final: VAT is not charged. TVA non applicable, art. 293 B du CGI.',
       },
       faq: {
         eyebrow: 'FAQ',
@@ -865,7 +866,8 @@ export const ui = {
         lead: 'Вартість UI/UX дизайну залежить від функціональності продукту, кількості екранів, глибини досліджень та складності користувацьких сценаріїв. Нижче – орієнтири для планування бюджету.',
         includedLabel: 'Що входить у стартову ціну',
         from: 'від',
-        tax: 'HT',
+        // без «HT» біля цін: клієнт сприймав би це як «плюс 20 %» (прайс 17.12.2026); ПДВ не нараховується
+        tax: '',
         plans: [
           {
             title: 'Прототип ключового сценарію',
@@ -884,7 +886,7 @@ export const ui = {
           {
             title: 'Дизайн вебсервісу',
             for: 'Для онлайн-платформ, особистих кабінетів і внутрішніх систем компаній.',
-            price: `9${NBSP}500${NBSP}€`,
+            price: `11${NBSP}000${NBSP}€`,
             items: ['Інтерв’ю з користувачами або аналіз наявних даних', 'Структура екранів і основні сценарії користування', `До 25${NBSP}екранів для комп’ютера та мобільна версія ключових екранів`, 'Бібліотека компонентів: кнопки, форми, таблиці та їхні стани', 'Інтерактивний прототип і дизайн-файли для розробників', `3${NBSP}раунди правок на кожному етапі`],
             action: 'Обговорити вебсервіс',
           },
@@ -910,7 +912,7 @@ export const ui = {
           text: 'Дайте відповідь на кілька питань і одразу побачите орієнтовний бюджет свого проєкту.',
           action: 'Оцінити вартість',
         },
-        small: 'Усі ціни вказані без ПДВ (HT). TVA non applicable, art. 293 B du CGI.',
+        small: 'Ціни фінальні: ПДВ не нараховується. TVA non applicable, art. 293 B du CGI.',
       },
       faq: {
         eyebrow: 'FAQ',

@@ -19,8 +19,8 @@ test('UI/UX → Прототип, 10 екранів, звичайний', () => 
 
 test('UI/UX → Вебсервіс, 30 екранів (+5)', () => {
   const r = run('uiux', { type: 'webservice', screens: 30 });
-  assert.equal(r.total, 11000);
-  assert.deepEqual(range(r), [11000, 13750]);
+  assert.equal(r.total, 12500);
+  assert.deepEqual(range(r), [12500, 15650]);
 });
 
 test('UI/UX → Мобільний, 61 екран — індивідуальна оцінка', () => {
@@ -41,7 +41,7 @@ test('Сайт → Візитівка, лише дизайн, 5 стор., 1 м�
 
 test('Сайт → Лендинг: лічильника немає, тексти від студії +400', () => {
   const r = run('sites', { type: 'landing', pages: 7, copy: 'studio' });
-  assert.equal(r.total, 1900 + 400);
+  assert.equal(r.total, 1500 + 400);
 });
 
 test('Сайт → понад 20 сторінок — індивідуальна оцінка', () => {
@@ -60,6 +60,22 @@ test('Магазин → «Не знаю» рахується як Shopify з п
   assert.deepEqual(range(r), [5100, 6400]);
 });
 
+/* ---------- Прайс 17.12.2026 ---------- */
+
+test('Магазин → Shopify Старт 2 900 €, власний код 14 900 €', () => {
+  assert.deepEqual(range(run('shop', { platform: 'shopify_start' })), [2900, 3650]);
+  assert.deepEqual(range(run('shop', { platform: 'custom' })), [14900, 18650]);
+});
+
+test('Фото → Фото товарів 650 €, тривалість не питає', () => {
+  assert.deepEqual(range(run('content', { type: 'products', duration: 'multi' })), [650, 800]);
+});
+
+test('Сайт → Лендинг, лише дизайн 750 €; Брендинг → Логотип 1 100 €', () => {
+  assert.equal(run('sites', { type: 'landing', scope: 'design' }).total, 750);
+  assert.equal(run('branding', { type: 'logo' }).total, 1100);
+});
+
 test('Брендинг → Логотип + стиль + візитка', () => {
   const r = run('branding', { type: 'identity', media: ['card'] });
   assert.equal(r.total, 2750);
@@ -74,9 +90,9 @@ test('Фото → Повний день', () => {
   assert.deepEqual(range(run('content', { type: 'shoot', duration: 'full' })), [1250, 1550]);
 });
 
-test('Фото → Кілька днів — індивідуальна оцінка; пакет для соцмереж не питає тривалість', () => {
+test('Фото → Кілька днів — індивідуальна оцінка; предметна зйомка не питає тривалість', () => {
   assert.equal(run('content', { type: 'shoot', duration: 'multi' }).custom, true);
-  assert.deepEqual(range(run('content', { type: 'social', duration: 'multi' })), [950, 1200]);
+  assert.deepEqual(range(run('content', { type: 'creative', duration: 'multi' })), [750, 950]);
 });
 
 test('Пріоритет: разом × 1.25, обидві межі від нової суми', () => {
@@ -87,13 +103,13 @@ test('Пріоритет: разом × 1.25, обидві межі від но�
 
 test('Підтримка після запуску не входить у суму', () => {
   const r = run('sites', { type: 'landing', addons: ['support'] });
-  assert.equal(r.total, 1900);
+  assert.equal(r.total, 1500);
   assert.ok(r.lines.some((l) => l.kind === 'monthly'));
 });
 
 test('Друга платформа: +40 % від бази й екранів', () => {
   const r = run('uiux', { type: 'webservice', screens: 30, addons: ['platform2'] });
-  assert.equal(r.total, 11000 + 4400);
+  assert.equal(r.total, 12500 + 5000);
 });
 
 test('Округлення до 50 €', () => {
@@ -112,7 +128,7 @@ test('Сайт → доповнення «Потрібен ребрендинг�
 
 test('Бренд «Лише логотип» ховає «Потрібен логотип» — його ціна не рахується', () => {
   assert.equal(run('sites', { type: 'vitrine', addons: ['logo'], brand: 'logo' }).total, 3800);
-  assert.equal(run('sites', { type: 'vitrine', addons: ['logo'], brand: 'none' }).total, 3800 + 1600);
+  assert.equal(run('sites', { type: 'vitrine', addons: ['logo'], brand: 'none' }).total, 3800 + 1100);
 });
 
 test('Рекомендації: бренд і пріоритет', () => {

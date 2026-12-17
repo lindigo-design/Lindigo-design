@@ -2,6 +2,7 @@
  * Калькулятор орієнтовної вартості проєкту: усі ціни й коефіцієнти (специфікація «Калькулятор вартості», версія 3).
  * Кроки: 1 напрям, 2 параметри, 3 доповнення, 4 про проєкт, 5 темп, 6 контакти (форма, без питань конфігу).
  * Ціни звірені з таблицею «Ціноутворення Lindigo»: ставка 530 € / день, запас 20 %, округлення до 50 €.
+ * Оновлено за прайсом 17.12.2026 (лендинг, логотип, вебсервіс, магазини, контент на місяць, фото товарів).
  * Тексти (назви, підписи) — у src/i18n/calculator.ts за тими самими id; тут лише числа й логіка.
  *
  * draft: true — тестова ціна, якої ще немає в таблиці. Перед запуском їх не має лишитися:
@@ -90,9 +91,9 @@ export type ServiceId = (typeof serviceIds)[number];
 /** Кроки калькулятора; 6-й — форма контактів */
 export const STEP_COUNT = 6;
 
-/** Логотип з логобуком: та сама ціна в брендингу і як доповнення до сайту чи магазину */
-const LOGO_PRICE = 1600;
-/** Логотип + фірмовий стиль: та сама ціна в брендингу і як доповнення «Потрібен ребрендинг» */
+/** Логотип (з логобуком): та сама ціна в брендингу і як доповнення до сайту чи магазину. Прайс 17.12.2026 */
+const LOGO_PRICE = 1100;
+/** Візуальна айдентика (логотип + стиль): та сама ціна в брендингу і як доповнення «Потрібен ребрендинг» */
 const IDENTITY_PRICE = 2550;
 
 /* Питання про контекст (специфікація, розділ 5а): усі необов'язкові, на суму не впливають */
@@ -186,7 +187,7 @@ export const calculator = {
           options: [
             { id: 'prototype', price: 3200, includedUnits: 10 },
             { id: 'mobile', price: 8500, includedUnits: 20 },
-            { id: 'webservice', price: 9500, includedUnits: 25 },
+            { id: 'webservice', price: 11000, includedUnits: 25 },
           ],
         },
         { id: 'screens', kind: 'counter', role: 'extraUnits', step: 2, unitPrice: 300, customAbove: 60 },
@@ -221,7 +222,7 @@ export const calculator = {
           step: 2,
           defaultOption: 'landing',
           options: [
-            { id: 'landing', price: { full: 1900, design: 950 }, includedUnits: 1 },
+            { id: 'landing', price: { full: 1500, design: 750 }, includedUnits: 1 },
             { id: 'vitrine', price: { full: 3800, design: 1900 }, includedUnits: 5 },
             { id: 'corporate', price: { full: 6350, design: 3500 }, includedUnits: 10 },
           ],
@@ -278,8 +279,11 @@ export const calculator = {
           step: 2,
           defaultOption: 'shopify',
           options: [
+            // Shopify Старт: готова тема під бренд, до 30 товарів (прайс 17.12.2026)
+            { id: 'shopify_start', price: 2900 },
             { id: 'shopify', price: 5100 },
-            { id: 'custom', price: 8900 },
+            // з роботою розробника-партнера
+            { id: 'custom', price: 14900 },
             { id: 'unsure', price: 5100, advice: true },
           ],
         },
@@ -359,7 +363,10 @@ export const calculator = {
           options: [
             // ціна зйомки — з тривалості (наступне питання)
             { id: 'shoot', price: 0 },
-            { id: 'social', price: 950 },
+            // предметна зйомка: до 15 товарів у студії + 10 AI-сцен
+            { id: 'creative', price: 750 },
+            // фото товарів: до 25 товарів по 3 ракурси; окремої картки на сторінці немає, лише в калькуляторі
+            { id: 'products', price: 650 },
           ],
         },
         {

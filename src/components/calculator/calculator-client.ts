@@ -351,7 +351,7 @@ export function initCalculator(root: HTMLElement) {
     root.classList.toggle('is-custom', custom);
     els.customText.hidden = !custom;
     els.advice.hidden = !result.advice || custom;
-    els.meta.textContent = custom ? t.services[serviceId].title : `${t.summary.tax} · ${t.services[serviceId].title}`;
+    els.meta.textContent = custom || !t.summary.tax ? t.services[serviceId].title : `${t.summary.tax} · ${t.services[serviceId].title}`;
 
     if (custom) {
       cancelAnimationFrame(animFrame);
@@ -772,7 +772,7 @@ export function initCalculator(root: HTMLElement) {
       const hideAmount = result.custom && line.kind !== 'pace' && line.kind !== 'multiplier' && line.kind !== 'monthly';
       pairs.push({ k: name, v: hideAmount ? '' : amount, line: true });
     }
-    pairs.push({ k: t.estimate.total, v: result.custom ? t.summary.custom : `${rangeText(result.low, result.high)} ${t.summary.tax}` });
+    pairs.push({ k: t.estimate.total, v: result.custom ? t.summary.custom : `${rangeText(result.low, result.high)} ${t.summary.tax}`.trim() });
     // контекст парами в рядок, як у специфікації: «Сайт є · Бренд», «Початок · Термін», «Сума · Море чи гори»
     const groups: Record<string, number> = { start: 2, deadline: 2, budget: 3, sea: 3 };
     const url = normalizeUrl(field('site').value);
