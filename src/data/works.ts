@@ -33,12 +33,14 @@ export interface Work {
   types: WorkType[];
   sphere: WorkSphere;
   cover: ImageMetadata;
+  /** Вирівнювання обкладинки в картці (object-position), якщо не по центру */
+  coverPosition?: string;
 }
 
 export const workTitle = (w: Work, locale: Locale) => (typeof w.title === 'string' ? w.title : w.title[locale]);
 
 const works = {
-  fleursDeMatisa: { slug: 'fleurs-de-matisa', title: 'Fleurs de Matisa', types: ['branding'], sphere: 'flowers', cover: fleursDeMatisa },
+  fleursDeMatisa: { slug: 'fleurs-de-matisa', title: 'Fleurs de Matisa', types: ['branding'], sphere: 'flowers', cover: fleursDeMatisa, coverPosition: '50% 0' },
   coeurDeCafe: { slug: 'coeur-de-cafe', title: 'Cœur de café', types: ['branding'], sphere: 'restaurants', cover: coeurDeCafe },
   datatixx: { slug: 'datatixx', title: 'DataTixx', types: ['sites', 'branding'], sphere: 'finance', cover: datatixx },
   luigiContessi: { slug: 'luigi-contessi', title: 'Luigi Contessi', types: ['sites'], sphere: 'lifestyle', cover: luigiContessi },
