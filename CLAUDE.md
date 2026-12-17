@@ -19,12 +19,14 @@
 
 ## Публікація і адреси
 
-- Сайт публікується на GitHub Pages через GitHub Actions (`.github/workflows/deploy.yml`): пуш у `main` або ручний запуск.
-- Кінцева адреса — власний домен https://lindigo-design.com. Зараз там заглушка на WordPress; домен підключимо до GitHub Pages пізніше, коли сайт буде готовий.
-- Для власного домену: `site` у `astro.config.mjs` = `https://lindigo-design.com`, `base` не потрібен, у `public/` має лежати файл `CNAME` з цим доменом.
-- Тимчасове прев'ю до підключення домену: https://lindigo-design.github.io/Lindigo-design/ (`site: https://lindigo-design.github.io`, `base: /Lindigo-design`).
-- Режимом прев'ю керує змінна `PUBLIC_PREVIEW`: workflow збирає сайт з `PUBLIC_PREVIEW=true`. У цьому режимі `src/layouts/Base.astro` додає `<meta name="robots" content="noindex, nofollow">`.
-- Налаштування `site`, `base`, `CNAME` і workflow не змінювати без дозволу.
+- **Кінцевий хостинг — Hostinger** (рішення власниці): там працює PHP, тож форми надсилають листи самі, без сторонніх сервісів. Кінцева адреса — https://lindigo-design.com. Зараз там заглушка на WordPress; основний домен перемкнемо на новий сайт, коли він буде готовий.
+- Форми «Контакти» і калькулятора надсилають заявки PHP-скриптами з `public/api/` (`contact-request.php`, `calc-request.php`) через `mail()` хостингу: на contact@lindigo-design.com, від noreply@lindigo-design.com. Там, де PHP не працює (GitHub Pages), форма пропонує надіслати лист зі своєї пошти.
+- Збірки керуються змінними в `astro.config.mjs`:
+  - **кінцевий сайт** — без змінних: `site: https://lindigo-design.com`, без `base`, без noindex;
+  - **тестова копія на Hostinger** — `npm run build:hostinger` (`scripts/build-hostinger.mjs` ставить `PUBLIC_HOSTINGER_PREVIEW=true`): https://preview.lindigo-design.com, тека `/public_html/preview`, без `base`. Вміст `dist/` завантажується туди вручну;
+  - **тимчасова копія на GitHub Pages** — `PUBLIC_PREVIEW=true`, її збирає workflow (`.github/workflows/deploy.yml`) після пушу в `main` або ручного запуску: https://lindigo-design.github.io/Lindigo-design/ (`site: https://lindigo-design.github.io`, `base: /Lindigo-design`).
+- В обох тестових копіях `src/layouts/Base.astro` додає `<meta name="robots" content="noindex, nofollow">`.
+- Налаштування `site`, `base`, збірок і workflow не змінювати без дозволу.
 
 ## Робота з Git
 
