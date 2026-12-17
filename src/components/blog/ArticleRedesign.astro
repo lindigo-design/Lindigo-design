@@ -954,6 +954,14 @@ const lines = (s: string) => s.split('|').map(nb);
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-40);
     }
+    /* Англійська: «the guide» поруч із «REDESIGN» — без проміжку, трохи заходить на слово
+       (192 + 159 − 8 = 343 px з 350 на телефоні 390; рішення власниці 17.12.2026). На вужчих екранах переноситься */
+    :global(html[lang='en']) .ar__title-line--last {
+      column-gap: 0;
+    }
+    :global(html[lang='en']) .ar__script {
+      margin-left: calc(var(--space-8) * -1);
+    }
     /* Кнопка під закликом — на всю ширину екрана (рішення власниці, 17.12.2026) */
     .ar__cta {
       align-items: stretch;
