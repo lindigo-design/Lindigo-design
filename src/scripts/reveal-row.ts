@@ -9,6 +9,8 @@
  *
  * [data-reveal-each] — для карток у кілька рядів (напр. «Етапи»): кожна картка з'являється сама,
  * коли її верх дійшов до тієї самої межі. Картки, що дійшли одночасно (один ряд), — по черзі зліва направо.
+ * [data-reveal-group] — те саме для карток, що лежать не прямо в списку, а глибше (напр. колонки блогу):
+ * картки позначені [data-reveal-item]. Одночасні йдуть по черзі за положенням: згори вниз, зліва направо.
  */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -31,14 +33,19 @@ document.querySelectorAll<HTMLElement>('[data-reveal-row], [data-reveal-soft]').
   reveal();
 });
 
-document.querySelectorAll<HTMLElement>('[data-reveal-each]').forEach((list) => {
+document.querySelectorAll<HTMLElement>('[data-reveal-each], [data-reveal-group]').forEach((list) => {
   if (reduceMotion) return;
   const at = Number(list.dataset.revealAt) || 0.6;
-  let waiting = Array.from(list.children) as HTMLElement[];
+  const group = list.hasAttribute('data-reveal-group');
+  let waiting = (group ? Array.from(list.querySelectorAll('[data-reveal-item]')) : Array.from(list.children)) as HTMLElement[];
   let pending = 0;
   const reveal = () => {
     pending = 0;
     const now = waiting.filter((item) => item.getBoundingClientRect().top < window.innerHeight * at);
+    if (group) {
+      const pos = (el: HTMLElement) => el.getBoundingClientRect();
+      now.sort((a, b) => Math.round(pos(a).top - pos(b).top) || pos(a).left - pos(b).left);
+    }
     now.forEach((item, i) => {
       item.style.setProperty('--n', String(i));
       item.classList.add('is-visible');

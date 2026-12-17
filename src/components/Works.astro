@@ -7,6 +7,7 @@
  * Правило блоку: по одній найновішій роботі з кожного напряму (Сайт, Інтернет-магазин, Брендинг, Застосунок).
  * Роботи в ui[locale].works.items ідуть від найновішої; для кожного напряму береться перша.
  * Напрям без роботи показується вимкненою вкладкою з підписом «незабаром»; лічильник рахує тільки наявні кейси.
+ * Заголовок статичний (рішення власниці 17.12.2026); під час прокрутки сітка поступово піднімаються й проявляються ([data-scroll-rise] у global.css).
  * Фон — колір сторінки з однотонним шумом (замість фактури з макета, рішення власниці 13.12.2026).
  */
 import { Image } from 'astro:assets';
@@ -45,7 +46,7 @@ const navState = single ? { 'aria-disabled': 'true', 'aria-describedby': 'works-
     </a>
   </header>
 
-  <div class="works__grid">
+  <div class="works__grid" data-scroll-rise>
     <div class="works__tabs" role="tablist" aria-label={t.title}>
       {
         tabs.map(({ direction, item }) =>

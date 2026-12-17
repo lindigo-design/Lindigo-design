@@ -32,11 +32,15 @@ export interface AboutContent {
 }
 
 interface Props {
+  /** Поява під час прокрутки (src/scripts/reveal-in.ts); поки тільки на головній — рішення власниці 17.12.2026 */
+  motion?: boolean;
   locale: Locale;
   content?: AboutContent;
 }
 
-const { locale, content } = Astro.props;
+const { locale, content, motion = false } = Astro.props;
+// атрибути появи — тільки з motion
+const mv = (attrs: Record<string, string>) => (motion ? attrs : {});
 const t = ui[locale].about;
 // соцмережі в порядку макета: Behance, Instagram, LinkedIn
 const socials = content
@@ -93,19 +97,20 @@ const fit = content?.fit ?? chars * 0.78;
   <div class="about__bottom grid">
     <div class="about__text">
       <!-- вступ проявляється під час гортання (рішення Яни 23.11.2026) -->
-      <p class="about__intro" data-reveal-text><RevealWords text={keepLastWords(content?.intro ?? t.intro)} /></p>
-      <div class="about__body">
-        {(content?.text ?? t.text).map((p) => <p data-reveal-text><RevealWords text={keepLastWords(p)} /></p>)}
+      <!-- з motion: вступ — слова по черзі піднімаються, абзаци проявляються цілим блоком -->
+      {motion ? <p class="about__intro" data-split>{keepLastWords(content?.intro ?? t.intro)}</p> : <p class="about__intro" data-reveal-text><RevealWords text={keepLastWords(content?.intro ?? t.intro)} /></p>}
+      <div class="about__body" {...mv({ 'data-reveal-block': '' })}>
+        {(content?.text ?? t.text).map((p) => (motion ? <p>{keepLastWords(p)}</p> : <p data-reveal-text><RevealWords text={keepLastWords(p)} /></p>))}
       </div>
       {
         !content && (
-          <a class="about__more" href={localePath(locale, '/studio/')}>
+          <a class="about__more" href={localePath(locale, '/studio/')} {...mv({ 'data-reveal-block': '' })}>
             {t.more}
             <ArrowHand class="about__arrow" width="69" height="45" aria-hidden="true" />
           </a>
         )
       }
-      <ul class="about__social">
+      <ul class="about__social" {...mv({ 'data-reveal-block': '' })}>
         {
           socials.map((s) => (
             <li>
@@ -122,7 +127,7 @@ const fit = content?.fit ?? chars * 0.78;
     <!-- рукописний напис унизу, заходить на портрет (рішення власниці 15.12.2026, як у макеті «Засновниці») -->
     <p class="about__script" data-script aria-hidden="true">{content?.script ?? 'our story'}</p>
 
-    <div class="about__photo">
+    <div class="about__photo" {...mv({ 'data-reveal-clip': '' })}>
       <Image src={portrait} alt={content?.alt ?? ''} widths={[480, 720, 1440]} sizes="(max-width: 900px) 100vw, 45vw" loading="lazy" />
     </div>
   </div>
@@ -262,7 +267,9 @@ const fit = content?.fit ?? chars * 0.78;
     letter-spacing: var(--text-body-xl--letter-spacing);
   }
 
+  /* з motion: абзаци чекають, поки вступ над ними почне проявлятися по словах (рішення власниці 17.12.2026) */
   .about__body {
+    --reveal-delay: 0.7s;
     display: flex;
     flex-direction: column;
     gap: var(--space-32);
@@ -420,6 +427,7 @@ const fit = content?.fit ?? chars * 0.78;
 </style>
 
 <script>
+  import '../scripts/reveal-in';
   import '../scripts/reveal-text';
   import '../scripts/draw-line';
 </script>

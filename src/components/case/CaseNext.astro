@@ -3,6 +3,7 @@
  * «Наступний проєкт» унизу кейса (Figma «Кейс … · Editorial», 14 Наступний проєкт; 14.12.2026).
  * Лінія згори. Мітка і посилання «Усі роботи» (акцентне, зі стрілкою в колі), назва проєкту Display XL
  * великими літерами, унизу ліворуч — напрями (Label) і кнопка «Дивитися кейс», праворуч — обкладинка 776 × 440.
+ * Поява: усе стоїть, крім напрямів із кнопкою — піднімаються цілим блоком (reveal-in.ts).
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -35,7 +36,7 @@ const link = localePath(locale, href);
   <h2 class="kn__title" id="kn-title">{t.title}</h2>
 
   <div class="kn__bottom">
-    <div class="kn__desc">
+    <div class="kn__desc" data-reveal-block>
       <p class="kn__tags">{t.tags}</p>
       <Button href={link} variant="secondary" arrow>{t.link}</Button>
     </div>
@@ -44,6 +45,10 @@ const link = localePath(locale, href);
     </a>
   </div>
 </section>
+
+<script>
+  import '../../scripts/reveal-in';
+</script>
 
 <style>
   .kn {

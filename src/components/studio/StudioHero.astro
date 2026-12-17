@@ -42,7 +42,7 @@ const card = { slug: 'founder', title: t.card.name, cover: founderCover, href: '
   <HeroPaint />
 
   <div class="sth__head">
-    <div class="sth__meta">
+    <div class="sth__meta" data-intro="meta">
       <nav class="sth__crumbs" aria-label={t.crumbsLabel}>
         <ol>
           <li><a href={localePath(locale, '/')}>{t.crumbs[0]}</a></li>
@@ -53,18 +53,18 @@ const card = { slug: 'founder', title: t.card.name, cover: founderCover, href: '
     </div>
 
     <h1 class="sth__title" id="sth-title">
-      <span class="sth__word">{t.title[0]}<span class="sth__script" data-script aria-hidden="true">with intent</span></span>
+      <span class="sth__word" data-intro="title">{t.title[0]}<span class="sth__script" data-script aria-hidden="true" data-intro="script">with intent</span></span>
       {' '}
-      <span class="sth__sub">{t.title[1]}</span>
+      <span class="sth__sub" data-intro="title-2">{t.title[1]}</span>
     </h1>
 
-    <p class="sth__label sth__tags">{t.tags}</p>
+    <p class="sth__label sth__tags" data-intro="sub">{t.tags}</p>
   </div>
 
-  <div class="sth__bottom">
+  <div class="sth__bottom" data-intro-card>
     <div class="sth__intro">
-      <p class="sth__lead">{keepLastWords(t.lead)}</p>
-      <div class="sth__actions">
+      <p class="sth__lead" data-intro="lead" data-intro-line data-split>{keepLastWords(t.lead)}</p>
+      <div class="sth__actions" data-intro="actions">
         <Button href={localePath(locale, '/contact/')} variant="primary">{buttons.primary}</Button>
         <Button href={localePath(locale, '/realisations/')} variant="secondary">{buttons.secondary}</Button>
       </div>
@@ -386,3 +386,8 @@ const card = { slug: 'founder', title: t.card.name, cover: founderCover, href: '
     }
   }
 </style>
+
+<script>
+  // Поява першого екрана: опис по словах ([data-intro] у global.css)
+  import '../../scripts/reveal-in';
+</script>

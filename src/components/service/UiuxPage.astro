@@ -43,9 +43,9 @@ const cta = { ...t.cta, message: common.ctaPrimary, call: common.ctaSecondary };
     <ServiceMarquee services={t.hero.tags} servicesLabel={t.hero.tagsLabel} industries={t.hero.industries} industriesLabel={t.hero.industriesLabel} />
     <ServiceAudience content={t.audience} />
     <ServiceProjects locale={locale} id="projects" />
-    <Process locale={locale} content={t.stages} photo={stagesPhoto} />
+    <Process locale={locale} content={t.stages} photo={stagesPhoto} motion />
     <ServicePricing locale={locale} content={pricing} bannerHref={localePath(locale, '/contact/')} />
-    <Faq locale={locale} content={t.faq} />
+    <Faq locale={locale} content={t.faq} motion />
     <Cta locale={locale} content={cta} photo={ctaTulip} photoPosition="50% 9%" links={{ message: '/contact/', call: '/contact/#message' }} />
   </main>
   <Footer locale={locale} path={path} />

@@ -26,7 +26,7 @@ const { locale, content: t, fit, fitPhone } = Astro.props;
   <HeroPaint />
 
   <div class="kh__head">
-    <div class="kh__meta">
+    <div class="kh__meta" data-intro="meta">
       <nav class="kh__crumbs" aria-label={t.crumbsLabel}>
         <ol>
           <li><a href={localePath(locale, '/realisations/')}>{t.crumbs[0]}</a></li>
@@ -38,16 +38,16 @@ const { locale, content: t, fit, fitPhone } = Astro.props;
 
     <div class="kh__lines">
       <h1 class="kh__title" id="kh-title">
-        <span class="kh__line">{t.title[0]}</span>
-        <span class="kh__line kh__line--indent">{t.title[1]}</span>
+        <span class="kh__line" data-intro="title">{t.title[0]}</span>
+        <span class="kh__line kh__line--indent" data-intro="title-2">{t.title[1]}</span>
       </h1>
-      <span class="kh__script" aria-hidden="true">{t.script}</span>
+      <span class="kh__script" aria-hidden="true" data-intro="script">{t.script}</span>
     </div>
   </div>
 
-  <p class="kh__lead">{keepLastWords(t.lead)}</p>
+  <p class="kh__lead" data-intro="lead" data-split>{keepLastWords(t.lead)}</p>
 
-  <dl class="kh__facts">
+  <dl class="kh__facts" data-intro="facts">
     {
       t.facts.map((f) => (
         <div class="kh__fact">
@@ -267,3 +267,8 @@ const { locale, content: t, fit, fitPhone } = Astro.props;
     }
   }
 </style>
+
+<script>
+  // Поява першого екрана: опис по словах ([data-intro] у global.css)
+  import '../../scripts/reveal-in';
+</script>

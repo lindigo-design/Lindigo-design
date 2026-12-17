@@ -6,6 +6,7 @@
  * Поля в рамці, як на «Контактах» (так просила власниця для форм сайту, 14.12.2026), а не з лінією знизу, як у макеті.
  * Лист надсилає той самий public/api/contact-request.php, що й форма «Контактів»; логіка — case-form-client.ts.
  * Тексти полів, помилок і подяки — спільні з «Контактами» (src/i18n/contact.ts).
+ * Поява: абзац заклику з'являється по словах, посилання піднімається; мітка, заголовок і форма стоять (reveal-in.ts).
  */
 import Button from '../Button.astro';
 import Field from '../Field.astro';
@@ -46,8 +47,8 @@ const texts = {
   <div class="kf__call">
     <p class="kf__label">{t.label}</p>
     <h2 class="kf__title" id="kf-title">{t.title}</h2>
-    <p class="kf__text">{keepLastWords(t.text)}</p>
-    <a class="kf__link" href={localePath(locale, '/contact/')}>
+    <p class="kf__text" data-split>{keepLastWords(t.text)}</p>
+    <a class="kf__link" data-reveal-block href={localePath(locale, '/contact/')}>
       <span>{t.other}</span>
       <ArrowHand class="kf__arrow" width="69" height="45" aria-hidden="true" />
     </a>
@@ -89,6 +90,7 @@ const texts = {
 <script>
   import { initCaseForm } from './case-form-client';
   document.querySelectorAll<HTMLElement>('[data-case-form]').forEach(initCaseForm);
+  import '../../scripts/reveal-in';
 </script>
 
 <style>

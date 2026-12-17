@@ -4,6 +4,7 @@
  * Фон: темний ранункулюс на 20 % (однаковий в обох темах). Заголовок блоку — спільний StudioHead.
  * Нижче дві колонки: ліворуч чорно-біле фото 435 × 582 (притиснуте донизу) з рукописним «first light»
  * (Script M, акцент на 50 %; декор, однаковий для всіх мов), праворуч 664 — текст Body XL.
+ * Поява під час прокрутки (reveal-in.ts): фото відкривається знизу, вступ — по словах, решта тексту — блоком; заголовок статичний.
  */
 import { Image } from 'astro:assets';
 import StudioHead from './StudioHead.astro';
@@ -31,15 +32,15 @@ const fit: Record<Locale, number> = { uk: 7.8, fr: 9.5, en: 9.4 };
 
   <div class="st-hist__cols">
     <div class="st-hist__figure">
-      <div class="st-hist__photo">
+      <div class="st-hist__photo" data-reveal-clip>
         <Image src={photo} alt="" widths={[435, 870, 1305]} sizes="(max-width: 1100px) 100vw, 435px" loading="lazy" />
       </div>
       <span class="st-hist__script" data-script aria-hidden="true">first light</span>
     </div>
 
     <div class="st-hist__text">
-      <p>{keepLastWords(t.lead)}</p>
-      <div class="st-hist__more">
+      <p data-split>{keepLastWords(t.lead)}</p>
+      <div class="st-hist__more" data-reveal-block>
         {t.text.map((p) => <p>{keepLastWords(p)}</p>)}
       </div>
     </div>
@@ -189,3 +190,7 @@ const fit: Record<Locale, number> = { uk: 7.8, fr: 9.5, en: 9.4 };
     }
   }
 </style>
+
+<script>
+  import '../../scripts/reveal-in';
+</script>

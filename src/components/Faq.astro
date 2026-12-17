@@ -17,6 +17,8 @@ import DrawLine from './DrawLine.astro';
 type FaqItem = { q: string; a: string; link?: { lead: string; text: string; path: string } };
 
 interface Props {
+  /** Поява під час прокрутки (src/scripts/reveal-in.ts); поки тільки на головній — рішення власниці 17.12.2026 */
+  motion?: boolean;
   locale: Locale;
   /** Питання для іншої сторінки (напр. FAQ сторінки послуги); без них — FAQ головної.
    *  Назва блоку на всьому сайті одна — «FAQ / Часті питання» (рішення власниці, 15.12.2026),
@@ -24,7 +26,9 @@ interface Props {
   content?: { eyebrow?: string; title?: string; items: FaqItem[]; ask?: { title: string; text: string; link?: string } };
 }
 
-const { locale, content } = Astro.props;
+const { locale, content, motion = false } = Astro.props;
+// атрибути появи — тільки з motion
+const mv = (attrs: Record<string, string>) => (motion ? attrs : {});
 const base = ui[locale].faq;
 const t = { eyebrow: base.eyebrow, title: base.title, items: (content?.items ?? base.items) as FaqItem[] };
 const ask = { ...base.ask, ...(content?.ask ?? {}) };
@@ -45,7 +49,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </header>
 
   <div class="faq__body">
-    <aside class="faq__ask">
+    <aside class="faq__ask" {...mv({ 'data-reveal-block': '' })}>
       <p class="faq__ask-title">{ask.title}</p>
       <p class="faq__ask-text">{keepLastWords(ask.text)}</p>
       <a class="faq__more" href={localePath(locale, '/contact/#message')}>
@@ -54,7 +58,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </a>
     </aside>
 
-    <div class="faq__list">
+    <div class="faq__list" {...mv({ 'data-reveal-block': '' })}>
       {
         t.items.map((item, i) => (
           <details class="faq__item" open={i === 0} name="faq">
@@ -425,6 +429,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </style>
 
 <script>
+  import '../scripts/reveal-in';
   import '../scripts/draw-line';
   // Відкрите одне питання за раз (у браузерах без атрибута name у <details>)
   document.querySelectorAll<HTMLElement>('[data-faq]').forEach((root) => {

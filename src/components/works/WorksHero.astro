@@ -40,7 +40,7 @@ const { locale, content: t, fit = worksFit, actions, card } = Astro.props;
   <HeroPaint />
 
   <div class="wh__head">
-    <div class="wh__meta">
+    <div class="wh__meta" data-intro="meta">
       <nav class="wh__crumbs" aria-label={t.crumbsLabel}>
         <ol>
           <li><a href={localePath(locale, '/')}>{t.crumbs[0]}</a></li>
@@ -51,15 +51,15 @@ const { locale, content: t, fit = worksFit, actions, card } = Astro.props;
     </div>
 
     <div class="wh__row">
-      <h1 class="wh__title" id="wh-title">{t.title}</h1>
-      <span class="wh__script" aria-hidden="true">{t.script}</span>
+      <h1 class="wh__title" id="wh-title" data-intro="title">{t.title}</h1>
+      <span class="wh__script" aria-hidden="true" data-intro="script">{t.script}</span>
     </div>
   </div>
 
-  <div class="wh__bottom">
+  <div class="wh__bottom" data-intro-card>
     <div class="wh__intro">
-      <p class="wh__lead">{keepLastWords(t.lead)}</p>
-      <div class="wh__actions">
+      <p class="wh__lead" data-intro="lead" data-intro-line data-split>{keepLastWords(t.lead)}</p>
+      <div class="wh__actions" data-intro="actions">
         {actions.map((a, i) => (
           <Button href={a.href} variant={i === 0 ? 'primary' : 'secondary'}>{a.label}</Button>
         ))}
@@ -312,3 +312,8 @@ const { locale, content: t, fit = worksFit, actions, card } = Astro.props;
     }
   }
 </style>
+
+<script>
+  // Поява першого екрана: опис по словах ([data-intro] у global.css)
+  import '../../scripts/reveal-in';
+</script>

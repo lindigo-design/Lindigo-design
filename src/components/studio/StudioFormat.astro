@@ -4,6 +4,7 @@
  * світла 109:52626; 15.12.2026). Заголовок блоку — спільний StudioHead.
  * Тло — фото маків з прозорістю 20 % (як у Figma; власниця замінила фото 15.12.2026, щоб не повторювалося у футері).
  * Нижче: ліворуч (435) «Франція · дистанційно» (H4) і короткий опис, праворуч (779) три абзаци; усі тексти Body L.
+ * Поява під час прокрутки (reveal-in.ts): обидві колонки піднімаються блоком, права трохи пізніше; заголовок статичний.
  */
 import { Image } from 'astro:assets';
 import StudioHead from './StudioHead.astro';
@@ -28,11 +29,11 @@ const fit: Record<Locale, number> = { uk: 8.3, fr: 8.8, en: 8.6 };
   <StudioHead eyebrow={t.eyebrow} title={t.title} id="st-fmt-title" fit={fit[locale]} />
 
   <div class="st-fmt__cols">
-    <div class="st-fmt__place">
+    <div class="st-fmt__place" data-reveal-block>
       <h3 class="st-fmt__heading">{t.place}</h3>
       <p class="st-fmt__p">{keepLastWords(t.placeText)}</p>
     </div>
-    <div class="st-fmt__text">
+    <div class="st-fmt__text" data-reveal-block style="--reveal-delay: 0.15s">
       {t.text.map((p) => <p class="st-fmt__p">{keepLastWords(p)}</p>)}
     </div>
   </div>
@@ -133,3 +134,7 @@ const fit: Record<Locale, number> = { uk: 8.3, fr: 8.8, en: 8.6 };
     }
   }
 </style>
+
+<script>
+  import '../../scripts/reveal-in';
+</script>

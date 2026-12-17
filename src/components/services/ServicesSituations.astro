@@ -10,6 +10,7 @@
  * Телефон (до 640 px): акордеон — рішення розкривається під обраною ситуацією (aria-expanded замість вкладок).
  * «Дивитися напрям» — плавна прокрутка до цього напряму на сторінці (якорі #uiux, #sites, #shops, #branding, #content).
  * Обрана ситуація — акцентна (лінія, номер і текст); наведення й фокус — текст акцентний, як в обраної.
+ * Поява під час прокрутки (reveal-in.ts): тільки вступний абзац — по словах; заголовок, гасло й вкладки статичні.
  */
 import { Image } from 'astro:assets';
 import ArrowHand from '../HandArrow.astro';
@@ -37,7 +38,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="situations__main">
     <div class="situations__intro">
       <p class="situations__slogan">{t.title}</p>
-      <p class="situations__lead">{keepLastWords(t.lead)}</p>
+      <p class="situations__lead" data-split>{keepLastWords(t.lead)}</p>
     </div>
 
     <div class="situations__body">
@@ -347,6 +348,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </style>
 
 <script>
+  import '../../scripts/reveal-in';
+
   const phone = window.matchMedia('(max-width: 640px)');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 

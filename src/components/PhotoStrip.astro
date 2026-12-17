@@ -23,10 +23,14 @@ import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
 import RevealWords from './RevealWords.astro';
 
 interface Props {
+  /** Поява під час прокрутки (src/scripts/reveal-in.ts); поки тільки на головній — рішення власниці 17.12.2026 */
+  motion?: boolean;
   locale: Locale;
 }
 
-const { locale } = Astro.props;
+const { locale, motion = false } = Astro.props;
+// атрибути появи — тільки з motion
+const mv = (attrs: Record<string, string>) => (motion ? attrs : {});
 const t = ui[locale].photos;
 // Абзац — опис напряму «Фото й контент» з «Напрямів» (останній пункт), щоб текст був один на весь сайт
 const directions = ui[locale].directions.items;
@@ -40,12 +44,12 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
       <p>{t.eyebrow}</p>
     </div>
     <h2 class="photos__title" id="photos-title">{t.title}</h2>
-    <!-- Проявляється під час гортання, як у «Принципах» і «Про студію» -->
-    <p class="photos__lead" data-reveal-text><RevealWords text={keepLastWords(lead)} /></p>
+    <!-- Без motion проявляється під час гортання (слова з сірих стають основного кольору), з motion — слова по черзі піднімаються -->
+    {motion ? <p class="photos__lead" data-split>{keepLastWords(lead)}</p> : <p class="photos__lead" data-reveal-text><RevealWords text={keepLastWords(lead)} /></p>}
   </div>
 
   <div class="photos__gallery">
-    <ul class="photos__kinds">
+    <ul class="photos__kinds" {...mv({ 'data-reveal-block': '' })}>
       {
         t.kinds.map((kind) => (
           <li>
@@ -57,7 +61,7 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
     </ul>
 
     <!-- Стрічка гортається; tabindex — щоб її можна було гортати стрілками з клавіатури -->
-    <ul class="photos__strip" aria-label={t.strip} tabindex="0" data-photo-strip>
+    <ul class="photos__strip" aria-label={t.strip} tabindex="0" data-photo-strip {...mv({ 'data-reveal-block': '' })}>
       {
         photos.map((src) => (
           <li class="photos__item">
@@ -67,7 +71,7 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
       }
     </ul>
 
-    <div class="photos__bottom">
+    <div class="photos__bottom" {...mv({ 'data-reveal-block': '' })}>
       <a class="photos__more" href={localePath(locale, '/services/photo/')}>
         {t.more}
         <ArrowHand class="photos__arrow" width="69" height="45" aria-hidden="true" />
@@ -373,6 +377,7 @@ const photos = [photo1, photo2, photo3, photo4, photo5, photo6];
 </style>
 
 <script>
+  import '../scripts/reveal-in';
   import '../scripts/reveal-text';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

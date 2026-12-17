@@ -8,6 +8,7 @@
  * Праворуч: опис Body L, фото проєкту з підписом і «Що входить» — пункти у дві колонки (назва SemiBold + опис, лінія згори).
  * Посилання «Детальніше» — на сторінку напряму (поки що там заглушка, крім UI/UX).
  * Телефон: картки накладаються одна на одну, як на головній (спільний stackCards).
+ * Поява під час прокрутки (reveal-in.ts): тільки вступний абзац — по словах; заголовок, гасло й картки статичні.
  */
 import { Image } from 'astro:assets';
 import ArrowHand from '../HandArrow.astro';
@@ -36,7 +37,7 @@ const scripts: Record<DirectionKey, string> = { uiux: 'clear', sites: 'ready', s
   <div class="sv-dirs__main">
     <div class="sv-dirs__intro">
       <p class="sv-dirs__slogan">{t.title}</p>
-      <p class="sv-dirs__lead">{keepLastWords(t.lead)}</p>
+      <p class="sv-dirs__lead" data-split>{keepLastWords(t.lead)}</p>
     </div>
 
     <ol class="sv-dirs__list">
@@ -360,6 +361,7 @@ const scripts: Record<DirectionKey, string> = { uiux: 'clear', sites: 'ready', s
 
 <script>
   import { stackCards } from '../../scripts/stack-cards';
+  import '../../scripts/reveal-in';
 
   /* Телефон: напрями накладаються один на одного (на комп'ютері прилипає ліва колонка, тож стосу там немає) */
   document.querySelectorAll<HTMLElement>('.sv-dirs__list').forEach((list) => {

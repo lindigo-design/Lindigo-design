@@ -16,6 +16,8 @@ import datatixx from '../assets/works/datatixx.jpg';
 import { keepLastWords, localePath, ui, type Locale } from '../i18n/ui';
 
 interface Props {
+  /** Поява під час прокрутки (src/scripts/reveal-in.ts); поки тільки на головній — рішення власниці 17.12.2026 */
+  motion?: boolean;
   locale: Locale;
   /** Фонове фото тюльпанів (за замовчуванням є) */
   background?: boolean;
@@ -24,7 +26,9 @@ interface Props {
   variant?: 'wide' | 'square';
 }
 
-const { locale, background = true, variant = 'wide' } = Astro.props;
+const { locale, background = true, variant = 'wide', motion = false } = Astro.props;
+// атрибути появи — тільки з motion
+const mv = (attrs: Record<string, string>) => (motion ? attrs : {});
 const t = ui[locale].reviews;
 const images: Record<string, ImageMetadata> = { datatixx };
 const total = t.items.length;
@@ -61,7 +65,7 @@ const [open, close] = marks[locale];
       ))
     }
 
-    <div class="reviews__nav">
+    <div class="reviews__nav" {...mv({ 'data-reveal-block': '' })}>
       {
         t.items.map((item, i) => (
           <a class="reviews__case" href={localePath(locale, `/realisations/${item.slug}/`)} hidden={i !== 0} data-case-link>
@@ -82,7 +86,7 @@ const [open, close] = marks[locale];
     </div>
   </div>
 
-  <div class="reviews__media">
+  <div class="reviews__media" {...mv({ 'data-reveal-clip': '' })}>
     {
       t.items.map((item, i) => (
         <Image
@@ -393,6 +397,7 @@ const [open, close] = marks[locale];
 </style>
 
 <script>
+  import '../scripts/reveal-in';
   document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((root) => {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
     const media = Array.from(root.querySelectorAll<HTMLElement>('[data-slide-media]'));

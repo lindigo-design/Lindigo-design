@@ -4,6 +4,7 @@
  * Шапка: мітка і назва акаунта (стиль H2) ліворуч, «Підписатися» праворуч; під нею чотири квадратні пости.
  * Пости — фото з макета, не підтягуються з Instagram автоматично.
  * Мітка — заголовок блоку (h2): назва акаунта лишається як є, без Title Case.
+ * Поява під час прокрутки: мітка й назва акаунта статичні, «Підписатися» й ряд постів піднімаються (src/scripts/reveal-in.ts).
  */
 import { Image } from 'astro:assets';
 import ArrowLink from '../ArrowLink.astro';
@@ -30,10 +31,10 @@ const posts = [post1, post2, post3, post4];
       <h2 class="wi__label" id="wi-title">{t.label}</h2>
       <p class="wi__handle">{handle}</p>
     </div>
-    <ArrowLink href={instagram} target="_blank" rel="noopener">{t.link}</ArrowLink>
+    <ArrowLink href={instagram} target="_blank" rel="noopener" data-reveal-block>{t.link}</ArrowLink>
   </div>
 
-  <ul class="wi__posts" role="list">
+  <ul class="wi__posts" role="list" data-reveal-block>
     {
       posts.map((p) => (
         <li class="wi__post">
@@ -124,3 +125,7 @@ const posts = [post1, post2, post3, post4];
     }
   }
 </style>
+
+<script>
+  import '../../scripts/reveal-in';
+</script>
