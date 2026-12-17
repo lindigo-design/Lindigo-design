@@ -49,6 +49,10 @@ const ADDRESS_FR = '1625 rue de Coquereaumont, 76690 Saint-Georges-sur-Fontaine,
 const ADDRESS_UK = '1625 rue de Coquereaumont, 76690 Saint-Georges-sur-Fontaine, Франція';
 const HOST = 'Hostinger International Limited';
 const HOST_ADDRESS = '61 Lordou Vironos Street, 6023 Larnaca';
+/** Телефон і e-mail — з офіційних сторінок Hostinger (registrar-information, terms of service), 17.12.2026.
+ *  Сервери: IP сайту в мережі Hostinger (AS47583), Париж; сайт віддається через Hostinger CDN */
+const HOST_PHONE = '[+370 645 03378](tel:+37064503378)';
+const HOST_MAIL = '[compliance@hostinger.com](mailto:compliance@hostinger.com)';
 const CNIL = '[www.cnil.fr](https://www.cnil.fr)';
 const CNIL_COMPLAINT = 'https://www.cnil.fr/fr/plaintes';
 
@@ -86,8 +90,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           blocks: [
             { p: `Le site est hébergé par **${HOST}**, ${HOST_ADDRESS}, Chypre.` },
             { p: '[hostinger.com](https://www.hostinger.com)' },
-            { p: '{{À COMPLÉTER : numéro de téléphone officiel de l’hébergeur}}' },
-            { p: '{{À COMPLÉTER : pays d’hébergement du site}}' },
+            { dl: [['Téléphone', HOST_PHONE], ['E-mail', HOST_MAIL], ['Serveurs', 'France (Paris)']] },
           ],
         },
         {
@@ -107,7 +110,6 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                 ['Conception et design du site', 'Lindigo Design Studio'],
                 ['Police Unbounded', `The Unbounded Project Authors — ${OFL}`],
                 ['Police Mulish', `The Mulish Project Authors — ${OFL}`],
-                ['Police Martian Mono', `The Martian Mono Project Authors (Evil Martians) — ${OFL}`],
                 ['Police Rockidate', 'GranzCreative — licence commerciale Envato Elements'],
                 ['Photographies et images', 'Yana Levchenko, Lindigo Design'],
               ],
@@ -165,14 +167,15 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           blocks: [
             { p: 'Nous recueillons les informations que vous nous communiquez directement lorsque vous utilisez nos formulaires.' },
             { h3: 'Formulaire de contact' },
-            { p: 'Votre nom et votre adresse e-mail sont obligatoires. Sans ces informations, nous ne pouvons pas traiter votre demande via ce formulaire. Vous pouvez aussi préciser le service qui vous intéresse, votre entreprise, votre site internet et votre budget estimé, écrire un message et joindre des fichiers. Ces champs sont facultatifs.' },
+            { p: 'Votre nom, votre adresse e-mail et un message d’au moins 20 caractères sont obligatoires. Sans ces informations, nous ne pouvons pas traiter votre demande via ce formulaire. Vous pouvez aussi préciser le service qui vous intéresse, votre entreprise, votre site internet et votre budget estimé, et joindre un fichier. Ces champs sont facultatifs.' },
+            { p: 'Le formulaire en bas des pages de projets recueille les mêmes informations : votre nom et votre adresse e-mail sont obligatoires, votre entreprise, votre site internet et votre message sont facultatifs.' },
             { h3: 'Estimation du prix d’un projet' },
             { p: 'Lorsque vous envoyez une demande via le calculateur, nous pouvons recevoir le type de prestation, les caractéristiques du projet, les délais, votre budget, votre nom, votre adresse e-mail et votre message.' },
-            { p: '{{À COMPLÉTER : champs obligatoires du calculateur et conséquences si ces informations ne sont pas fournies}}' },
+            { p: 'Votre nom et votre adresse e-mail sont obligatoires : sans eux, la demande ne peut pas être envoyée. Votre site internet et votre commentaire sont facultatifs.' },
             { h3: 'Prise de rendez-vous' },
-            { p: '{{À COMPLÉTER : service de réservation utilisé, données recueillies et fonctionnement, ou supprimer cette rubrique}}' },
+            { p: 'Le site n’utilise pas de service de réservation en ligne. Le bouton « Réserver un appel » mène au formulaire de contact : nous convenons ensuite d’un rendez-vous avec vous par e-mail.' },
             { h3: 'Données techniques et statistiques' },
-            { p: '{{À COMPLÉTER : données techniques enregistrées par l’hébergement et éventuel outil de mesure d’audience}}' },
+            { p: 'Le site n’utilise aucun outil de mesure d’audience ni de statistiques de visite. Comme tout serveur web, celui de notre hébergeur enregistre automatiquement certaines données techniques à chaque visite (adresse IP, date et heure, page demandée, type de navigateur) dans des journaux de connexion. Ces journaux servent au fonctionnement et à la sécurité du site. Nous ne les utilisons pas pour mesurer l’audience ni pour vous identifier.' },
             { p: 'Joignez uniquement les documents utiles à votre demande. Évitez les informations personnelles sensibles qui ne sont pas nécessaires à votre projet.' },
           ],
         },
@@ -195,7 +198,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                   ['Étudier votre projet et préparer une proposition en vue d’un contrat avec vous', 'Mesures précontractuelles – article 6(1)(b) du RGPD'],
                   ['Répondre à une question générale', 'Intérêt légitime à répondre aux demandes reçues – article 6(1)(f) du RGPD'],
                   ['Échanger avec vous lorsque vous représentez une entreprise', 'Intérêt légitime à gérer les demandes professionnelles et les échanges commerciaux – article 6(1)(f) du RGPD'],
-                  ['Autres services', '{{À COMPLÉTER : finalités et bases légales des éventuels services supplémentaires}}'],
+                  ['Journaux techniques du serveur', 'Intérêt légitime à assurer le fonctionnement et la sécurité du site – article 6(1)(f) du RGPD'],
                 ],
               },
             },
@@ -218,14 +221,14 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
             { p: 'Ces prestataires peuvent traiter les données nécessaires au fonctionnement de leurs services, dans le cadre de leurs missions techniques.' },
             { p: `Les informations envoyées par les formulaires sont reçues par e-mail à l’adresse ${MAIL}. Le site ne dispose pas d’une base de données distincte pour conserver ces demandes.` },
             { p: 'Nous ne vendons pas vos données personnelles et ne les transmettons pas à des tiers à des fins publicitaires.' },
-            { p: '{{À COMPLÉTER : éventuels autres destinataires et sous-traitants liés aux services supplémentaires du site}}' },
+            { p: 'Le site n’a recours à aucun autre prestataire : pas d’outil d’analyse d’audience, de publicité, de réservation en ligne ni de service tiers intégré.' },
           ],
         },
         {
           title: 'Vos données sont-elles transférées en dehors de l’Union européenne ?',
           blocks: [
             { p: `Notre hébergeur, ${HOST}, est établi à Chypre, dans l’Union européenne. Le siège social d’un prestataire ne détermine pas nécessairement le lieu où les données sont traitées.` },
-            { p: '{{À COMPLÉTER : pays de stockage et de traitement des données du site et de la messagerie, éventuels transferts hors de l’Espace économique européen, garanties applicables et moyen d’en obtenir une copie}}' },
+            { p: 'Le site est hébergé sur des serveurs situés en France (Paris). Selon Hostinger, les données de la messagerie Hostinger sont stockées dans des centres de données en France et en Allemagne. Nous ne transférons pas vos données en dehors de l’Espace économique européen.' },
           ],
         },
         {
@@ -236,21 +239,21 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
               table: {
                 head: ['Données', 'Durée de conservation'],
                 rows: [
-                  ['Demandes de contact', '{{À COMPLÉTER : durée ou critère de suppression après traitement de la demande}}'],
-                  ['Demandes de devis et estimations', '{{À COMPLÉTER : durée ou critère de suppression après le dernier échange}}'],
-                  ['Messages et fichiers joints', '{{À COMPLÉTER : durée dans la messagerie et les éventuelles sauvegardes}}'],
-                  ['Données techniques', '{{À COMPLÉTER : durée de conservation des journaux techniques}}'],
-                  ['Autres services éventuels', '{{À COMPLÉTER : durées applicables ou supprimer cette ligne}}'],
+                  ['Demandes de contact', 'Six mois après la fin de nos échanges, si la demande ne donne pas lieu à un contrat'],
+                  ['Demandes de devis et estimations', 'Douze mois après le dernier échange utile concernant le projet, si aucun contrat n’est conclu'],
+                  ['Messages et fichiers joints', 'Supprimés avec la demande correspondante. Les pièces jointes sont supprimées dès qu’elles ne sont plus nécessaires à l’étude du projet'],
+                  ['Données techniques', 'Conservées par notre hébergeur, au maximum un an, conformément aux obligations légales des hébergeurs (décret n° 2021-1362)'],
                 ],
               },
             },
+            { p: 'Lorsqu’un projet donne lieu à un contrat, les données nécessaires à son exécution et au respect de nos obligations légales sont conservées pendant les durées prévues par la loi, notamment dix ans pour les factures et les pièces comptables (article L123-22 du Code de commerce).' },
           ],
         },
         {
           title: 'Comment protégeons-nous vos données ?',
           blocks: [
             { p: 'L’accès aux demandes reçues est limité à Yana Levchenko au sein du studio. Les messages et les documents joints sont reçus dans la messagerie professionnelle du studio.' },
-            { p: '{{À COMPLÉTER : mesures de sécurité techniques et organisationnelles réellement mises en place}}' },
+            { p: 'Le site est accessible uniquement via une connexion chiffrée (HTTPS). Les formulaires transmettent les demandes directement par e-mail, sans les enregistrer dans une base de données sur le serveur, et sont protégés contre les envois automatisés.' },
           ],
         },
         {
@@ -290,9 +293,9 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           title: 'Cookies et stockage local',
           blocks: [
             { p: 'Les cookies et les technologies similaires permettent à un site d’enregistrer ou de lire certaines informations sur votre appareil. Le stockage local de votre navigateur, appelé localStorage, peut notamment servir à mémoriser vos préférences.' },
-            { p: '{{À COMPLÉTER : confirmer l’utilisation du localStorage pour la langue et le thème clair ou sombre, les informations enregistrées et leur durée de conservation}}' },
-            { p: '{{À COMPLÉTER : liste des cookies et autres traceurs, fournisseurs, finalités, durées et modalités de gestion du consentement}}' },
-            { p: '{{À COMPLÉTER : confirmer la présence ou l’absence de cookies publicitaires}}' },
+            { p: 'Le site enregistre dans le stockage local de votre navigateur (localStorage) uniquement la langue que vous choisissez et votre préférence pour le thème clair ou sombre. Ces informations restent sur votre appareil, ne nous sont pas transmises et sont conservées jusqu’à ce que vous les supprimiez. Lorsque vous passez du calculateur à la page de contact, votre estimation est gardée dans le stockage de session (sessionStorage) jusqu’à la fermeture de l’onglet.' },
+            { p: 'Le site n’utilise aucun cookie ni autre traceur. Ces préférences sont strictement nécessaires aux fonctions que vous choisissez, c’est pourquoi aucun bandeau de consentement n’est affiché.' },
+            { p: 'Nous n’utilisons pas de cookies publicitaires.' },
             { p: 'Vous pouvez supprimer les données enregistrées localement depuis les paramètres de votre navigateur. Certaines préférences devront alors être sélectionnées à nouveau.' },
           ],
         },
@@ -300,7 +303,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           title: 'Services externes et réseaux sociaux',
           blocks: [
             { p: 'Notre site contient des liens vers LinkedIn, Behance et Instagram. Ces liens sont de simples liens externes. Aucun widget de ces réseaux sociaux n’est intégré au site. Lorsque vous cliquez sur un lien, la plateforme concernée applique sa propre politique de confidentialité.' },
-            { p: '{{À COMPLÉTER : éventuels services externes chargés sur le site, notamment les polices, vidéos, cartes et autres contenus intégrés, ainsi que leurs conditions de traitement des données}}' },
+            { p: 'Le site ne charge aucun contenu depuis des services tiers : les polices, les images et les vidéos sont hébergées sur notre propre serveur. Aucune carte, vidéo ou autre contenu externe n’est intégré.' },
           ],
         },
         {
@@ -346,8 +349,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           blocks: [
             { p: `This website is hosted by **${HOST}**, ${HOST_ADDRESS}, Cyprus.` },
             { p: '[hostinger.com](https://www.hostinger.com)' },
-            { p: '{{À COMPLÉTER : official telephone number of the hosting provider}}' },
-            { p: '{{À COMPLÉTER : website server location}}' },
+            { dl: [['Telephone', HOST_PHONE], ['Email', HOST_MAIL], ['Servers', 'France (Paris)']] },
           ],
         },
         {
@@ -367,7 +369,6 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                 ['Website concept and design', 'Lindigo Design Studio'],
                 ['Typeface Unbounded', `The Unbounded Project Authors — ${OFL}`],
                 ['Typeface Mulish', `The Mulish Project Authors — ${OFL}`],
-                ['Typeface Martian Mono', `The Martian Mono Project Authors (Evil Martians) — ${OFL}`],
                 ['Typeface Rockidate', 'GranzCreative — Envato Elements commercial licence'],
                 ['Photography and images', 'Yana Levchenko, Lindigo Design'],
               ],
@@ -425,14 +426,15 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           blocks: [
             { p: 'We collect the information you provide directly through our forms.' },
             { h3: 'Contact form' },
-            { p: 'Your name and email address are required. Without them, we cannot process your request through this form. You may also share the service you need, your company name, website, estimated budget, message and attachments. These fields are optional.' },
+            { p: 'Your name, email address and a message of at least 20 characters are required. Without them, we cannot process your request through this form. You may also share the service you need, your company name, website and estimated budget, and attach a file. These fields are optional.' },
+            { p: 'The form at the bottom of our project pages collects the same information: your name and email address are required, while your company, website and message are optional.' },
             { h3: 'Project cost estimate' },
             { p: 'When you submit a calculator request, we may receive the service type, project specifications, timeline, budget, name, email address and message.' },
-            { p: '{{À COMPLÉTER : required calculator fields and consequences of leaving them empty}}' },
+            { p: 'Your name and email address are required: without them, the request cannot be sent. Your website and comment are optional.' },
             { h3: 'Appointment booking' },
-            { p: '{{À COMPLÉTER : booking service, information collected and how it works, or remove this section}}' },
+            { p: 'The website does not use an online booking service. The “Book a call” button leads to the contact form, and we then arrange a time with you by email.' },
             { h3: 'Technical and analytics data' },
-            { p: '{{À COMPLÉTER : technical data recorded by the host and any analytics service}}' },
+            { p: 'The website does not use any analytics or visitor statistics tools. Like any web server, our hosting provider’s server automatically records certain technical data on each visit (IP address, date and time, requested page, browser type) in server logs. These logs are used to run and secure the website. We do not use them to measure traffic or to identify you.' },
             { p: 'Please attach only relevant documents. Avoid sharing sensitive personal information your project does not require.' },
           ],
         },
@@ -455,7 +457,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                   ['Reviewing your project and preparing a proposal for a potential contract with you', 'Pre-contractual steps – Article 6(1)(b) GDPR'],
                   ['Responding to a general enquiry', 'Legitimate interest in answering enquiries – Article 6(1)(f) GDPR'],
                   ['Communicating with you when you represent a company', 'Legitimate interest in managing business enquiries and professional communications – Article 6(1)(f) GDPR'],
-                  ['Other services', '{{À COMPLÉTER : purposes and legal grounds for any additional services}}'],
+                  ['Server logs', 'Legitimate interest in running and securing the website – Article 6(1)(f) GDPR'],
                 ],
               },
             },
@@ -478,14 +480,14 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
             { p: 'These providers may process information needed to deliver their technical services.' },
             { p: `Information submitted through our forms is sent by email to ${MAIL}. The website does not have a separate database for storing these enquiries.` },
             { p: 'We do not sell your personal information or share it with third parties for advertising purposes.' },
-            { p: '{{À COMPLÉTER : any additional recipients and data processors associated with other website services}}' },
+            { p: 'The website uses no other providers: no analytics, advertising, online booking or embedded third-party services.' },
           ],
         },
         {
           title: 'Is your information transferred outside the European Union?',
           blocks: [
             { p: `Our hosting provider, ${HOST}, is based in Cyprus, within the European Union. A provider’s registered office does not necessarily determine where information is processed.` },
-            { p: '{{À COMPLÉTER : countries where website and email data are stored and processed, any transfers outside the European Economic Area, applicable safeguards and how to obtain a copy of them}}' },
+            { p: 'The website is hosted on servers located in France (Paris). According to Hostinger, Hostinger email data is stored in data centres in France and Germany. We do not transfer your information outside the European Economic Area.' },
           ],
         },
         {
@@ -496,21 +498,21 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
               table: {
                 head: ['Information', 'Retention period'],
                 rows: [
-                  ['Contact enquiries', '{{À COMPLÉTER : retention period or deletion criteria after handling the enquiry}}'],
-                  ['Quote requests and estimates', '{{À COMPLÉTER : retention period or deletion criteria following the last exchange}}'],
-                  ['Messages and attachments', '{{À COMPLÉTER : retention in email and any backups}}'],
-                  ['Technical data', '{{À COMPLÉTER : technical log retention period}}'],
-                  ['Other services, if applicable', '{{À COMPLÉTER : retention periods or remove this row}}'],
+                  ['Contact enquiries', 'Six months after our last exchange, if the enquiry does not lead to a contract'],
+                  ['Quote requests and estimates', 'Twelve months after the last relevant exchange about the project, if no contract is signed'],
+                  ['Messages and attachments', 'Deleted together with the related enquiry. Attachments are deleted as soon as they are no longer needed to review the project'],
+                  ['Technical data', 'Kept by our hosting provider for up to one year, in line with the legal obligations of hosting providers (Decree No. 2021-1362)'],
                 ],
               },
             },
+            { p: 'When a project leads to a contract, the information needed to perform it and meet our legal obligations is kept for the periods required by law, including ten years for invoices and accounting records (Article L123-22 of the French Commercial Code).' },
           ],
         },
         {
           title: 'How do we protect your information?',
           blocks: [
             { p: 'Within the studio, access to enquiries is restricted to Yana Levchenko. Messages and attachments are received through the studio’s business email account.' },
-            { p: '{{À COMPLÉTER : technical and organisational security measures actually in place}}' },
+            { p: 'The website is only accessible over an encrypted connection (HTTPS). Our forms send enquiries directly by email without storing them in a database on the server, and they are protected against automated submissions.' },
           ],
         },
         {
@@ -550,9 +552,9 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           title: 'Cookies and local storage',
           blocks: [
             { p: 'Cookies and similar technologies allow websites to store or read information on your device. Your browser’s local storage, known as localStorage, can be used to remember your preferences.' },
-            { p: '{{À COMPLÉTER : confirm whether localStorage remembers the language and light or dark theme, what information is stored and for how long}}' },
-            { p: '{{À COMPLÉTER : list of cookies and other tracking technologies, providers, purposes, retention periods and consent management options}}' },
-            { p: '{{À COMPLÉTER : confirm whether advertising cookies are used}}' },
+            { p: 'The website uses your browser’s local storage (localStorage) only to remember the language you choose and your light or dark theme preference. This information stays on your device, is not sent to us and is kept until you delete it. When you go from the calculator to the contact page, your estimate is kept in session storage (sessionStorage) until you close the tab.' },
+            { p: 'The website does not use cookies or any other tracking technologies. These preferences are strictly necessary for features you choose, so no consent banner is displayed.' },
+            { p: 'We do not use advertising cookies.' },
             { p: 'You can delete locally stored information through your browser settings. You may then need to select some preferences again.' },
           ],
         },
@@ -560,7 +562,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           title: 'External services and social media',
           blocks: [
             { p: 'Our website contains links to LinkedIn, Behance and Instagram. These are standard external links. The website does not include embedded widgets from these social networks. When you follow a link, the relevant platform’s privacy policy applies.' },
-            { p: '{{À COMPLÉTER : any external services loaded by the website, including fonts, videos, maps and embedded content, and their data processing practices}}' },
+            { p: 'The website does not load content from third-party services: fonts, images and videos are hosted on our own server. No maps, videos or other external content are embedded.' },
           ],
         },
         {
@@ -606,8 +608,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           blocks: [
             { p: `Постачальник послуг хостингу (hébergeur) — **${HOST}**, ${HOST_ADDRESS}, Кіпр.` },
             { p: '[hostinger.com](https://www.hostinger.com)' },
-            { p: '{{À COMPLÉTER : офіційний телефон хостинг-провайдера}}' },
-            { p: '{{À COMPLÉTER : країна розташування серверів сайту}}' },
+            { dl: [['Телефон', HOST_PHONE], ['Email', HOST_MAIL], ['Сервери', 'Франція (Париж)']] },
           ],
         },
         {
@@ -627,7 +628,6 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                 ['Концепція та дизайн сайту', 'Lindigo Design Studio'],
                 ['Шрифт Unbounded', `The Unbounded Project Authors — ${OFL}`],
                 ['Шрифт Mulish', `The Mulish Project Authors — ${OFL}`],
-                ['Шрифт Martian Mono', `The Martian Mono Project Authors (Evil Martians) — ${OFL}`],
                 ['Шрифт Rockidate', 'GranzCreative — комерційна ліцензія Envato Elements'],
                 ['Фотографії та зображення', 'Яна Левченко, Lindigo Design'],
               ],
@@ -685,14 +685,15 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           blocks: [
             { p: 'Ми отримуємо інформацію, яку ви самостійно надаєте через форми на сайті.' },
             { h3: 'Контактна форма' },
-            { p: 'Ім’я та електронна пошта обов’язкові. Без них ми не зможемо опрацювати запит через цю форму. За бажанням зазначте послугу, назву компанії, сайт та орієнтовний бюджет, напишіть повідомлення й додайте файли.' },
+            { p: 'Ім’я, електронна пошта й повідомлення щонайменше з 20 символів обов’язкові. Без них ми не зможемо опрацювати запит через цю форму. За бажанням зазначте послугу, назву компанії, сайт та орієнтовний бюджет і додайте файл.' },
+            { p: 'Форма внизу сторінок проєктів збирає ту саму інформацію: ім’я та електронна пошта обов’язкові, компанія, сайт і повідомлення — за бажанням.' },
             { h3: 'Розрахунок вартості проєкту' },
             { p: 'Коли ви надсилаєте запит через калькулятор, ми можемо отримати тип послуги, характеристики проєкту, терміни, бюджет, ім’я, електронну адресу та повідомлення.' },
-            { p: '{{À COMPLÉTER : обов’язкові поля калькулятора та наслідки їх незаповнення}}' },
+            { p: 'Ім’я та електронна пошта обов’язкові: без них запит не надішлеться. Сайт і коментар — за бажанням.' },
             { h3: 'Запис на зустріч' },
-            { p: '{{À COMPLÉTER : сервіс бронювання, дані й принцип роботи або видалити цей розділ}}' },
+            { p: 'Сайт не використовує сервісів онлайн-бронювання. Кнопка «Записатися на дзвінок» веде до контактної форми, а час зустрічі ми погоджуємо з вами електронною поштою.' },
             { h3: 'Технічні дані та статистика' },
-            { p: '{{À COMPLÉTER : технічні дані хостингу та можливий сервіс аналітики}}' },
+            { p: 'Сайт не використовує жодних сервісів аналітики чи статистики відвідувань. Як і будь-який вебсервер, сервер нашого хостинг-провайдера автоматично записує під час кожного відвідування технічні дані (IP-адресу, дату й час, запитану сторінку, тип браузера) у журнали підключень. Ці журнали потрібні для роботи й безпеки сайту. Ми не використовуємо їх для вимірювання відвідуваності чи вашої ідентифікації.' },
             { p: 'Додавайте лише потрібні документи. Уникайте надсилання чутливих персональних даних, які не потрібні для проєкту.' },
           ],
         },
@@ -715,7 +716,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
                   ['Аналіз проєкту та підготовка пропозиції для можливого договору з вами', 'Переддоговірні заходи – стаття 6(1)(b) RGPD'],
                   ['Відповідь на загальне запитання', 'Законний інтерес (intérêt légitime) у наданні відповідей – стаття 6(1)(f) RGPD'],
                   ['Спілкування з представником компанії', 'Законний інтерес в опрацюванні професійних запитів і діловому листуванні – стаття 6(1)(f) RGPD'],
-                  ['Інші сервіси', '{{À COMPLÉTER : цілі та правові підстави для додаткових сервісів}}'],
+                  ['Технічні журнали сервера', 'Законний інтерес у забезпеченні роботи й безпеки сайту – стаття 6(1)(f) RGPD'],
                 ],
               },
             },
@@ -738,14 +739,14 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
             { p: 'Ці постачальники можуть обробляти інформацію, необхідну для надання технічних послуг, як обробники даних (sous-traitants).' },
             { p: `Інформація з форм надходить електронною поштою на ${MAIL}. На сайті немає окремої бази даних для зберігання цих запитів.` },
             { p: 'Ми не продаємо ваші персональні дані та не передаємо їх третім особам із рекламною метою.' },
-            { p: '{{À COMPLÉTER : інші можливі отримувачі інформації та обробники даних додаткових сервісів}}' },
+            { p: 'Сайт не користується послугами інших постачальників: немає сервісів аналітики, реклами, онлайн-бронювання чи вбудованих сторонніх сервісів.' },
           ],
         },
         {
           title: 'Чи передаються ваші дані за межі Європейського Союзу?',
           blocks: [
             { p: `Наш хостинг-провайдер ${HOST} зареєстрований на Кіпрі, у Європейському Союзі. Країна реєстрації постачальника не завжди збігається з країною, у якій обробляються дані.` },
-            { p: '{{À COMPLÉTER : країни зберігання та обробки даних сайту й електронної пошти, можлива передача за межі Європейського економічного простору, відповідні гарантії та спосіб отримання їх копії}}' },
+            { p: 'Сайт розміщено на серверах у Франції (Париж). За даними Hostinger, дані пошти Hostinger зберігаються в дата-центрах у Франції та Німеччині. Ми не передаємо ваші дані за межі Європейського економічного простору.' },
           ],
         },
         {
@@ -756,21 +757,21 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
               table: {
                 head: ['Дані', 'Строк зберігання'],
                 rows: [
-                  ['Контактна форма', '{{À COMPLÉTER : строк або критерій видалення після опрацювання запиту}}'],
-                  ['Запити на розрахунок вартості', '{{À COMPLÉTER : строк або критерій видалення після останнього листування}}'],
-                  ['Повідомлення та прикріплені файли', '{{À COMPLÉTER : строк зберігання в пошті й резервних копіях}}'],
-                  ['Технічні дані', '{{À COMPLÉTER : строк зберігання технічних журналів}}'],
-                  ['Інші можливі сервіси', '{{À COMPLÉTER : відповідні строки або видалити цей рядок}}'],
+                  ['Контактна форма', 'Шість місяців після завершення листування, якщо запит не завершився договором'],
+                  ['Запити на розрахунок вартості', 'Дванадцять місяців після останнього змістовного листування щодо проєкту, якщо договір не укладено'],
+                  ['Повідомлення та прикріплені файли', 'Видаляються разом із відповідним запитом. Прикріплені файли видаляються, щойно вони більше не потрібні для розгляду проєкту'],
+                  ['Технічні дані', 'Зберігаються хостинг-провайдером не довше одного року відповідно до законних обов’язків хостинг-провайдерів (декрет № 2021-1362)'],
                 ],
               },
             },
+            { p: 'Якщо проєкт завершується договором, дані, потрібні для його виконання й дотримання наших законних обов’язків, зберігаються протягом строків, визначених законом, зокрема десять років для рахунків і бухгалтерських документів (стаття L123-22 Комерційного кодексу Франції).' },
           ],
         },
         {
           title: 'Як ми захищаємо ваші дані?',
           blocks: [
             { p: 'У межах студії доступ до отриманих запитів має лише Яна Левченко. Повідомлення та прикріплені документи надходять на професійну електронну пошту студії.' },
-            { p: '{{À COMPLÉTER : фактично впроваджені технічні та організаційні заходи безпеки}}' },
+            { p: 'Сайт доступний лише через зашифроване з’єднання (HTTPS). Форми надсилають запити безпосередньо електронною поштою, не зберігаючи їх у базі даних на сервері, і захищені від автоматичного надсилання.' },
           ],
         },
         {
@@ -810,9 +811,9 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           title: 'Cookies і локальне сховище',
           blocks: [
             { p: 'Файли cookies та схожі технології дозволяють сайту записувати або зчитувати певну інформацію на вашому пристрої. Локальне сховище браузера (localStorage) може використовуватися для запам’ятовування ваших налаштувань.' },
-            { p: '{{À COMPLÉTER : підтвердити використання localStorage для збереження мови й світлої або темної теми, перелік даних і строк зберігання}}' },
-            { p: '{{À COMPLÉTER : перелік cookies та інших технологій відстеження, постачальники, цілі, строки зберігання та способи керування згодою}}' },
-            { p: '{{À COMPLÉTER : підтвердити наявність або відсутність рекламних cookies}}' },
+            { p: 'Сайт зберігає в локальному сховищі браузера (localStorage) лише обрану мову та світлу або темну тему. Ця інформація залишається на вашому пристрої, не передається нам і зберігається, доки ви її не видалите. Коли ви переходите з калькулятора на сторінку контактів, ваш розрахунок зберігається в сховищі сеансу (sessionStorage), доки ви не закриєте вкладку.' },
+            { p: 'Сайт не використовує cookies чи інших технологій відстеження. Збереження налаштувань потрібне лише для функцій, які ви самі обираєте, тому банер згоди не показується.' },
+            { p: 'Ми не використовуємо рекламних cookies.' },
             { p: 'Ви можете видалити локально збережену інформацію через налаштування браузера. Після цього деякі параметри потрібно буде вибрати повторно.' },
           ],
         },
@@ -820,7 +821,7 @@ export const legalText: Record<Locale, Record<LegalSlug, LegalDoc>> = {
           title: 'Зовнішні сервіси та соціальні мережі',
           blocks: [
             { p: 'Наш сайт містить посилання на LinkedIn, Behance та Instagram. Це звичайні зовнішні посилання. На сайті немає вбудованих віджетів цих соціальних мереж. Коли ви переходите за посиланням, починає діяти політика конфіденційності відповідної платформи.' },
-            { p: '{{À COMPLÉTER : зовнішні сервіси, які завантажуються на сайті, зокрема шрифти, відео, карти й інший вбудований контент, а також умови обробки даних}}' },
+            { p: 'Сайт не завантажує вміст зі сторонніх сервісів: шрифти, зображення й відео розміщені на нашому сервері. Карт, відео чи іншого зовнішнього вмісту на сайті немає.' },
           ],
         },
         {
