@@ -78,7 +78,7 @@ export const studioText: Record<Locale, StudioText> = {
     },
     principles: {
       eyebrow: 'Nos principes',
-      title: ['Ce qui guide', 'nos décisions'],
+      title: ['De la compréhension', 'au résultat'],
       items: [
         { title: 'Comprendre d’abord', text: 'Avant de proposer une solution, nous étudions l’entreprise, son public et son contexte. Nous cherchons la cause du problème, puis la réponse.' },
         { title: 'Chaque décision a une raison', text: 'De la structure d’une page au choix d’une police, chaque décision tient compte des besoins des utilisateurs et aide l’entreprise à atteindre ses objectifs.' },
@@ -151,7 +151,7 @@ export const studioText: Record<Locale, StudioText> = {
     },
     principles: {
       eyebrow: 'Our principles',
-      title: ['What shapes', 'our decisions'],
+      title: ['From understanding', 'to results'],
       items: [
         { title: 'Understand first', text: 'Before proposing a solution, we study the business, its audience and its context. We look for the cause of the problem first, then for the answer.' },
         { title: 'Every decision has a reason', text: 'From page structure to font choice, every decision considers users’ needs and helps the business reach its goals.' },
@@ -223,7 +223,7 @@ export const studioText: Record<Locale, StudioText> = {
     },
     principles: {
       eyebrow: 'Наші принципи',
-      title: ['Що визначає', 'наші рішення'],
+      title: ['Від розуміння', 'до результату'],
       items: [
         { title: 'Спочатку зрозуміти', text: 'Перш ніж запропонувати рішення, вивчаємо бізнес, його аудиторію та контекст. Шукаємо причину задачі, а потім – відповідь на неї.' },
         { title: 'Кожне рішення має причину', text: 'Від структури сторінки до вибору шрифту – кожне рішення враховує потреби користувачів і допомагає бізнесу досягати своїх цілей.' },

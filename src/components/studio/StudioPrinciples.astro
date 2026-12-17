@@ -20,7 +20,7 @@ interface Props {
 
 const { locale, content: t } = Astro.props;
 /** Найдовше слово заголовка блоку в em: на планшеті й телефоні за ним заголовок зменшується */
-const fit: Record<Locale, number> = { uk: 6.9, fr: 5, en: 5.5 };
+const fit: Record<Locale, number> = { uk: 7.1, fr: 10.5, en: 10.1 };
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
