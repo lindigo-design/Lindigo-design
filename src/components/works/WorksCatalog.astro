@@ -172,7 +172,7 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
               {mod.featured && (
                 <li class="wc__featured" {...cardData(mod.featured)}>
                   <a class="wc__featured-link" href={href(mod.featured)}>
-                    <Image class="wc__featured-img" src={mod.featured.cover} alt="" widths={[640, 1000, 1400]} sizes="(max-width: 1100px) 100vw, 664px" loading="lazy" />
+                    <Image class="wc__featured-img" src={mod.featured.cover} alt="" widths={[640, 1000, 1400]} quality={90} sizes="(max-width: 1100px) 100vw, 664px" loading="lazy" style={mod.featured.coverPosition ? `object-position: ${mod.featured.coverPosition}` : undefined} />
                     <div class="wc__featured-body">
                       <span class="wc__featured-tags">{t.featured.tags}</span>
                       <h3 class="wc__featured-title">
@@ -191,7 +191,7 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
                 <li class:list={['wc__card', `wc__card--${size}`]} {...cardData(work)}>
                   <a class="wc__card-link" href={href(work)}>
                     <span class="wc__cover">
-                      <Image src={work.cover} alt="" widths={[480, 800, 1200, 1800]} sizes={sizes[size]} loading="lazy" />
+                      <Image src={work.cover} alt="" widths={[480, 800, 1200, 1800]} quality={90} sizes={sizes[size]} loading="lazy" style={work.coverPosition ? `object-position: ${work.coverPosition}` : undefined} />
                     </span>
                     <div class="wc__caption">
                       <h3 class="wc__name-title">
