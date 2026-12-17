@@ -2,7 +2,7 @@
 # Після кожного пушу в main (тобто після мерджа PR) GitHub збирає її (npm run build:hostinger)
 # і вивантажує вміст dist/ по FTP — лише змінені файли. Основний сайт (public_html) не чіпаємо.
 # Дані FTP — у секретах репозиторію: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (Settings → Secrets → Actions).
-# Коли кінцевий сайт переїде на Hostinger, тут зміниться збірка (npm run build) і тека (public_html/).
+# Коли кінцевий сайт переїде на Hostinger, тут зміниться збірка (npm run build) і тека (./ — корінь FTP, тобто public_html).
 name: Deploy to Hostinger (preview)
 
 on:
@@ -48,4 +48,6 @@ jobs:
           # FTPS на Hostinger обриває канал передавання файлів (ECONNRESET, data socket) — звичайний FTP
           protocol: ftp
           local-dir: ./dist/
-          server-dir: public_html/preview/
+          # FTP-акаунт уже відкривається всередині public_html: тека тестової копії — preview/
+          # (з public_html/preview/ файли лягали в public_html/public_html/preview)
+          server-dir: preview/
