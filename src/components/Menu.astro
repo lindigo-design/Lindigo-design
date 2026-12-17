@@ -602,6 +602,19 @@ const vars = [
     .menu__nav a:focus-visible .menu__go {
       background: currentColor;
     }
+    /* Номер, слово й стрілка на одній осі — по центру великих літер: рамки номера й слова обрізані
+       до висоти великих літер (text-box), тож усі три стоять по центру пункту.
+       Де text-box не підтримується (Firefox), лишається вирівнювання по базовій лінії */
+    @supports (text-box: trim-both cap alphabetic) {
+      .menu__num,
+      .menu__word {
+        align-self: center;
+        text-box: trim-both cap alphabetic;
+      }
+      .menu__go {
+        align-self: center;
+      }
+    }
     .menu__group--contact {
       gap: var(--space-12);
     }
