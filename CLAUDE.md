@@ -10,6 +10,16 @@
 - Блоки головної — `src/components/*.astro`, тексти трьома мовами — `src/i18n/ui.ts`, картинки — `src/assets/`.
 - План сайту, тексти й рішення власниці: [docs/plan.md](docs/plan.md). Мобільний дизайн: [docs/figma-mobile-brief.md](docs/figma-mobile-brief.md).
 
+## CMS (Keystatic)
+
+- Адмінка для кейсів: http://127.0.0.1:4321/keystatic, працює **тільки в `npm run dev`** (`astro.config.mjs` вмикає `@astrojs/react` і `@keystatic/astro`, лише коли запущено `astro dev`). У статичні збірки для Hostinger і GitHub Pages вона не потрапляє.
+- Режим локальний (`storage: { kind: 'local' }`): зміни записуються у файли проєкту, далі звичайний коміт. GitHub-режим підключимо пізніше.
+- Конфіг: [keystatic.config.ts](keystatic.config.ts) у корені. Інтерфейс адмінки англійською.
+- Колекція «Work» (кейси): `src/content/work/<slug>.mdoc`. Поля зберігаються у frontmatter, текст кейсу (`content`, `fields.markdoc`) — у тілі файлу.
+- Картинки кейсів (обкладинка, картинка для шерингу, картинки в тексті): `public/images/work/<slug>/`. Теку з slug Keystatic додає сам, у шлях конфігу `{slug}` не пишемо.
+- Адмінка — окрема сторінка Keystatic без layout сайту (без шапки, футера й фону). Middleware Title Case (`src/middleware.ts`) адреси `/keystatic` і `/api/keystatic` пропускає.
+- Сторінки кейсів на сайті з цих файлів ще не збираються: це окреме завдання (тоді знадобиться `@astrojs/markdoc` і колекція в `src/content.config.ts`).
+
 ## Мови (i18n)
 
 - Французька — основна мова, за замовчуванням, без префікса в адресі (`/`).

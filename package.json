@@ -15,9 +15,14 @@
     "calc:drafts": "node scripts/calc-drafts.ts"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.10",
     "@fontsource-variable/mulish": "^5.3.0",
     "@fontsource-variable/unbounded": "^5.3.0",
-    "astro": "^7.4.11"
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
+    "astro": "^7.4.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "10.6.6",
