@@ -1,0 +1,31 @@
+---
+/**
+ * Блок статті «Photo»: фото з тонкою рамкою; shape задає пропорцію (--aspect-article-<shape>) і розміри для браузера.
+ * Картинка — src/assets/blog/<slug>/ (src/data/blog-entries.ts → blogImage).
+ */
+import { Image } from 'astro:assets';
+import { blogImage } from '../../../data/blog-entries';
+
+type Shape = 'checklist' | 'tall' | 'wide' | 'seo' | 'closing';
+
+interface Props {
+  image: string;
+  alt?: string;
+  shape?: Shape;
+}
+
+const { image, alt = '', shape = 'wide' } = Astro.props;
+/** Ширина фото на комп'ютері (макет 1352) і розміри файлів для браузера */
+const SIZE: Record<Shape, { w: number; widths: number[] }> = {
+  checklist: { w: 538, widths: [540, 1080, 1620] },
+  tall: { w: 424, widths: [424, 848, 1272] },
+  wide: { w: 765, widths: [765, 1530, 2295] },
+  seo: { w: 773, widths: [773, 1546, 2319] },
+  closing: { w: 548, widths: [548, 1096, 1644] },
+};
+const { w, widths } = SIZE[shape];
+---
+
+<div class:list={['ar__photo', 'ar__photo--framed', `ar__photo--${shape}`]}>
+  <Image src={blogImage(image)} alt={alt} widths={widths} sizes={`(max-width: 1100px) 100vw, ${w}px`} loading="lazy" />
+</div>

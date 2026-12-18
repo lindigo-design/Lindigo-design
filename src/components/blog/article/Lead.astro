@@ -1,0 +1,18 @@
+---
+/**
+ * Блок статті «Lead»: великий текст (H3). lead — головна думка акцентним кольором; subheading — підзаголовок h3
+ * акцентним кольором; large — колір заголовків (цитата у вступі).
+ */
+import { nb } from '../../../i18n/article';
+
+interface Props {
+  text: string;
+  tag?: 'lead' | 'subheading' | 'large';
+}
+
+const { text, tag = 'lead' } = Astro.props;
+---
+
+{tag === 'subheading' && <h3 class="ar__sub ar__accent type-h3">{nb(text)}</h3>}
+{tag === 'large' && <p class="type-h3 ar__heading-color">{nb(text)}</p>}
+{tag === 'lead' && <p class="ar__lead type-h3">{nb(text)}</p>}

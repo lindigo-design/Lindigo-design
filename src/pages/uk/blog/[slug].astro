@@ -1,0 +1,15 @@
+---
+/** Статті блогу з Keystatic (колекція «Articles · UK»): шаблон — src/components/blog/ArticlePage.astro.
+ *  Статті без тексту не збираються — на них веде заглушка (src/data/stubs.ts). */
+import ArticlePage from '../../../components/blog/ArticlePage.astro';
+import { blogEntries, blogSlug, hasText } from '../../../data/blog-entries';
+
+export async function getStaticPaths() {
+  const entries = await blogEntries('uk');
+  return entries.filter(hasText).map((entry) => ({ params: { slug: blogSlug(entry.id) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<ArticlePage locale="uk" entry={entry} />

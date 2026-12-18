@@ -1,6 +1,6 @@
 import { useStyles } from './lib/astro.js';
-import before from '../src/assets/blog/redesign/before.jpg';
-import after from '../src/assets/blog/redesign/after.jpg';
+import before from '../src/assets/blog/preparer-refonte-site/before.jpg';
+import after from '../src/assets/blog/preparer-refonte-site/after.jpg';
 import arrow from '../src/assets/icons/arrow-right.svg?raw';
 
 /**

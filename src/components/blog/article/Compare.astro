@@ -1,0 +1,25 @@
+---
+/** Блок статті «Before / after»: слайдер «до / після» (BeforeAfter) на всю ширину кроку. */
+import BeforeAfter from '../../BeforeAfter.astro';
+import { blogImage } from '../../../data/blog-entries';
+
+interface Props {
+  before: string;
+  after: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  label?: string;
+}
+
+const { before, after, beforeAlt = '', afterAlt = '', label = '' } = Astro.props;
+---
+
+<BeforeAfter
+  class="ar__compare"
+  before={blogImage(before)}
+  after={blogImage(after)}
+  label={label}
+  beforeAlt={beforeAlt}
+  afterAlt={afterAlt}
+  sizes="(max-width: 1512px) 100vw, 1352px"
+/>

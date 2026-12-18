@@ -34,6 +34,17 @@
   - Звичайний текст між блоками (абзаци, заголовки H2–H4, списки) — стилі в `CasePage.astro` (`.kbody`), як тексти розділів.
 - **Новий блок для кейсів додаємо лише тоді, коли жоден з наявних не підходить.** Новий блок — компонент у `src/components/case/blocks/`, тег у `markdoc.config.mjs` і блок у `caseBlocks` з назвою й підказками англійською.
 
+### Блог
+
+- У меню адмінки дві групи: «Portfolio» (кейси) і «Blog» (статті). Статті — три колекції «Articles · FR», «Articles · EN», «Articles · UK». Конфіг колекцій і блоків — [keystatic/blog.ts](keystatic/blog.ts).
+- Файли: `src/content/blog/{fr,en,uk}/<slug>.mdoc`, slug однаковий у всіх мовах. Для Astro це одна колекція `blog` (`src/content.config.ts`). Картинки — `src/assets/blog/<slug>/`, спільні для трьох мов.
+- Адреса — `/blog/<slug>/` (і так само в `en/`, `uk/`). Сторінки: `src/pages/blog/[slug].astro`. Шаблон: [src/components/blog/ArticlePage.astro](src/components/blog/ArticlePage.astro). Шапка за Figma «Стаття · Editorial»: хлібні крихти, «Поділитися», заголовок, обкладинка, факти. Тексти шаблону — `src/i18n/article.ts`.
+- Список статей, картки й «Читайте також» беруться з колекції (`src/data/blog-entries.ts`): нові зверху за датою публікації. Час читання рахується сам (200 слів на хвилину, з округленням угору).
+- Стаття без тексту (порожнє тіло) показується карткою, а веде на заглушку. Коли текст з'являється, сторінка збирається сама.
+- Чернетки (`draft`) на сайт не потрапляють, у `npm run dev` їх видно.
+- Блоки статті — компоненти Markdoc (теги в `markdoc.config.mjs`, `articleBlocks` у `keystatic/blog.ts`, компоненти — `src/components/blog/article/`, стилі — `src/styles/article.css`): Step, Narrow, Columns / Column, Lead, Example, Note, Checklist, Photo, Compare, Quote, CTA. Звичайний текст між ними (абзаци, H2–H3, списки, цитати, таблиці) має стилі статті.
+- Стара сторінка статті до переносу — у `_old_blog/` (не збирається, тільки для порівняння).
+
 ## Мови (i18n)
 
 - Французька — основна мова, за замовчуванням, без префікса в адресі (`/`).

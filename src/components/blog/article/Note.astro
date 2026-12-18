@@ -1,0 +1,17 @@
+---
+/** Блок статті «Note» («Ваш крок», «Корисно знати»): лінія акценту згори, мітка (Label, акцент) і текст (Body L). */
+import { nb } from '../../../i18n/article';
+
+interface Props {
+  label: string;
+  text: string;
+  narrow?: boolean;
+}
+
+const { label, text, narrow = false } = Astro.props;
+---
+
+<div class="ar__your-step">
+  <p class="ar__accent type-label">{label}</p>
+  <p class:list={['type-body-l', narrow && 'ar__narrow']}>{nb(text)}</p>
+</div>

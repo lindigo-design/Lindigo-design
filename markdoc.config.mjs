@@ -1,5 +1,7 @@
-// Блоки тексту кейса (поле «Case study» у Keystatic → src/content/work/<мова>/<slug>.mdoc).
-// Назви тегів — ті самі ключі, що в keystatic.config.ts (components). Компоненти — src/components/case/blocks/.
+// Блоки тексту кейса (поле «Case study» у Keystatic → src/content/work/<мова>/<slug>.mdoc)
+// і статті блогу (поле «Article» → src/content/blog/<мова>/<slug>.mdoc).
+// Назви тегів — ті самі ключі, що в keystatic.config.ts (caseBlocks) і keystatic/blog.ts (articleBlocks).
+// Компоненти — src/components/case/blocks/ і src/components/blog/article/.
 import { defineMarkdocConfig, component } from '@astrojs/markdoc/config';
 
 export default defineMarkdocConfig({
@@ -46,6 +48,78 @@ export default defineMarkdocConfig({
       attributes: {
         items: { type: Array },
       },
+    },
+    // ---------- Статті блогу ----------
+    step: {
+      render: component('./src/components/blog/article/Step.astro'),
+      attributes: { label: { type: String }, title: { type: String } },
+    },
+    narrow: {
+      render: component('./src/components/blog/article/Narrow.astro'),
+      attributes: { aside: { type: String } },
+    },
+    columns: {
+      render: component('./src/components/blog/article/Columns.astro'),
+      attributes: { layout: { type: String, matches: ['even', 'end', 'stretch', 'photo-left', 'narrow-left', 'closing'] } },
+    },
+    column: {
+      render: component('./src/components/blog/article/Column.astro'),
+      attributes: {
+        gap: { type: String, matches: ['16', '20', '24', '40', '48'] },
+        width: { type: String, matches: ['full', 'measure', 'narrow'] },
+        spaced: { type: Boolean },
+        small: { type: Boolean },
+      },
+    },
+    lead: {
+      render: component('./src/components/blog/article/Lead.astro'),
+      selfClosing: true,
+      attributes: { text: { type: String }, tag: { type: String, matches: ['lead', 'subheading', 'large'] } },
+    },
+    example: {
+      render: component('./src/components/blog/article/Example.astro'),
+      selfClosing: true,
+      attributes: { text: { type: String }, loose: { type: Boolean } },
+    },
+    note: {
+      render: component('./src/components/blog/article/Note.astro'),
+      selfClosing: true,
+      attributes: { label: { type: String }, text: { type: String }, narrow: { type: Boolean } },
+    },
+    checklist: {
+      render: component('./src/components/blog/article/Checklist.astro'),
+      selfClosing: true,
+      attributes: { items: { type: Array } },
+    },
+    photo: {
+      render: component('./src/components/blog/article/Photo.astro'),
+      selfClosing: true,
+      attributes: {
+        image: { type: String },
+        alt: { type: String },
+        shape: { type: String, matches: ['checklist', 'tall', 'wide', 'seo', 'closing'] },
+      },
+    },
+    compare: {
+      render: component('./src/components/blog/article/Compare.astro'),
+      selfClosing: true,
+      attributes: {
+        before: { type: String },
+        beforeAlt: { type: String },
+        after: { type: String },
+        afterAlt: { type: String },
+        label: { type: String },
+      },
+    },
+    quote: {
+      render: component('./src/components/blog/article/Quote.astro'),
+      selfClosing: true,
+      attributes: { text: { type: String }, source: { type: String }, script: { type: String } },
+    },
+    cta: {
+      render: component('./src/components/blog/article/Cta.astro'),
+      selfClosing: true,
+      attributes: { text: { type: String }, button: { type: String }, link: { type: String } },
     },
   },
 });

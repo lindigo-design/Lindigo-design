@@ -5,7 +5,7 @@
  * заголовок блоку (мітка й Display L) з лінією знизу. Ліворуч фото статті на 5 колонок з 12, праворуч
  * на 6 колонок: H2 (назва статті), опис Body M, «Читати статтю» з рукописною стрілкою і перелік статей:
  * номер (Label), назва (Body L), стрілка; лінії між рядками.
- * При наведенні й фокусі на статті праворуч у рядку з'являється її обкладинка (з src/data/blog.ts; рішення власниці
+ * При наведенні й фокусі на статті праворуч у рядку з'являється її обкладинка (зі статті в Keystatic; рішення власниці
  * 15.12.2026); у «Усі статті» обкладинки немає. На планшеті й телефоні обкладинок немає.
  * Поява під час прокрутки: заголовки статичні, фото відкривається знизу вгору, опис — по словах, посилання й перелік піднімаються (src/scripts/reveal-in.ts).
  */
@@ -16,7 +16,7 @@ import ArrowRight from '../../assets/icons/arrow-right.svg';
 import ArrowLink from '../ArrowLink.astro';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 import { blogPaths, blogReadPath, type WorksText } from '../../i18n/works';
-import { blogArticles } from '../../data/blog';
+import { blogCards } from '../../data/blog-entries';
 
 interface Props {
   locale: Locale;
@@ -25,7 +25,8 @@ interface Props {
 
 const { locale, content: t } = Astro.props;
 // обкладинка статті за адресою /blog/<slug>/; «Усі статті» (/blog/) — без обкладинки
-const coverOf = (path: string) => blogArticles.find((a) => path === `/blog/${a.slug}/`)?.cover;
+const cards = await blogCards(locale);
+const coverOf = (path: string) => cards.find((a) => path === `/blog/${a.slug}/`)?.cover;
 ---
 
 <section class="wb" aria-labelledby="wb-title">
