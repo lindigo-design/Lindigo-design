@@ -172,8 +172,8 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
         multiline: true,
       }),
       role: fields.text({
-        label: 'Role',
-        description: 'What you did on this project, e.g. Brand designer. Shown under “Services”.',
+        label: 'Services',
+        description: 'The service, not a job title, e.g. Visual identity. Shown under “Services”.',
       }),
       year: fields.text({
         label: 'Year',
