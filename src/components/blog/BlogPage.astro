@@ -17,7 +17,8 @@ import Philosophy from '../Philosophy.astro';
 import journalBg from '../../assets/blog/journal-bg.png';
 import { blogText } from '../../i18n/blog';
 import { worksText } from '../../i18n/works';
-import { blogArticles, blogPath } from '../../data/blog';
+import { blogPath } from '../../data/blog';
+import { blogCards } from '../../data/blog-entries';
 import { localePath, ui, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -30,11 +31,13 @@ const path = '/blog/';
 /** Ширина заголовка «Блог» в em (з запасом) — щоб на вузьких екранах він зменшувався, а не виходив за поля */
 const fit: Record<Locale, number> = { uk: 3.2, en: 3.2, fr: 3.2 };
 // Картка «Нова стаття» в першому екрані — найновіша готова стаття
-const latest = blogArticles.find((a) => a.ready) ?? blogArticles[0];
+/** «Нова стаття» — найновіша з написаним текстом (статті з Keystatic) */
+const cards = await blogCards(locale);
+const latest = cards.find((a) => a.ready) ?? cards[0];
 const card = {
   label: t.newLabel,
-  footer: t.minutes.replace('{n}', String(latest.minutes)),
-  item: { slug: latest.slug, title: t.articles[latest.slug].title.replace(/\u00AD/g, ''), cover: latest.cover, href: localePath(locale, blogPath(latest.slug)) },
+  footer: latest.minutes ? t.minutes.replace('{n}', String(latest.minutes)) : '',
+  item: { slug: latest.slug, title: latest.title.replace(/\u00AD/g, ''), cover: latest.cover, href: localePath(locale, blogPath(latest.slug)) },
 };
 ---
 

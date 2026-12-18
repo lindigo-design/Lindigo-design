@@ -19,7 +19,8 @@ import { Image } from 'astro:assets';
 import ArrowLink from '../ArrowLink.astro';
 import Button from '../Button.astro';
 import BlogCard from './BlogCard.astro';
-import { blogArticles, blogCategories, blogPath } from '../../data/blog';
+import { blogCategories, blogPath } from '../../data/blog';
+import { blogCards } from '../../data/blog-entries';
 import { blogText } from '../../i18n/blog';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 
@@ -29,9 +30,12 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = blogText[locale];
-const [featured, ...rest] = blogArticles;
-const f = t.articles[featured.slug];
-const featuredMeta = [t.newLabel, t.categories[featured.category], t.minutes.replace('{n}', String(featured.minutes))].join(' · ');
+/** Статті з Keystatic, найновіша перша — вона ж головна */
+const [featured, ...rest] = await blogCards(locale);
+const f = featured;
+const featuredMeta = [t.newLabel, t.categories[featured.category], featured.minutes ? t.minutes.replace('{n}', String(featured.minutes)) : '']
+  .filter(Boolean)
+  .join(' · ');
 /** Скільки статей показувати до «Показати ще» */
 const PAGE = 6;
 const chips = [{ key: 'all', label: t.all }, ...blogCategories.map((c) => ({ key: c, label: t.categories[c] }))];

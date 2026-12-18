@@ -1,0 +1,25 @@
+---
+/**
+ * Блок статті «Step»: секція з лінією згори, міткою (Label, акцент) і назвою H2; «|» у назві — перенос рядка.
+ * Усередині — інші блоки й текст (проміжок 48). Стилі — src/styles/article.css (.ar__step, .ar__head).
+ */
+import { nb } from '../../../i18n/article';
+import { blockId } from '../../case/blocks/block-id';
+
+interface Props {
+  label?: string;
+  title: string;
+}
+
+const { label, title } = Astro.props;
+const id = blockId('ar', `${label ?? ''}${title}`);
+const lines = title.split('|').map((l) => nb(l.trim()));
+---
+
+<section class="ar__step" aria-labelledby={id}>
+  <div class="ar__head">
+    {label && <p class="ar__step-label type-label">{label}</p>}
+    <h2 class="ar__step-title type-h2" id={id}>{lines.map((l, i) => (i ? [<br />, l] : l))}</h2>
+  </div>
+  <slot />
+</section>

@@ -1,0 +1,20 @@
+---
+/** Блок статті «Quote»: цитата H3 по центру, джерело (Body M) і рукописне слово (Script M, акцент). */
+import { nb } from '../../../i18n/article';
+
+interface Props {
+  text: string;
+  source?: string;
+  script?: string;
+}
+
+const { text, source, script } = Astro.props;
+---
+
+<figure class="ar__quote">
+  <blockquote class="type-h3">
+    <p>{nb(text)}</p>
+  </blockquote>
+  {source && <figcaption class="type-body-m">{source}</figcaption>}
+  {script && <span class="ar__script type-script-m" aria-hidden="true">{script}</span>}
+</figure>

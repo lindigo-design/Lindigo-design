@@ -1,0 +1,21 @@
+---
+/** Блок статті «Call to action»: речення (Body XL) і кнопка; посилання на сторінку сайту — з префіксом мови. */
+import Button from '../../Button.astro';
+import { nb, pageLocale } from '../../../i18n/article';
+import { localePath } from '../../../i18n/ui';
+
+interface Props {
+  text: string;
+  button: string;
+  link?: string;
+}
+
+const { text, button, link = '/contact/#contact-form' } = Astro.props;
+const locale = pageLocale(Astro.currentLocale);
+const href = link.startsWith('/') ? localePath(locale, link) : link;
+---
+
+<div class="ar__cta">
+  <p class="type-body-xl ar__heading-color">{nb(text)}</p>
+  <Button href={href}>{button}</Button>
+</div>

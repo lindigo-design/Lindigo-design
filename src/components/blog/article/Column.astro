@@ -1,0 +1,26 @@
+---
+/**
+ * Блок статті «Column»: колонка або група блоків один під одним.
+ * gap — проміжок між вмістом (16 / 20 / 24 / 40 / 48); width — measure (890 з 1352) або narrow (656 з 765);
+ * spaced — додатковий відступ згори (частина з власним підзаголовком); small — списки меншим шрифтом (Body M).
+ */
+interface Props {
+  gap?: '16' | '20' | '24' | '40' | '48';
+  width?: 'full' | 'measure' | 'narrow';
+  spaced?: boolean;
+  small?: boolean;
+}
+
+const { gap = '24', width = 'full', spaced = false, small = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    gap === '24' ? 'ar__text' : ['ar__stack', `ar__stack--${gap}`],
+    width !== 'full' && `ar__${width}`,
+    spaced && 'ar__block',
+    small && 'ar__small',
+  ]}
+>
+  <slot />
+</div>

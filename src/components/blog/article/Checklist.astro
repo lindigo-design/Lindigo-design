@@ -1,0 +1,25 @@
+---
+/** Блок статті «Checklist»: пункти з чекбоксами (можна відмічати, ніде не зберігається). Рядок — 40 заввишки. */
+import Checkbox from '../../Checkbox.astro';
+import { nb } from '../../../i18n/article';
+import { blockId } from '../../case/blocks/block-id';
+
+interface Props {
+  items: string[];
+}
+
+const { items = [] } = Astro.props;
+const id = blockId('ar-check', items.join('|'));
+---
+
+<ul class="ar__checks" role="list">
+  {
+    items.map((x, i) => (
+      <li>
+        <Checkbox id={`${id}-${i + 1}`} name={id}>
+          {nb(x)}
+        </Checkbox>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,17 @@
+---
+/** Блок статті «Example»: лінія акценту ліворуч, мітка «Наприклад» мовою сторінки й текст (Body L). */
+import { articleText, nb, pageLocale } from '../../../i18n/article';
+
+interface Props {
+  text: string;
+  loose?: boolean;
+}
+
+const { text, loose = false } = Astro.props;
+const t = articleText[pageLocale(Astro.currentLocale)];
+---
+
+<div class:list={['ar__example', loose && 'ar__example--loose']}>
+  <p class="ar__accent type-label">{t.example}</p>
+  <p class="type-body-l">{nb(text)}</p>
+</div>

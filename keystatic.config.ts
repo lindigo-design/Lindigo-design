@@ -1,9 +1,10 @@
-// Keystatic — адмінка для кейсів (http://127.0.0.1:4321/keystatic у npm run dev).
+// Keystatic — адмінка для кейсів і статей блогу (http://127.0.0.1:4321/keystatic у npm run dev).
 // Поки локальний режим: зміни записуються у файли проєкту. GitHub підключимо пізніше.
 // Три колекції з однаковими полями — по одній на мову: src/content/work/{fr,en,uk}/<slug>.mdoc.
 // Сторінку кейса збирає шаблон src/components/case/CasePage.astro; блоки тексту — markdoc.config.mjs.
 import { config, collection, fields } from '@keystatic/core';
 import { block, wrapper } from '@keystatic/core/content-components';
+import { blogCollection } from './keystatic/blog';
 
 // Картинки кейсу: src/assets/work/<slug>/… — Astro сам їх стискає. Теку з slug Keystatic додає сам.
 // Шлях записується відносно файлу кейса (src/content/work/<мова>/), щоб його прочитав Astro.
@@ -249,10 +250,17 @@ export default config({
   locale: 'en-US',
   ui: {
     brand: { name: 'Lindigo Design' },
+    navigation: {
+      Portfolio: ['workFr', 'workEn', 'workUk'],
+      Blog: ['blogFr', 'blogEn', 'blogUk'],
+    },
   },
   collections: {
     workFr: workCollection('fr', 'Work · FR'),
     workEn: workCollection('en', 'Work · EN'),
     workUk: workCollection('uk', 'Work · UK'),
+    blogFr: blogCollection('fr', 'Articles · FR', 'blogFr'),
+    blogEn: blogCollection('en', 'Articles · EN', 'blogEn'),
+    blogUk: blogCollection('uk', 'Articles · UK', 'blogUk'),
   },
 });

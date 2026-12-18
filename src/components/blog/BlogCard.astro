@@ -2,6 +2,7 @@
 /**
  * Картка статті (Figma «Блог · Editorial», 03 Статті 83:46653 і 07 Читайте також 83:47321; 14.12.2026):
  * обкладинка 434 × 244 (радіус 12), рубрика · хвилини читання (Label), назва (H4), опис (Body M).
+ * Дані — з Keystatic (src/data/blog-entries.ts → toCard). Час читання показується, коли текст статті написано.
  * У «Читайте також» — без опису (compact). У сітці блогу (shaped) обкладинки різної висоти — article.shape
  * (Figma «Блог · Editorial · v2», 16.12.2026).
  * Уся картка клікабельна через посилання в назві. Наведення й фокус з клавіатури однакові:
@@ -24,8 +25,7 @@ interface Props {
 
 const { locale, article: a, compact = false, headingLevel = 'h3', shaped = false } = Astro.props;
 const t = blogText[locale];
-const text = t.articles[a.slug];
-const meta = `${t.categories[a.category]} · ${t.minutes.replace('{n}', String(a.minutes))}`;
+const meta = [t.categories[a.category], a.minutes ? t.minutes.replace('{n}', String(a.minutes)) : ''].filter(Boolean).join(' · ');
 const Heading = headingLevel;
 ---
 
@@ -42,10 +42,10 @@ const Heading = headingLevel;
     <div class="bc__head">
       <p class="bc__meta type-label">{meta}</p>
       <Heading class="bc__title type-h4">
-        <a class="bc__link" href={localePath(locale, blogPath(a.slug))}>{text.title}</a>
+        <a class="bc__link" href={localePath(locale, blogPath(a.slug))}>{a.title}</a>
       </Heading>
     </div>
-    {!compact && <p class="bc__text type-body-m">{keepLastWords(text.excerpt)}</p>}
+    {!compact && <p class="bc__text type-body-m">{keepLastWords(a.excerpt)}</p>}
   </div>
 </article>
 

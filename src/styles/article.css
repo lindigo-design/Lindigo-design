@@ -1,0 +1,747 @@
+/**
+ * Стаття блогу: шаблон src/components/blog/ArticlePage.astro і блоки Markdoc src/components/blog/article/.
+ * Перенесено зі сторінки статті про редизайн (Figma «Стаття · Editorial · Dark · виправлена» 179:25697), вигляд той самий.
+ * Шапку оновлено за тим самим макетом: хлібні крихти й «Поділитися», факти під обкладинкою.
+ * .ar — стаття, .arb — текст статті з Keystatic (звичайні абзаци, підзаголовки, списки й таблиці — унизу файлу).
+ */
+.ar {
+  color: var(--text-primary);
+}
+.ar p,
+.ar h2,
+.ar h3 {
+  margin: 0;
+}
+
+/* ---------- Спільне ---------- */
+.ar__secondary {
+  color: var(--text-secondary);
+}
+.ar__heading-color {
+  color: var(--text-heading);
+}
+.ar__accent {
+  color: var(--text-accent);
+}
+.ar__lead {
+  color: var(--text-accent);
+}
+.ar__sub {
+  color: var(--text-heading);
+}
+.ar__sub.ar__accent {
+  color: var(--text-accent);
+}
+.ar__script {
+  color: var(--text-accent);
+  white-space: nowrap;
+}
+
+.ar__stack,
+.ar__text {
+  display: flex;
+  flex-direction: column;
+}
+.ar__text {
+  gap: var(--space-24);
+}
+.ar__stack--16 {
+  gap: var(--space-16);
+}
+.ar__stack--20 {
+  gap: var(--space-20);
+}
+.ar__stack--24 {
+  gap: var(--space-24);
+}
+.ar__stack--40 {
+  gap: var(--space-40);
+}
+.ar__stack--48 {
+  gap: var(--space-48);
+}
+/* Підблок із підзаголовком H3 усередині колонки — додатковий відступ згори */
+.ar__block {
+  padding-top: var(--space-24);
+}
+/* Абзаци й підзаголовки, вужчі за колонку: у макеті 890 з 1352 і 656 з 765 */
+.ar__measure {
+  max-width: calc(100% * 890 / 1352);
+}
+.ar__narrow {
+  max-width: calc(100% * 656 / 765);
+}
+
+.ar__photo {
+  overflow: hidden;
+  border-radius: var(--radius-8);
+}
+.ar__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ar__photo--framed {
+  border: 1px solid var(--border-subtle);
+}
+.ar__photo--cover {
+  border-radius: var(--radius-4);
+  aspect-ratio: var(--aspect-article-cover);
+}
+.ar__photo--checklist {
+  aspect-ratio: var(--aspect-article-checklist);
+}
+/* Десктоп: фото чекліста заввишки з текст ліворуч (рішення власниці 16.12.2026) */
+.ar__split.ar__split--stretch {
+  align-items: stretch;
+}
+.ar__split--stretch .ar__photo--checklist {
+  position: relative;
+  aspect-ratio: auto;
+}
+.ar__split--stretch .ar__photo--checklist img {
+  position: absolute;
+  inset: 0;
+}
+.ar__photo--tall {
+  aspect-ratio: var(--aspect-article-tall);
+}
+/* Великий десктоп: низ високого фото (крок 02) — по низу останнього рядка тексту праворуч
+   (рішення власниці 17.12.2026); фото обрізається по висоті тексту */
+@media (min-width: 1513px) {
+  .ar__split.ar__split--photo-left {
+    align-items: stretch;
+  }
+  .ar__split--photo-left .ar__photo--tall {
+    position: relative;
+    aspect-ratio: auto;
+  }
+  /* обрізається знизу: верх скріншота сайту лишається на місці */
+  .ar__split--photo-left .ar__photo--tall img {
+    position: absolute;
+    inset: 0;
+    object-position: 50% 0;
+  }
+}
+.ar__photo--wide {
+  border-radius: var(--radius-12);
+  aspect-ratio: var(--aspect-article-wide);
+}
+.ar__photo--seo {
+  aspect-ratio: var(--aspect-article-seo);
+}
+.ar__photo--closing {
+  aspect-ratio: var(--aspect-article-closing);
+}
+
+/* Сітка 192 · 888 · 192 (проміжки 40): шапка кроку, вступ, вузькі кроки 03 і 06 */
+.ar__head,
+.ar__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 192fr) minmax(0, 888fr) minmax(0, 192fr);
+  column-gap: var(--space-40);
+  align-items: start;
+}
+.ar__col {
+  grid-column: 2;
+}
+/* Вступ (Narrow column одразу в тексті, не в кроці) — як колишній вступ під обкладинкою.
+   Стоїть до медіазапитів, щоб на планшеті й телефоні діяли менші відступи. */
+.arb > article > .ar__grid {
+  padding: 0 var(--gutter) var(--space-120);
+}
+
+/* Шапка кроку: лінія згори, мітка, назва H2 на дві колонки */
+.ar__head {
+  /* від лінії до тексту — 40 (рішення власниці 16.12.2026; у макеті 12) */
+  padding-top: var(--space-40);
+  border-top: 1px solid var(--border-subtle);
+}
+.ar__step-label {
+  padding-top: var(--space-8);
+  color: var(--text-accent);
+}
+.ar__step-title {
+  grid-column: 2 / -1;
+  color: var(--text-heading);
+}
+
+/* Дві колонки 765 · 539 (проміжок 48); варіанти — інші пропорції з макета */
+.ar__split {
+  display: grid;
+  grid-template-columns: minmax(0, 765fr) minmax(0, 539fr);
+  gap: var(--space-48);
+  align-items: start;
+}
+.ar__split--end {
+  align-items: end;
+}
+.ar__split--photo-left {
+  grid-template-columns: minmax(0, 424fr) minmax(0, 888fr);
+  gap: var(--space-40);
+}
+.ar__split--narrow-left {
+  grid-template-columns: minmax(0, 539fr) minmax(0, 773fr);
+  gap: var(--space-40);
+}
+.ar__split--closing {
+  grid-template-columns: minmax(0, 764fr) minmax(0, 548fr);
+  gap: var(--space-40);
+}
+
+/* Списки з крапками */
+.ar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding-inline-start: var(--space-28);
+  color: var(--text-primary);
+}
+.ar__list--small {
+  padding-inline-start: var(--space-24);
+}
+
+/* «Наприклад» — лінія акценту ліворуч */
+.ar__example {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-inline-start: var(--space-24);
+  border-inline-start: 1px solid var(--text-accent);
+}
+.ar__example--loose {
+  gap: var(--space-12);
+}
+
+/* «Ваш крок» — лінія акценту згори */
+.ar__your-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--text-accent);
+}
+
+/* Таблиця у два стовпці (308 · 540, проміжок 40) */
+.ar__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.ar__table th,
+.ar__table td {
+  padding: var(--space-16) 0;
+  text-align: start;
+  vertical-align: top;
+  font-weight: inherit;
+}
+.ar__table :is(th, td):first-child {
+  width: calc(100% * 348 / 888);
+  padding-inline-end: var(--space-40);
+}
+.ar__table thead th {
+  padding-top: 0;
+  color: var(--text-tertiary);
+  border-bottom: 1px solid var(--border-strong);
+}
+.ar__table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ar__table tbody th {
+  color: var(--text-heading);
+}
+.ar__table tbody td {
+  color: var(--text-secondary);
+}
+
+/* ---------- Обкладинка: шапка лежить поверх (28 + 77), далі 48 до мета-рядка ---------- */
+.ar__cover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+  padding: calc(var(--space-96) + var(--space-56)) var(--gutter) var(--space-48);
+}
+/* Мета-рядок: хлібні крихти ліворуч, «Поділитися» праворуч (Figma 231:24750, 231:24756) */
+.ar__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-24);
+}
+.ar__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-tertiary);
+}
+.ar__crumbs li:not(:last-child)::after {
+  content: '/';
+  padding-inline: var(--space-12);
+}
+.ar__crumbs a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (hover: hover) {
+  .ar__crumbs a:hover {
+    color: var(--text-accent);
+  }
+}
+.ar__crumbs a:focus-visible {
+  color: var(--text-accent);
+}
+
+/* Факти під обкладинкою: Опубліковано · Автор · Тема · Читання (Figma 230:24103), чотири колонки з проміжком 32 */
+.ar__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-32);
+  margin: 0;
+}
+.ar__fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--border-strong);
+}
+.ar__fact dt {
+  color: var(--text-tertiary);
+}
+.ar__fact dd {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.ar__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  color: var(--text-heading);
+  text-transform: uppercase;
+}
+/* Рядок заголовка: порожній відступ-сходинка (::before) + текст, що не переноситься.
+   Відступ стискається, коли рядку бракує місця, тож «до редизайну» і «сайту the guide» лишаються в один рядок
+   (рішення власниці 16.12.2026). Сходинка за макетом: другий рядок з 271 / 1352, третій і далі — з 497 / 1352. */
+.ar__title-line {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space-40);
+}
+.ar__title-line::before {
+  content: '';
+  flex: 0 1 0;
+  min-width: 0;
+  margin-inline-end: calc(-1 * var(--space-40));
+}
+.ar__title-line--2::before {
+  flex-basis: calc(100% * 271 / 1352);
+}
+.ar__title-line--3::before {
+  flex-basis: calc(100% * 497 / 1352);
+}
+/* Останній рядок (з рукописним) — по правому краю (рішення власниці 16.12.2026) */
+.ar__title-line--last {
+  justify-content: flex-end;
+}
+/* Другий рядок — по центру (рішення власниці 16.12.2026) */
+.ar__title-line--2:not(.ar__title-line--last) {
+  justify-content: center;
+}
+.ar__title-line--last::before,
+.ar__title-line--2::before {
+  display: none;
+}
+.ar__title-text,
+.ar__title .ar__script {
+  flex: none;
+  white-space: nowrap;
+}
+.ar__title .ar__script {
+  text-transform: none;
+}
+
+.ar__aside {
+  color: var(--text-tertiary);
+}
+
+/* ---------- Кроки ---------- */
+.ar__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+  /* над лінією шапки (рішення власниці 16.12.2026): комп'ютер і планшет 40, телефон 16; від лінії до тексту — 40 */
+  padding: var(--space-40) var(--gutter) var(--space-120);
+}
+
+
+/* Чекліст: рядок 40 заввишки, як у макеті */
+.ar__checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-width: calc(100% * 656 / 764);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ar__checks li {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-40);
+}
+
+.ar__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+  padding-top: var(--space-32);
+}
+
+/* ---------- Цитата ---------- */
+.ar__quote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+  margin: 0;
+  padding: var(--space-120) var(--gutter);
+  text-align: center;
+}
+.ar__quote blockquote {
+  max-width: calc(100% * 1116 / 1352);
+  margin: 0;
+  color: var(--text-heading);
+}
+.ar__quote figcaption {
+  color: var(--text-tertiary);
+}
+.ar__quote .ar__script {
+  margin-top: var(--space-4);
+}
+
+/* ---------- Читайте також ---------- */
+.ar__also {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+  padding: var(--space-120) var(--gutter);
+}
+.ar__also-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-24);
+}
+.ar__also-head h2 {
+  margin: 0;
+  color: var(--text-heading);
+}
+.ar__also-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Невеликий десктоп і планшет (641–1280): H3 статті на крок менший — розміром H4 (24 px),
+   вага лишається 400 (рішення власниці 16.12.2026) ---------- */
+@media (min-width: 641px) and (max-width: 1280px) {
+  .ar-main .type-h3 {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+}
+
+/* ---------- Планшет ---------- */
+@media (max-width: 1100px) {
+  .ar__head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-12);
+  }
+  .ar__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-24);
+  }
+  .ar__col,
+  .ar__step-title {
+    grid-column: 1;
+  }
+  .ar__step-label {
+    padding-top: 0;
+  }
+  .ar__split,
+  .ar__split--photo-left,
+  .ar__split--narrow-left,
+  .ar__split--closing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-40);
+  }
+  /* Планшет: менші відступи між секціями (рішення власниці 16.12.2026) — над лінією 40, знизу 80 */
+  .ar__step {
+    padding-block: var(--space-40) var(--space-80);
+  }
+  .ar__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arb > article > .ar__grid {
+    padding-bottom: var(--space-80);
+  }
+  .ar__quote,
+  .ar__also {
+    padding-block: var(--space-80);
+  }
+  /* Планшет і телефон: фото під текстом — знову за пропорцією */
+  .ar__split--stretch .ar__photo--checklist {
+    aspect-ratio: var(--aspect-article-checklist);
+  }
+  .ar__split--end {
+    align-items: start;
+  }
+  .ar__measure,
+  .ar__narrow,
+  .ar__checks,
+  .ar__quote blockquote {
+    max-width: none;
+  }
+  /* Високе вузьке фото кроку 02 на всю ширину стало б надто довгим — ширше кадрування */
+  .ar__photo--tall {
+    aspect-ratio: var(--aspect-article-wide);
+  }
+  .ar__photo--tall img {
+    object-position: top;
+  }
+  .ar__also-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Телефон ---------- */
+@media (max-width: 640px) {
+  .ar__cover {
+    gap: var(--space-32);
+    padding-bottom: var(--space-32);
+  }
+  /* хлібних крихт на телефоні немає (правило власниці 24.11.2026) */
+  .ar__crumbs {
+    display: none;
+  }
+  .ar__meta {
+    justify-content: flex-end;
+  }
+  .ar__facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+  }
+  .arb > article > .ar__grid {
+    padding-bottom: var(--space-56);
+  }
+  /* Сходинку заголовка на вузькому екрані прибираємо — рядки не вмістилися б */
+  .ar__title-line {
+    flex-wrap: wrap;
+    column-gap: var(--space-16);
+  }
+  .ar__title-line::before {
+    display: none;
+  }
+  .ar__title-line--last,
+  .ar__title-line--2:not(.ar__title-line--last) {
+    justify-content: flex-start;
+  }
+  .ar__title-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: normal;
+  }
+  /* Телефон: заголовок — звичайний H1 (32 px): шкалу телефона зменшено (рішення власниці 17.12.2026; було H2) */
+  /* Довгі тексти (fr): заголовки на крок менші за шкалою — H1 → H2, H2 → H3, H3 → H4 (вага лишається 400) */
+  .ar-compact .ar__title {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+  .ar-compact .type-h2 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+  }
+  .ar-compact .type-h3 {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+  .ar__step,
+  .ar__quote,
+  .ar__also {
+    padding-block: var(--space-56);
+  }
+  .ar__step {
+    gap: var(--space-32);
+    padding-top: calc(var(--space-56) - var(--space-40));
+  }
+  .ar__table :is(th, td):first-child {
+    padding-inline-end: var(--space-16);
+  }
+  .ar__also-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-40);
+  }
+  /* Англійська: «the guide» поруч із «REDESIGN» — без проміжку, трохи заходить на слово
+     (192 + 159 − 8 = 343 px з 350 на телефоні 390; рішення власниці 17.12.2026). На вужчих екранах переноситься */
+  html[lang='en'] .ar__title-line--last {
+    column-gap: 0;
+  }
+  html[lang='en'] .ar__script {
+    margin-left: calc(var(--space-8) * -1);
+  }
+  /* Кнопка під закликом — на всю ширину екрана (рішення власниці, 17.12.2026) */
+  .ar__cta {
+    align-items: stretch;
+  }
+}
+
+/* ---------- Текст статті з Keystatic: блоки верхнього рівня й звичайний текст ----------
+   Правила — лише для тексту, який пише авторка: прямо в статті й у колонках блоків (не всередині інших компонентів). */
+/* Звичайний текст поза кроками — у межах бічних полів */
+.arb > article > :is(p, h2, h3, ul, ol, table, blockquote):not([class]) {
+  margin-inline: var(--gutter);
+}
+
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > p:not([class]) {
+  margin: 0;
+  color: var(--text-secondary);
+  font: var(--text-body-l--font-weight) var(--text-body-l)/var(--text-body-l--line-height) var(--font-body);
+  letter-spacing: var(--text-body-l--letter-spacing);
+}
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > h2:not([class]) {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--text-h2--font-weight) var(--text-h2)/var(--text-h2--line-height) var(--font-display);
+  letter-spacing: var(--text-h2--letter-spacing);
+}
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > h3:not([class]) {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--text-h3--font-weight) var(--text-h3)/var(--text-h3--line-height) var(--font-display);
+  letter-spacing: var(--text-h3--letter-spacing);
+}
+/* Ті самі зменшення, що й для .type-h2 / .type-h3 вище: H3 на крок менший на 641–1280,
+   на телефоні в довгих (ar-compact) заголовки на крок менші */
+@media (min-width: 641px) and (max-width: 1280px) {
+  :is(.arb > article, .arb .ar__text, .arb .ar__stack) > h3:not([class]) {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+}
+@media (max-width: 640px) {
+  .ar-compact :is(.arb > article, .arb .ar__text, .arb .ar__stack) > h2:not([class]) {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+  }
+  .ar-compact :is(.arb > article, .arb .ar__text, .arb .ar__stack) > h3:not([class]) {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+}
+/* Списки з крапками — як .ar__list */
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > :is(ul, ol):not([class]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding-inline-start: var(--space-28);
+  color: var(--text-primary);
+  font: var(--text-body-l--font-weight) var(--text-body-l)/var(--text-body-l--line-height) var(--font-body);
+  letter-spacing: var(--text-body-l--letter-spacing);
+}
+.arb .ar__small > :is(ul, ol):not([class]) {
+  padding-inline-start: var(--space-24);
+  font: var(--text-body-m--font-weight) var(--text-body-m)/var(--text-body-m--line-height) var(--font-body);
+  letter-spacing: var(--text-body-m--letter-spacing);
+}
+.arb li p:not([class]) {
+  color: inherit;
+  font: inherit;
+}
+.arb :is(p, li):not([class]) strong {
+  color: var(--text-primary);
+}
+.arb :is(p, li, td):not([class]) a:not([class]) {
+  color: var(--text-accent);
+  text-underline-offset: 0.2em;
+}
+/* Цитата з тексту (не блок «Quote») — великий текст кольором заголовків */
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > blockquote:not([class]) {
+  margin: 0;
+  padding-inline-start: var(--space-24);
+  border-inline-start: 1px solid var(--text-accent);
+}
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > blockquote:not([class]) p {
+  color: var(--text-heading);
+  font: var(--text-h3--font-weight) var(--text-h3)/var(--text-h3--line-height) var(--font-display);
+  letter-spacing: var(--text-h3--letter-spacing);
+}
+/* Картинка з тексту */
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > p:not([class]) > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-8);
+}
+
+/* Таблиця у два стовпці (308 · 540, проміжок 40) — як .ar__table */
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > table:not([class]) {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > table:not([class]) :is(th, td) {
+  padding: var(--space-16) 0;
+  text-align: start;
+  vertical-align: top;
+  font-weight: inherit;
+}
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > table:not([class]) :is(th, td):first-child {
+  width: calc(100% * 348 / 888);
+  padding-inline-end: var(--space-40);
+}
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > table:not([class]) thead th {
+  padding-top: 0;
+  color: var(--text-tertiary);
+  border-bottom: 1px solid var(--border-strong);
+  font: var(--text-label--font-weight) var(--text-label)/var(--text-label--line-height) var(--font-body);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+}
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > table:not([class]) tbody {
+  font: var(--text-body-l--font-weight) var(--text-body-l)/var(--text-body-l--line-height) var(--font-body);
+  letter-spacing: var(--text-body-l--letter-spacing);
+}
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > table:not([class]) tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+}
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > table:not([class]) tbody td {
+  color: var(--text-secondary);
+}
+:is(.arb > article, .arb .ar__text, .arb .ar__stack) > table:not([class]) tbody td:first-child {
+  color: var(--text-heading);
+}
+@media (max-width: 640px) {
+  :is(.arb > article, .arb .ar__text, .arb .ar__stack) > table:not([class]) :is(th, td):first-child {
+    padding-inline-end: var(--space-16);
+  }
+}

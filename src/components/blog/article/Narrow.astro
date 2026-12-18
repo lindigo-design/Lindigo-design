@@ -1,0 +1,18 @@
+---
+/**
+ * Блок статті «Narrow column»: текст у колонці посередині (сітка 192 · 888 · 192), ліворуч — необов'язкова мітка.
+ * Між абзацами й блоками всередині — 24. Стилі — src/styles/article.css (.ar__grid, .ar__col).
+ */
+interface Props {
+  aside?: string;
+}
+
+const { aside } = Astro.props;
+---
+
+<div class="ar__grid">
+  {aside && <p class="ar__aside type-label">{aside}</p>}
+  <div class="ar__col ar__text">
+    <slot />
+  </div>
+</div>

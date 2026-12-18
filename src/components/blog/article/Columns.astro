@@ -1,0 +1,16 @@
+---
+/**
+ * Блок статті «Two columns»: дві колонки поруч (на планшеті й телефоні — одна під одною).
+ * Пропорції з макета: even 765 · 539, end — низи вирівняні, stretch — фото заввишки з текст, photo-left 424 · 888,
+ * narrow-left 539 · 773, closing 764 · 548. Стилі — src/styles/article.css (.ar__split).
+ */
+interface Props {
+  layout?: 'even' | 'end' | 'stretch' | 'photo-left' | 'narrow-left' | 'closing';
+}
+
+const { layout = 'even' } = Astro.props;
+---
+
+<div class:list={['ar__split', layout !== 'even' && `ar__split--${layout}`]}>
+  <slot />
+</div>
