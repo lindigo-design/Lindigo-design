@@ -3,7 +3,8 @@
  * «Поділитися»: мітка (Label, третинний текст) і три круглі кнопки 40 × 40 з лінією border-strong:
  * LinkedIn, Facebook, скопіювати посилання (Figma «Стаття · Editorial · Dark · виправлена», «Поділитися» 231:24756).
  * Іконки 18 × 18 — з макета (src/assets/icons/share-*.svg), фарбуються кольором --icon-primary через маску, тож працюють в обох темах.
- * Наведення й фокус — як у кнопок слайдера (.ring-hover). Після копіювання для читачів екрана — «Посилання скопійовано».
+ * Наведення й фокус — як у кнопок слайдера (.ring-hover). Після копіювання мітка «Поділитися» на 2,5 с
+ * змінюється на «Посилання скопійовано» (акцентним кольором); читачам екрана це саме повідомляє role="status".
  * Використання: шапка кейса (CaseHero.astro); далі — шапка статті блогу.
  */
 import linkedin from '../assets/icons/share-linkedin.svg?url';
@@ -24,7 +25,8 @@ const u = encodeURIComponent(url);
 ---
 
 <div class:list={['share', className]} data-share>
-  <p class="share__label">{t.label}</p>
+  <p class="share__label" data-share-label aria-hidden="true">{t.label}</p>
+  <p class="visually-hidden">{t.label}</p>
   <ul class="share__list">
     <li>
       <a
@@ -74,6 +76,10 @@ const u = encodeURIComponent(url);
     text-transform: uppercase;
     white-space: nowrap;
     color: var(--text-tertiary);
+    transition: color var(--dur-btn) var(--ease-out-in);
+  }
+  .share__label.is-copied {
+    color: var(--text-accent);
   }
 
   .share__list {
@@ -107,18 +113,49 @@ const u = encodeURIComponent(url);
 </style>
 
 <script>
+  /* Копіюємо адресу сторінки, яку відкрито (на тестових копіях і в npm run dev — їхню, а не кінцевого сайту) */
+  function copyText(text: string): Promise<void> {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    // запасний спосіб: буфер обміну недоступний (адреса без https)
+    return new Promise((resolve, reject) => {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      ok ? resolve() : reject(new Error('copy failed'));
+    });
+  }
+
   document.querySelectorAll<HTMLElement>('[data-share]').forEach((root) => {
     const btn = root.querySelector<HTMLButtonElement>('[data-share-copy]');
     const status = root.querySelector<HTMLElement>('[data-share-status]');
+    const label = root.querySelector<HTMLElement>('[data-share-label]');
+    const labelText = label?.textContent ?? '';
+    let timer: number | undefined;
     btn?.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(btn.dataset.shareCopy || location.href);
-        if (status) {
-          status.textContent = '';
-          requestAnimationFrame(() => (status.textContent = status.dataset.text || ''));
-        }
+        await copyText(location.origin + location.pathname);
       } catch {
-        /* буфер обміну недоступний — нічого не робимо */
+        return;
+      }
+      const copied = status?.dataset.text || '';
+      if (status) {
+        status.textContent = '';
+        requestAnimationFrame(() => (status.textContent = copied));
+      }
+      if (label) {
+        label.textContent = copied;
+        label.classList.add('is-copied');
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          label.textContent = labelText;
+          label.classList.remove('is-copied');
+        }, 2500);
       }
     });
   });
