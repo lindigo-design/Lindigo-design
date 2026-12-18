@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
 
 // Три збірки:
@@ -28,7 +29,8 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'always',
   },
-  integrations: isDev ? [react(), keystatic()] : [],
+  // Markdoc — тексти кейсів (src/content/work/, блоки в markdoc.config.mjs); потрібен і для збірки
+  integrations: [markdoc(), ...(isDev ? [react(), keystatic()] : [])],
   i18n: {
     locales: ['fr', 'en', 'uk'],
     defaultLocale: 'fr',

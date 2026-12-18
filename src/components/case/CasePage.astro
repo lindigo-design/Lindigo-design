@@ -1,0 +1,222 @@
+---
+/**
+ * Шаблон сторінки кейса (/realisations/<slug>/, /en/…, /uk/…) — один для всіх кейсів з Keystatic (колекція «Work»).
+ * Зроблено за кейсом Fleurs de Matisa (Figma «Кейс Fleurs de Matisa · Editorial · Dark» 12:42542, «· Light» 12:42892;
+ * стара сторінка — _old_work/). Шапка й обкладинка — з полів кейса, далі текст кейса з блоками Markdoc
+ * (src/components/case/blocks/, markdoc.config.mjs), унизу «Наступний проєкт» і коротка форма.
+ * Звичайний текст між блоками (заголовки, абзаци, списки) — стилі нижче, як тексти розділів кейса.
+ */
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../Header.astro';
+import Menu from '../Menu.astro';
+import Footer from '../Footer.astro';
+import CaseHero from './CaseHero.astro';
+import CaseNext from './CaseNext.astro';
+import CaseForm from './CaseForm.astro';
+import CaseImage from './blocks/CaseImage.astro';
+import { casePageText } from '../../i18n/case';
+import { titleFit } from '../../data/title-fit';
+import type { Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'work'>;
+}
+
+const { locale, entry } = Astro.props;
+const d = entry.data;
+const t = casePageText[locale];
+const slug = entry.id.split('/').pop()!;
+const path = `/realisations/${slug}/`;
+const { Content } = await render(entry);
+
+/** Рядки заголовка: як записано в «Title on the page», інакше — перше слово й решта */
+const manual = d.titleLines
+  .split('\n')
+  .map((l) => l.trim())
+  .filter(Boolean);
+const words = d.title.trim().split(/\s+/);
+const lines = manual.length ? manual.slice(0, 2) : words.length > 1 ? [words[0], words.slice(1).join(' ')] : [d.title];
+const { fit, fitPhone } = titleFit(lines);
+
+const facts = [
+  { label: d.clientLabel || t.facts.client, value: d.client.trim() },
+  { label: t.facts.role, value: d.role },
+  { label: t.facts.year, value: d.year },
+  { label: t.facts.format, value: d.format },
+].filter((f) => f.value);
+
+const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
+---
+
+<Base
+  locale={locale}
+  title={d.seoTitle || `${d.title} · Lindigo Design`}
+  description={d.seoDescription || d.summary}
+  path={path}
+  image={d.ogImage ?? d.cover ?? undefined}
+>
+  <Header locale={locale} path={path} />
+  <Menu locale={locale} path={path} />
+  <main>
+    <CaseHero
+      locale={locale}
+      name={d.title}
+      crumbsRoot={t.crumbsRoot}
+      crumbsLabel={t.crumbsLabel}
+      tags={d.tags}
+      lines={lines}
+      script={d.script}
+      lead={d.summary}
+      facts={facts}
+      fit={fit}
+      fitPhone={fitPhone}
+    />
+
+    {d.cover && <CaseImage image={d.cover} alt={d.coverAlt} cover />}
+
+    <div class="kbody">
+      <Content />
+    </div>
+
+    {
+      next && (
+        <CaseNext
+          locale={locale}
+          content={{ ...t.next, title: next.title, tags: next.tags }}
+          href={`/realisations/${next.slug}/`}
+          cover={next.cover!}
+        />
+      )
+    }
+
+    <CaseForm locale={locale} content={t.form} source={d.title} />
+  </main>
+  <Footer locale={locale} path={path} />
+</Base>
+
+<style is:global>
+  /*
+   * Markdoc загортає текст кейса в <article>, тому правила — для .kbody > article > …
+   * Звичайний текст кейса між блоками (абзаци, заголовки, списки з редактора Keystatic).
+   * Колонка тексту — як вступ розділу (CaseSection): з відступом зліва 456 з 1352, до 896 завширшки.
+   * Абзаци й списки — Body XL, заголовки — H2, H3, H4, як у розділах кейса. Нових стилів немає.
+   */
+  .kbody {
+    --kbody-indent: min(456px, 34%);
+  }
+
+  .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]),
+  .kbody .ks__main > :is(p, h2, h3, h4, ul, ol):not([class]) {
+    width: min(896px, 100% - var(--kbody-indent));
+    margin: 0 0 0 var(--kbody-indent);
+  }
+
+  /* поза розділом — ще й бічні поля сторінки */
+  .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]) {
+    --kbody-indent: calc(var(--gutter) + min(456px, (100% - 2 * var(--gutter)) * 0.34));
+    width: min(896px, 100% - var(--kbody-indent) - var(--gutter));
+  }
+
+  .kbody :is(p, li):not([class]) {
+    color: var(--text-secondary);
+    font-weight: var(--text-body-xl--font-weight);
+    font-size: var(--text-body-xl);
+    line-height: var(--text-body-xl--line-height);
+    letter-spacing: var(--text-body-xl--letter-spacing);
+  }
+
+  .kbody :is(ul, ol):not([class]) {
+    padding-left: var(--space-24);
+  }
+
+  .kbody li:not([class]) + li:not([class]) {
+    margin-top: var(--space-8);
+  }
+
+  .kbody :is(h2, h3, h4):not([class]) {
+    color: var(--text-heading);
+    font-family: var(--font-display);
+  }
+
+  .kbody h2:not([class]) {
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .kbody h3:not([class]) {
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+  }
+
+  .kbody h4:not([class]) {
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+
+  .kbody :is(p, li):not([class]) strong {
+    color: var(--text-primary);
+  }
+
+  .kbody :is(p, li):not([class]) a {
+    color: var(--text-accent);
+  }
+
+  /* Відступи: між рядками тексту 24 (у розділі — замість його проміжку 48); текст поруч із фото — як між розділами */
+  .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]) + :is(p, h2, h3, h4, ul, ol):not([class]) {
+    margin-top: var(--space-24);
+  }
+
+  .kbody .ks__main > :is(p, h2, h3, h4, ul, ol):not([class]) + :is(p, h2, h3, h4, ul, ol):not([class]) {
+    margin-top: calc(var(--space-24) - var(--space-48));
+  }
+
+  .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]):first-child,
+  .kbody > article > :is(.kp-media, .kp-wide) + :is(p, h2, h3, h4, ul, ol):not([class]),
+  .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]) + :is(.kp-media, .kp-wide) {
+    margin-top: var(--space-120);
+  }
+
+  .kbody > article > :is(.kp-media, .kp-wide) + :is(.kp-media, .kp-wide) {
+    margin-top: var(--space-96);
+  }
+
+  .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]):last-child {
+    margin-bottom: var(--space-120);
+  }
+
+  @media (max-width: 1100px) {
+    .kbody,
+    .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]) {
+      --kbody-indent: 0px;
+    }
+    .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]) {
+      margin-inline: var(--gutter);
+      width: min(896px, 100% - 2 * var(--gutter));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]):first-child,
+    .kbody > article > :is(.kp-media, .kp-wide) + :is(p, h2, h3, h4, ul, ol):not([class]),
+    .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]) + :is(.kp-media, .kp-wide) {
+      margin-top: var(--space-56);
+    }
+    .kbody > article > :is(.kp-media, .kp-wide) + :is(.kp-media, .kp-wide) {
+      margin-top: var(--space-40);
+    }
+    .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]):last-child {
+      margin-bottom: var(--space-56);
+    }
+    .kbody .ks__main > :is(p, h2, h3, h4, ul, ol):not([class]) + :is(p, h2, h3, h4, ul, ol):not([class]) {
+      margin-top: calc(var(--space-24) - var(--space-32));
+    }
+  }
+</style>

@@ -3,7 +3,7 @@
  * Розділ кейса з великим заголовком (Figma «Кейс … · Editorial»: «Концепт», «Логотип», «Колір», «Типографіка»,
  * «Графічний елемент», «Застосування»; 14.12.2026).
  * Заголовок блоку: мітка (Label, третій рівень) над словом Display L великими літерами акцентом, лінія знизу.
- * Далі, з відступом зліва 456: вступ H3 і (необов'язково) абзац Body XL. Під ним — вміст зі слота (слайди, ідеї).
+ * Далі, з відступом зліва 456: вступ H3 і абзац Body XL (обидва необов'язкові). Під ним — вміст зі слота (блоки Markdoc: слайди, пункти, текст).
  * Поява: заголовок блоку стоїть, вступ з'являється по словах, абзац піднімається цілим (reveal-in.ts).
  */
 import { keepLastWords } from '../../i18n/ui';
@@ -24,10 +24,14 @@ const { id, content: t } = Astro.props;
   </header>
 
   <div class="ks__main">
-    <div class="ks__intro">
-      <p class="ks__lead" data-split>{keepLastWords(t.lead)}</p>
-      {t.text && <p class="ks__text" data-reveal-block>{keepLastWords(t.text)}</p>}
-    </div>
+    {
+      (t.lead || t.text) && (
+        <div class="ks__intro">
+          {t.lead && <p class="ks__lead" data-split>{keepLastWords(t.lead)}</p>}
+          {t.text && <p class="ks__text" data-reveal-block>{keepLastWords(t.text)}</p>}
+        </div>
+      )
+    }
     <slot />
   </div>
 </section>

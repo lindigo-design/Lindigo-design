@@ -2,7 +2,7 @@
 import StubPage from '../components/StubPage.astro';
 import { stubParams } from '../data/stubs';
 
-export const getStaticPaths = stubParams;
+export const getStaticPaths = () => stubParams('fr');
 
 const { stub } = Astro.params;
 ---

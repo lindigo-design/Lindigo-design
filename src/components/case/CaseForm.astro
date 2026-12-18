@@ -14,11 +14,11 @@ import Checkbox from '../Checkbox.astro';
 import ArrowHand from '../HandArrow.astro';
 import { contactInfo, contactText } from '../../i18n/contact';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
-import type { CaseText } from '../../i18n/cases/types';
+import type { CasePageText } from '../../i18n/case';
 
 interface Props {
   locale: Locale;
-  content: CaseText['form'];
+  content: CasePageText['form'];
   /** Назва кейса — у темі листа, щоб було видно, звідки запит */
   source: string;
 }

@@ -1,0 +1,14 @@
+---
+/** Сторінки кейсів з Keystatic (колекція «Work · FR»): шаблон — src/components/case/CasePage.astro */
+import CasePage from '../../components/case/CasePage.astro';
+import { workEntries, workSlug } from '../../data/work-entries';
+
+export async function getStaticPaths() {
+  const entries = await workEntries('fr');
+  return entries.map((entry) => ({ params: { slug: workSlug(entry.id) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<CasePage locale="fr" entry={entry} />

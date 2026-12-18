@@ -1,0 +1,76 @@
+---
+/**
+ * Блок Markdoc «Image» і обкладинка кейса під першим екраном.
+ * width="grid" — на ширину сітки, 1352 × 760, радіус 8 (обкладинка, мудборд);
+ * width="full" — на всю ширину екрана, 1512 × 843, без радіуса.
+ * У тексті кейса фото відкривається знизу вгору (reveal-in.ts); обкладинка — одразу (cover).
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { workImage } from '../../../data/work-images';
+
+interface Props {
+  /** Шлях з Keystatic або вже завантажена картинка */
+  image: string | ImageMetadata;
+  alt?: string;
+  width?: 'grid' | 'full';
+  /** Обкладинка: вантажиться одразу, без анімації появи */
+  cover?: boolean;
+}
+
+const { image, alt = '', width = 'grid', cover = false } = Astro.props;
+const src = typeof image === 'string' ? workImage(image) : image;
+const reveal = cover ? {} : { 'data-reveal-clip': true };
+---
+
+{
+  width === 'full' ? (
+    <div class="kp-wide">
+      <Image class="kp-wide__img" src={src} alt={alt} {...reveal} widths={[768, 1512, 2752, 3840]} quality={90} sizes="100vw" />
+    </div>
+  ) : (
+    <div class="kp-media">
+      <Image
+        class="kp-media__img"
+        src={src}
+        alt={alt}
+        {...reveal}
+        widths={[768, 1352, 2048, 2704]}
+        quality={90}
+        sizes="(max-width: 1512px) 94vw, 1352px"
+        loading={cover ? 'eager' : 'lazy'}
+      />
+    </div>
+  )
+}
+
+<script>
+  import '../../../scripts/reveal-in';
+</script>
+
+<style>
+  /* Великі фото без заголовка (обкладинка, мудборд): на ширину сітки, радіус 8 */
+  .kp-media {
+    padding-inline: var(--gutter);
+    background: var(--bg-page);
+  }
+
+  .kp-media :global(.kp-media__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-case-slide);
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius-8);
+  }
+
+  /* Фото на всю ширину екрана */
+  .kp-wide :global(.kp-wide__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-case-wide);
+    object-fit: cover;
+  }
+</style>
