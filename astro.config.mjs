@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
+import vercel from '@astrojs/vercel';
 
 // Три збірки:
 // - GitHub Pages (тимчасова копія): PUBLIC_PREVIEW=true (див. .github/workflows/deploy.yml), base /Lindigo-design, noindex;
@@ -11,15 +12,27 @@ import keystatic from '@keystatic/astro';
 const githubPreview = process.env.PUBLIC_PREVIEW === 'true';
 const hostingerPreview = process.env.PUBLIC_HOSTINGER_PREVIEW === 'true';
 
-// Адмінка Keystatic (/keystatic) — тільки в `npm run dev`: їй потрібен сервер,
-// а сайт збирається статично. У збірки для Hostinger і GitHub Pages вона не потрапляє.
+// Адмінка Keystatic (/keystatic) — у `npm run dev` і на копії сайту на Vercel: їй потрібен сервер.
+// Збірки для Hostinger і GitHub Pages статичні, адмінка в них не потрапляє.
 const isDev = process.argv.includes('dev');
+// Копія з адмінкою на Vercel (Vercel під час збірки ставить VERCEL=1): сторінки сайту — статичні,
+// на сервері працює тільки Keystatic (/keystatic, /api/keystatic) у GitHub-режимі. Копія з noindex і без аналітики.
+const vercelAdmin = process.env.VERCEL === '1';
+if (vercelAdmin) {
+  process.env.PUBLIC_KEYSTATIC_GITHUB = '1';
+  process.env.PUBLIC_ADMIN_COPY = 'true';
+}
+const withKeystatic = isDev || vercelAdmin;
+
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 const site = githubPreview
   ? 'https://lindigo-design.github.io'
   : hostingerPreview
     ? 'https://preview.lindigo-design.com'
-    : 'https://lindigo-design.com';
+    : vercelAdmin && vercelUrl
+      ? `https://${vercelUrl}`
+      : 'https://lindigo-design.com';
 
 // Основна мова — французька, за кореневою адресою. Англійська й українська — /en/ і /uk/.
 export default defineConfig({
@@ -30,7 +43,10 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   // Markdoc — тексти кейсів (src/content/work/, блоки в markdoc.config.mjs); потрібен і для збірки
-  integrations: [markdoc(), ...(isDev ? [react(), keystatic()] : [])],
+  integrations: [markdoc(), ...(withKeystatic ? [react(), keystatic()] : [])],
+  ...(vercelAdmin ? { adapter: vercel() } : {}),
+  // Dev-сервер на 127.0.0.1: туди GitHub повертає після входу в адмінку (адреса повернення GitHub App)
+  server: { host: '127.0.0.1', port: 4321 },
   i18n: {
     locales: ['fr', 'en', 'uk'],
     defaultLocale: 'fr',

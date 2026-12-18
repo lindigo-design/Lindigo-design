@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "npm run build-storybook && astro dev",
+    "dev:github": "node scripts/dev-github.mjs",
     "build": "npm run build-storybook && astro build",
     "build:hostinger": "node scripts/build-hostinger.mjs",
     "preview": "astro preview",
@@ -17,6 +18,7 @@
   "dependencies": {
     "@astrojs/markdoc": "^2.1.7",
     "@astrojs/react": "^7.1.10",
+    "@astrojs/vercel": "^12.0.2",
     "@fontsource-variable/mulish": "^5.3.0",
     "@fontsource-variable/unbounded": "^5.3.0",
     "@keystatic/astro": "^6.0.0",

@@ -1,5 +1,9 @@
-// Keystatic — адмінка для кейсів і статей блогу (http://127.0.0.1:4321/keystatic у npm run dev).
-// Поки локальний режим: зміни записуються у файли проєкту. GitHub підключимо пізніше.
+// Keystatic — адмінка для кейсів і статей блогу.
+// Два режими:
+// - локальний (за замовчуванням у npm run dev, http://127.0.0.1:4321/keystatic): зміни записуються у файли проєкту;
+// - GitHub (копія сайту на Vercel; локально — npm run dev:github): вхід через GitHub,
+//   кожне збереження — коміт одразу в main репозиторію lindigo-design/Lindigo-design.
+//   Вмикає змінна PUBLIC_KEYSTATIC_GITHUB=1 (на Vercel її ставить astro.config.mjs сам).
 // Три колекції з однаковими полями — по одній на мову: src/content/work/{fr,en,uk}/<slug>.mdoc.
 // Сторінку кейса збирає шаблон src/components/case/CasePage.astro; блоки тексту — markdoc.config.mjs.
 import { config, collection, fields } from '@keystatic/core';
@@ -245,8 +249,12 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
     },
   });
 
+const githubMode = import.meta.env.PUBLIC_KEYSTATIC_GITHUB === '1';
+
 export default config({
-  storage: { kind: 'local' },
+  storage: githubMode
+    ? { kind: 'github', repo: { owner: 'lindigo-design', name: 'Lindigo-design' } }
+    : { kind: 'local' },
   locale: 'en-US',
   ui: {
     brand: { name: 'Lindigo Design' },
