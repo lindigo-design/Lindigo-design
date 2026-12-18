@@ -1,25 +1,36 @@
 ---
 /**
  * Перший екран кейса (Figma «Кейс Fleurs de Matisa · Editorial», 01 Hero кейсу 12:42543; 14.12.2026).
- * Зверху: хлібні крихти й номер кейса (Label). Заголовок Display XL великими літерами у два рядки,
- * другий — з відступом 160, під ним справа рукописний підпис (Script M, акцент; декор).
- * Нижче, з відступом зліва 456: опис Body XL. Унизу — чотири факти з лінією згори (Label + Body L).
- * Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
+ * Зверху: хлібні крихти (Label) і праворуч теги кейса (Body L, через « · »; рішення власниці 18.12.2026 — замість лічильника «Кейс 02 / 04»).
+ * Заголовок Display XL великими літерами в один або два рядки, другий — з відступом 160, під ним справа рукописний підпис (Script M, акцент; декор).
+ * Нижче, з 5-ї колонки сітки до кінця 12-ї: опис Body XL. Унизу — факти з лінією згори (Label + Body L): клієнт, напрями (роль), рік, формат.
+ * Дані — з колекції «Work» у Keystatic (CasePage.astro). Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
  */
 import HeroPaint from '../HeroPaint.astro';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
-import type { CaseText } from '../../i18n/cases/types';
 
 interface Props {
   locale: Locale;
-  content: CaseText['hero'];
-  /** Ширина найдовшого рядка заголовка в em (з відступом другого рядка) — за нею заголовок зменшується */
+  /** Назва кейса — останній пункт хлібних крихт */
+  name: string;
+  crumbsRoot: string;
+  crumbsLabel: string;
+  /** Праворуч над заголовком, через « · » */
+  tags: string[];
+  /** Заголовок в один або два рядки (другий — з відступом) */
+  lines: string[];
+  /** Рукописний підпис під заголовком (декор), необов'язковий */
+  script?: string;
+  lead: string;
+  /** Значення може мати переноси рядків (\n) */
+  facts: { label: string; value: string }[];
+  /** Ширина найдовшого рядка заголовка в em (з відступом другого рядка) — за нею заголовок зменшується (src/data/title-fit.ts) */
   fit: number;
   /** Те саме для телефона: найдовше слово */
   fitPhone: number;
 }
 
-const { locale, content: t, fit, fitPhone } = Astro.props;
+const { locale, name, crumbsRoot, crumbsLabel, tags, lines, script, lead, facts, fit, fitPhone } = Astro.props;
 ---
 
 <section class="kh" aria-labelledby="kh-title" style={`--fit: ${fit}; --fit-phone: ${fitPhone}`}>
@@ -27,36 +38,38 @@ const { locale, content: t, fit, fitPhone } = Astro.props;
 
   <div class="kh__head">
     <div class="kh__meta" data-intro="meta">
-      <nav class="kh__crumbs" aria-label={t.crumbsLabel}>
+      <nav class="kh__crumbs" aria-label={crumbsLabel}>
         <ol>
-          <li><a href={localePath(locale, '/realisations/')}>{t.crumbs[0]}</a></li>
-          <li aria-current="page">{t.crumbs[1]}</li>
+          <li><a href={localePath(locale, '/realisations/')}>{crumbsRoot}</a></li>
+          <li aria-current="page">{name}</li>
         </ol>
       </nav>
-      <p class="kh__counter">{t.counter}</p>
+      {tags.length > 0 && <p class="kh__tags">{tags.join(' · ')}</p>}
     </div>
 
     <div class="kh__lines">
       <h1 class="kh__title" id="kh-title">
-        <span class="kh__line" data-intro="title">{t.title[0]}</span>
-        <span class="kh__line kh__line--indent" data-intro="title-2">{t.title[1]}</span>
+        <span class="kh__line" data-intro="title">{lines[0]}</span>
+        {lines[1] && <span class="kh__line kh__line--indent" data-intro="title-2">{lines[1]}</span>}
       </h1>
-      <span class="kh__script" aria-hidden="true" data-intro="script">{t.script}</span>
+      {script && <span class="kh__script" aria-hidden="true" data-intro="script">{script}</span>}
     </div>
   </div>
 
-  <p class="kh__lead" data-intro="lead" data-split>{keepLastWords(t.lead)}</p>
+  <p class="kh__lead" data-intro="lead" data-split>{keepLastWords(lead)}</p>
 
-  <dl class="kh__facts" data-intro="facts">
-    {
-      t.facts.map((f) => (
-        <div class="kh__fact">
-          <dt>{f.label}</dt>
-          <dd>{f.value}</dd>
-        </div>
-      ))
-    }
-  </dl>
+  {
+    facts.length > 0 && (
+      <dl class="kh__facts" data-intro="facts">
+        {facts.map((f) => (
+          <div class="kh__fact">
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
 </section>
 
 <style>
@@ -86,7 +99,6 @@ const { locale, content: t, fit, fitPhone } = Astro.props;
   }
 
   .kh__crumbs ol,
-  .kh__counter,
   .kh__fact dt {
     margin: 0;
     padding: 0;
@@ -123,7 +135,11 @@ const { locale, content: t, fit, fitPhone } = Astro.props;
     color: var(--text-accent);
   }
 
-  .kh__counter {
+  /* Теги: Body L, як значення фактів */
+  .kh__tags {
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--text-primary);
     text-align: right;
   }
 
@@ -179,10 +195,10 @@ const { locale, content: t, fit, fitPhone } = Astro.props;
     }
   }
 
-  /* ---------- Опис: з відступом зліва, як у макеті (456 з 1352) ---------- */
+  /* ---------- Опис: з 5-ї колонки сітки (12 колонок, проміжок --grid-gap) до кінця 12-ї ---------- */
   .kh__lead {
-    width: min(896px, 100% - min(456px, 34%));
-    margin-left: min(456px, 34%);
+    width: calc(100% - (100% + var(--grid-gap)) / 3);
+    margin-left: calc((100% + var(--grid-gap)) / 3);
     color: var(--text-secondary);
     font-weight: var(--text-body-xl--font-weight);
     font-size: var(--text-body-xl);
@@ -191,10 +207,11 @@ const { locale, content: t, fit, fitPhone } = Astro.props;
   }
 
   /* ---------- Факти: чотири колонки з лінією згори ---------- */
+  /* по три колонки сітки: факти починаються з 1-ї, 4-ї, 7-ї і 10-ї колонки */
   .kh__facts {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-32);
+    gap: var(--grid-gap);
     margin: 0;
   }
 
@@ -206,8 +223,10 @@ const { locale, content: t, fit, fitPhone } = Astro.props;
     border-top: 1px solid var(--border-strong);
   }
 
+  /* переноси рядків з поля Keystatic (клієнт: назва, з нового рядка адреса) */
   .kh__fact dd {
     margin: 0;
+    white-space: pre-line;
     font-size: var(--text-body-l);
     line-height: var(--text-body-l--line-height);
     color: var(--text-primary);

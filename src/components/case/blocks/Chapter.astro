@@ -1,0 +1,21 @@
+---
+/**
+ * Блок Markdoc «Chapter» (розділ кейса): мітка, великий заголовок, вступ H3 і абзац.
+ * Усередину вставляються інші блоки (Slides, Numbered points) і звичайний текст. Вигляд — CaseSection.
+ */
+import CaseSection from '../CaseSection.astro';
+import { blockId } from './block-id';
+
+interface Props {
+  label: string;
+  title: string;
+  lead?: string;
+  text?: string;
+}
+
+const { label, title, lead, text } = Astro.props;
+---
+
+<CaseSection id={blockId('kc', label + title)} content={{ label, title, lead, text }}>
+  <slot />
+</CaseSection>

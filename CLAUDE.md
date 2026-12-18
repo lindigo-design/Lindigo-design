@@ -15,10 +15,24 @@
 - Адмінка для кейсів: http://127.0.0.1:4321/keystatic, працює **тільки в `npm run dev`** (`astro.config.mjs` вмикає `@astrojs/react` і `@keystatic/astro`, лише коли запущено `astro dev`). У статичні збірки для Hostinger і GitHub Pages вона не потрапляє.
 - Режим локальний (`storage: { kind: 'local' }`): зміни записуються у файли проєкту, далі звичайний коміт. GitHub-режим підключимо пізніше.
 - Конфіг: [keystatic.config.ts](keystatic.config.ts) у корені. Інтерфейс адмінки англійською.
-- Колекція «Work» (кейси): `src/content/work/<slug>.mdoc`. Поля зберігаються у frontmatter, текст кейсу (`content`, `fields.markdoc`) — у тілі файлу.
-- Картинки кейсів (обкладинка, картинка для шерингу, картинки в тексті): `public/images/work/<slug>/`. Теку з slug Keystatic додає сам, у шлях конфігу `{slug}` не пишемо.
+- Кейси — три колекції з однаковими полями, по одній на мову: «Work · FR», «Work · EN», «Work · UK». Файли: `src/content/work/{fr,en,uk}/<slug>.mdoc` (поля у frontmatter, текст кейсу `content` — у тілі). Slug однаковий у всіх мовах. Для Astro це одна колекція `work` ([src/content.config.ts](src/content.config.ts), id — `<мова>/<slug>`).
+- Картинки кейсів (обкладинка, картинка для шерингу, «Наступний проєкт», картинки блоків): `src/assets/work/<slug>/`, Astro сам їх стискає. Теку з slug Keystatic додає сам, у шлях конфігу `{slug}` не пишемо. Картинки спільні для трьох мов: якщо замінити чи видалити картинку в одній мові, Keystatic прибере старий файл, і збірка інших мов упаде з поясненням ([src/data/work-images.ts](src/data/work-images.ts)).
+- Чернетки (`draft`) на сайт не потрапляють, у `npm run dev` їх видно.
 - Адмінка — окрема сторінка Keystatic без layout сайту (без шапки, футера й фону). Middleware Title Case (`src/middleware.ts`) адреси `/keystatic` і `/api/keystatic` пропускає.
-- Сторінки кейсів на сайті з цих файлів ще не збираються: це окреме завдання (тоді знадобиться `@astrojs/markdoc` і колекція в `src/content.config.ts`).
+
+### Сторінка кейсу
+
+- Шаблон один для всіх кейсів: [src/components/case/CasePage.astro](src/components/case/CasePage.astro). Сторінки: `src/pages/realisations/[slug].astro` і так само в `en/`, `uk/`. Адреса — `/realisations/<slug>/`. Заглушки (`src/data/stubs.ts`) пропускають кейси, опубліковані цією мовою.
+- Зразок — кейс Fleurs de Matisa (Figma «Кейс Fleurs de Matisa · Editorial»). Стара сторінка до переносу — у `_old_work/` (не збирається, тільки для порівняння).
+- Шапка — `CaseHero.astro`: хлібні крихти, теги праворуч, заголовок у два рядки (розмір під довжину рахує `src/data/title-fit.ts`), рукописний підпис, короткий опис, факти (клієнт, роль, рік, формат). Під нею обкладинка. Унизу — `CaseNext.astro` і `CaseForm.astro`. Спільні тексти шаблону трьома мовами — `src/i18n/case.ts`.
+- Блоки тексту кейсу — компоненти Markdoc: вставляються в Keystatic через «+». Теги — у [markdoc.config.mjs](markdoc.config.mjs) і `keystatic.config.ts` (`caseBlocks`), компоненти й стилі — `src/components/case/blocks/` і компоненти, на які вони спираються:
+  - **Chapter** (`chapter`) — розділ: мітка, великий заголовок, вступ, абзац; усередину — інші блоки й текст. Стилі — `CaseSection.astro`.
+  - **Statement** (`statement`) — «Про проєкт» / «Підсумок»: мітка, заголовок, абзац, примітка. Стилі — `CaseAbout.astro`.
+  - **Slides** (`slides`) — картинки 1352 × 760 одна під одною, з підписом або без. Стилі — `CaseSlides.astro`.
+  - **Image** (`picture`) — одна картинка на ширину сітки або на весь екран; той самий компонент — обкладинка. Стилі — `blocks/CaseImage.astro`.
+  - **Numbered points** (`points`) — пронумеровані пункти в колонках. Стилі — `blocks/Points.astro`.
+  - Звичайний текст між блоками (абзаци, заголовки H2–H4, списки) — стилі в `CasePage.astro` (`.kbody`), як тексти розділів.
+- **Новий блок для кейсів додаємо лише тоді, коли жоден з наявних не підходить.** Новий блок — компонент у `src/components/case/blocks/`, тег у `markdoc.config.mjs` і блок у `caseBlocks` з назвою й підказками англійською.
 
 ## Мови (i18n)
 

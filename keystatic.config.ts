@@ -1,12 +1,252 @@
-// Keystatic — адмінка для кейсів (http://localhost:4321/keystatic у npm run dev).
+// Keystatic — адмінка для кейсів (http://127.0.0.1:4321/keystatic у npm run dev).
 // Поки локальний режим: зміни записуються у файли проєкту. GitHub підключимо пізніше.
+// Три колекції з однаковими полями — по одній на мову: src/content/work/{fr,en,uk}/<slug>.mdoc.
+// Сторінку кейса збирає шаблон src/components/case/CasePage.astro; блоки тексту — markdoc.config.mjs.
 import { config, collection, fields } from '@keystatic/core';
+import { block, wrapper } from '@keystatic/core/content-components';
 
-// Картинки кейсу: Keystatic сам додає теку з slug кейсу (public/images/work/<slug>/…).
+// Картинки кейсу: src/assets/work/<slug>/… — Astro сам їх стискає. Теку з slug Keystatic додає сам.
+// Шлях записується відносно файлу кейса (src/content/work/<мова>/), щоб його прочитав Astro.
 const workImages = {
-  directory: 'public/images/work',
-  publicPath: '/images/work/',
+  directory: 'src/assets/work',
+  publicPath: '../../../assets/work/',
 };
+
+const SHARED_IMAGES =
+  'Images are shared by the French, English and Ukrainian versions of this project. If you replace or delete an image here, check the other two versions.';
+
+const imageField = (label: string, description: string) =>
+  fields.image({ label, description: `${description} ${SHARED_IMAGES}`, ...workImages });
+
+/** Блоки, які вставляються в текст кейса через «+» (назви — як теги в markdoc.config.mjs) */
+const caseBlocks = {
+  chapter: wrapper({
+    label: 'Chapter',
+    description:
+      'A section with a small label, a big title and an intro, like “Logo” or “Colour”. Put slides, numbered points or text inside it.',
+    ContentView: ({ value, children }) => [[value.label, value.title].filter(Boolean).join(' · '), children],
+    schema: {
+      label: fields.text({ label: 'Small label', description: 'Shown above the big title, e.g. Concept.' }),
+      title: fields.text({
+        label: 'Big title',
+        description: 'One or two short words, shown very large in capitals, e.g. The mark.',
+        validation: { isRequired: true },
+      }),
+      lead: fields.text({
+        label: 'Intro',
+        description: 'One sentence in a large font under the title. Optional.',
+        multiline: true,
+      }),
+      text: fields.text({
+        label: 'Paragraph',
+        description: 'A few sentences under the intro. Optional.',
+        multiline: true,
+      }),
+    },
+  }),
+  statement: block({
+    label: 'Statement',
+    description: 'A short label on the left and a heading with a paragraph on the right, like “About the project” or “Summary”.',
+    ContentView: ({ value }) => [value.label, value.title].filter(Boolean).join(' · '),
+    schema: {
+      label: fields.text({ label: 'Small label', description: 'E.g. About the project.' }),
+      title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
+      text: fields.text({ label: 'Paragraph', multiline: true, validation: { isRequired: true } }),
+      noteLabel: fields.text({ label: 'Note label', description: 'Optional small note under the paragraph, e.g. Format.' }),
+      noteText: fields.text({ label: 'Note text', description: 'Leave empty if you do not need a note.', multiline: true }),
+    },
+  }),
+  slides: block({
+    label: 'Slides',
+    description: 'One or more large images (1352 × 760), one under another, each with an optional caption.',
+    ContentView: ({ value }) => `${value.slides.length} ${value.slides.length === 1 ? 'image' : 'images'}: ${value.slides.map((s) => s.alt).join(', ')}`,
+    schema: {
+      slides: fields.array(
+        fields.object({
+          image: imageField('Image', 'Best size: 2704 × 1520 pixels.'),
+          alt: fields.text({
+            label: 'Description',
+            description: 'What the image shows. Read aloud by screen readers; shown under the image if the box below is ticked.',
+          }),
+          caption: fields.checkbox({ label: 'Show the description as a caption under the image', defaultValue: false }),
+        }),
+        {
+          label: 'Slides',
+          itemLabel: (props) => props.fields.alt.value || 'Slide',
+        },
+      ),
+    },
+  }),
+  picture: block({
+    label: 'Image',
+    description: 'One large image on its own: across the page grid (with rounded corners) or edge to edge.',
+    ContentView: ({ value }) => `${value.width === 'full' ? 'Edge to edge' : 'Page grid'}: ${value.alt}`,
+    schema: {
+      image: imageField('Image', 'Best size: 2704 × 1520 pixels (edge to edge: 3840 pixels wide).'),
+      alt: fields.text({ label: 'Description (alt text)', description: 'What the image shows. Read aloud by screen readers.' }),
+      width: fields.select({
+        label: 'Width',
+        options: [
+          { label: 'Page grid, rounded corners', value: 'grid' },
+          { label: 'Edge to edge', value: 'full' },
+        ],
+        defaultValue: 'grid',
+      }),
+    },
+  }),
+  points: block({
+    label: 'Numbered points',
+    description: 'Short numbered ideas side by side (01, 02, 03…), e.g. the ideas behind a logo. Works best with 3 to 5 points.',
+    ContentView: ({ value }) => value.items.map((item, i) => `${String(i + 1).padStart(2, '0')} ${item.title}`).join(' · '),
+    schema: {
+      items: fields.array(
+        fields.object({
+          title: fields.text({ label: 'Title', description: 'One to three words.' }),
+          text: fields.text({ label: 'Text', description: 'One or two sentences.', multiline: true }),
+        }),
+        {
+          label: 'Points',
+          itemLabel: (props) => props.fields.title.value || 'Point',
+        },
+      ),
+    },
+  }),
+};
+
+const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
+  collection({
+    label,
+    path: `src/content/work/${lang}/*`,
+    slugField: 'slug',
+    // Документ по центру, решта полів — збоку
+    entryLayout: 'content',
+    format: { contentField: 'content' },
+    columns: ['title', 'order', 'draft'],
+    schema: {
+      title: fields.text({
+        label: 'Title',
+        description: 'The project name. Shown as the page title and in the breadcrumbs.',
+        validation: { isRequired: true },
+      }),
+      slug: fields.text({
+        label: 'Page address',
+        description:
+          'The end of the page link, e.g. food-delivery-redesign gives /realisations/food-delivery-redesign/. Use only lowercase Latin letters, numbers and hyphens. Use the same address in all three languages.',
+        validation: {
+          isRequired: true,
+          pattern: {
+            regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+            message:
+              'Use only lowercase Latin letters (a–z), numbers and single hyphens between words, e.g. food-delivery-redesign.',
+          },
+        },
+      }),
+      titleLines: fields.text({
+        label: 'Title on the page',
+        description:
+          'The big title at the top of the page is split into two lines. Leave empty to split after the first word. To choose yourself, write the title here in two lines.',
+        multiline: true,
+      }),
+      script: fields.text({
+        label: 'Handwritten caption',
+        description: 'A few words in handwriting under the big title, e.g. logo book. Latin letters only. Optional.',
+      }),
+      summary: fields.text({
+        label: 'Short description',
+        description:
+          'One sentence about the project. Shown under the big title and in search results, e.g. “Cut checkout from five steps to three.”',
+        multiline: true,
+      }),
+      tags: fields.array(fields.text({ label: 'Tag' }), {
+        label: 'Tags',
+        description: 'What was done, shown at the top right of the page, e.g. Logo, Visual identity. One tag per line.',
+        itemLabel: (props) => props.value || 'New tag',
+      }),
+      clientLabel: fields.text({
+        label: 'Client label',
+        description: 'The word above the client name, e.g. Shop or Salon. Leave empty to show “Client”.',
+      }),
+      client: fields.text({
+        label: 'Client',
+        description: 'The client name and place. Press Enter where the text should go to a new line.',
+        multiline: true,
+      }),
+      role: fields.text({
+        label: 'Role',
+        description: 'What you did on this project, e.g. Brand designer. Shown under “Services”.',
+      }),
+      year: fields.text({
+        label: 'Year',
+        description: 'The year the project was finished, e.g. 2026.',
+        validation: { pattern: { regex: /^(\d{4})?$/, message: 'Write the year with four digits, e.g. 2026.' } },
+      }),
+      format: fields.text({
+        label: 'Format',
+        description: 'The kind of project, e.g. Self-initiated project or Client project.',
+      }),
+      order: fields.integer({
+        label: 'Order',
+        description: 'The position of this project in the list of works: 1 comes first. Give each project its own number.',
+        validation: { isRequired: true, min: 1 },
+      }),
+      draft: fields.checkbox({
+        label: 'Draft',
+        description: 'While this is ticked, the project is hidden from the website (you still see it in npm run dev).',
+        defaultValue: false,
+      }),
+      cover: imageField('Cover image', 'The large picture under the top of the page. Best size: 2704 × 1520 pixels.'),
+      coverAlt: fields.text({
+        label: 'Cover description (alt text)',
+        description:
+          'Describe what the cover shows, e.g. “Cart screen in a delivery app”. Read aloud by screen readers and shown if the image does not load.',
+      }),
+      ogImage: imageField(
+        'Sharing image',
+        'The picture people see when the page link is shared in a messenger or social network. Leave empty to use the cover.',
+      ),
+      seoTitle: fields.text({
+        label: 'Search title',
+        description: 'The title in the browser tab and in search results. Leave empty to use “Title · Lindigo Design”.',
+      }),
+      seoDescription: fields.text({
+        label: 'Search description',
+        description: 'The text under the title in search results. Leave empty to use the short description.',
+        multiline: true,
+      }),
+      next: fields.object(
+        {
+          title: fields.text({ label: 'Project name', description: 'E.g. Marishami.' }),
+          tags: fields.text({ label: 'What was done', description: 'E.g. Branding · Logo.' }),
+          slug: fields.text({
+            label: 'Page address',
+            description: 'The end of that project’s link, e.g. marishami.',
+            validation: {
+              pattern: { regex: /^([a-z0-9]+(?:-[a-z0-9]+)*)?$/, message: 'Use only lowercase Latin letters, numbers and hyphens.' },
+            },
+          }),
+          cover: imageField('Cover', 'The project picture on the right.'),
+        },
+        {
+          label: 'Next project',
+          description: 'The link to another project at the bottom of the page. Leave empty to hide it.',
+        },
+      ),
+      content: fields.markdoc({
+        label: 'Case study',
+        description:
+          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Numbered points. You can also write plain text, headings and lists between blocks.',
+        options: {
+          image: false,
+          table: false,
+          codeBlock: false,
+          divider: false,
+          blockquote: false,
+          heading: [2, 3, 4],
+        },
+        components: caseBlocks,
+      }),
+    },
+  });
 
 export default config({
   storage: { kind: 'local' },
@@ -15,87 +255,8 @@ export default config({
     brand: { name: 'Lindigo Design' },
   },
   collections: {
-    work: collection({
-      label: 'Work',
-      path: 'src/content/work/*',
-      slugField: 'slug',
-      // Документ по центру, решта полів — збоку
-      entryLayout: 'content',
-      format: { contentField: 'content' },
-      columns: ['title', 'order', 'draft'],
-      schema: {
-        title: fields.text({
-          label: 'Title',
-          description: 'The project name. Shown as the card heading and the page title.',
-          validation: { isRequired: true },
-        }),
-        slug: fields.text({
-          label: 'Page address',
-          description:
-            'The end of the page link, e.g. food-delivery-redesign gives /work/food-delivery-redesign. Use only lowercase Latin letters, numbers and hyphens.',
-          validation: {
-            isRequired: true,
-            pattern: {
-              regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-              message:
-                'Use only lowercase Latin letters (a–z), numbers and single hyphens between words, e.g. food-delivery-redesign.',
-            },
-          },
-        }),
-        role: fields.text({
-          label: 'Role',
-          description: 'What you did on this project, e.g. Product designer.',
-        }),
-        year: fields.integer({
-          label: 'Year',
-          description: 'The year the project was finished, e.g. 2026.',
-          validation: { min: 1990, max: 2100 },
-        }),
-        order: fields.integer({
-          label: 'Order',
-          description:
-            'The position of this project in the list of works: 1 comes first. Give each project its own number.',
-          validation: { isRequired: true, min: 1 },
-        }),
-        tags: fields.array(fields.text({ label: 'Tag' }), {
-          label: 'Tags',
-          description: 'Platform and industry, shown as labels on the card. One tag per line, e.g. Mobile, E-commerce.',
-          itemLabel: (props) => props.value || 'New tag',
-        }),
-        summary: fields.text({
-          label: 'Short description',
-          description:
-            'One sentence about the result. Shown on the card and in search results, e.g. “Cut checkout from five steps to three.”',
-          multiline: true,
-        }),
-        cover: fields.image({
-          label: 'Cover image',
-          description: 'The picture on the project card.',
-          ...workImages,
-        }),
-        coverAlt: fields.text({
-          label: 'Cover description (alt text)',
-          description:
-            'Describe what the cover shows, e.g. “Cart screen in a delivery app”. Read aloud by screen readers and shown if the image does not load.',
-        }),
-        draft: fields.checkbox({
-          label: 'Draft',
-          description: 'While this is ticked, the project is hidden from the website.',
-          defaultValue: false,
-        }),
-        ogImage: fields.image({
-          label: 'Sharing image',
-          description: 'The picture people see when the page link is shared in a messenger or social network.',
-          ...workImages,
-        }),
-        content: fields.markdoc({
-          label: 'Case study',
-          description: 'The main text of the project page: task, process, solution, result. Mix text and images.',
-          options: {
-            image: workImages,
-          },
-        }),
-      },
-    }),
+    workFr: workCollection('fr', 'Work · FR'),
+    workEn: workCollection('en', 'Work · EN'),
+    workUk: workCollection('uk', 'Work · UK'),
   },
 });

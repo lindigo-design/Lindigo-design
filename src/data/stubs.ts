@@ -3,9 +3,11 @@ import { featuredWorks } from './featured';
 import { uiuxProjects } from './uiux-projects';
 import { workPaths } from './works';
 import { blogStubPaths } from './blog';
+import { workEntries, workSlug } from './work-entries';
+import type { Locale } from '../i18n/ui';
 
-/** Готові сторінки, на які ведуть переліки нижче (кейси з каталогу «Роботи») */
-const readyPaths = new Set(['/realisations/fleurs-de-matisa/']);
+/** Готові сторінки, на які ведуть переліки нижче. Кейси з Keystatic відкидаються окремо, для кожної мови (stubParams) */
+const readyPaths = new Set<string>([]);
 
 /**
  * Сторінки, на які вже ведуть посилання, але яких ще немає. Для кожної мови збирається заглушка (StubPage),
@@ -22,5 +24,8 @@ export const stubPaths: string[] = [
   ]),
 ].filter((p) => !readyPaths.has(p));
 
-/** "/services/ui-ux/" → "services/ui-ux" (параметр [...stub]) */
-export const stubParams = () => stubPaths.map((p) => ({ params: { stub: p.replace(/^\/|\/$/g, '') } }));
+/** "/services/ui-ux/" → "services/ui-ux" (параметр [...stub]); без кейсів, опублікованих цією мовою в Keystatic */
+export async function stubParams(locale: Locale) {
+  const cases = new Set((await workEntries(locale)).map((e) => `/realisations/${workSlug(e.id)}/`));
+  return stubPaths.filter((p) => !cases.has(p)).map((p) => ({ params: { stub: p.replace(/^\/|\/$/g, '') } }));
+}

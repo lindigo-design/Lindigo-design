@@ -1,0 +1,21 @@
+---
+/**
+ * Блок Markdoc «Statement» («Про проєкт», «Підсумок»): мітка ліворуч, заголовок H2, абзац і необов'язкова примітка.
+ * Вигляд — CaseAbout.
+ */
+import CaseAbout from '../CaseAbout.astro';
+import { blockId } from './block-id';
+
+interface Props {
+  label: string;
+  title: string;
+  text: string;
+  noteLabel?: string;
+  noteText?: string;
+}
+
+const { label, title, text, noteLabel, noteText } = Astro.props;
+const note = noteText ? { label: noteLabel ?? '', text: noteText } : undefined;
+---
+
+<CaseAbout id={blockId('ka', label + title)} content={{ label, title, text, note }} />
