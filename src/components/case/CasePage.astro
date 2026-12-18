@@ -42,7 +42,7 @@ const { fit, fitPhone } = titleFit(lines);
 
 const facts = [
   { label: d.clientLabel || t.facts.client, value: d.client.trim() },
-  { label: t.facts.role, value: d.role },
+  { label: t.facts.services, value: d.tags.join(' · ') },
   { label: t.facts.year, value: d.year },
   { label: t.facts.format, value: d.format },
 ].filter((f) => f.value);
@@ -65,7 +65,6 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
       name={d.title}
       crumbsRoot={t.crumbsRoot}
       crumbsLabel={t.crumbsLabel}
-      tags={d.tags}
       lines={lines}
       script={d.script}
       lead={d.summary}

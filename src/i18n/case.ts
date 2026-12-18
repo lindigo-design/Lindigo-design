@@ -13,7 +13,7 @@ export interface CasePageText {
   crumbsRoot: string;
   crumbsLabel: string;
   /** Підписи фактів унизу першого екрана; client — якщо в кейсі не вказано свій («Крамниця», «Салон») */
-  facts: { client: string; role: string; year: string; format: string };
+  facts: { client: string; services: string; year: string; format: string };
   next: { label: string; all: string; link: string };
   form: { label: string; title: string; text: string; other: string; message: string; submit: string; note: string };
 }
@@ -22,7 +22,7 @@ export const casePageText: Record<Locale, CasePageText> = {
   uk: {
     crumbsRoot: 'Роботи',
     crumbsLabel: 'Ви тут',
-    facts: { client: 'Клієнт', role: 'Напрями', year: 'Рік', format: 'Формат' },
+    facts: { client: 'Клієнт', services: 'Послуги', year: 'Рік', format: 'Формат' },
     next: { label: 'Наступний проєкт', all: 'Усі роботи', link: 'Дивитися кейс' },
     form: {
       label: 'Написати нам',
@@ -37,7 +37,7 @@ export const casePageText: Record<Locale, CasePageText> = {
   fr: {
     crumbsRoot: 'Réalisations',
     crumbsLabel: 'Vous êtes ici',
-    facts: { client: 'Client', role: 'Domaine', year: 'Année', format: 'Format' },
+    facts: { client: 'Client', services: 'Prestations', year: 'Année', format: 'Format' },
     next: { label: 'Projet suivant', all: 'Toutes les réalisations', link: 'Découvrir le projet' },
     form: {
       label: 'Contactez-nous',
@@ -52,7 +52,7 @@ export const casePageText: Record<Locale, CasePageText> = {
   en: {
     crumbsRoot: 'Work',
     crumbsLabel: 'You are here',
-    facts: { client: 'Client', role: 'Discipline', year: 'Year', format: 'Format' },
+    facts: { client: 'Client', services: 'Services', year: 'Year', format: 'Format' },
     next: { label: 'Next project', all: 'All work', link: 'View case study' },
     form: {
       label: 'Get in touch',

@@ -1,12 +1,14 @@
 ---
 /**
  * Перший екран кейса (Figma «Кейс Fleurs de Matisa · Editorial», 01 Hero кейсу 12:42543; 14.12.2026).
- * Зверху: хлібні крихти (Label) і праворуч теги кейса (Body L, через « · »; рішення власниці 18.12.2026 — замість лічильника «Кейс 02 / 04»).
+ * Зверху: хлібні крихти (Label) і праворуч «Поділитися» (ShareLinks, як у шапці статті блогу; рішення власниці 18.12.2026).
+ * Теги кейса — у фактах, у колонці «Послуги».
  * Заголовок Display XL великими літерами в один або два рядки, другий — з відступом 160, під ним справа рукописний підпис (Script M, акцент; декор).
- * Нижче, з 5-ї колонки сітки до кінця 12-ї: опис Body XL. Унизу — факти з лінією згори (Label + Body L): клієнт, напрями (роль), рік, формат.
+ * Нижче, з 5-ї колонки сітки до кінця 12-ї: опис Body XL. Унизу — факти з лінією згори (Label + Body L): клієнт, послуги (теги), рік, формат.
  * Дані — з колекції «Work» у Keystatic (CasePage.astro). Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
  */
 import HeroPaint from '../HeroPaint.astro';
+import ShareLinks from '../ShareLinks.astro';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -15,8 +17,6 @@ interface Props {
   name: string;
   crumbsRoot: string;
   crumbsLabel: string;
-  /** Праворуч над заголовком, через « · » */
-  tags: string[];
   /** Заголовок в один або два рядки (другий — з відступом) */
   lines: string[];
   /** Рукописний підпис під заголовком (декор), необов'язковий */
@@ -30,7 +30,7 @@ interface Props {
   fitPhone: number;
 }
 
-const { locale, name, crumbsRoot, crumbsLabel, tags, lines, script, lead, facts, fit, fitPhone } = Astro.props;
+const { locale, name, crumbsRoot, crumbsLabel, lines, script, lead, facts, fit, fitPhone } = Astro.props;
 ---
 
 <section class="kh" aria-labelledby="kh-title" style={`--fit: ${fit}; --fit-phone: ${fitPhone}`}>
@@ -44,7 +44,7 @@ const { locale, name, crumbsRoot, crumbsLabel, tags, lines, script, lead, facts,
           <li aria-current="page">{name}</li>
         </ol>
       </nav>
-      {tags.length > 0 && <p class="kh__tags">{tags.join(' · ')}</p>}
+      <ShareLinks locale={locale} />
     </div>
 
     <div class="kh__lines">
@@ -95,11 +95,11 @@ const { locale, name, crumbsRoot, crumbsLabel, tags, lines, script, lead, facts,
   .kh__meta {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: var(--space-24);
   }
 
   .kh__crumbs ol,
-  .kh__tags,
   .kh__fact dt {
     margin: 0;
     padding: 0;
@@ -134,11 +134,6 @@ const { locale, name, crumbsRoot, crumbsLabel, tags, lines, script, lead, facts,
   }
   .kh__crumbs a:focus-visible {
     color: var(--text-accent);
-  }
-
-  /* Теги: Label великими літерами, як хлібні крихти (Figma) */
-  .kh__tags {
-    text-align: right;
   }
 
   /* Рядки заголовка: другий — з відступом 160; рукописний підпис — під кінцем другого рядка */
