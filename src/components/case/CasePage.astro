@@ -100,23 +100,23 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
   /*
    * Markdoc загортає текст кейса в <article>, тому правила — для .kbody > article > …
    * Звичайний текст кейса між блоками (абзаци, заголовки, списки з редактора Keystatic).
-   * Колонка тексту — як вступ розділу (CaseSection): з відступом зліва 456 з 1352, до 896 завширшки.
+   * Колонка тексту — як вступ розділу (CaseSection): з 5-ї колонки сітки до кінця 12-ї.
    * Абзаци й списки — Body XL, заголовки — H2, H3, H4, як у розділах кейса. Нових стилів немає.
    */
   .kbody {
-    --kbody-indent: min(456px, 34%);
+    --kbody-indent: calc((100% + var(--grid-gap)) / 3);
   }
 
   .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]),
   .kbody .ks__main > :is(p, h2, h3, h4, ul, ol):not([class]) {
-    width: min(896px, 100% - var(--kbody-indent));
+    width: calc(100% - var(--kbody-indent));
     margin: 0 0 0 var(--kbody-indent);
   }
 
   /* поза розділом — ще й бічні поля сторінки */
   .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]) {
-    --kbody-indent: calc(var(--gutter) + min(456px, (100% - 2 * var(--gutter)) * 0.34));
-    width: min(896px, 100% - var(--kbody-indent) - var(--gutter));
+    --kbody-indent: calc(var(--gutter) + (100% - 2 * var(--gutter) + var(--grid-gap)) / 3);
+    width: calc(100% - var(--kbody-indent) - var(--gutter));
   }
 
   .kbody :is(p, li):not([class]) {

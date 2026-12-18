@@ -3,7 +3,7 @@
  * Перший екран кейса (Figma «Кейс Fleurs de Matisa · Editorial», 01 Hero кейсу 12:42543; 14.12.2026).
  * Зверху: хлібні крихти (Label) і праворуч теги кейса (Body L, через « · »; рішення власниці 18.12.2026 — замість лічильника «Кейс 02 / 04»).
  * Заголовок Display XL великими літерами в один або два рядки, другий — з відступом 160, під ним справа рукописний підпис (Script M, акцент; декор).
- * Нижче, з відступом зліва 456: опис Body XL. Унизу — факти з лінією згори (Label + Body L): клієнт, напрями (роль), рік, формат.
+ * Нижче, з 5-ї колонки сітки до кінця 12-ї: опис Body XL. Унизу — факти з лінією згори (Label + Body L): клієнт, напрями (роль), рік, формат.
  * Дані — з колекції «Work» у Keystatic (CasePage.astro). Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
  */
 import HeroPaint from '../HeroPaint.astro';
@@ -195,10 +195,10 @@ const { locale, name, crumbsRoot, crumbsLabel, tags, lines, script, lead, facts,
     }
   }
 
-  /* ---------- Опис: з відступом зліва, як у макеті (456 з 1352) ---------- */
+  /* ---------- Опис: з 5-ї колонки сітки (12 колонок, проміжок --grid-gap) до кінця 12-ї ---------- */
   .kh__lead {
-    width: min(896px, 100% - min(456px, 34%));
-    margin-left: min(456px, 34%);
+    width: calc(100% - (100% + var(--grid-gap)) / 3);
+    margin-left: calc((100% + var(--grid-gap)) / 3);
     color: var(--text-secondary);
     font-weight: var(--text-body-xl--font-weight);
     font-size: var(--text-body-xl);
@@ -207,10 +207,11 @@ const { locale, name, crumbsRoot, crumbsLabel, tags, lines, script, lead, facts,
   }
 
   /* ---------- Факти: чотири колонки з лінією згори ---------- */
+  /* по три колонки сітки: факти починаються з 1-ї, 4-ї, 7-ї і 10-ї колонки */
   .kh__facts {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-32);
+    gap: var(--grid-gap);
     margin: 0;
   }
 
