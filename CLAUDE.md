@@ -12,8 +12,13 @@
 
 ## CMS (Keystatic)
 
-- Адмінка для кейсів: http://127.0.0.1:4321/keystatic, працює **тільки в `npm run dev`** (`astro.config.mjs` вмикає `@astrojs/react` і `@keystatic/astro`, лише коли запущено `astro dev`). У статичні збірки для Hostinger і GitHub Pages вона не потрапляє.
-- Режим локальний (`storage: { kind: 'local' }`): зміни записуються у файли проєкту, далі звичайний коміт. GitHub-режим підключимо пізніше.
+- Адмінка для кейсів і статей: `/keystatic`. Вона є в `npm run dev` (http://127.0.0.1:4321/keystatic) і на копії сайту на Vercel. У статичні збірки для Hostinger і GitHub Pages не потрапляє: `astro.config.mjs` вмикає `@astrojs/react` і `@keystatic/astro` лише в `astro dev` або на Vercel.
+- Два режими зберігання (`storage` у `keystatic.config.ts`, вибір — змінна `PUBLIC_KEYSTATIC_GITHUB`):
+  - **локальний** — за замовчуванням у `npm run dev`: зміни записуються у файли проєкту, далі звичайний коміт;
+  - **GitHub** — на Vercel (змінну ставить сам `astro.config.mjs`, коли Vercel збирає з `VERCEL=1`) і локально через `npm run dev:github` (`scripts/dev-github.mjs`). Вхід через GitHub App; кожне збереження — коміт **одразу в `main`** репозиторію `lindigo-design/Lindigo-design`, без гілок (рішення власниці). Після нього GitHub Actions публікує сайт, як після мерджа.
+- **Копія з адмінкою на Vercel**: адаптер `@astrojs/vercel`, сторінки сайту статичні, на сервері працюють лише `/keystatic` і `/api/keystatic`. На копії `noindex`, без Google Analytics (`PUBLIC_ADMIN_COPY`), форми пропонують надіслати лист зі своєї пошти (PHP там немає). `site` — адреса проєкту на Vercel (`VERCEL_PROJECT_PRODUCTION_URL`).
+- Змінні GitHub-режиму: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Keystatic записує їх у `.env`, коли власниця створює GitHub App з екрана налаштування (`npm run dev:github`); ті самі значення — у Environment Variables проєкту на Vercel. Без них збірка проходить, адмінка просить налаштування. `.env` не читати й не комітити.
+- Dev-сервер слухає `127.0.0.1:4321` (`server` в `astro.config.mjs`): туди GitHub повертає після входу.
 - Конфіг: [keystatic.config.ts](keystatic.config.ts) у корені. Інтерфейс адмінки англійською.
 - Кейси — три колекції з однаковими полями, по одній на мову: «Work · FR», «Work · EN», «Work · UK». Файли: `src/content/work/{fr,en,uk}/<slug>.mdoc` (поля у frontmatter, текст кейсу `content` — у тілі). Slug однаковий у всіх мовах. Для Astro це одна колекція `work` ([src/content.config.ts](src/content.config.ts), id — `<мова>/<slug>`).
 - Картинки кейсів (обкладинка, картинка для шерингу, «Наступний проєкт», картинки блоків): `src/assets/work/<slug>/`, Astro сам їх стискає. Теку з slug Keystatic додає сам, у шлях конфігу `{slug}` не пишемо. Картинки спільні для трьох мов: якщо замінити чи видалити картинку в одній мові, Keystatic прибере старий файл, і збірка інших мов упаде з поясненням ([src/data/work-images.ts](src/data/work-images.ts)).
@@ -62,7 +67,7 @@
   - **тимчасова копія на GitHub Pages** — `PUBLIC_PREVIEW=true`, її збирає workflow (`.github/workflows/deploy.yml`) після пушу в `main` або ручного запуску: https://lindigo-design.github.io/Lindigo-design/ (`site: https://lindigo-design.github.io`, `base: /Lindigo-design`).
 - **Google Analytics 4** (`G-X3QT4QV8X2`, `src/data/analytics.ts`) — тільки після згоди відвідувача: банер і вікно налаштувань `src/components/CookieConsent.astro` за макетом Figma «Cookies · банер і налаштування (CNIL)» (вимоги CNIL: «Відхилити» й «Прийняти» однакові, вибір пам'ятаємо 6 місяців, cookies _ga — до 13 місяців), змінити рішення — «Налаштування cookies» у футері. Працює на кінцевому сайті й тестовій копії Hostinger, на GitHub Pages і в `npm run dev` вимкнено. Зміни в аналітиці — оновити й Політику конфіденційності (`src/i18n/legal.ts`).
 - **Сторінки помилок 404, 500, 503** — один компонент `src/components/ErrorPage.astro` (тексти — `src/i18n/errors.ts`), сторінки `src/pages/{404,500,503}.astro` і так само в `en/`, `uk/`. На Hostinger їх віддає `public/.htaccess` (`ErrorDocument`; сервер віддає французьку, а на `/en/…` і `/uk/…` вона сама підвантажує потрібну мову). Там же закоментований «режим оновлення»: усі адреси віддають 503.
-- В обох тестових копіях `src/layouts/Base.astro` додає `<meta name="robots" content="noindex, nofollow">`.
+- У тестових копіях (GitHub Pages, Hostinger) і на копії з адмінкою на Vercel `src/layouts/Base.astro` додає `<meta name="robots" content="noindex, nofollow">`.
 - Налаштування `site`, `base`, збірок і workflow не змінювати без дозволу.
 
 ## Робота з Git
@@ -73,6 +78,7 @@
 - Коміти в цій гілці можна робити самостійно. Повідомлення комітів — українською, як в історії проєкту.
 - Коли завдання готове: пуш гілки і PR у `main`. Перед пушем показати, що саме піде в PR.
 - Merge PR робить тільки власниця вручну. Самостійно не мерджити PR і не пушити в `main`: пуш у `main` запускає GitHub Actions і публікує сайт.
+- Виняток — збереження з Keystatic у GitHub-режимі: це коміти власниці прямо в `main`, свідомо (рішення власниці). Тому перед роботою — `git pull`/`git fetch`: у `main` можуть бути нові коміти з адмінки.
 - Ніколи не робити force push.
 - `gh` на комп'ютері не встановлено: PR створювати через GitHub MCP.
 
