@@ -4,6 +4,9 @@ import react from '@astrojs/react';
 import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
 import vercel from '@astrojs/vercel';
+import { readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // Три збірки:
 // - GitHub Pages (тимчасова копія): PUBLIC_PREVIEW=true (див. .github/workflows/deploy.yml), base /Lindigo-design, noindex;
@@ -24,6 +27,30 @@ if (vercelAdmin) {
 }
 const withKeystatic = isDev || vercelAdmin;
 
+// На копії Vercel лишаємо тільки адмінку (рішення власниці 19.12.2026): після збірки прибираємо сторінки сайту,
+// лишаємо _astro/ (скрипти й стилі адмінки). Головна переводить на /keystatic, решта адрес — «не знайдено».
+// Сайт дивимося на тестовій копії Hostinger: вона оновлюється після кожного збереження.
+/** @type {import('astro').AstroIntegration} */
+const adminOnly = {
+  name: 'vercel-admin-only',
+  hooks: {
+    'astro:build:done': ({ dir, logger }) => {
+      const root = fileURLToPath(dir);
+      for (const name of readdirSync(root)) {
+        if (name !== '_astro') rmSync(join(root, name), { recursive: true, force: true });
+      }
+      writeFileSync(
+        join(root, 'index.html'),
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">' +
+          '<meta http-equiv="refresh" content="0; url=/keystatic"><title>Lindigo Design · Admin</title></head>' +
+          '<body><a href="/keystatic">Keystatic</a></body></html>',
+      );
+      writeFileSync(join(root, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+      logger.info(`only the admin is kept in ${root}`);
+    },
+  },
+};
+
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 const site = githubPreview
@@ -43,7 +70,7 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   // Markdoc — тексти кейсів (src/content/work/, блоки в markdoc.config.mjs); потрібен і для збірки
-  integrations: [markdoc(), ...(withKeystatic ? [react(), keystatic()] : [])],
+  integrations: [markdoc(), ...(withKeystatic ? [react(), keystatic()] : []), ...(vercelAdmin ? [adminOnly] : [])],
   ...(vercelAdmin ? { adapter: vercel() } : {}),
   // Dev-сервер на 127.0.0.1: туди GitHub повертає після входу в адмінку (адреса повернення GitHub App)
   server: { host: '127.0.0.1', port: 4321 },
