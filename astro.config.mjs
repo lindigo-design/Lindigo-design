@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
 
 // Три збірки:
 // - GitHub Pages (тимчасова копія): PUBLIC_PREVIEW=true (див. .github/workflows/deploy.yml), base /Lindigo-design, noindex;
@@ -7,6 +9,10 @@ import { defineConfig } from 'astro/config';
 // - кінцевий сайт: без цих змінних, https://lindigo-design.com, без base.
 const githubPreview = process.env.PUBLIC_PREVIEW === 'true';
 const hostingerPreview = process.env.PUBLIC_HOSTINGER_PREVIEW === 'true';
+
+// Адмінка Keystatic (/keystatic) — тільки в `npm run dev`: їй потрібен сервер,
+// а сайт збирається статично. У збірки для Hostinger і GitHub Pages вона не потрапляє.
+const isDev = process.argv.includes('dev');
 
 const site = githubPreview
   ? 'https://lindigo-design.github.io'
@@ -22,6 +28,7 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'always',
   },
+  integrations: isDev ? [react(), keystatic()] : [],
   i18n: {
     locales: ['fr', 'en', 'uk'],
     defaultLocale: 'fr',

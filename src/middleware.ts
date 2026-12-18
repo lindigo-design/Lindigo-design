@@ -5,8 +5,12 @@
 import { defineMiddleware } from 'astro:middleware';
 import { titleCasePage } from './i18n/title-case';
 
-export const onRequest = defineMiddleware(async (_context, next) => {
+// Адмінку Keystatic (/keystatic і її API) не чіпаємо
+const KEYSTATIC_PATH = /\/(api\/)?keystatic(\/|$)/;
+
+export const onRequest = defineMiddleware(async (context, next) => {
   const response = await next();
+  if (KEYSTATIC_PATH.test(context.url.pathname)) return response;
   if (!response.headers.get('content-type')?.includes('text/html')) return response;
   const html = await response.text();
   return new Response(titleCasePage(html), {
