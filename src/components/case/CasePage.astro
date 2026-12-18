@@ -118,12 +118,13 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
     width: calc(100% - var(--kbody-indent) - var(--gutter));
   }
 
+  /* Абзаци й списки — Body L (20), як опис розділу (рішення власниці 18.12.2026) */
   .kbody :is(p, li):not([class]) {
     color: var(--text-secondary);
-    font-weight: var(--text-body-xl--font-weight);
-    font-size: var(--text-body-xl);
-    line-height: var(--text-body-xl--line-height);
-    letter-spacing: var(--text-body-xl--letter-spacing);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
   }
 
   .kbody :is(ul, ol):not([class]) {
