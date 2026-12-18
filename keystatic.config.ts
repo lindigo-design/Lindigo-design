@@ -157,10 +157,10 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
           'One sentence about the project. Shown under the big title and in search results, e.g. “Cut checkout from five steps to three.”',
         multiline: true,
       }),
-      tags: fields.array(fields.text({ label: 'Tag' }), {
-        label: 'Tags',
-        description: 'What was done, shown at the top right of the page, e.g. Logo, Visual identity. One tag per line.',
-        itemLabel: (props) => props.value || 'New tag',
+      tags: fields.array(fields.text({ label: 'Service' }), {
+        label: 'Services',
+        description: 'What was done, shown under “Services” below the title, e.g. Logo, Visual identity, Logo book. One per line.',
+        itemLabel: (props) => props.value || 'New service',
       }),
       clientLabel: fields.text({
         label: 'Client label',
@@ -170,10 +170,6 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
         label: 'Client',
         description: 'The client name and place. Press Enter where the text should go to a new line.',
         multiline: true,
-      }),
-      role: fields.text({
-        label: 'Discipline',
-        description: 'The discipline, not a job title, e.g. Brand design. Shown under “Discipline”.',
       }),
       year: fields.text({
         label: 'Year',

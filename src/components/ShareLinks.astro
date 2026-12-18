@@ -1,0 +1,125 @@
+---
+/**
+ * «Поділитися»: мітка (Label, третинний текст) і три круглі кнопки 40 × 40 з лінією border-strong:
+ * LinkedIn, Facebook, скопіювати посилання (Figma «Стаття · Editorial · Dark · виправлена», «Поділитися» 231:24756).
+ * Іконки 18 × 18 — з макета (src/assets/icons/share-*.svg), фарбуються кольором --icon-primary через маску, тож працюють в обох темах.
+ * Наведення й фокус — як у кнопок слайдера (.ring-hover). Після копіювання для читачів екрана — «Посилання скопійовано».
+ * Використання: шапка кейса (CaseHero.astro); далі — шапка статті блогу.
+ */
+import linkedin from '../assets/icons/share-linkedin.svg?url';
+import facebook from '../assets/icons/share-facebook.svg?url';
+import link from '../assets/icons/share-link.svg?url';
+import { shareText } from '../i18n/share';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const t = shareText[locale];
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const u = encodeURIComponent(url);
+---
+
+<div class:list={['share', className]} data-share>
+  <p class="share__label">{t.label}</p>
+  <ul class="share__list">
+    <li>
+      <a
+        class="share__btn ring-hover"
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.linkedin}
+      >
+        <span class="share__icon" style={`--icon: url("${linkedin}")`} aria-hidden="true"></span>
+      </a>
+    </li>
+    <li>
+      <a
+        class="share__btn ring-hover"
+        href={`https://www.facebook.com/sharer/sharer.php?u=${u}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.facebook}
+      >
+        <span class="share__icon" style={`--icon: url("${facebook}")`} aria-hidden="true"></span>
+      </a>
+    </li>
+    <li>
+      <button class="share__btn ring-hover" type="button" aria-label={t.copy} data-share-copy={url}>
+        <span class="share__icon" style={`--icon: url("${link}")`} aria-hidden="true"></span>
+      </button>
+    </li>
+  </ul>
+  <p class="visually-hidden" role="status" data-share-status data-text={t.copied}></p>
+</div>
+
+<style>
+  .share {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  .share__label {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--text-tertiary);
+  }
+
+  .share__list {
+    display: flex;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .share__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-40);
+    height: var(--space-40);
+    padding: 0;
+    border-color: var(--border-strong);
+    color: var(--icon-primary);
+    cursor: pointer;
+  }
+
+  .share__icon {
+    /* на всю кнопку; іконка в масці — у своєму розмірі 18 × 18 з макета, по центру */
+    align-self: stretch;
+    flex: 1;
+    background: currentColor;
+    -webkit-mask: var(--icon) center no-repeat;
+    mask: var(--icon) center no-repeat;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-share]').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('[data-share-copy]');
+    const status = root.querySelector<HTMLElement>('[data-share-status]');
+    btn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.shareCopy || location.href);
+        if (status) {
+          status.textContent = '';
+          requestAnimationFrame(() => (status.textContent = status.dataset.text || ''));
+        }
+      } catch {
+        /* буфер обміну недоступний — нічого не робимо */
+      }
+    });
+  });
+</script>

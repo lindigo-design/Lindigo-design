@@ -18,7 +18,6 @@ const work = defineCollection({
       seoDescription: z.string().optional().default(''),
       clientLabel: z.string().optional().default(''),
       client: z.string().optional().default(''),
-      role: z.string().optional().default(''),
       year: z.union([z.string(), z.number()]).optional().transform((y) => (y == null ? '' : String(y))),
       format: z.string().optional().default(''),
       tags: z.array(z.string()).optional().default([]),

@@ -1,7 +1,7 @@
 ---
 /**
  * Текстовий блок кейса «Про проєкт» / «Підсумок» (Figma «Кейс … · Editorial», 03 і 13; 14.12.2026).
- * Ліворуч мітка (Label, колонки 1–4), праворуч з 5-ї колонки сітки: заголовок H2, абзац Body XL і, якщо є, примітка
+ * Ліворуч мітка (Label, колонки 1–4), праворуч з 5-ї колонки сітки: заголовок H2, абзац Body L (20; рішення власниці 18.12.2026) і, якщо є, примітка
  * з лінією згори (Label + Body M).
  * Поява: мітка й заголовок стоять, абзац з'являється по словах, примітка піднімається цілою (reveal-in.ts).
  */
@@ -73,10 +73,10 @@ const { id, content: t } = Astro.props;
 
   .ka__text {
     color: var(--text-secondary);
-    font-weight: var(--text-body-xl--font-weight);
-    font-size: var(--text-body-xl);
-    line-height: var(--text-body-xl--line-height);
-    letter-spacing: var(--text-body-xl--letter-spacing);
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
   }
 
   .ka__note {
