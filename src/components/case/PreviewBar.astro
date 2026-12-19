@@ -1,0 +1,71 @@
+---
+/**
+ * Плашка превʼю кейса з адмінки Keystatic (src/preview/case.astro): унизу екрана, поверх сторінки.
+ * Мітка «Превʼю», пояснення і кнопка «Вийти з превʼю» — прибирає режим превʼю й повертає в адмінку, до цього кейса.
+ * Тексти — src/i18n/case.ts (casePreviewText).
+ */
+import Button from '../Button.astro';
+import { casePreviewText } from '../../i18n/case';
+import type { Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  branch: string;
+}
+
+const { locale, slug, branch } = Astro.props;
+const t = casePreviewText[locale];
+const exit = `/preview/exit?${new URLSearchParams({ lang: locale, slug, branch })}`;
+---
+
+<aside class="kpreview" aria-label={t.label}>
+  <p class="kpreview__text">
+    <span class="kpreview__label type-label">{t.label}</span>
+    <span class="type-body-s">{t.text}</span>
+  </p>
+  <Button href={exit} variant="secondary" size="sm">{t.exit}</Button>
+</aside>
+
+<style>
+  .kpreview {
+    position: fixed;
+    z-index: 60;
+    left: 50%;
+    bottom: var(--space-24);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    width: max-content;
+    max-width: calc(100% - 2 * var(--gutter));
+    padding: var(--space-12) var(--space-12) var(--space-12) var(--space-24);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-16);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .kpreview__text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-4) var(--space-12);
+    margin: 0;
+  }
+
+  .kpreview__label {
+    color: var(--text-accent);
+  }
+
+  @media (max-width: 640px) {
+    .kpreview {
+      bottom: var(--space-12);
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-12);
+      width: calc(100% - 2 * var(--gutter));
+      padding: var(--space-16);
+    }
+  }
+</style>

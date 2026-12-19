@@ -3,11 +3,11 @@
  * Слайди логобука на сторінці кейса: картинка 1352 × 760 з радіусом 8 і, якщо є, підпис під нею (Label).
  * Без підпису текст для читачів екрана — alt. Між слайдами 96 (на телефоні 40).
  */
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import CaseImg from './CaseImg.astro';
+import type { WorkImageSrc } from '../../data/work-images';
 
 interface Props {
-  slides: { src: ImageMetadata; alt: string; caption?: boolean }[];
+  slides: { src: WorkImageSrc; alt: string; caption?: boolean }[];
 }
 
 const { slides } = Astro.props;
@@ -18,12 +18,12 @@ const { slides } = Astro.props;
     slides.map((s) =>
       s.caption ? (
         <figure class="kslide">
-          <Image class="kslide__img" src={s.src} alt="" widths={[768, 1352, 2048, 2704]} quality={90} sizes="(max-width: 1512px) 94vw, 1352px" />
+          <CaseImg class="kslide__img" src={s.src} alt="" widths={[768, 1352, 2048, 2704]} quality={90} sizes="(max-width: 1512px) 94vw, 1352px" />
           <figcaption class="kslide__caption">{s.alt}</figcaption>
         </figure>
       ) : (
         <div class="kslide">
-          <Image class="kslide__img" src={s.src} alt={s.alt} widths={[768, 1352, 2048, 2704]} quality={90} sizes="(max-width: 1512px) 94vw, 1352px" />
+          <CaseImg class="kslide__img" src={s.src} alt={s.alt} widths={[768, 1352, 2048, 2704]} quality={90} sizes="(max-width: 1512px) 94vw, 1352px" />
         </div>
       ),
     )
