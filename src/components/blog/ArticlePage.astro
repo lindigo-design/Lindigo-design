@@ -79,7 +79,7 @@ const also = (picked.length ? picked : others).slice(0, 3);
           <ShareLinks locale={locale} />
         </div>
 
-        <h1 class="ar__title type-h1" id="ar-title">
+        <h1 class:list={['ar__title type-h1', { 'ar__title--auto': !lines.length }]} id="ar-title">
           {
             titleLines.map((line, i, all) => (
               <span class:list={['ar__title-line', { 'ar__title-line--2': i === 1, 'ar__title-line--3': i >= 2, 'ar__title-line--last': i === all.length - 1 }]}>
