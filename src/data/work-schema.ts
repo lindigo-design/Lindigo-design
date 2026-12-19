@@ -4,6 +4,7 @@
  */
 import { z } from 'astro/zod';
 import type { WorkImageSrc } from './work-images';
+import { workSpheres, workTypes } from './work-taxonomy';
 
 export const workSchema = <Img extends z.ZodTypeAny>(img: Img) =>
   z.object({
@@ -17,6 +18,8 @@ export const workSchema = <Img extends z.ZodTypeAny>(img: Img) =>
     client: z.string().optional().default(''),
     year: z.union([z.string(), z.number()]).optional().transform((y) => (y == null ? '' : String(y))),
     format: z.string().optional().default(''),
+    workTypes: z.array(z.enum(workTypes as [string, ...string[]])).optional().default([]),
+    sphere: z.union([z.enum(workSpheres as [string, ...string[]]), z.literal('')]).optional().default(''),
     tags: z.array(z.string()).optional().default([]),
     order: z.number().int(),
     draft: z.boolean().optional().default(false),

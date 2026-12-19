@@ -1,0 +1,148 @@
+---
+/**
+ * «Інші роботи» внизу кейса: до трьох інших опублікованих кейсів з Keystatic за полем «Order».
+ * Без поточного кейса і без того, що вже стоїть у «Наступному проєкті». Чернеток тут немає ніколи.
+ * Якщо інших кейсів немає — блок не показується. Картка — CaseCard.astro.
+ * Лінія згори і відступи — як у «Наступного проєкту» (CaseNext.astro); мітка і посилання «Усі роботи» — так само.
+ */
+import CaseCard from './CaseCard.astro';
+import ArrowHand from '../HandArrow.astro';
+import { workEntries, workSlug } from '../../data/work-entries';
+import { localePath, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  /** Поточний кейс і кейс із «Наступного проєкту» — їх не показуємо */
+  exclude: string[];
+  content: { label: string; title: string; all: string };
+}
+
+const { locale, exclude, content: t } = Astro.props;
+const others = (await workEntries(locale)).filter((e) => !e.data.draft && !exclude.includes(workSlug(e.id))).slice(0, 3);
+---
+
+{
+  others.length > 0 && (
+    <section class="km" aria-labelledby="km-title">
+      <div class="km__meta">
+        <p class="km__label">{t.label}</p>
+        <a class="km__all" href={localePath(locale, '/realisations/')}>
+          <span>{t.all}</span>
+          <ArrowHand class="km__arrow" width="69" height="45" aria-hidden="true" />
+        </a>
+      </div>
+      <h2 class="km__title" id="km-title">
+        {t.title}
+      </h2>
+      <ul class="km__grid" role="list">
+        {others.map((e) => (
+          <li>
+            <CaseCard locale={locale} slug={workSlug(e.id)} data={e.data} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 435px" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .km {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+    padding: var(--space-120) var(--gutter);
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .km__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8) var(--space-24);
+  }
+
+  .km__label {
+    margin: 0;
+    white-space: nowrap;
+    color: var(--text-tertiary);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* Як «Усі роботи» в «Наступному проєкті» */
+  .km__all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4);
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-accent);
+    text-decoration: none;
+  }
+  .km__arrow {
+    flex: none;
+    transition: rotate var(--dur-btn) var(--ease-out-in);
+  }
+  @media (hover: hover) {
+    .km__all:hover .km__arrow {
+      rotate: -4deg;
+    }
+  }
+  .km__all:focus-visible .km__arrow {
+    rotate: -4deg;
+  }
+
+  .km__title {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  /* Три картки в ряд (по 4 колонки з 12), на планшеті дві, на телефоні одна */
+  .km__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-40) var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .km__arrow {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .km__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .km {
+      gap: var(--space-32);
+      padding-block: var(--space-56);
+    }
+    .km__grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-48);
+    }
+  }
+</style>

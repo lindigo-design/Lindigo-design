@@ -1,5 +1,5 @@
 import type { Locale } from './ui';
-import type { WorkSphere, WorkType } from '../data/works';
+import type { WorkSphere, WorkType } from '../data/work-taxonomy';
 
 /**
  * Тексти сторінки «Роботи» (/realisations/). Українські — з Figma «Lindigo design new site»
@@ -36,6 +36,8 @@ export interface WorksText {
   spheres: Record<WorkSphere, string>;
   modules: Record<'branding' | 'sites' | 'apps', { label: string; title: string; text: string; link: string }>;
   featured: { tags: string; text: string; link: string };
+  /** Модуль «Нові проєкти»: кейси з Keystatic, яких немає серед зверстаних карток (з'являється, коли такі є) */
+  fresh: { label: string; title: string; text: string };
   blog: { eyebrow: string; heading: string; title: string; text: string; read: string; links: [string, string, string, string]; listLabel: string };
   instagram: { label: string; link: string };
 }
@@ -108,6 +110,7 @@ export const worksText: Record<Locale, WorksText> = {
       },
     },
     featured: { tags: 'Сайт і брендинг · Фінанси й аналітика', text: 'Бренд і сайт для платформи економічної аналітики.', link: 'Дивитися кейс' },
+    fresh: { label: 'Нові проєкти', title: 'Свіжі роботи студії', text: 'Останні кейси, які ми додали в портфоліо.' },
     blog: {
       eyebrow: 'Перш ніж обрати',
       heading: 'Блог',
@@ -189,6 +192,7 @@ export const worksText: Record<Locale, WorksText> = {
       },
     },
     featured: { tags: 'Site et branding · Finance et analyse', text: 'Marque et site pour une plateforme d’analyse économique.', link: 'Voir le projet' },
+    fresh: { label: 'Nouveaux projets', title: 'Les dernières réalisations du studio', text: 'Les derniers projets ajoutés à notre portfolio.' },
     blog: {
       eyebrow: 'Avant de choisir',
       heading: 'Blog',
@@ -270,6 +274,7 @@ export const worksText: Record<Locale, WorksText> = {
       },
     },
     featured: { tags: 'Website and branding · Finance and analytics', text: 'Brand and website for an economic analytics platform.', link: 'View case' },
+    fresh: { label: 'New projects', title: 'The studio’s latest work', text: 'The latest case studies added to our portfolio.' },
     blog: {
       eyebrow: 'Before you choose',
       heading: 'Blog',

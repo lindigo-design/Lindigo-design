@@ -7,6 +7,8 @@ import CursorRing from '../components/CursorRing.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { analyticsEnabled } from '../data/analytics';
 import { locales, localePath, type Locale } from '../i18n/ui';
+// Спільна картинка для шерингу (1200 × 630, JPG) — для сторінок без власної; замінити файл можна в src/assets/og/
+import defaultShareImage from '../assets/og/share.jpg';
 
 interface Props {
   locale: Locale;
@@ -16,11 +18,13 @@ interface Props {
   path?: string;
   /** Не індексувати сторінку (заглушки) */
   noindex?: boolean;
-  /** Картинка для шерингу в месенджерах і соцмережах (og:image), напр. з кейса Keystatic */
+  /** Картинка для шерингу в месенджерах і соцмережах (og:image), напр. з кейса Keystatic; без неї — спільна */
   image?: ImageMetadata;
+  /** Назва для шерингу (og:title), якщо відрізняється від заголовка вкладки */
+  shareTitle?: string;
 }
 
-const { locale, title, description, path = '/', noindex = false, image } = Astro.props;
+const { locale, title, description, path = '/', noindex = false, image, shareTitle } = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(localePath(locale, path), site);
 // Тимчасові копії (GitHub Pages і preview.lindigo-design.com на Hostinger) не мають потрапляти в пошук
@@ -28,8 +32,10 @@ const isPreview =
   import.meta.env.PUBLIC_PREVIEW === 'true' ||
   import.meta.env.PUBLIC_HOSTINGER_PREVIEW === 'true' ||
   import.meta.env.PUBLIC_ADMIN_COPY === 'true';
-// Картинка для шерингу: 1200 px завширшки, JPG
-const ogImage = image ? new URL((await getImage({ src: image, width: 1200, format: 'jpg', quality: 85 })).src, site) : undefined;
+// Картинка для шерингу: 1200 px завширшки, JPG; без власної — спільна
+const og = await getImage({ src: image ?? defaultShareImage, width: 1200, format: 'jpg', quality: 85 });
+const ogImage = new URL(og.src, site);
+const ogLocale = { fr: 'fr_FR', en: 'en_GB', uk: 'uk_UA' }[locale];
 // Файли з public/ — разом із base сайту (/Lindigo-design на тимчасовій копії)
 const asset = (file: string) => `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/${file}`;
 ---
@@ -43,7 +49,17 @@ const asset = (file: string) => `${(import.meta.env.BASE_URL ?? '/').replace(/\/
     <meta name="description" content={description} />
     {isPreview ? <meta name="robots" content="noindex, nofollow" /> : noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    <!-- Шеринг у месенджерах і соцмережах (Open Graph) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lindigo Design" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:title" content={shareTitle ?? title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(og.attributes.width)} />
+    <meta property="og:image:height" content={String(og.attributes.height)} />
+    <meta name="twitter:card" content="summary_large_image" />
     {
       locales.map((l) => (
         <link rel="alternate" hreflang={l} href={new URL(localePath(l, path), site)} />

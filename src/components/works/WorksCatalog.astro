@@ -12,6 +12,9 @@
  * Модулі: шапка (мітка + H2 ліворуч, опис і посилання «Усі …» праворуч) і картки в сітці з 12 колонок
  * (розміри — у src/data/works.ts). Модуль без видимих карток ховається. Картка — посилання на кейс.
  * Великий проєкт (DataTixx): фото на всю висоту ряду, затемнення graphite-a 16 → 80 %, світлий текст в обох темах.
+ * Модуль «Нові проєкти» — опубліковані кейси з Keystatic, яких немає серед зверстаних карток (src/data/works.ts):
+ * за полем «Order», картка CaseCard (обкладинка, назва, рік, напрями, опис); фільтри — з полів «Work type» та «Industry».
+ * Чернеток там немає ніколи. Немає таких кейсів — модуля немає.
  * Поява під час прокрутки: заголовки модулів статичні, опис і «Усі …» піднімаються; картки й фільтри без появи (src/scripts/reveal-in.ts).
  */
 import { Image } from 'astro:assets';
@@ -21,6 +24,8 @@ import ArrowHand from '../HandArrow.astro';
 import { allWorks, workModules, workSpheres, workTitle, workTypes, type Work, type WorkCard } from '../../data/works';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 import type { WorksText } from '../../i18n/works';
+import CaseCard from '../case/CaseCard.astro';
+import { workEntries, workSlug } from '../../data/work-entries';
 
 interface Props {
   locale: Locale;
@@ -29,13 +34,20 @@ interface Props {
 
 const { locale, content: t } = Astro.props;
 const f = t.filters;
-const total = allWorks.length;
+const catalogSlugs = new Set(allWorks.map((w) => w.slug));
+const fresh = (await workEntries(locale)).filter((e) => !e.data.draft && !catalogSlugs.has(workSlug(e.id)));
+/** Для фільтрів і лічильників: зверстані картки й нові кейси */
+const filterItems = [
+  ...allWorks.map((w) => ({ types: w.types as string[], sphere: w.sphere as string })),
+  ...fresh.map((e) => ({ types: e.data.workTypes as string[], sphere: e.data.sphere as string })),
+];
+const total = filterItems.length;
 const plural = new Intl.PluralRules(locale);
 const result = (n: number) => (f.result[plural.select(n)] ?? f.result.other).replace('{n}', String(n));
 
 const menus = [
-  { id: 'type', label: f.type, options: workTypes.map((k) => ({ key: k, name: t.types[k], count: allWorks.filter((w) => w.types.includes(k)).length })) },
-  { id: 'sphere', label: f.sphere, options: workSpheres.map((k) => ({ key: k, name: t.spheres[k], count: allWorks.filter((w) => w.sphere === k).length })) },
+  { id: 'type', label: f.type, options: workTypes.map((k) => ({ key: k, name: t.types[k], count: filterItems.filter((w) => w.types.includes(k)).length })) },
+  { id: 'sphere', label: f.sphere, options: workSpheres.map((k) => ({ key: k, name: t.spheres[k], count: filterItems.filter((w) => w.sphere === k).length })) },
 ] as const;
 
 const cardData = (w: Work) => ({ 'data-card': '', 'data-types': w.types.join(' '), 'data-sphere': w.sphere });
@@ -206,6 +218,29 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
           </section>
         );
       })
+    }
+
+    {
+      fresh.length > 0 && (
+        <section class="wc__module" aria-labelledby="wc-fresh-title" data-module>
+          <div class="wc__head">
+            <div class="wc__head-main">
+              <p class="wc__label">{t.fresh.label}</p>
+              <h2 class="wc__title" id="wc-fresh-title">{keepLastWords(t.fresh.title)}</h2>
+            </div>
+            <div class="wc__head-side" data-reveal-block>
+              <p class="wc__text">{keepLastWords(t.fresh.text)}</p>
+            </div>
+          </div>
+          <ul class="wc__grid" role="list" data-reveal-each data-reveal-at="0.85" style="--reveal-stagger: 0.35s">
+            {fresh.map((e) => (
+              <li class="wc__card wc__card--site" data-card data-types={e.data.workTypes.join(' ')} data-sphere={e.data.sphere}>
+                <CaseCard locale={locale} slug={workSlug(e.id)} data={e.data} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
     }
 
     <div class="wc__empty" data-empty hidden>

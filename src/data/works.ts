@@ -18,13 +18,9 @@ import smart from '../assets/works/covers/smart.jpg';
  * Тип роботи й сфера — ключі для фільтрів; назви — у src/i18n/works.ts.
  * Кількість у меню фільтра рахується з цього переліку.
  */
-export type WorkType = 'sites' | 'shops' | 'apps' | 'branding' | 'photo';
-export type WorkSphere = 'flowers' | 'restaurants' | 'finance' | 'lifestyle' | 'auto' | 'ecommerce' | 'health' | 'education' | 'garden';
+import { workSpheres, workTypes, type WorkSphere, type WorkType } from './work-taxonomy';
 
-/** Порядок пунктів у меню «Тип роботи» (Figma 78:40740) */
-export const workTypes: WorkType[] = ['sites', 'shops', 'apps', 'branding', 'photo'];
-/** Порядок пунктів у меню «Сфера» — як проєкти йдуть на сторінці */
-export const workSpheres: WorkSphere[] = ['flowers', 'restaurants', 'finance', 'lifestyle', 'auto', 'ecommerce', 'health', 'education', 'garden'];
+export { workSpheres, workTypes, type WorkSphere, type WorkType };
 
 export interface Work {
   slug: string;
