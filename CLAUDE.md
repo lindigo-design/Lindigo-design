@@ -23,11 +23,10 @@
 - Кейси — три колекції з однаковими полями, по одній на мову: «Work · FR», «Work · EN», «Work · UK». Файли: `src/content/work/{fr,en,uk}/<slug>.mdoc` (поля у frontmatter, текст кейсу `content` — у тілі). Slug однаковий у всіх мовах. Для Astro це одна колекція `work` ([src/content.config.ts](src/content.config.ts), id — `<мова>/<slug>`).
 - Картинки кейсів (обкладинка, картинка для шерингу, «Наступний проєкт», картинки блоків): `src/assets/work/<slug>/`, Astro сам їх стискає. Теку з slug Keystatic додає сам, у шлях конфігу `{slug}` не пишемо. Картинки спільні для трьох мов: якщо замінити чи видалити картинку в одній мові, Keystatic прибере старий файл, і збірка інших мов упаде з поясненням ([src/data/work-images.ts](src/data/work-images.ts)).
 - Чернетки (`draft`) на сайт не потрапляють, у `npm run dev` їх видно.
-- **Превʼю кейса з адмінки** (і чернетки): кнопка превʼю в Keystatic (`previewUrl` у `workCollection`) → `/preview/start/<slug>?lang=<мова>&branch=…` вмикає режим превʼю (httpOnly cookie `lindigo-preview`) і відкриває `/preview/<slug>?lang=…` — той самий шаблон `CasePage` з плашкою «Вийти з превʼю» (`PreviewBar.astro`) і noindex; `/preview/exit` вимикає режим і повертає в адмінку до цього кейса. Без режиму превʼю — 404. Мова в параметрі, бо адреси з `/fr/` Astro відкидає.
-  - Файл кейса читається там, куди його зберегла адмінка, тож зміни видно до деплою ([src/data/case-preview.ts](src/data/case-preview.ts)): у GitHub-режимі — з GitHub API з токеном власниці з cookie `keystatic-gh-access-token` (ставить Keystatic після входу; окремого токена немає; потрібне право запису в репозиторій), у локальному — з диска.
+- **Превʼю кейсів і статей з адмінки** (і чернеток): кнопка превʼю в Keystatic (`previewUrl` у `workCollection` і `blogCollection`) → `/preview/start/<slug>?kind=work|blog&lang=<мова>&branch=…` вмикає режим превʼю (httpOnly cookie `lindigo-preview`) і відкриває кейс `/preview/<slug>?lang=…` або статтю `/preview/blog/<slug>?lang=…` — ті самі шаблони `CasePage` і `ArticlePage` з плашкою «Вийти з превʼю» (`src/components/PreviewBar.astro`, тексти — `src/i18n/preview.ts`) і noindex; `/preview/exit` вимикає режим і повертає в адмінку до цього запису. Без режиму превʼю — 404. Мова в параметрі, бо адреси з `/fr/` Astro відкидає.
+  - Файл читається там, куди його зберегла адмінка, тож зміни видно до деплою ([src/data/preview.ts](src/data/preview.ts)): у GitHub-режимі — з GitHub API з токеном власниці з cookie `keystatic-gh-access-token` (ставить Keystatic після входу; окремого токена немає; потрібне право запису в репозиторій), у локальному — з диска. Блоки Markdoc для превʼю перелічені там само — новий блок додати й туди.
   - Маршрути (`src/preview/`) додає інтеграція `draft-preview` в `astro.config.mjs` лише там, де є адмінка (`npm run dev`, Vercel); у статичних збірках їх немає.
-  - Картинки, яких ще немає в збірці Vercel, на копії з адмінкою беруться з `raw.githubusercontent.com` (`workImage` у `src/data/work-images.ts`, `CaseImg.astro`). Поля кейса — одна схема для збірки й превʼю: `src/data/work-schema.ts`.
-  - Лише кейси; статті блогу превʼю поки не мають.
+  - Картинки, яких ще немає в збірці Vercel, на копії з адмінкою беруться з `raw.githubusercontent.com` (`src/data/asset-images.ts`, компонент `AssetImage.astro`). Поля — одна схема для збірки й превʼю: `src/data/work-schema.ts`, `src/data/blog-schema.ts`.
 - Адмінка — окрема сторінка Keystatic без layout сайту (без шапки, футера й фону). Middleware Title Case (`src/middleware.ts`) адреси `/keystatic` і `/api/keystatic` пропускає.
 
 ### Сторінка кейсу
@@ -42,7 +41,7 @@
   - **Image** (`picture`) — одна картинка на ширину сітки або на весь екран; той самий компонент — обкладинка. Стилі — `blocks/CaseImage.astro`.
   - **Numbered points** (`points`) — пронумеровані пункти в колонках. Стилі — `blocks/Points.astro`.
   - Звичайний текст між блоками (абзаци, заголовки H2–H4, списки) — стилі в `CasePage.astro` (`.kbody`), як тексти розділів.
-- **Новий блок для кейсів додаємо лише тоді, коли жоден з наявних не підходить.** Новий блок — компонент у `src/components/case/blocks/`, тег у `markdoc.config.mjs` і блок у `caseBlocks` з назвою й підказками англійською.
+- **Новий блок для кейсів додаємо лише тоді, коли жоден з наявних не підходить.** Новий блок — компонент у `src/components/case/blocks/`, тег у `markdoc.config.mjs` і блок у `caseBlocks` з назвою й підказками англійською, а ще — у списку блоків превʼю в `src/data/preview.ts`.
 
 ### Блог
 
@@ -51,8 +50,8 @@
 - Адреса — `/blog/<slug>/` (і так само в `en/`, `uk/`). Сторінки: `src/pages/blog/[slug].astro`. Шаблон: [src/components/blog/ArticlePage.astro](src/components/blog/ArticlePage.astro). Шапка за Figma «Стаття · Editorial»: хлібні крихти, «Поділитися», заголовок, обкладинка, факти. Тексти шаблону — `src/i18n/article.ts`.
 - Список статей, картки й «Читайте також» беруться з колекції (`src/data/blog-entries.ts`): нові зверху за датою публікації. Час читання рахується сам (200 слів на хвилину, з округленням угору).
 - Стаття без тексту (порожнє тіло) показується карткою, а веде на заглушку. Коли текст з'являється, сторінка збирається сама.
-- Чернетки (`draft`) на сайт не потрапляють, у `npm run dev` їх видно.
-- Блоки статті — компоненти Markdoc (теги в `markdoc.config.mjs`, `articleBlocks` у `keystatic/blog.ts`, компоненти — `src/components/blog/article/`, стилі — `src/styles/article.css`): Step, Narrow, Columns / Column, Lead, Example, Note, Checklist, Photo, Compare, Quote, CTA. Звичайний текст між ними (абзаци, H2–H3, списки, цитати, таблиці) має стилі статті.
+- Чернетки (`draft`) на сайт не потрапляють, у `npm run dev` їх видно. Превʼю з адмінки — див. розділ CMS вище.
+- Блоки статті — компоненти Markdoc (теги в `markdoc.config.mjs`, `articleBlocks` у `keystatic/blog.ts`, компоненти — `src/components/blog/article/`, стилі — `src/styles/article.css`): Step, Narrow, Columns / Column, Lead, Example, Note, Checklist, Photo, Compare, Quote, CTA. Звичайний текст між ними (абзаци, H2–H3, списки, цитати, таблиці) має стилі статті. Новий блок статті додати ще й у список блоків превʼю в `src/data/preview.ts`.
 - Стара сторінка статті до переносу — у `_old_blog/` (не збирається, тільки для порівняння).
 
 ## Мови (i18n)
