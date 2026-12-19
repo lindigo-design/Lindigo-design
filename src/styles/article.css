@@ -749,3 +749,73 @@
     padding-inline-end: var(--space-16);
   }
 }
+
+/* ---------- Стаття звичайним текстом (без блоків) ----------
+   Абзаци, підзаголовки, списки й таблиці одразу в тексті статті стоять у центральній колонці сітки 192 · 888 · 192,
+   як вступ, з проміжками між ними. .arb.arb — щоб перекрити margin: 0 із правил вище. */
+.arb.arb > article {
+  --ar-plain-inset: calc(var(--gutter) + var(--space-40) + (100% - 2 * var(--gutter) - 2 * var(--space-40)) * 192 / 1272);
+}
+.arb.arb > article > :is(p, h2, h3, ul, ol, table, blockquote):not([class]) {
+  margin-inline: var(--ar-plain-inset);
+}
+/* таблиця має width: 100% — віднімаємо поля, щоб не виходила за колонку */
+.arb.arb > article > table:not([class]) {
+  width: calc(100% - 2 * var(--ar-plain-inset));
+}
+.arb.arb > article > :is(p, h2, h3, ul, ol, table, blockquote):not([class]) + :is(p, ul, ol, table, blockquote):not([class]) {
+  margin-top: var(--space-24);
+}
+.arb.arb > article > :is(p, h2, h3, ul, ol, table, blockquote):not([class]) + :is(h2, h3):not([class]) {
+  margin-top: var(--space-80);
+}
+.arb.arb > article > h2:not([class]) + h3:not([class]) {
+  margin-top: var(--space-24);
+}
+.arb.arb > article > :is(h2, h3):not([class]) + :not([class]) {
+  margin-top: var(--space-24);
+}
+.arb.arb > article > :is(p, h2, h3, ul, ol, table, blockquote):not([class]):last-child {
+  margin-bottom: var(--space-120);
+}
+/* Таблиця на три й більше стовпців: перший — за вмістом, між стовпцями проміжок */
+.arb.arb > article > table:not([class]):has(th:nth-child(3)) :is(th, td):first-child {
+  width: auto;
+}
+.arb.arb > article > table:not([class]) :is(th, td):not(:last-child) {
+  padding-inline-end: var(--space-24);
+}
+@media (max-width: 1100px) {
+  .arb.arb > article {
+    --ar-plain-inset: var(--gutter);
+  }
+  .arb.arb > article > :is(p, h2, h3, ul, ol, table, blockquote):not([class]):last-child {
+    margin-bottom: var(--space-80);
+  }
+}
+@media (max-width: 640px) {
+  .arb.arb > article > :is(p, h2, h3, ul, ol, table, blockquote):not([class]) + :is(h2, h3):not([class]) {
+    margin-top: var(--space-56);
+  }
+  .arb.arb > article > :is(p, h2, h3, ul, ol, table, blockquote):not([class]):last-child {
+    margin-bottom: var(--space-56);
+  }
+  /* Широка таблиця на телефоні — гортається вбік */
+  .arb.arb > article > table:not([class]):has(th:nth-child(3)) {
+    display: block;
+    overflow-x: auto;
+  }
+  .arb.arb > article > table:not([class]):has(th:nth-child(3)) :is(th, td) {
+    min-width: var(--space-128);
+  }
+}
+
+/* Заголовок без розбивки на рядки (поле «Title on the page» порожнє) — переноситься сам, по лівому краю */
+.ar__title--auto .ar__title-line {
+  justify-content: flex-start;
+}
+.ar__title--auto .ar__title-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+}
