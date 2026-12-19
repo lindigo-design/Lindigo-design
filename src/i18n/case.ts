@@ -14,6 +14,8 @@ export interface CasePageText {
   crumbsLabel: string;
   /** Підписи фактів унизу першого екрана; client — якщо в кейсі не вказано свій («Крамниця», «Салон») */
   facts: { client: string; services: string; year: string; format: string };
+  /** Блок «Інші роботи»: інші опубліковані кейси з Keystatic за полем «Order» (CaseMore.astro) */
+  more: { label: string; title: string };
   next: { label: string; all: string; link: string };
   form: { label: string; title: string; text: string; other: string; message: string; submit: string; note: string };
 }
@@ -23,6 +25,7 @@ export const casePageText: Record<Locale, CasePageText> = {
     crumbsRoot: 'Роботи',
     crumbsLabel: 'Ви тут',
     facts: { client: 'Клієнт', services: 'Послуги', year: 'Рік', format: 'Формат' },
+    more: { label: 'Портфоліо', title: 'Інші роботи' },
     next: { label: 'Наступний проєкт', all: 'Усі роботи', link: 'Дивитися кейс' },
     form: {
       label: 'Написати нам',
@@ -38,6 +41,7 @@ export const casePageText: Record<Locale, CasePageText> = {
     crumbsRoot: 'Réalisations',
     crumbsLabel: 'Vous êtes ici',
     facts: { client: 'Client', services: 'Prestations', year: 'Année', format: 'Format' },
+    more: { label: 'Portfolio', title: 'Autres réalisations' },
     next: { label: 'Projet suivant', all: 'Toutes les réalisations', link: 'Découvrir le projet' },
     form: {
       label: 'Contactez-nous',
@@ -53,6 +57,7 @@ export const casePageText: Record<Locale, CasePageText> = {
     crumbsRoot: 'Work',
     crumbsLabel: 'You are here',
     facts: { client: 'Client', services: 'Services', year: 'Year', format: 'Format' },
+    more: { label: 'Portfolio', title: 'Other work' },
     next: { label: 'Next project', all: 'All work', link: 'View case study' },
     form: {
       label: 'Get in touch',

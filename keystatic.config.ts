@@ -9,6 +9,8 @@
 import { config, collection, fields } from '@keystatic/core';
 import { block, wrapper } from '@keystatic/core/content-components';
 import { blogCollection } from './keystatic/blog';
+import { workSpheres, workTypes } from './src/data/work-taxonomy';
+import { worksText } from './src/i18n/works';
 
 // Картинки кейсу: src/assets/work/<slug>/… — Astro сам їх стискає. Теку з slug Keystatic додає сам.
 // Шлях записується відносно файлу кейса (src/content/work/<мова>/), щоб його прочитав Astro.
@@ -187,9 +189,21 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
         label: 'Format',
         description: 'The kind of project, e.g. Self-initiated project or Client project.',
       }),
+      workTypes: fields.multiselect({
+        label: 'Work type',
+        description: 'Used by the filters on the Work page. Tick everything that fits.',
+        options: workTypes.map((value) => ({ label: worksText.en.types[value], value })),
+        defaultValue: [],
+      }),
+      sphere: fields.select({
+        label: 'Industry',
+        description: 'The client’s field, used by the filters on the Work page.',
+        options: [{ label: 'Not set', value: '' }, ...workSpheres.map((value) => ({ label: worksText.en.spheres[value], value }))],
+        defaultValue: '',
+      }),
       order: fields.integer({
         label: 'Order',
-        description: 'The position of this project in the list of works: 1 comes first. Give each project its own number.',
+        description: 'The position of this project in the list of works and in “Other work” at the bottom of case pages: 1 comes first. Give each project its own number: the website will not build if two published projects share one.',
         validation: { isRequired: true, min: 1 },
       }),
       draft: fields.checkbox({
@@ -231,7 +245,8 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
         },
         {
           label: 'Next project',
-          description: 'The link to another project at the bottom of the page. Leave empty to hide it.',
+          description:
+            'A large link to one chosen project at the bottom of the page. Leave empty to hide it. The “Other work” cards under it are added automatically from the other published projects.',
         },
       ),
       content: fields.markdoc({

@@ -1,0 +1,115 @@
+---
+/**
+ * Картка кейса з Keystatic: обкладинка, назва, рік, напрями (поле «Services»), короткий опис.
+ * Використовується в каталозі «Роботи» (модуль «Нові проєкти», WorksCatalog.astro) і в блоці «Інші роботи» внизу кейса
+ * (CaseMore.astro). Вигляд — як картки каталогу: фото 664 × 340 з заокругленням, текст під ним.
+ * Наведення й фокус: фото трохи наближається, назва — кольору акценту (як у каталозі).
+ */
+import AssetImage from '../AssetImage.astro';
+import type { WorkData } from '../../data/work-schema';
+import { localePath, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  data: WorkData;
+  /** sizes для обкладинки, якщо картка вужча за 6 колонок */
+  sizes?: string;
+}
+
+const { locale, slug, data: d, sizes = '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 664px' } = Astro.props;
+---
+
+<a class="kc" href={localePath(locale, `/realisations/${slug}/`)}>
+  <span class="kc__cover">
+    {d.cover && <AssetImage src={d.cover} alt={d.coverAlt} widths={[480, 800, 1200]} quality={90} sizes={sizes} loading="lazy" />}
+  </span>
+  <div class="kc__text">
+    <h3 class="kc__title"><span data-keep-case>{d.title}</span></h3>
+    {d.year && <span class="kc__meta">{d.year}</span>}
+    {d.tags.length > 0 && <span class="kc__tags">{d.tags.join(' · ')}</span>}
+    {d.summary && <span class="kc__summary">{d.summary}</span>}
+  </div>
+</a>
+
+<style>
+  .kc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radius-12);
+  }
+
+  .kc__cover {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-12);
+    background: var(--bg-surface);
+  }
+
+  .kc__cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-works-site);
+    object-fit: cover;
+    transition: scale 0.6s var(--ease-out-in);
+  }
+
+  .kc__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+
+  .kc__title {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h5--font-weight);
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
+    letter-spacing: var(--text-h5--letter-spacing);
+    transition: color 0.2s ease;
+  }
+
+  .kc__meta,
+  .kc__summary {
+    color: var(--text-secondary);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .kc__tags {
+    color: var(--text-tertiary);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  @media (hover: hover) {
+    .kc:hover .kc__cover :global(img) {
+      scale: 1.03;
+    }
+    .kc:hover .kc__title {
+      color: var(--text-accent);
+    }
+  }
+  .kc:focus-visible .kc__cover :global(img) {
+    scale: 1.03;
+  }
+  .kc:focus-visible .kc__title {
+    color: var(--text-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kc__cover :global(img) {
+      transition: none;
+    }
+  }
+</style>
