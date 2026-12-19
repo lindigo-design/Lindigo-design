@@ -9,6 +9,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { blogPath, type BlogArticle } from './blog';
 import type { Locale } from '../i18n/ui';
+import { assetLookup } from './asset-images';
 
 export type BlogEntry = CollectionEntry<'blog'>;
 
@@ -25,9 +26,9 @@ export const hasText = (e: BlogEntry) => Boolean(e.body?.trim());
 
 const WORDS_PER_MINUTE = 200;
 
-/** Слова тексту статті: без назв блоків і полів Markdoc, шляхів до картинок і розмітки Markdown */
-export function readingMinutes(e: BlogEntry) {
-  const text = (e.body ?? '')
+/** Хвилини читання тексту статті (body): слова без назв блоків і полів Markdoc, шляхів до картинок і розмітки Markdown */
+export function readingMinutes(body: string | undefined) {
+  const text = (body ?? '')
     .replace(/"[^"]*\.(?:jpe?g|png|webp|avif|gif)"/gi, ' ')
     .replace(/\b[a-zA-Z]+=/g, ' ')
     .replace(/\{%\s*\/?\s*[a-zA-Z]+/g, ' ')
@@ -44,7 +45,7 @@ export function toCard(e: BlogEntry, index: number): BlogArticle {
   return {
     slug: blogSlug(e.id),
     category: e.data.category,
-    minutes: ready ? readingMinutes(e) : 0,
+    minutes: ready ? readingMinutes(e.body) : 0,
     cover: e.data.cover,
     shape: SHAPES[(index + SHAPES.length - 1) % SHAPES.length],
     ready,
@@ -64,23 +65,18 @@ export async function blogStubPaths(locale: Locale) {
 }
 
 /**
- * Картинки статей: src/assets/blog/<slug>/… У блоках Markdoc (Photo, Before / after) шлях записаний рядком,
- * як його зберіг Keystatic: "../../../assets/blog/<slug>/<файл>". Тут він перетворюється на картинку для <Image>.
+ * Картинки статей: src/assets/blog/<slug>/… У блоках Markdoc (Photo, Before / after) і полях статті шлях записаний рядком,
+ * як його зберіг Keystatic: "../../../assets/blog/<slug>/<файл>". Тут він перетворюється на картинку для <AssetImage>.
  */
 const files = import.meta.glob<ImageMetadata>('/src/assets/blog/**/*.{jpg,jpeg,png,webp,avif,gif}', {
   eager: true,
   import: 'default',
 });
-const byPath = new Map(Object.entries(files).map(([path, img]) => [path.slice('/src/assets/blog/'.length), img]));
 
-export function blogImage(src: string): ImageMetadata {
-  const key = src.replace(/^.*?assets\/blog\//, '');
-  const img = byPath.get(key);
-  if (!img) {
-    throw new Error(
-      `Картинки статті не знайдено: ${src}. Вона має лежати в src/assets/blog/${key}. ` +
-        'Можливо, її замінили або видалили в іншій мовній версії статті в Keystatic.',
-    );
-  }
-  return img;
-}
+export const blogImage = assetLookup(
+  'blog',
+  files,
+  (src, key) =>
+    `Картинки статті не знайдено: ${src}. Вона має лежати в src/assets/blog/${key}. ` +
+    'Можливо, її замінили або видалили в іншій мовній версії статті в Keystatic.',
+);

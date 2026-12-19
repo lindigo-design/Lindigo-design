@@ -51,7 +51,7 @@ const adminOnly = {
   },
 };
 
-// Превʼю кейсів з адмінки (кнопка превʼю в Keystatic → previewUrl у keystatic.config.ts): маршрути /preview/…
+// Превʼю кейсів і статей з адмінки (кнопка превʼю в Keystatic → previewUrl у keystatic.config.ts і keystatic/blog.ts): маршрути /preview/…
 // з сервером, тому лише там, де є адмінка. Статичні збірки (Hostinger, GitHub Pages) їх не мають. Код — src/preview/.
 /** @type {import('astro').AstroIntegration} */
 // Мова — у параметрі ?lang=, не в адресі: адреси з /fr/ Astro відкидає (французька — без префікса).
@@ -61,6 +61,7 @@ const draftPreview = {
     'astro:config:setup': ({ injectRoute }) => {
       injectRoute({ pattern: '/preview/start/[slug]', entrypoint: './src/preview/start.ts', prerender: false });
       injectRoute({ pattern: '/preview/exit', entrypoint: './src/preview/exit.ts', prerender: false });
+      injectRoute({ pattern: '/preview/blog/[slug]', entrypoint: './src/preview/article.astro', prerender: false });
       injectRoute({ pattern: '/preview/[slug]', entrypoint: './src/preview/case.astro', prerender: false });
     },
   },

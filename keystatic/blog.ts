@@ -220,6 +220,8 @@ export const blogCollection = (lang: Lang, label: string, self: string) =>
     entryLayout: 'content',
     format: { contentField: 'content' },
     columns: ['title', 'publishedAt', 'draft'],
+    // Кнопка превʼю в адмінці: статтю (і чернетку) видно на сайті одразу після збереження, до деплою (src/preview/)
+    previewUrl: `/preview/start/{slug}?kind=blog&lang=${lang}&branch={branch}`,
     schema: {
       title: fields.text({
         label: 'Title',

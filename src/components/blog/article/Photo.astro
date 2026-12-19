@@ -3,7 +3,7 @@
  * Блок статті «Photo»: фото з тонкою рамкою; shape задає пропорцію (--aspect-article-<shape>) і розміри для браузера.
  * Картинка — src/assets/blog/<slug>/ (src/data/blog-entries.ts → blogImage).
  */
-import { Image } from 'astro:assets';
+import AssetImage from '../../AssetImage.astro';
 import { blogImage } from '../../../data/blog-entries';
 
 type Shape = 'checklist' | 'tall' | 'wide' | 'seo' | 'closing';
@@ -27,5 +27,5 @@ const { w, widths } = SIZE[shape];
 ---
 
 <div class:list={['ar__photo', 'ar__photo--framed', `ar__photo--${shape}`]}>
-  <Image src={blogImage(image)} alt={alt} widths={widths} sizes={`(max-width: 1100px) 100vw, ${w}px`} loading="lazy" />
+  <AssetImage src={blogImage(image)} alt={alt} widths={widths} sizes={`(max-width: 1100px) 100vw, ${w}px`} loading="lazy" />
 </div>

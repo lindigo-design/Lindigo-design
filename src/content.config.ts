@@ -7,8 +7,8 @@
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
 import { workSchema } from './data/work-schema';
+import { blogSchema } from './data/blog-schema';
 
 const work = defineCollection({
   loader: glob({ pattern: '{fr,en,uk}/*.mdoc', base: './src/content/work' }),
@@ -17,25 +17,7 @@ const work = defineCollection({
 
 const blog = defineCollection({
   loader: glob({ pattern: '{fr,en,uk}/*.mdoc', base: './src/content/blog' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      titleLines: z.string().optional().default(''),
-      script: z.string().optional().default(''),
-      compactTitle: z.boolean().optional().default(false),
-      summary: z.string().optional().default(''),
-      category: z.enum(['uiux', 'sites', 'shops', 'branding', 'photo', 'process']),
-      topic: z.string().optional().default(''),
-      publishedAt: z.coerce.date(),
-      updatedAt: z.coerce.date().nullable().optional(),
-      author: z.string().optional().default(''),
-      tags: z.array(z.string()).optional().default([]),
-      cover: image(),
-      coverAlt: z.string().optional().default(''),
-      ogImage: image().nullable().optional(),
-      related: z.array(z.string()).optional().default([]),
-      draft: z.boolean().optional().default(false),
-    }),
+  schema: ({ image }) => blogSchema(image()),
 });
 
 export const collections = { work, blog };

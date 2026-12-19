@@ -128,7 +128,7 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
     format: { contentField: 'content' },
     columns: ['title', 'order', 'draft'],
     // Кнопка превʼю в адмінці: кейс (і чернетку) видно на сайті одразу після збереження, до деплою (src/preview/)
-    previewUrl: `/preview/start/{slug}?lang=${lang}&branch={branch}`,
+    previewUrl: `/preview/start/{slug}?kind=work&lang=${lang}&branch={branch}`,
     schema: {
       title: fields.text({
         label: 'Title',
