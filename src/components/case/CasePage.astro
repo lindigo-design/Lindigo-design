@@ -15,7 +15,7 @@ import CaseHero from './CaseHero.astro';
 import CaseNext from './CaseNext.astro';
 import CaseForm from './CaseForm.astro';
 import CaseImage from './blocks/CaseImage.astro';
-import PreviewBar from './PreviewBar.astro';
+import PreviewBar from '../PreviewBar.astro';
 import { casePageText } from '../../i18n/case';
 import { titleFit } from '../../data/title-fit';
 import type { Locale } from '../../i18n/ui';
@@ -26,7 +26,7 @@ interface Props {
   slug: string;
   /** Поля кейса (frontmatter) */
   data: WorkData;
-  /** Текст кейса з блоками Markdoc: render(entry) або, у превʼю, src/data/case-preview.ts */
+  /** Текст кейса з блоками Markdoc: render(entry) або, у превʼю, src/data/preview.ts */
   Content: any;
   /** Превʼю з адмінки (src/preview/case.astro): плашка внизу, noindex; branch — гілка, з якої взято кейс */
   preview?: { branch: string };
@@ -64,7 +64,7 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
   image={shareImage}
   noindex={Boolean(preview)}
 >
-  {preview && <PreviewBar locale={locale} slug={slug} branch={preview.branch} />}
+  {preview && <PreviewBar locale={locale} kind="work" slug={slug} branch={preview.branch} />}
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main>

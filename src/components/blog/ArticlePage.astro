@@ -1,7 +1,8 @@
 ---
 /**
  * Шаблон статті блогу (Figma «Стаття · Editorial · Dark · виправлена» 179:25697) — один для всіх статей.
- * Дані — запис колекції «blog» з Keystatic (src/content/blog/<мова>/<slug>.mdoc).
+ * Дані — запис колекції «blog» з Keystatic (src/content/blog/<мова>/<slug>.mdoc): сторінки src/pages/…/blog/[slug].astro
+ * або превʼю з адмінки (src/preview/article.astro, з плашкою «Вийти з превʼю»).
  * Будова:
  *  Шапка — хлібні крихти (Головна / Блог / тема) і «Поділитися» (ShareLinks); заголовок великими літерами
  *    сходинкою в два-три рядки з рукописним словом (H1 + Script M, рішення власниці 16.12.2026); обкладинка на всю ширину;
@@ -9,8 +10,7 @@
  *  Текст статті — блоки Markdoc (src/components/blog/article/) і звичайний текст. Стилі — src/styles/article.css.
  *  «Читайте також» — статті з поля «Read also», інакше три найновіші.
  */
-import { Image } from 'astro:assets';
-import { render } from 'astro:content';
+import type { ImageMetadata } from 'astro';
 import '../../styles/article.css';
 import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
@@ -19,24 +19,32 @@ import Footer from '../Footer.astro';
 import ArrowLink from '../ArrowLink.astro';
 import ShareLinks from '../ShareLinks.astro';
 import BlogCard from './BlogCard.astro';
+import AssetImage from '../AssetImage.astro';
+import PreviewBar from '../PreviewBar.astro';
 import { blogPath } from '../../data/blog';
-import { blogEntries, blogSlug, readingMinutes, toCard, type BlogEntry } from '../../data/blog-entries';
+import { blogEntries, readingMinutes, toCard } from '../../data/blog-entries';
+import type { BlogData } from '../../data/blog-schema';
 import { blogText } from '../../i18n/blog';
 import { articleText, formatDate } from '../../i18n/article';
 import { localePath, type Locale } from '../../i18n/ui';
 
 interface Props {
   locale: Locale;
-  entry: BlogEntry;
+  slug: string;
+  /** Поля статті (frontmatter) */
+  data: BlogData;
+  /** Текст статті як у файлі: з нього рахується час читання */
+  body: string | undefined;
+  /** Текст статті з блоками Markdoc: render(entry) або, у превʼю, src/data/preview.ts */
+  Content: any;
+  /** Превʼю з адмінки: плашка внизу, noindex; branch — гілка, з якої взято статтю */
+  preview?: { branch: string };
 }
 
-const { locale, entry } = Astro.props;
-const d = entry.data;
-const slug = blogSlug(entry.id);
+const { locale, slug, data: d, body, Content, preview } = Astro.props;
 const path = blogPath(slug);
 const t = articleText[locale];
 const bt = blogText[locale];
-const { Content } = await render(entry);
 
 const title = d.title.replace(/\u00AD/g, '');
 const lines = d.titleLines
@@ -45,7 +53,8 @@ const lines = d.titleLines
   .filter(Boolean);
 const titleLines = lines.length ? lines : [title];
 const topic = d.topic || bt.categories[d.category];
-const minutes = readingMinutes(entry);
+const minutes = readingMinutes(body);
+const shareImage = [d.ogImage, d.cover].find((img) => img && typeof img !== 'string') as ImageMetadata | undefined;
 
 const facts = [
   { label: t.facts.published, value: formatDate(d.publishedAt, locale) },
@@ -62,7 +71,8 @@ const picked = d.related.map((s) => others.find((c) => c.slug === s)).filter((c)
 const also = (picked.length ? picked : others).slice(0, 3);
 ---
 
-<Base locale={locale} title={`${title} – Lindigo Design Studio`} description={d.summary} path={path} image={d.ogImage ?? d.cover}>
+<Base locale={locale} title={`${title} – Lindigo Design Studio`} description={d.summary} path={path} image={shareImage} noindex={Boolean(preview)}>
+  {preview && <PreviewBar locale={locale} kind="blog" slug={slug} branch={preview.branch} />}
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main class:list={['ar-main', { 'ar-compact': d.compactTitle }]}>
@@ -95,7 +105,7 @@ const also = (picked.length ? picked : others).slice(0, 3);
         </h1>
 
         <div class="ar__photo ar__photo--cover">
-          <Image src={d.cover} alt={d.coverAlt} widths={[700, 1400, 2100, 2800]} sizes="(max-width: 1512px) 100vw, 1352px" loading="eager" />
+          <AssetImage src={d.cover} alt={d.coverAlt} widths={[700, 1400, 2100, 2800]} sizes="(max-width: 1512px) 100vw, 1352px" loading="eager" />
         </div>
 
         <dl class="ar__facts">

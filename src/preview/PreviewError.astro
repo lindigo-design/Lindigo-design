@@ -1,0 +1,26 @@
+---
+/** Службова сторінка «превʼю недоступне» (src/preview/): для власниці, англійською, як адмінка. */
+interface Props {
+  message: string;
+}
+
+const { message } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preview · Lindigo Design</title>
+  </head>
+  <body>
+    <main>
+      <h1>The preview is not available</h1>
+      <p>{message}</p>
+      <p>
+        <a href="/keystatic">Open the admin</a> · <a href="/preview/exit">Exit preview</a>
+      </p>
+    </main>
+  </body>
+</html>

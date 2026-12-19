@@ -2,16 +2,17 @@
 /**
  * /preview/<slug>?lang=<мова>&branch=… — кейс, як його щойно зберегла адмінка (і чернетку теж), з плашкою превʼю.
  * Відкривається лише в режимі превʼю (cookie lindigo-preview, ставить /preview/start/…); інакше — «не знайдено».
- * У GitHub-режимі потрібен вхід в адмінку: файл читається з GitHub з токеном власниці (src/data/case-preview.ts).
+ * У GitHub-режимі потрібен вхід в адмінку: файл читається з GitHub з токеном власниці (src/data/preview.ts).
  * Маршрут є лише там, де працює адмінка: `npm run dev` і копія на Vercel (astro.config.mjs, інтеграція draft-preview).
  */
 import CasePage from '../components/case/CasePage.astro';
-import { PREVIEW_COOKIE, cleanBranch, isLocale, isSlug, loadCasePreview, previewToken } from '../data/case-preview';
+import PreviewError from './PreviewError.astro';
+import { PREVIEW_COOKIE, cleanBranch, isLocale, isSlug, loadCasePreview, previewToken } from '../data/preview';
 
 export const prerender = false;
 
 const { slug } = Astro.params;
-const lang = Astro.url.searchParams.get('lang') ?? undefined;
+const lang = Astro.url.searchParams.get('lang');
 const inPreview = Astro.cookies.get(PREVIEW_COOKIE)?.value === '1';
 if (!inPreview || !isLocale(lang) || !isSlug(slug)) {
   return new Response('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
@@ -28,22 +29,6 @@ if (!result.ok) Astro.response.status = result.status;
   result.ok ? (
     <CasePage locale={lang} slug={slug} data={result.data} Content={result.Content} preview={{ branch }} />
   ) : (
-    <html lang="en">
-      <head>
-        <meta charset="utf-8" />
-        <meta name="robots" content="noindex, nofollow" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Preview · Lindigo Design</title>
-      </head>
-      <body>
-        <main>
-          <h1>The preview is not available</h1>
-          <p>{result.message}</p>
-          <p>
-            <a href="/keystatic">Open the admin</a> · <a href="/preview/exit">Exit preview</a>
-          </p>
-        </main>
-      </body>
-    </html>
+    <PreviewError message={result.message} />
   )
 }

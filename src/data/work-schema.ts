@@ -1,6 +1,6 @@
 /**
  * Поля кейса (колекція «work»): одна схема для збірки (src/content.config.ts, картинки — image() Astro)
- * і для превʼю чернеток (src/data/case-preview.ts, картинки — шлях з Keystatic → workImage).
+ * і для превʼю чернеток (src/data/preview.ts, картинки — шлях з Keystatic → workImage).
  */
 import { z } from 'astro/zod';
 import type { WorkImageSrc } from './work-images';

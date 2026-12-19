@@ -1,22 +1,25 @@
 ---
 /**
- * Плашка превʼю кейса з адмінки Keystatic (src/preview/case.astro): унизу екрана, поверх сторінки.
- * Мітка «Превʼю», пояснення і кнопка «Вийти з превʼю» — прибирає режим превʼю й повертає в адмінку, до цього кейса.
- * Тексти — src/i18n/case.ts (casePreviewText).
+ * Плашка превʼю з адмінки Keystatic (src/preview/case.astro і article.astro): унизу екрана, поверх сторінки.
+ * Мітка «Превʼю», пояснення і кнопка «Вийти з превʼю» — прибирає режим превʼю й повертає в адмінку, до цього кейса чи статті.
+ * Тексти — src/i18n/preview.ts.
  */
-import Button from '../Button.astro';
-import { casePreviewText } from '../../i18n/case';
-import type { Locale } from '../../i18n/ui';
+import Button from './Button.astro';
+import { previewText } from '../i18n/preview';
+import type { Locale } from '../i18n/ui';
+import type { PreviewKind } from '../data/preview';
 
 interface Props {
   locale: Locale;
+  /** Кейс (work) чи стаття (blog): куди повертати з превʼю */
+  kind: PreviewKind;
   slug: string;
   branch: string;
 }
 
-const { locale, slug, branch } = Astro.props;
-const t = casePreviewText[locale];
-const exit = `/preview/exit?${new URLSearchParams({ lang: locale, slug, branch })}`;
+const { locale, kind, slug, branch } = Astro.props;
+const t = previewText[locale];
+const exit = `/preview/exit?${new URLSearchParams({ kind, lang: locale, slug, branch })}`;
 ---
 
 <aside class="kpreview" aria-label={t.label}>

@@ -1,6 +1,7 @@
 ---
 /** Статті блогу з Keystatic (колекція «Articles · EN»): шаблон — src/components/blog/ArticlePage.astro.
  *  Статті без тексту не збираються — на них веде заглушка (src/data/stubs.ts). */
+import { render } from 'astro:content';
 import ArticlePage from '../../../components/blog/ArticlePage.astro';
 import { blogEntries, blogSlug, hasText } from '../../../data/blog-entries';
 
@@ -10,6 +11,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const { Content } = await render(entry);
 ---
 
-<ArticlePage locale="en" entry={entry} />
+<ArticlePage locale="en" slug={blogSlug(entry.id)} data={entry.data} body={entry.body} Content={Content} />

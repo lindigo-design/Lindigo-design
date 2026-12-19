@@ -13,13 +13,13 @@
  * Лінія й коло — молочний колір палітри (--milk-50) з напівпрозорою тінню-фоном --bg-overlay:
  * лежать поверх фото, тож однакові в обох темах.
  */
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import AssetImage from './AssetImage.astro';
+import type { ImageSrc } from '../data/asset-images';
 import ArrowRight from '../assets/icons/arrow-right.svg';
 
 interface Props {
-  before: ImageMetadata;
-  after: ImageMetadata;
+  before: ImageSrc;
+  after: ImageSrc;
   /** Підпис повзунка для читача екрана */
   label: string;
   beforeAlt?: string;
@@ -32,9 +32,9 @@ const { before, after, label, beforeAlt = '', afterAlt = '', sizes = '100vw', cl
 ---
 
 <div class:list={['ba', className]} style="--ba-pos: 50%" data-before-after>
-  <Image class="ba__img" src={before} alt={beforeAlt} widths={[700, 1400, 2100]} sizes={sizes} loading="lazy" />
+  <AssetImage class="ba__img" src={before} alt={beforeAlt} widths={[700, 1400, 2100]} sizes={sizes} loading="lazy" />
   <div class="ba__after">
-    <Image class="ba__img" src={after} alt={afterAlt} widths={[700, 1400, 2100]} sizes={sizes} loading="lazy" />
+    <AssetImage class="ba__img" src={after} alt={afterAlt} widths={[700, 1400, 2100]} sizes={sizes} loading="lazy" />
   </div>
   <span class="ba__handle" aria-hidden="true">
     <span class="ba__knob">
