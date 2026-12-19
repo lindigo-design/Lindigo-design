@@ -13,10 +13,11 @@ on:
 permissions:
   contents: read
 
-# Одне вивантаження за раз; поточне не скасовуємо
+# Одне вивантаження за раз. Якщо в main прийшов новіший коміт (напр. збереження з Keystatic), поточне
+# скасовуємо: новіше однаково вивантажить усе. Файли без --delete, HTML — останнім, тож сайт лишається цілим.
 concurrency:
   group: hostinger
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -47,21 +48,33 @@ jobs:
       # FTP-акаунт відкривається всередині public_html: тека тестової копії — preview/.
       # 1) усе, крім HTML, — лише нові файли й ті, що змінили розмір (назви в _astro/ з хешем, тож змінений файл = нова назва);
       # 2) HTML — завжди заново: правка тексту може не змінити розмір файла.
+      # Hostinger інколи «зависає» на FTP: lftp без кінця перепідключався до 35 хв. Тепер спроба триває
+      # щонайбільше 10 хв (timeout), а якщо не вдалася — ще одна, з новим з'єднанням (рішення власниці 19.12.2026).
       - name: Upload to Hostinger (FTP)
+        timeout-minutes: 25
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_SERVER" <<'LFTP'
+          upload() {
+            timeout 10m lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_SERVER" <<'LFTP'
           set cmd:fail-exit yes
           set ftp:ssl-allow no
           set ftp:passive-mode on
           set net:timeout 30
-          set net:max-retries 20
+          set net:max-retries 8
           set net:reconnect-interval-base 5
-          set net:reconnect-interval-max 60
+          set net:reconnect-interval-max 30
           mirror --reverse --ignore-time --no-perms --parallel=2 --exclude-glob *.html dist/ preview/
           mirror --reverse --no-perms --parallel=2 --include-glob *.html dist/ preview/
           bye
           LFTP
+          }
+          for attempt in 1 2; do
+            echo "Спроба $attempt"
+            if upload; then exit 0; fi
+            echo "::warning::Вивантаження, спроба $attempt, не вдалося"
+            sleep 20
+          done
+          exit 1
