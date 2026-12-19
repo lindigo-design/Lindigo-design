@@ -23,6 +23,11 @@
 - Кейси — три колекції з однаковими полями, по одній на мову: «Work · FR», «Work · EN», «Work · UK». Файли: `src/content/work/{fr,en,uk}/<slug>.mdoc` (поля у frontmatter, текст кейсу `content` — у тілі). Slug однаковий у всіх мовах. Для Astro це одна колекція `work` ([src/content.config.ts](src/content.config.ts), id — `<мова>/<slug>`).
 - Картинки кейсів (обкладинка, картинка для шерингу, «Наступний проєкт», картинки блоків): `src/assets/work/<slug>/`, Astro сам їх стискає. Теку з slug Keystatic додає сам, у шлях конфігу `{slug}` не пишемо. Картинки спільні для трьох мов: якщо замінити чи видалити картинку в одній мові, Keystatic прибере старий файл, і збірка інших мов упаде з поясненням ([src/data/work-images.ts](src/data/work-images.ts)).
 - Чернетки (`draft`) на сайт не потрапляють, у `npm run dev` їх видно.
+- **Превʼю кейса з адмінки** (і чернетки): кнопка превʼю в Keystatic (`previewUrl` у `workCollection`) → `/preview/start/<slug>?lang=<мова>&branch=…` вмикає режим превʼю (httpOnly cookie `lindigo-preview`) і відкриває `/preview/<slug>?lang=…` — той самий шаблон `CasePage` з плашкою «Вийти з превʼю» (`PreviewBar.astro`) і noindex; `/preview/exit` вимикає режим і повертає в адмінку до цього кейса. Без режиму превʼю — 404. Мова в параметрі, бо адреси з `/fr/` Astro відкидає.
+  - Файл кейса читається там, куди його зберегла адмінка, тож зміни видно до деплою ([src/data/case-preview.ts](src/data/case-preview.ts)): у GitHub-режимі — з GitHub API з токеном власниці з cookie `keystatic-gh-access-token` (ставить Keystatic після входу; окремого токена немає; потрібне право запису в репозиторій), у локальному — з диска.
+  - Маршрути (`src/preview/`) додає інтеграція `draft-preview` в `astro.config.mjs` лише там, де є адмінка (`npm run dev`, Vercel); у статичних збірках їх немає.
+  - Картинки, яких ще немає в збірці Vercel, на копії з адмінкою беруться з `raw.githubusercontent.com` (`workImage` у `src/data/work-images.ts`, `CaseImg.astro`). Поля кейса — одна схема для збірки й превʼю: `src/data/work-schema.ts`.
+  - Лише кейси; статті блогу превʼю поки не мають.
 - Адмінка — окрема сторінка Keystatic без layout сайту (без шапки, футера й фону). Middleware Title Case (`src/middleware.ts`) адреси `/keystatic` і `/api/keystatic` пропускає.
 
 ### Сторінка кейсу
