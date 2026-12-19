@@ -5,8 +5,8 @@
  * великими літерами, унизу ліворуч — напрями (Label) і кнопка «Дивитися кейс», праворуч — обкладинка 776 × 440.
  * Поява: усе стоїть, крім напрямів із кнопкою — піднімаються цілим блоком (reveal-in.ts).
  */
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import CaseImg from './CaseImg.astro';
+import type { WorkImageSrc } from '../../data/work-images';
 import Button from '../Button.astro';
 import ArrowHand from '../HandArrow.astro';
 import { localePath, type Locale } from '../../i18n/ui';
@@ -16,7 +16,7 @@ interface Props {
   content: { label: string; all: string; title: string; tags: string; link: string };
   /** Шлях наступного кейса без мови: '/realisations/marishami/' */
   href: string;
-  cover: ImageMetadata;
+  cover: WorkImageSrc;
 }
 
 const { locale, content: t, href, cover } = Astro.props;
@@ -40,7 +40,7 @@ const link = localePath(locale, href);
       <Button href={link} variant="secondary" arrow>{t.link}</Button>
     </div>
     <a class="kn__cover" href={link} tabindex="-1" aria-hidden="true">
-      <Image src={cover} alt="" widths={[600, 776, 1552]} sizes="(max-width: 1100px) 94vw, 776px" />
+      <CaseImg src={cover} alt="" widths={[600, 776, 1552]} sizes="(max-width: 1100px) 94vw, 776px" />
     </a>
   </div>
 </section>

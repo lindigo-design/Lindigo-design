@@ -6,7 +6,7 @@
  * (src/components/case/blocks/, markdoc.config.mjs), унизу «Наступний проєкт» і коротка форма.
  * Звичайний текст між блоками (заголовки, абзаци, списки) — стилі нижче, як тексти розділів кейса.
  */
-import { render, type CollectionEntry } from 'astro:content';
+import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Menu from '../Menu.astro';
@@ -15,21 +15,27 @@ import CaseHero from './CaseHero.astro';
 import CaseNext from './CaseNext.astro';
 import CaseForm from './CaseForm.astro';
 import CaseImage from './blocks/CaseImage.astro';
+import PreviewBar from './PreviewBar.astro';
 import { casePageText } from '../../i18n/case';
 import { titleFit } from '../../data/title-fit';
 import type { Locale } from '../../i18n/ui';
+import type { WorkData } from '../../data/work-schema';
 
 interface Props {
   locale: Locale;
-  entry: CollectionEntry<'work'>;
+  slug: string;
+  /** Поля кейса (frontmatter) */
+  data: WorkData;
+  /** Текст кейса з блоками Markdoc: render(entry) або, у превʼю, src/data/case-preview.ts */
+  Content: any;
+  /** Превʼю з адмінки (src/preview/case.astro): плашка внизу, noindex; branch — гілка, з якої взято кейс */
+  preview?: { branch: string };
 }
 
-const { locale, entry } = Astro.props;
-const d = entry.data;
+const { locale, slug, data: d, Content, preview } = Astro.props;
 const t = casePageText[locale];
-const slug = entry.id.split('/').pop()!;
 const path = `/realisations/${slug}/`;
-const { Content } = await render(entry);
+const shareImage = [d.ogImage, d.cover].find((img) => img && typeof img !== 'string') as ImageMetadata | undefined;
 
 /** Рядки заголовка: як записано в «Title on the page», інакше — перше слово й решта */
 const manual = d.titleLines
@@ -55,8 +61,10 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
   title={d.seoTitle || `${d.title} · Lindigo Design`}
   description={d.seoDescription || d.summary}
   path={path}
-  image={d.ogImage ?? d.cover ?? undefined}
+  image={shareImage}
+  noindex={Boolean(preview)}
 >
+  {preview && <PreviewBar locale={locale} slug={slug} branch={preview.branch} />}
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main>

@@ -51,6 +51,21 @@ const adminOnly = {
   },
 };
 
+// Превʼю кейсів з адмінки (кнопка превʼю в Keystatic → previewUrl у keystatic.config.ts): маршрути /preview/…
+// з сервером, тому лише там, де є адмінка. Статичні збірки (Hostinger, GitHub Pages) їх не мають. Код — src/preview/.
+/** @type {import('astro').AstroIntegration} */
+// Мова — у параметрі ?lang=, не в адресі: адреси з /fr/ Astro відкидає (французька — без префікса).
+const draftPreview = {
+  name: 'draft-preview',
+  hooks: {
+    'astro:config:setup': ({ injectRoute }) => {
+      injectRoute({ pattern: '/preview/start/[slug]', entrypoint: './src/preview/start.ts', prerender: false });
+      injectRoute({ pattern: '/preview/exit', entrypoint: './src/preview/exit.ts', prerender: false });
+      injectRoute({ pattern: '/preview/[slug]', entrypoint: './src/preview/case.astro', prerender: false });
+    },
+  },
+};
+
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 const site = githubPreview
@@ -70,7 +85,7 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   // Markdoc — тексти кейсів (src/content/work/, блоки в markdoc.config.mjs); потрібен і для збірки
-  integrations: [markdoc(), ...(withKeystatic ? [react(), keystatic()] : []), ...(vercelAdmin ? [adminOnly] : [])],
+  integrations: [markdoc(), ...(withKeystatic ? [react(), keystatic(), draftPreview] : []), ...(vercelAdmin ? [adminOnly] : [])],
   ...(vercelAdmin ? { adapter: vercel() } : {}),
   // Dev-сервер на 127.0.0.1: туди GitHub повертає після входу в адмінку (адреса повернення GitHub App)
   server: { host: '127.0.0.1', port: 4321 },
