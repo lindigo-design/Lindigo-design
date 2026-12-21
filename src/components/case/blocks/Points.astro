@@ -2,14 +2,16 @@
 /**
  * Блок Markdoc «Numbered points» (у Fleurs de Matisa — п'ять ідей знака): колонки з лінією згори,
  * номер H1 акцентом, назва H4, текст Body S. 5 колонок на комп'ютері, 2 на планшеті, 1 на телефоні.
+ * «Hide numbers» (hideNumbers): без номерів, назва — як номер (H1 акцентом), напр. літери логотипа POLYVA.
  */
 import { keepLastWords } from '../../../i18n/ui';
 
 interface Props {
   items?: { title: string; text: string }[];
+  hideNumbers?: boolean;
 }
 
-const { items = [] } = Astro.props;
+const { items = [], hideNumbers = false } = Astro.props;
 ---
 
 {
@@ -17,10 +19,12 @@ const { items = [] } = Astro.props;
     <ol class="kp-ideas" style={`--points: ${Math.min(Math.max(items.length, 5), 6)}`}>
       {items.map((item, i) => (
         <li class="kp-idea">
-          <span class="kp-idea__num" aria-hidden="true">
-            {String(i + 1).padStart(2, '0')}
-          </span>
-          <h3 class="kp-idea__title">{item.title}</h3>
+          {!hideNumbers && (
+            <span class="kp-idea__num" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+          )}
+          <h3 class:list={['kp-idea__title', { 'kp-idea__title--big': hideNumbers }]}>{item.title}</h3>
           <p class="kp-idea__text">{keepLastWords(item.text)}</p>
         </li>
       ))}
@@ -64,6 +68,15 @@ const { items = [] } = Astro.props;
     font-size: var(--text-h4);
     line-height: var(--text-h4--line-height);
     letter-spacing: var(--text-h4--letter-spacing);
+  }
+
+  /* без номерів назва стоїть на їхньому місці й такого ж розміру */
+  .kp-idea__title--big {
+    color: var(--text-accent);
+    font-weight: var(--text-h1--font-weight);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
   }
 
   .kp-idea__text {

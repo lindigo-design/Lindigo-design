@@ -10,6 +10,7 @@ export const workSchema = <Img extends z.ZodTypeAny>(img: Img) =>
   z.object({
     title: z.string(),
     titleLines: z.string().optional().default(''),
+    subtitle: z.string().optional().default(''),
     script: z.string().optional().default(''),
     summary: z.string().optional().default(''),
     seoTitle: z.string().optional().default(''),

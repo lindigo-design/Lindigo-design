@@ -123,8 +123,13 @@ const caseBlocks = {
   points: block({
     label: 'Numbered points',
     description: 'Short numbered ideas side by side (01, 02, 03…), e.g. the ideas behind a logo. Works best with 3 to 5 points.',
-    ContentView: ({ value }) => value.items.map((item, i) => `${String(i + 1).padStart(2, '0')} ${item.title}`).join(' · '),
+    ContentView: ({ value }) =>
+      value.items.map((item, i) => (value.hideNumbers ? item.title : `${String(i + 1).padStart(2, '0')} ${item.title}`)).join(' · '),
     schema: {
+      hideNumbers: fields.checkbox({
+        label: 'Hide numbers',
+        description: 'No 01, 02… above the points: the titles become as large as the numbers, e.g. the letters of a logo.',
+      }),
       items: fields.array(
         fields.object({
           title: fields.text({ label: 'Title', description: 'One to three words.' }),
@@ -174,6 +179,11 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
         description:
           'The big title at the top of the page is split into two lines. Leave empty to split after the first word. To choose yourself, write the title here in two lines.',
         multiline: true,
+      }),
+      subtitle: fields.text({
+        label: 'Subtitle',
+        description:
+          'A smaller line under the big title, in the accent colour, e.g. Ceramic Studio. Use it instead of a second title line when the name is long. Optional.',
       }),
       script: fields.text({
         label: 'Handwritten caption',
