@@ -27,7 +27,7 @@ const reveal = cover ? {} : { 'data-reveal-clip': true };
 {
   !src ? null : width === 'full' ? (
     <div class="kp-wide">
-      <AssetImage class="kp-wide__img" src={src} alt={alt} {...reveal} widths={[768, 1512, 2752, 3840]} quality={90} sizes="100vw" />
+      <AssetImage class="kp-wide__img" src={src} alt={alt} {...reveal} widths={[768, 1512, 2000]} quality={90} sizes="100vw" />
     </div>
   ) : (
     <div class="kp-media">
@@ -36,7 +36,7 @@ const reveal = cover ? {} : { 'data-reveal-clip': true };
         src={src}
         alt={alt}
         {...reveal}
-        widths={[768, 1352, 2048, 2704]}
+        widths={[768, 1352, 2000]}
         quality={90}
         sizes="(max-width: 1512px) 94vw, 1352px"
         loading={cover ? 'eager' : 'lazy'}
