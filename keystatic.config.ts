@@ -84,6 +84,25 @@ const caseBlocks = {
       ),
     },
   }),
+  video: block({
+    label: 'Video',
+    description: 'A short silent animation (MP4) that plays on a loop, the size of a slide (1352 × 760). Use it for motion, e.g. an animated logo or palette.',
+    ContentView: ({ value }) => `Video: ${value.alt || 'no description'}`,
+    schema: {
+      video: fields.file({
+        label: 'Video file',
+        description: `MP4 without sound, 16:9, 1920 pixels wide, best under 3 MB. ${SHARED_IMAGES}`,
+        validation: { isRequired: true },
+        ...workImages,
+      }),
+      poster: imageField('Still image', 'A frame from the video, shown while it loads and to visitors who turned off animations. 2704 × 1520 pixels.'),
+      alt: fields.text({
+        label: 'Description',
+        description: 'What the video shows. Read aloud by screen readers; shown under the video if the box below is ticked.',
+      }),
+      caption: fields.checkbox({ label: 'Show the description as a caption under the video', defaultValue: false }),
+    },
+  }),
   picture: block({
     label: 'Image',
     description: 'One large image on its own: across the page grid (with rounded corners) or edge to edge.',
@@ -102,9 +121,10 @@ const caseBlocks = {
     },
   }),
   points: block({
-    label: 'Numbered points',
-    description: 'Short numbered ideas side by side (01, 02, 03…), e.g. the ideas behind a logo. Works best with 3 to 5 points.',
-    ContentView: ({ value }) => value.items.map((item, i) => `${String(i + 1).padStart(2, '0')} ${item.title}`).join(' · '),
+    label: 'Points',
+    description:
+      'Short ideas side by side, e.g. the ideas behind a logo. Works best with 3 to 6 points. If every title is one letter (e.g. the letters of a logo), the letters are shown large.',
+    ContentView: ({ value }) => value.items.map((item) => item.title).join(' · '),
     schema: {
       items: fields.array(
         fields.object({
@@ -155,6 +175,11 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
         description:
           'The big title at the top of the page is split into two lines. Leave empty to split after the first word. To choose yourself, write the title here in two lines.',
         multiline: true,
+      }),
+      subtitle: fields.text({
+        label: 'Subtitle',
+        description:
+          'A smaller line under the big title, in the accent colour, e.g. Ceramic Studio. Use it instead of a second title line when the name is long. Optional.',
       }),
       script: fields.text({
         label: 'Handwritten caption',
@@ -252,7 +277,7 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
       content: fields.markdoc({
         label: 'Case study',
         description:
-          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Numbered points. You can also write plain text, headings and lists between blocks.',
+          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Points. You can also write plain text, headings and lists between blocks.',
         options: {
           image: false,
           table: false,

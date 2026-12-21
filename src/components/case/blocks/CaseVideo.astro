@@ -1,0 +1,97 @@
+---
+/**
+ * Блок Markdoc «Video»: коротка анімація (MP4 без звуку) 1352 × 760 з радіусом 8, як слайд (CaseSlides),
+ * грає сама по колу. Картинка-заставка (poster) видна, поки відео вантажиться, і замість нього,
+ * якщо відвідувач вимкнув анімацію (prefers-reduced-motion): тоді відео стоїть, а запустити його можна кнопками плеєра.
+ * Підпис під відео (Label) — якщо в Keystatic позначено «caption», інакше опис лише для читачів екрана.
+ * Поза розділом (Chapter) — з бічними полями сторінки, як картинка на ширину сітки.
+ */
+import { getImage } from 'astro:assets';
+import { workImage } from '../../../data/work-images';
+import { workVideo } from '../../../data/work-videos';
+
+interface Props {
+  video?: string;
+  poster?: string;
+  alt?: string;
+  caption?: boolean;
+}
+
+const { video, poster, alt = '', caption = false } = Astro.props;
+const src = video ? workVideo(video) : undefined;
+const posterSrc = poster ? workImage(poster) : undefined;
+const posterUrl =
+  posterSrc === undefined ? undefined : typeof posterSrc === 'string' ? posterSrc : (await getImage({ src: posterSrc, width: 1352, format: 'webp' })).src;
+---
+
+{
+  src && (
+    <figure class="kvideo">
+      <video
+        class="kvideo__media"
+        src={src}
+        poster={posterUrl}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-label={caption ? undefined : alt || undefined}
+        data-case-video
+      />
+      {caption && alt && <figcaption class="kvideo__caption">{alt}</figcaption>}
+    </figure>
+  )
+}
+
+<script>
+  // Вимкнена анімація в системі: відео не грає саме, лишаємо кнопки плеєра
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches) {
+    document.querySelectorAll<HTMLVideoElement>('[data-case-video]').forEach((v) => {
+      v.autoplay = false;
+      v.pause();
+      v.controls = true;
+    });
+  }
+</script>
+
+<style>
+  .kvideo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    margin: 0;
+  }
+
+  /* поза розділом — бічні поля сторінки і відступ згори, як між блоками кейса (120, на телефоні 56) */
+  :global(.kbody > article) > .kvideo {
+    padding-top: var(--space-120);
+    padding-inline: var(--gutter);
+  }
+
+  @media (max-width: 640px) {
+    :global(.kbody > article) > .kvideo {
+      padding-top: var(--space-56);
+    }
+  }
+
+  .kvideo__media {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-case-slide);
+    object-fit: cover;
+    border-radius: var(--radius-8);
+    background: var(--bg-surface);
+  }
+
+  .kvideo__caption {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+</style>

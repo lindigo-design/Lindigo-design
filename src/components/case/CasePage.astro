@@ -69,13 +69,14 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
   {preview && <PreviewBar locale={locale} kind="work" slug={slug} branch={preview.branch} />}
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
-  <main>
+  <main data-protect-media>
     <CaseHero
       locale={locale}
       name={d.title}
       crumbsRoot={t.crumbsRoot}
       crumbsLabel={t.crumbsLabel}
       lines={lines}
+      subtitle={d.subtitle?.trim()}
       script={d.script}
       lead={d.summary}
       facts={facts}
@@ -107,7 +108,30 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
   <Footer locale={locale} path={path} />
 </Base>
 
+<script>
+  // Захист картинок кейса (рішення власниці 21.12.2026): без меню правого кліку («Зберегти як…») і без перетягування.
+  // Від скріншота не захищає, лише ускладнює. Картинки-посилання («Наступний проєкт», «Інші роботи») не чіпаємо.
+  const isProtected = (target: EventTarget | null) =>
+    target instanceof Element &&
+    target.matches('img, video') &&
+    !target.closest('a') &&
+    target.closest('[data-protect-media]') !== null;
+
+  for (const type of ['contextmenu', 'dragstart'] as const) {
+    document.addEventListener(type, (e) => {
+      if (isProtected(e.target)) e.preventDefault();
+    });
+  }
+</script>
+
 <style is:global>
+  /* на телефоні — без меню довгого натискання («Зберегти зображення») */
+  [data-protect-media] :is(img, video):not(a *) {
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
   /*
    * Markdoc загортає текст кейса в <article>, тому правила — для .kbody > article > …
    * Звичайний текст кейса між блоками (абзаци, заголовки, списки з редактора Keystatic).
@@ -190,6 +214,21 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
     margin-top: calc(var(--space-24) - var(--space-48));
   }
 
+  /* два розділи (або розділ і «Про проєкт»/«Підсумок») підряд: відступи не складаються (120 + 120), між ними — 120, як між іншими блоками кейса */
+  .kbody > article > :is(.ks, .ka) + :is(.ks, .ka) {
+    padding-top: 0;
+  }
+
+  /* «Про проєкт» чи «Підсумок» і фото одразу під ним — одне ціле: менший відступ до фото (48, на телефоні 32) */
+  .kbody > article > .ka:has(+ :is(.kp-media, .kp-wide)) {
+    padding-bottom: var(--space-48);
+  }
+
+  /* підзаголовок у розділі після слайдів чи картинки — новий підрозділ: відступ як між блоками кейса (120, на телефоні 56) */
+  .kbody .ks__main > :not(p, h2, h3, h4, ul, ol) + :is(h2, h3):not([class]) {
+    margin-top: calc(var(--space-120) - var(--space-48));
+  }
+
   .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]):first-child,
   .kbody > article > :is(.kp-media, .kp-wide) + :is(p, h2, h3, h4, ul, ol):not([class]),
   .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]) + :is(.kp-media, .kp-wide) {
@@ -216,6 +255,12 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
   }
 
   @media (max-width: 640px) {
+    .kbody .ks__main > :not(p, h2, h3, h4, ul, ol) + :is(h2, h3):not([class]) {
+      margin-top: calc(var(--space-56) - var(--space-32));
+    }
+    .kbody > article > .ka:has(+ :is(.kp-media, .kp-wide)) {
+      padding-bottom: var(--space-32);
+    }
     .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]):first-child,
     .kbody > article > :is(.kp-media, .kp-wide) + :is(p, h2, h3, h4, ul, ol):not([class]),
     .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]) + :is(.kp-media, .kp-wide) {

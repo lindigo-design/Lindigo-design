@@ -19,6 +19,8 @@ interface Props {
   crumbsLabel: string;
   /** Заголовок в один або два рядки (другий — з відступом) */
   lines: string[];
+  /** Менший рядок під заголовком (акцент, стиль H2, як другий рядок першого екрана головної), необов'язковий */
+  subtitle?: string;
   /** Рукописний підпис під заголовком (декор), необов'язковий */
   script?: string;
   lead: string;
@@ -30,7 +32,7 @@ interface Props {
   fitPhone: number;
 }
 
-const { locale, name, crumbsRoot, crumbsLabel, lines, script, lead, facts, fit, fitPhone } = Astro.props;
+const { locale, name, crumbsRoot, crumbsLabel, lines, subtitle, script, lead, facts, fit, fitPhone } = Astro.props;
 ---
 
 <section class="kh" aria-labelledby="kh-title" style={`--fit: ${fit}; --fit-phone: ${fitPhone}`}>
@@ -47,10 +49,11 @@ const { locale, name, crumbsRoot, crumbsLabel, lines, script, lead, facts, fit, 
       <ShareLinks locale={locale} />
     </div>
 
-    <div class="kh__lines">
+    <div class:list={['kh__lines', { 'kh__lines--sub': subtitle }]}>
       <h1 class="kh__title" id="kh-title">
         <span class="kh__line" data-intro="title">{lines[0]}</span>
         {lines[1] && <span class="kh__line kh__line--indent" data-intro="title-2">{lines[1]}</span>}
+        {subtitle && <span class="kh__subtitle" data-intro="title-2">{subtitle}</span>}
       </h1>
       {script && <span class="kh__script" aria-hidden="true" data-intro="script">{script}</span>}
     </div>
@@ -164,6 +167,18 @@ const { locale, name, crumbsRoot, crumbsLabel, lines, script, lead, facts, fit, 
     padding-left: 1.25em;
   }
 
+  /* Підзаголовок: менший рядок під заголовком праворуч, акцентом — як другий рядок першого екрана головної (H2) */
+  .kh__subtitle {
+    align-self: flex-end;
+    color: var(--text-accent);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+    text-transform: none;
+    white-space: nowrap;
+  }
+
   /* у макеті підпис починається трохи раніше кінця другого рядка й опускається нижче за нього */
   .kh__script {
     position: absolute;
@@ -179,12 +194,20 @@ const { locale, name, crumbsRoot, crumbsLabel, lines, script, lead, facts, fit, 
     white-space: nowrap;
   }
 
+  /* під підзаголовком підпис не заходить на нього: без підйому вгору */
+  .kh__lines--sub .kh__script {
+    translate: -10% 10%;
+  }
+
   /* вужче за 1320 підпис уже не влазить праворуч від рядка — кінчається разом із ним */
   @media (max-width: 1320px) {
     .kh__script {
       left: auto;
       right: 0;
       translate: 0 -30%;
+    }
+    .kh__lines--sub .kh__script {
+      translate: 0 15%;
     }
   }
 
@@ -265,6 +288,9 @@ const { locale, name, crumbsRoot, crumbsLabel, lines, script, lead, facts, fit, 
     }
     .kh__line--indent {
       padding-left: 0;
+    }
+    .kh__subtitle {
+      white-space: normal;
     }
     .kh__script {
       position: static;
