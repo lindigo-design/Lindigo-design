@@ -57,7 +57,6 @@ export default defineMarkdocConfig({
       selfClosing: true,
       attributes: {
         items: { type: Array },
-        hideNumbers: { type: Boolean },
       },
     },
     // ---------- Статті блогу ----------

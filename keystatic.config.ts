@@ -121,15 +121,11 @@ const caseBlocks = {
     },
   }),
   points: block({
-    label: 'Numbered points',
-    description: 'Short numbered ideas side by side (01, 02, 03…), e.g. the ideas behind a logo. Works best with 3 to 5 points.',
-    ContentView: ({ value }) =>
-      value.items.map((item, i) => (value.hideNumbers ? item.title : `${String(i + 1).padStart(2, '0')} ${item.title}`)).join(' · '),
+    label: 'Points',
+    description:
+      'Short ideas side by side, e.g. the ideas behind a logo. Works best with 3 to 6 points. If every title is one letter (e.g. the letters of a logo), the letters are shown large.',
+    ContentView: ({ value }) => value.items.map((item) => item.title).join(' · '),
     schema: {
-      hideNumbers: fields.checkbox({
-        label: 'Hide numbers',
-        description: 'No 01, 02… above the points: the titles become as large as the numbers, e.g. the letters of a logo.',
-      }),
       items: fields.array(
         fields.object({
           title: fields.text({ label: 'Title', description: 'One to three words.' }),
@@ -281,7 +277,7 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
       content: fields.markdoc({
         label: 'Case study',
         description:
-          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Numbered points. You can also write plain text, headings and lists between blocks.',
+          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Points. You can also write plain text, headings and lists between blocks.',
         options: {
           image: false,
           table: false,

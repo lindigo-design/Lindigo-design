@@ -1,34 +1,30 @@
 ---
 /**
- * Блок Markdoc «Numbered points» (у Fleurs de Matisa — п'ять ідей знака): колонки з лінією згори,
- * номер H1 акцентом, назва H4, текст Body S. 5 колонок на комп'ютері, 2 на планшеті, 1 на телефоні.
- * «Hide numbers» (hideNumbers): без номерів, назва — як номер (H1 акцентом), напр. літери логотипа POLYVA.
+ * Блок Markdoc «Points» (у Fleurs de Matisa — п'ять ідей знака, у POLYVA — шість літер логотипа): колонки з лінією згори,
+ * назва H4, текст Unbounded Body M. Номерів немає (рішення власниці 21.12.2026: вони перебивали основне).
+ * Якщо всі назви — одна-дві літери, вони великі: H1 акцентом.
+ * 5 або 6 колонок на комп'ютері, 2 на планшеті, 1 на телефоні.
  */
 import { keepLastWords } from '../../../i18n/ui';
 
 interface Props {
   items?: { title: string; text: string }[];
-  hideNumbers?: boolean;
 }
 
-const { items = [], hideNumbers = false } = Astro.props;
+const { items = [] } = Astro.props;
+const letters = items.length > 0 && items.every((item) => [...item.title.trim()].length <= 2);
 ---
 
 {
   items.length > 0 && (
-    <ol class="kp-ideas" style={`--points: ${Math.min(Math.max(items.length, 5), 6)}`}>
-      {items.map((item, i) => (
+    <ul class="kp-ideas" style={`--points: ${Math.min(Math.max(items.length, 5), 6)}`}>
+      {items.map((item) => (
         <li class="kp-idea">
-          {!hideNumbers && (
-            <span class="kp-idea__num" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-          )}
-          <h3 class:list={['kp-idea__title', { 'kp-idea__title--big': hideNumbers }]}>{item.title}</h3>
+          <h3 class:list={['kp-idea__title', { 'kp-idea__title--big': letters }]}>{item.title}</h3>
           <p class="kp-idea__text">{keepLastWords(item.text)}</p>
         </li>
       ))}
-    </ol>
+    </ul>
   )
 }
 
@@ -51,15 +47,6 @@ const { items = [], hideNumbers = false } = Astro.props;
     border-top: 1px solid var(--border-strong);
   }
 
-  .kp-idea__num {
-    font-family: var(--font-display);
-    font-weight: var(--text-h1--font-weight);
-    font-size: var(--text-h1);
-    line-height: var(--text-h1--line-height);
-    letter-spacing: var(--text-h1--letter-spacing);
-    color: var(--text-accent);
-  }
-
   .kp-idea__title {
     margin: 0;
     color: var(--text-heading);
@@ -70,7 +57,7 @@ const { items = [], hideNumbers = false } = Astro.props;
     letter-spacing: var(--text-h4--letter-spacing);
   }
 
-  /* без номерів назва стоїть на їхньому місці й такого ж розміру */
+  /* літери логотипа — великі, акцентом */
   .kp-idea__title--big {
     color: var(--text-accent);
     font-weight: var(--text-h1--font-weight);
@@ -81,8 +68,11 @@ const { items = [], hideNumbers = false } = Astro.props;
 
   .kp-idea__text {
     color: var(--text-secondary);
-    font-size: var(--text-body-s);
-    line-height: var(--text-body-s--line-height);
+    font-family: var(--font-display);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-body-m--letter-spacing);
   }
 
   /* від пунктів до слайдів під ними — як між розділами, 96 */
