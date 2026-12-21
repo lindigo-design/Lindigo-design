@@ -64,9 +64,16 @@ const posterUrl =
     margin: 0;
   }
 
-  /* поза розділом — бічні поля сторінки */
+  /* поза розділом — бічні поля сторінки і відступ згори, як між блоками кейса (120, на телефоні 56) */
   :global(.kbody > article) > .kvideo {
+    padding-top: var(--space-120);
     padding-inline: var(--gutter);
+  }
+
+  @media (max-width: 640px) {
+    :global(.kbody > article) > .kvideo {
+      padding-top: var(--space-56);
+    }
   }
 
   .kvideo__media {
