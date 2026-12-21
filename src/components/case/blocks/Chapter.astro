@@ -13,7 +13,8 @@ interface Props {
   text?: string;
 }
 
-const { label, title, lead, text } = Astro.props;
+// Поля можуть бути порожні (блок, вставлений без них) — тоді порожній рядок, а не undefined
+const { label = '', title = '', lead, text } = Astro.props;
 ---
 
 <CaseSection id={blockId('kc', label + title)} content={{ label, title, lead, text }}>

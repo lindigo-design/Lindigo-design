@@ -19,12 +19,13 @@ interface Props {
 }
 
 const { image, alt = '', width = 'grid', cover = false } = Astro.props;
-const src = typeof image === 'string' ? workImage(image) : image;
+// Блок без картинки (вставлений порожнім) не показуємо
+const src = !image ? undefined : typeof image === 'string' ? workImage(image) : image;
 const reveal = cover ? {} : { 'data-reveal-clip': true };
 ---
 
 {
-  width === 'full' ? (
+  !src ? null : width === 'full' ? (
     <div class="kp-wide">
       <AssetImage class="kp-wide__img" src={src} alt={alt} {...reveal} widths={[768, 1512, 2752, 3840]} quality={90} sizes="100vw" />
     </div>

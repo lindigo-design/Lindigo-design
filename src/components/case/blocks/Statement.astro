@@ -14,8 +14,9 @@ interface Props {
   noteText?: string;
 }
 
-const { label, title, text, noteLabel, noteText } = Astro.props;
+// Порожній блок (вставлений без полів) не показуємо, щоб сторінка не падала
+const { label = '', title = '', text = '', noteLabel, noteText } = Astro.props;
 const note = noteText ? { label: noteLabel ?? '', text: noteText } : undefined;
 ---
 
-<CaseAbout id={blockId('ka', label + title)} content={{ label, title, text, note }} />
+{(title || text) && <CaseAbout id={blockId('ka', label + title)} content={{ label, title, text, note }} />}
