@@ -84,6 +84,25 @@ const caseBlocks = {
       ),
     },
   }),
+  video: block({
+    label: 'Video',
+    description: 'A short silent animation (MP4) that plays on a loop, the size of a slide (1352 × 760). Use it for motion, e.g. an animated logo or palette.',
+    ContentView: ({ value }) => `Video: ${value.alt || 'no description'}`,
+    schema: {
+      video: fields.file({
+        label: 'Video file',
+        description: `MP4 without sound, 16:9, 1920 pixels wide, best under 3 MB. ${SHARED_IMAGES}`,
+        validation: { isRequired: true },
+        ...workImages,
+      }),
+      poster: imageField('Still image', 'A frame from the video, shown while it loads and to visitors who turned off animations. 2704 × 1520 pixels.'),
+      alt: fields.text({
+        label: 'Description',
+        description: 'What the video shows. Read aloud by screen readers; shown under the video if the box below is ticked.',
+      }),
+      caption: fields.checkbox({ label: 'Show the description as a caption under the video', defaultValue: false }),
+    },
+  }),
   picture: block({
     label: 'Image',
     description: 'One large image on its own: across the page grid (with rounded corners) or edge to edge.',
@@ -252,7 +271,7 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
       content: fields.markdoc({
         label: 'Case study',
         description:
-          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Numbered points. You can also write plain text, headings and lists between blocks.',
+          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Numbered points. You can also write plain text, headings and lists between blocks.',
         options: {
           image: false,
           table: false,

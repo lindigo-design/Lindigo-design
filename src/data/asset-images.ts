@@ -13,14 +13,14 @@ const remoteFallback = import.meta.env.PUBLIC_ADMIN_COPY === 'true';
 const RAW = 'https://raw.githubusercontent.com/lindigo-design/Lindigo-design/main/src/assets/';
 
 /**
- * folder — тека в src/assets ('work' або 'blog'), files — результат import.meta.glob цієї теки,
+ * folder — тека в src/assets ('work' або 'blog'), files — результат import.meta.glob цієї теки (картинки або, для відео, адреси файлів),
  * notFound — текст помилки для збірки сайту.
  */
-export function assetLookup(folder: string, files: Record<string, ImageMetadata>, notFound: (src: string, key: string) => string) {
+export function assetLookup<T = ImageMetadata>(folder: string, files: Record<string, T>, notFound: (src: string, key: string) => string) {
   const prefix = `/src/assets/${folder}/`;
   const byPath = new Map(Object.entries(files).map(([path, img]) => [path.slice(prefix.length), img]));
   const strip = new RegExp(`^.*?assets/${folder}/`);
-  return (src: string): ImageSrc => {
+  return (src: string): T | string => {
     const key = src.replace(strip, '');
     const img = byPath.get(key);
     if (img) return img;

@@ -42,6 +42,16 @@ export default defineMarkdocConfig({
         width: { type: String, matches: ['grid', 'full'] },
       },
     },
+    video: {
+      render: component('./src/components/case/blocks/CaseVideo.astro'),
+      selfClosing: true,
+      attributes: {
+        video: { type: String },
+        poster: { type: String },
+        alt: { type: String },
+        caption: { type: Boolean },
+      },
+    },
     points: {
       render: component('./src/components/case/blocks/Points.astro'),
       selfClosing: true,

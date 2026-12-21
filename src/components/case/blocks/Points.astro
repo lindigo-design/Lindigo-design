@@ -14,7 +14,7 @@ const { items = [] } = Astro.props;
 
 {
   items.length > 0 && (
-    <ol class="kp-ideas">
+    <ol class="kp-ideas" style={`--points: ${Math.min(Math.max(items.length, 5), 6)}`}>
       {items.map((item, i) => (
         <li class="kp-idea">
           <span class="kp-idea__num" aria-hidden="true">
@@ -31,7 +31,8 @@ const { items = [] } = Astro.props;
 <style>
   .kp-ideas {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* п'ять пунктів в один ряд; шість (напр. літери логотипа) — теж в один ряд */
+    grid-template-columns: repeat(var(--points, 5), minmax(0, 1fr));
     gap: var(--space-24);
     margin: 0;
     padding: 0;
