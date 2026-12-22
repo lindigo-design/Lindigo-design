@@ -33,8 +33,7 @@ import fashionWeek from '../../assets/services/photo/fashion-week.jpg';
 import eventDecor from '../../assets/services/photo/event-decor.jpg';
 import photoStages from '../../assets/services/photo/stages.jpg';
 import { allWorks, workTitle } from '../../data/works';
-import type { FeaturedWork } from '../../data/featured';
-import { workEntries, workSlug } from '../../data/work-entries';
+import { latestWorks } from '../../data/latest-works';
 import { serviceCommon, servicePagesText, type ServicePageKey } from '../../i18n/service-pages';
 import { localePath, ui, type Locale } from '../../i18n/ui';
 
@@ -136,17 +135,11 @@ const path = s.path;
 const feature = work(s.feature.slug);
 
 /**
- * Картка «Остання робота»: спершу опубліковані кейси з Keystatic цього напряму, новіші (більший «Order») першими,
- * далі робота з макета (s.hero). Нові кейси з адмінки з'являються тут самі; картка гортається, якщо робіт кілька.
- * Робота з макета, якщо вона теж є в Keystatic, лишається зі своєю обкладинкою з макета і стоїть останньою.
+ * Картка «Остання робота»: опубліковані кейси з Keystatic цього напряму (новіші першими), далі робота з макета (s.hero);
+ * не більше п'яти (src/data/latest-works.ts). Без heroType (фото) — лише робота з макета.
  */
-const heroCases: FeaturedWork[] = s.heroType
-  ? (await workEntries(locale))
-      .filter((e) => !e.data.draft && e.data.cover && e.data.workTypes.includes(s.heroType!) && workSlug(e.id) !== s.hero.slug)
-      .sort((a, b) => b.data.order - a.data.order)
-      .map((e) => ({ slug: workSlug(e.id), title: e.data.title, cover: e.data.cover! }))
-  : [];
-const heroWorks: FeaturedWork[] = [...heroCases, { slug: s.hero.slug, title: work(s.hero.slug).title, cover: s.hero.cover }];
+const heroFallback = { slug: s.hero.slug, title: work(s.hero.slug).title, cover: s.hero.cover };
+const heroWorks = s.heroType ? await latestWorks(locale, { type: s.heroType, fallback: [heroFallback] }) : [heroFallback];
 
 const projects: ProjectsContent = {
   eyebrow: common.projectsEyebrow,
