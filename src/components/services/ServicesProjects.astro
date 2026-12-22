@@ -27,7 +27,7 @@ const allHref = localePath(locale, '/realisations/');
 const uiux = (slug: string) => uiuxProjects.find((p) => p.slug === slug)!.cover;
 const covers: Record<ProjectSlug, { cover: ImageMetadata; href: string }> = {
   datatixx: { cover: uiux('datatixx'), href: localePath(locale, '/realisations/datatixx/') },
-  frelia: { cover: uiux('frelia'), href: localePath(locale, '/realisations/frelia/') },
+  frelia: { cover: uiux('frelia-ux-ui-design'), href: localePath(locale, '/realisations/frelia-ux-ui-design/') },
   'luigi-contessi': { cover: luigi, href: allHref },
   marishami: { cover: marishami, href: allHref },
 };
