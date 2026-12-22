@@ -36,7 +36,7 @@ export const filterCategories: UiuxCategory[] = ['finance', 'education', 'ecomme
 /** Порядок — як у Figma «Lindigo design new site» (12:4039): клієнтський, далі власні по три в ряд */
 export const uiuxProjects: UiuxProject[] = [
   { slug: 'datatixx', title: 'DataTixx', category: 'finance', platform: 'web', cover: datatixx, client: true },
-  { slug: 'frelia', title: 'Frelia', category: 'health', platform: 'app', cover: frelia },
+  { slug: 'frelia-ux-ui-design', title: 'Frelia', category: 'health', platform: 'app', cover: frelia },
   { slug: 'atlasona', title: 'Atlasona', category: 'ecommerce', platform: 'app', cover: atlasona },
   { slug: 'greenthumbhub', title: 'GreenThumbHub', category: 'home', platform: 'web', cover: greenthumbhub },
   { slug: 'solvia', title: 'Solvia', category: 'health', platform: 'web', cover: solvia },

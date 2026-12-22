@@ -42,7 +42,7 @@ const works = {
   luigiContessi: { slug: 'luigi-contessi', title: 'Luigi Contessi', types: ['sites'], sphere: 'lifestyle', cover: luigiContessi },
   haulOffroad: { slug: 'haul-offroad', title: 'Haul Offroad', types: ['shops'], sphere: 'auto', cover: haulOffroad },
   atlasona: { slug: 'atlasona', title: 'Atlasona', types: ['apps'], sphere: 'ecommerce', cover: atlasona },
-  frelia: { slug: 'frelia', title: 'Frelia', types: ['apps'], sphere: 'health', cover: frelia },
+  frelia: { slug: 'frelia-ux-ui-design', title: 'Frelia', types: ['apps'], sphere: 'health', cover: frelia },
   // Назва перекладена (рішення Яни 24.11.2026, як на сторінці UI/UX)
   staryLev: {
     slug: 'stary-lev',
