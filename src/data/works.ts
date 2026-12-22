@@ -11,6 +11,8 @@ import staryLev from '../assets/works/covers/stary-lev.jpg';
 import greenthumbhub from '../assets/works/covers/greenthumbhub.jpg';
 import solvia from '../assets/works/covers/solvia.jpg';
 import smart from '../assets/works/covers/smart.jpg';
+// копія обкладинки кейса з Keystatic: якщо обкладинку там замінять, картка каталогу не зламається
+import polyva from '../assets/works/covers/polyva.webp';
 
 /**
  * Каталог сторінки «Роботи» (Figma «Lindigo design new site», «Роботи · Editorial · Dark · v2 фільтр зверху» 78:40381,
@@ -27,7 +29,8 @@ export interface Work {
   /** Власна назва; якщо в мовах різна — об'єкт за мовою */
   title: string | Record<Locale, string>;
   types: WorkType[];
-  sphere: WorkSphere;
+  /** Сфера для фільтра й підпису під назвою; без неї — підпису немає (як у кейса з порожнім «Industry») */
+  sphere?: WorkSphere;
   cover: ImageMetadata;
   /** Вирівнювання обкладинки в картці (object-position), якщо не по центру */
   coverPosition?: string;
@@ -37,6 +40,7 @@ export const workTitle = (w: Work, locale: Locale) => (typeof w.title === 'strin
 
 const works = {
   fleursDeMatisa: { slug: 'fleurs-de-matisa', title: 'Fleurs de Matisa', types: ['branding'], sphere: 'flowers', cover: fleursDeMatisa, coverPosition: '50% 0' },
+  polyva: { slug: 'polyva-brand-identity', title: 'POLYVA', types: ['branding'], cover: polyva },
   coeurDeCafe: { slug: 'coeur-de-cafe', title: 'Cœur de café', types: ['branding'], sphere: 'restaurants', cover: coeurDeCafe },
   datatixx: { slug: 'datatixx', title: 'DataTixx', types: ['sites', 'branding'], sphere: 'finance', cover: datatixx },
   luigiContessi: { slug: 'luigi-contessi', title: 'Luigi Contessi', types: ['sites'], sphere: 'lifestyle', cover: luigiContessi },
@@ -65,6 +69,8 @@ export type CardSize = 'brand-main' | 'brand-side' | 'site' | 'app-main' | 'app-
 export interface WorkCard {
   work: Work;
   size: CardSize;
+  /** Притиснути картку до правого краю ряду (ряд з однією карткою, «зигзаг» під рядом вище); на планшеті й телефоні — як звичайно */
+  end?: boolean;
 }
 
 export interface WorkModule {
@@ -86,6 +92,7 @@ export const workModules: WorkModule[] = [
         { work: works.fleursDeMatisa, size: 'brand-main' },
         { work: works.coeurDeCafe, size: 'brand-side' },
       ],
+      [{ work: works.polyva, size: 'brand-main', end: true }],
     ],
   },
   {
