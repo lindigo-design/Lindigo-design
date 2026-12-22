@@ -628,6 +628,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .card__meta {
       margin-top: calc(var(--space-8) * -1);
     }
+    /* на телефоні Body L = Body M (16), тож опис — Body XL (20 на телефоні): та сама пара 20 / 16, що й на комп'ютері */
+    .card__text {
+      font-size: var(--text-body-xl);
+      line-height: var(--text-body-xl--line-height);
+    }
     /* на телефоні кнопка «Дивитися кейс» на всю ширину */
     .feature__about :global(.btn) {
       align-self: stretch;
