@@ -3,6 +3,7 @@
  * Текстовий блок кейса «Про проєкт» / «Підсумок» (Figma «Кейс … · Editorial», 03 і 13; 14.12.2026).
  * Ліворуч мітка (Label, колонки 1–4), праворуч з 5-ї колонки сітки: заголовок H2, абзац Body L (20; рішення власниці 18.12.2026) і, якщо є, примітка
  * з лінією згори (Label + Body M).
+ * Текст можна розбити на кілька абзаців порожнім рядком (між абзацами 16).
  * Поява: мітка й заголовок стоять, абзац з'являється по словах, примітка піднімається цілою (reveal-in.ts).
  */
 import { keepLastWords } from '../../i18n/ui';
@@ -13,13 +14,19 @@ interface Props {
 }
 
 const { id, content: t } = Astro.props;
+const paragraphs = t.text
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
 ---
 
 <section class="ka" aria-labelledby={`${id}-title`}>
   <p class="ka__label">{t.label}</p>
   <div class="ka__body">
     <h2 class="ka__title" id={`${id}-title`}>{t.title}</h2>
-    <p class="ka__text" data-split>{keepLastWords(t.text)}</p>
+    <div class="ka__texts">
+      {paragraphs.map((p) => <p class="ka__text" data-split>{keepLastWords(p)}</p>)}
+    </div>
     {
       t.note && (
         <div class="ka__note" data-reveal-block>
@@ -69,6 +76,12 @@ const { id, content: t } = Astro.props;
     font-size: var(--text-h2);
     line-height: var(--text-h2--line-height);
     letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .ka__texts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
   }
 
   .ka__text {

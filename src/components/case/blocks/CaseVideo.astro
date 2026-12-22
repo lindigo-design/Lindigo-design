@@ -5,9 +5,10 @@
  * якщо відвідувач вимкнув анімацію (prefers-reduced-motion): тоді відео стоїть, а запустити його можна кнопками плеєра.
  * Підпис під відео (Label) — якщо в Keystatic позначено «caption», інакше опис лише для читачів екрана.
  * Поза розділом (Chapter) — з бічними полями сторінки, як картинка на ширину сітки.
+ * cover — відео замість обкладинки кейса (поле «Cover video»): заставка — обкладинка (posterImage), без відступу згори.
  */
 import { getImage } from 'astro:assets';
-import { workImage } from '../../../data/work-images';
+import { workImage, type WorkImageSrc } from '../../../data/work-images';
 import { workVideo } from '../../../data/work-videos';
 
 interface Props {
@@ -15,18 +16,20 @@ interface Props {
   poster?: string;
   alt?: string;
   caption?: boolean;
+  posterImage?: WorkImageSrc | null;
+  cover?: boolean;
 }
 
-const { video, poster, alt = '', caption = false } = Astro.props;
+const { video, poster, alt = '', caption = false, posterImage, cover = false } = Astro.props;
 const src = video ? workVideo(video) : undefined;
-const posterSrc = poster ? workImage(poster) : undefined;
+const posterSrc = posterImage ?? (poster ? workImage(poster) : undefined);
 const posterUrl =
   posterSrc === undefined ? undefined : typeof posterSrc === 'string' ? posterSrc : (await getImage({ src: posterSrc, width: 1352, format: 'webp' })).src;
 ---
 
 {
   src && (
-    <figure class="kvideo">
+    <figure class:list={['kvideo', { 'kvideo--cover': cover }]}>
       <video
         class="kvideo__media"
         src={src}
@@ -68,6 +71,11 @@ const posterUrl =
   :global(.kbody > article) > .kvideo {
     padding-top: var(--space-120);
     padding-inline: var(--gutter);
+  }
+
+  .kvideo--cover {
+    padding-inline: var(--gutter);
+    background: var(--bg-page);
   }
 
   @media (max-width: 640px) {

@@ -2,18 +2,20 @@
 /**
  * Слайди логобука на сторінці кейса: картинка 1352 × 760 з радіусом 8 і, якщо є, підпис під нею (Label).
  * Без підпису текст для читачів екрана — alt. Між слайдами 96 (на телефоні 40).
+ * keepRatio — картинки цілі, своєї висоти, без обрізання до 1352 × 760.
  */
 import AssetImage from '../AssetImage.astro';
 import type { WorkImageSrc } from '../../data/work-images';
 
 interface Props {
   slides: { src: WorkImageSrc; alt: string; caption?: boolean }[];
+  keepRatio?: boolean;
 }
 
-const { slides } = Astro.props;
+const { slides, keepRatio = false } = Astro.props;
 ---
 
-<div class="kslides">
+<div class:list={['kslides', { 'kslides--natural': keepRatio }]}>
   {
     slides.map((s) =>
       s.caption ? (
@@ -51,6 +53,10 @@ const { slides } = Astro.props;
     aspect-ratio: var(--aspect-case-slide);
     object-fit: cover;
     border-radius: var(--radius-8);
+  }
+
+  .kslides--natural .kslide :global(.kslide__img) {
+    aspect-ratio: auto;
   }
 
   .kslide__caption {

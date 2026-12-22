@@ -31,6 +31,7 @@ export default defineMarkdocConfig({
       selfClosing: true,
       attributes: {
         slides: { type: Array },
+        keepRatio: { type: Boolean },
       },
     },
     picture: {

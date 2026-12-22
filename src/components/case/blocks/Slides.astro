@@ -1,6 +1,7 @@
 ---
 /**
  * Блок Markdoc «Slides»: одна чи кілька картинок 1352 × 760 одна під одною, з підписом або без. Вигляд — CaseSlides.
+ * «Keep proportions» (keepRatio) — картинки цілі, своєї висоти, без обрізання до 1352 × 760.
  * Шляхи картинок — як їх зберіг Keystatic (src/data/work-images.ts).
  */
 import CaseSlides from '../CaseSlides.astro';
@@ -8,10 +9,11 @@ import { workImage } from '../../../data/work-images';
 
 interface Props {
   slides?: { image: string; alt: string; caption?: boolean }[];
+  keepRatio?: boolean;
 }
 
-const { slides = [] } = Astro.props;
+const { slides = [], keepRatio = false } = Astro.props;
 const items = slides.filter((s) => s.image).map((s) => ({ src: workImage(s.image), alt: s.alt ?? '', caption: s.caption ?? false }));
 ---
 
-{items.length > 0 && <CaseSlides slides={items} />}
+{items.length > 0 && <CaseSlides slides={items} keepRatio={keepRatio} />}

@@ -16,6 +16,7 @@ import CaseNext from './CaseNext.astro';
 import CaseMore from './CaseMore.astro';
 import CaseForm from './CaseForm.astro';
 import CaseImage from './blocks/CaseImage.astro';
+import CaseVideo from './blocks/CaseVideo.astro';
 import PreviewBar from '../PreviewBar.astro';
 import { casePageText } from '../../i18n/case';
 import { titleFit } from '../../data/title-fit';
@@ -84,7 +85,13 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
       fitPhone={fitPhone}
     />
 
-    {d.cover && <CaseImage image={d.cover} alt={d.coverAlt} cover />}
+    {
+      d.coverVideo ? (
+        <CaseVideo video={d.coverVideo} posterImage={d.cover} alt={d.coverAlt} cover />
+      ) : (
+        d.cover && <CaseImage image={d.cover} alt={d.coverAlt} cover />
+      )
+    }
 
     <div class="kbody">
       <Content />
