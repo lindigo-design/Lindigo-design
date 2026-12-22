@@ -38,7 +38,7 @@ const catalogSlugs = new Set(allWorks.map((w) => w.slug));
 const fresh = (await workEntries(locale)).filter((e) => !e.data.draft && !catalogSlugs.has(workSlug(e.id)));
 /** Для фільтрів і лічильників: зверстані картки й нові кейси */
 const filterItems = [
-  ...allWorks.map((w) => ({ types: w.types as string[], sphere: w.sphere as string })),
+  ...allWorks.map((w) => ({ types: w.types as string[], sphere: (w.sphere ?? '') as string })),
   ...fresh.map((e) => ({ types: e.data.workTypes as string[], sphere: e.data.sphere as string })),
 ];
 const total = filterItems.length;
@@ -50,7 +50,7 @@ const menus = [
   { id: 'sphere', label: f.sphere, options: workSpheres.map((k) => ({ key: k, name: t.spheres[k], count: filterItems.filter((w) => w.sphere === k).length })) },
 ] as const;
 
-const cardData = (w: Work) => ({ 'data-card': '', 'data-types': w.types.join(' '), 'data-sphere': w.sphere });
+const cardData = (w: Work) => ({ 'data-card': '', 'data-types': w.types.join(' '), 'data-sphere': w.sphere ?? '' });
 const href = (w: Work) => localePath(locale, `/realisations/${w.slug}/`);
 const catalogPath = localePath(locale, '/realisations/');
 const sizes: Record<WorkCard['size'], string> = {
@@ -199,8 +199,8 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
                   </a>
                 </li>
               )}
-              {mod.rows.flat().map(({ work, size }) => (
-                <li class:list={['wc__card', `wc__card--${size}`]} {...cardData(work)}>
+              {mod.rows.flat().map(({ work, size, end }) => (
+                <li class:list={['wc__card', `wc__card--${size}`, { 'wc__card--end': end }]} {...cardData(work)}>
                   <a class="wc__card-link" href={href(work)}>
                     <span class="wc__cover">
                       <Image src={work.cover} alt="" widths={[480, 800, 1200, 1800]} quality={90} sizes={sizes[size]} loading="lazy" style={work.coverPosition ? `object-position: ${work.coverPosition}` : undefined} />
@@ -209,7 +209,7 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
                       <h3 class="wc__name-title">
                         <span data-keep-case>{workTitle(work, locale)}</span>
                       </h3>
-                      <span class="wc__sphere">{t.spheres[work.sphere]}</span>
+                      {work.sphere && <span class="wc__sphere">{t.spheres[work.sphere]}</span>}
                     </div>
                   </a>
                 </li>
@@ -758,6 +758,9 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
     grid-column: span var(--span);
     min-width: 0;
   }
+  .wc__card--end {
+    grid-column-end: -1;
+  }
 
   .wc__card-link {
     display: flex;
@@ -951,6 +954,9 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
     .wc__card {
       --span: 4;
       --ratio: var(--aspect-works-site);
+    }
+    .wc__card--end {
+      grid-column-end: auto;
     }
     .wc__featured {
       grid-column: 1 / -1;

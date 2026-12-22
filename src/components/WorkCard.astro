@@ -9,7 +9,7 @@
  * Варіант «підпис» (note): замість лічильника — короткий підпис, лінія 160 з акцентом 80; назва H4, як у роботи
  * (картка засновниці на першому екрані «Студії», Figma 109:51837, 15.12.2026).
  */
-import { Image } from 'astro:assets';
+import AssetImage from './AssetImage.astro';
 import type { FeaturedWork } from '../data/featured';
 import { localePath, ui, type Locale } from '../i18n/ui';
 
@@ -52,7 +52,7 @@ const total = works.length;
       >
         <a class="work-card__link" href={work.href ?? localePath(locale, `/realisations/${work.slug}/`)}>
           <div class="work-card__cover">
-            <Image
+            <AssetImage
               src={work.cover}
               alt=""
               widths={[320, 480, 720, 960]}
@@ -99,8 +99,17 @@ const total = works.length;
     max-width: 100%;
   }
 
+  /* Усі слайди лежать в одній клітинці: картка завширшки з найширший слайд, тож обкладинка не зсувається,
+     коли назва наступної роботи довша чи коротша. Приховані слайди займають місце, але невидимі й без фокуса. */
+  .work-card {
+    display: grid;
+  }
+  .work-card__slide {
+    grid-area: 1 / 1;
+  }
   .work-card__slide[hidden] {
-    display: none;
+    display: block;
+    visibility: hidden;
   }
 
   .work-card__slide.is-entering {

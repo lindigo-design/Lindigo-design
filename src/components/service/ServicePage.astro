@@ -33,6 +33,8 @@ import fashionWeek from '../../assets/services/photo/fashion-week.jpg';
 import eventDecor from '../../assets/services/photo/event-decor.jpg';
 import photoStages from '../../assets/services/photo/stages.jpg';
 import { allWorks, workTitle } from '../../data/works';
+import type { FeaturedWork } from '../../data/featured';
+import { workEntries, workSlug } from '../../data/work-entries';
 import { serviceCommon, servicePagesText, type ServicePageKey } from '../../i18n/service-pages';
 import { localePath, ui, type Locale } from '../../i18n/ui';
 
@@ -56,8 +58,10 @@ interface Setup {
   path: string;
   /** Рукописне слово біля заголовка (декор, однакове для всіх мов) */
   script: string;
-  /** Робота в картці першого екрана */
+  /** Робота в картці першого екрана (Остання робота). Перед нею — опубліковані кейси з Keystatic напряму heroType */
   hero: { slug: string; cover: ImageMetadata };
+  /** Тип роботи («Work type» у Keystatic), кейси якого показуються в картці першого екрана */
+  heroType?: string;
   feature: { slug: string; cover: ImageMetadata };
   /** Картки «Інші проєкти» в порядку макета; slug — є кейс, без нього — картка без посилання */
   cards: { slug?: string; cover: ImageMetadata }[];
@@ -74,6 +78,7 @@ const setups: Record<ServicePageKey, Setup> = {
     path: '/services/sites/',
     script: 'ready',
     hero: { slug: 'luigi-contessi', cover: luigiSite },
+    heroType: 'sites',
     feature: { slug: 'datatixx', cover: datatixx },
     cards: [
       { slug: 'luigi-contessi', cover: luigiSite },
@@ -88,6 +93,7 @@ const setups: Record<ServicePageKey, Setup> = {
     path: '/services/shops/',
     script: 'selling',
     hero: { slug: 'haul-offroad', cover: haulOffroad },
+    heroType: 'shops',
     feature: { slug: 'haul-offroad', cover: haulOffroad },
     cards: [
       { slug: 'atlasona', cover: atlasona },
@@ -102,6 +108,7 @@ const setups: Record<ServicePageKey, Setup> = {
     path: '/services/branding/',
     script: 'memorable',
     hero: { slug: 'fleurs-de-matisa', cover: fleurs },
+    heroType: 'branding',
     feature: { slug: 'datatixx', cover: datatixx },
     cards: [
       { slug: 'fleurs-de-matisa', cover: fleurs },
@@ -127,6 +134,19 @@ const setups: Record<ServicePageKey, Setup> = {
 const s = setups[service];
 const path = s.path;
 const feature = work(s.feature.slug);
+
+/**
+ * Картка «Остання робота»: спершу опубліковані кейси з Keystatic цього напряму, новіші (більший «Order») першими,
+ * далі робота з макета (s.hero). Нові кейси з адмінки з'являються тут самі; картка гортається, якщо робіт кілька.
+ * Робота з макета, якщо вона теж є в Keystatic, лишається зі своєю обкладинкою з макета і стоїть останньою.
+ */
+const heroCases: FeaturedWork[] = s.heroType
+  ? (await workEntries(locale))
+      .filter((e) => !e.data.draft && e.data.cover && e.data.workTypes.includes(s.heroType!) && workSlug(e.id) !== s.hero.slug)
+      .sort((a, b) => b.data.order - a.data.order)
+      .map((e) => ({ slug: workSlug(e.id), title: e.data.title, cover: e.data.cover! }))
+  : [];
+const heroWorks: FeaturedWork[] = [...heroCases, { slug: s.hero.slug, title: work(s.hero.slug).title, cover: s.hero.cover }];
 
 const projects: ProjectsContent = {
   eyebrow: common.projectsEyebrow,
@@ -187,7 +207,7 @@ const cta = { ...base.cta, text: t.cta, message: common.ctaPrimary, call: common
       script={s.script}
       subOneLine={service === 'branding'}
       worksHref="#projects"
-      works={[{ slug: s.hero.slug, title: work(s.hero.slug).title, cover: s.hero.cover }]}
+      works={heroWorks}
     />
     <ServiceMarquee services={t.hero.tags} servicesLabel={base.hero.tagsLabel} industries={base.hero.industries} industriesLabel={base.hero.industriesLabel} />
     <ServiceAudience content={{ eyebrow: common.audienceEyebrow, ...t.audience }} />
