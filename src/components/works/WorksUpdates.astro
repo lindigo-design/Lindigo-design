@@ -1,0 +1,211 @@
+---
+/**
+ * Секція «Оновлення портфоліо» на сторінці «Роботи», між каталогом і блогом (рішення власниці 22.12.2026).
+ * Три найновіші опубліковані кейси з Keystatic (більший «Order» — новіший), з'являються самі.
+ * Картка — як «Власні проєкти та концепти» на сторінці UI/UX (ServiceProjects.astro): фото, номер «01 / 03»,
+ * назва (H4), сфера й тип роботи (Body M, притиснуті до назви), опис «Summary» (Body L, на крок більший).
+ * Уся картка клікабельна через назву; наведення й фокус з клавіатури однакові: фото трохи збільшується, назва — акцентом.
+ * Немає опублікованих кейсів — секції немає. Поява під час прокрутки: картки по одній (src/scripts/reveal-row.ts).
+ */
+import AssetImage from '../AssetImage.astro';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
+import type { WorksText } from '../../i18n/works';
+import { workEntries, workSlug } from '../../data/work-entries';
+
+interface Props {
+  locale: Locale;
+  content: WorksText;
+}
+
+const { locale, content: t } = Astro.props;
+
+const latest = (await workEntries(locale))
+  .filter((e) => !e.data.draft && e.data.cover)
+  .sort((a, b) => b.data.order - a.data.order)
+  .slice(0, 3);
+
+const pad = (n: number) => String(n).padStart(2, '0');
+/** «Santé et bien-être · Applications et services web»: сфера (якщо є) і типи роботи з полів Keystatic */
+const meta = (d: (typeof latest)[number]['data']) =>
+  [d.sphere ? t.spheres[d.sphere as keyof typeof t.spheres] : '', ...d.workTypes.map((k) => t.types[k as keyof typeof t.types])]
+    .filter(Boolean)
+    .join(' · ');
+---
+
+{
+  latest.length > 0 && (
+    <section class="wu" aria-labelledby="wu-title">
+      <h2 class="wu__label" id="wu-title">{t.updates.label}</h2>
+      <ul class="wu__grid" role="list" data-reveal-each data-reveal-at="0.9">
+        {latest.map((e, i) => (
+          <li class="wu-card">
+            <div class="wu-card__media">
+              <AssetImage
+                src={e.data.cover!}
+                alt=""
+                widths={[480, 720, 960, 1400]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 30vw"
+                loading="lazy"
+              />
+            </div>
+            <p class="wu-card__num" aria-hidden="true">
+              {pad(i + 1)} / {pad(latest.length)}
+            </p>
+            <h3 class="wu-card__name">
+              <a class="wu-card__link" href={localePath(locale, `/realisations/${workSlug(e.id)}/`)}>
+                <span data-keep-case>{e.data.title}</span>
+              </a>
+            </h3>
+            {meta(e.data) && <p class="wu-card__meta">{meta(e.data)}</p>}
+            {e.data.summary && <p class="wu-card__text">{keepLastWords(e.data.summary)}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  /* Відступи — як у сусідніх блоків сторінки (каталог і блог): 96 знизу; згори — каталог уже дає 96 */
+  .wu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+    padding: 0 var(--gutter) var(--space-96);
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .wu__label,
+  .wu-card__num {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .wu__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-48) var(--space-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wu-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .wu-card__media {
+    aspect-ratio: var(--aspect-project-thumb);
+    overflow: hidden;
+    border-radius: var(--radius-8);
+  }
+
+  .wu-card__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale calc(var(--dur-btn) * 2) var(--ease-out-in);
+  }
+
+  .wu-card__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+    color: var(--text-heading);
+    transition: color var(--dur-btn) var(--ease-out-in);
+  }
+
+  /* уся картка клікабельна через назву */
+  .wu-card__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .wu-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .wu-card__link:focus-visible {
+    outline: none;
+  }
+  .wu-card:has(.wu-card__link:focus-visible) {
+    outline: 2px solid var(--border-focus);
+    outline-offset: var(--space-8);
+    border-radius: var(--radius-8);
+  }
+
+  .wu-card:hover .wu-card__media :global(img),
+  .wu-card:focus-within .wu-card__media :global(img) {
+    scale: 1.04;
+  }
+  .wu-card:hover .wu-card__name,
+  .wu-card:focus-within .wu-card__name {
+    color: var(--text-accent);
+  }
+
+  /* сфера й тип — ближче до назви (4), опис — на крок більший */
+  .wu-card__meta {
+    margin: calc(var(--space-12) * -1) 0 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--text-tertiary);
+  }
+  .wu-card__text {
+    margin: 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 1100px) {
+    .wu__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .wu {
+      gap: var(--space-24);
+      padding-bottom: var(--space-56);
+    }
+    .wu__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-40);
+    }
+    .wu-card {
+      gap: var(--space-12);
+    }
+    .wu-card__meta {
+      margin-top: calc(var(--space-8) * -1);
+    }
+    /* на телефоні Body L = Body M (16), тож опис — Body XL (20 на телефоні), як у «Інших проєктах» послуг */
+    .wu-card__text {
+      font-size: var(--text-body-xl);
+      line-height: var(--text-body-xl--line-height);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wu-card__media :global(img) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/reveal-row';
+</script>

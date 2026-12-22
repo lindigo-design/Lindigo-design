@@ -38,6 +38,8 @@ export interface WorksText {
   featured: { tags: string; text: string; link: string };
   /** Модуль «Нові проєкти»: кейси з Keystatic, яких немає серед зверстаних карток (з'являється, коли такі є) */
   fresh: { label: string; title: string; text: string };
+  /** Секція «Оновлення портфоліо» перед блогом: три найновіші кейси з Keystatic (WorksUpdates.astro) */
+  updates: { label: string };
   blog: { eyebrow: string; heading: string; title: string; text: string; read: string; links: [string, string, string, string]; listLabel: string };
   instagram: { label: string; link: string };
 }
@@ -110,6 +112,7 @@ export const worksText: Record<Locale, WorksText> = {
       },
     },
     featured: { tags: 'Сайт і брендинг · Фінанси й аналітика', text: 'Бренд і сайт для платформи економічної аналітики.', link: 'Дивитися кейс' },
+    updates: { label: 'Оновлення портфоліо' },
     fresh: { label: 'Нові проєкти', title: 'Свіжі роботи студії', text: 'Останні кейси, які ми додали в портфоліо.' },
     blog: {
       eyebrow: 'Перш ніж обрати',
@@ -192,6 +195,7 @@ export const worksText: Record<Locale, WorksText> = {
       },
     },
     featured: { tags: 'Site et branding · Finance et analyse', text: 'Marque et site pour une plateforme d’analyse économique.', link: 'Voir le projet' },
+    updates: { label: 'Mises à jour du portfolio' },
     fresh: { label: 'Nouveaux projets', title: 'Les dernières réalisations du studio', text: 'Les derniers projets ajoutés à notre portfolio.' },
     blog: {
       eyebrow: 'Avant de choisir',
@@ -274,6 +278,7 @@ export const worksText: Record<Locale, WorksText> = {
       },
     },
     featured: { tags: 'Website and branding · Finance and analytics', text: 'Brand and website for an economic analytics platform.', link: 'View case' },
+    updates: { label: 'Portfolio updates' },
     fresh: { label: 'New projects', title: 'The studio’s latest work', text: 'The latest case studies added to our portfolio.' },
     blog: {
       eyebrow: 'Before you choose',
