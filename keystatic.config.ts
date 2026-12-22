@@ -243,6 +243,11 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
         defaultValue: false,
       }),
       cover: imageField('Cover image', 'The large picture under the top of the page. Best size: 2704 × 1520 pixels.'),
+      coverVideo: fields.file({
+        label: 'Cover video',
+        description: `Optional. An MP4 without sound that plays on a loop instead of the cover image; the cover image becomes its still frame. 16:9, 1920 pixels wide, best under 3 MB. ${SHARED_IMAGES}`,
+        ...workImages,
+      }),
       coverAlt: fields.text({
         label: 'Cover description (alt text)',
         description:

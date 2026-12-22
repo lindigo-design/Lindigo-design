@@ -25,6 +25,7 @@ export const workSchema = <Img extends z.ZodTypeAny>(img: Img) =>
     order: z.number().int(),
     draft: z.boolean().optional().default(false),
     cover: img.nullable().optional(),
+    coverVideo: z.string().nullable().optional(),
     coverAlt: z.string().optional().default(''),
     ogImage: img.nullable().optional(),
     next: z
