@@ -488,15 +488,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--text-accent);
   }
 
-  .card__meta,
-  .card__text {
+  /* Ієрархія підпису (рішення власниці 22.12.2026): сфера й тип («E-commerce · Application mobile») —
+     ближче до назви (4 замість 16), опис — Body L, на крок більший за них */
+  .card__meta {
+    margin-top: calc(var(--space-12) * -1);
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
-  }
-  .card__meta {
     color: var(--text-tertiary);
   }
   .card__text {
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
     color: var(--text-secondary);
   }
 
@@ -526,7 +528,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     rotate: -4deg;
   }
 
-  /* ---------- Сайти, магазини, брендинг: по дві широкі картки (Figma 664 × 280) ---------- */
+  /* ---------- Сайти, магазини, брендинг: по дві широкі картки (у Figma 664 × 280, зроблено вищими — 664 × 440) ---------- */
   .projects--wide .projects__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -622,6 +624,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
     .card {
       gap: var(--space-12);
+    }
+    .card__meta {
+      margin-top: calc(var(--space-8) * -1);
+    }
+    /* на телефоні Body L = Body M (16), тож опис — Body XL (20 на телефоні): та сама пара 20 / 16, що й на комп'ютері */
+    .card__text {
+      font-size: var(--text-body-xl);
+      line-height: var(--text-body-xl--line-height);
     }
     /* на телефоні кнопка «Дивитися кейс» на всю ширину */
     .feature__about :global(.btn) {
