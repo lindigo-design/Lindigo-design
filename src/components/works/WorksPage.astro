@@ -2,7 +2,7 @@
 /**
  * Сторінка «Роботи» (/realisations/). Figma «Lindigo design new site»: «Роботи · Editorial · Dark · v2 фільтр зверху» 78:40381,
  * світла — 78:39775, меню фільтра відкрите — 78:40720 (14.12.2026).
- * Блоки: перший екран, каталог із фільтрами, блог, Instagram, «Заклик до дії» (спільний Cta з текстами головної), футер.
+ * Блоки: перший екран, каталог із фільтрами, «Оновлення портфоліо» (три найновіші кейси), блог, Instagram, «Заклик до дії» (спільний Cta з текстами головної), футер.
  * Тексти — src/i18n/works.ts, проєкти — src/data/works.ts.
  */
 import Base from '../../layouts/Base.astro';
@@ -12,6 +12,7 @@ import Footer from '../Footer.astro';
 import Cta from '../Cta.astro';
 import WorksHero from './WorksHero.astro';
 import WorksCatalog from './WorksCatalog.astro';
+import WorksUpdates from './WorksUpdates.astro';
 import WorksBlog from './WorksBlog.astro';
 import WorksInstagram from './WorksInstagram.astro';
 import { worksText } from '../../i18n/works';
@@ -39,6 +40,7 @@ const path = '/realisations/';
       ]}
     />
     <WorksCatalog locale={locale} content={t} />
+    <WorksUpdates locale={locale} content={t} />
     <WorksBlog locale={locale} content={t.blog} />
     <WorksInstagram content={t.instagram} />
     <Cta locale={locale} />
