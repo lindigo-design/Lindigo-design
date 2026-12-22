@@ -219,9 +219,12 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
     padding-top: 0;
   }
 
-  /* «Про проєкт» чи «Підсумок» і фото одразу під ним — одне ціле: менший відступ до фото (48, на телефоні 32) */
-  .kbody > article > .ka:has(+ :is(.kp-media, .kp-wide)) {
+  /* «Про проєкт» чи «Підсумок» і фото (чи відео) одразу під ним — одне ціле: менший відступ до фото (48, на телефоні 32) */
+  .kbody > article > .ka:has(+ :is(.kp-media, .kp-wide, .kvideo)) {
     padding-bottom: var(--space-48);
+  }
+  .kbody > article > .ka + .kvideo.kvideo {
+    padding-top: 0;
   }
 
   /* підзаголовок у розділі після слайдів чи картинки — новий підрозділ: відступ як між блоками кейса (120, на телефоні 56) */
@@ -258,7 +261,7 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
     .kbody .ks__main > :not(p, h2, h3, h4, ul, ol) + :is(h2, h3):not([class]) {
       margin-top: calc(var(--space-56) - var(--space-32));
     }
-    .kbody > article > .ka:has(+ :is(.kp-media, .kp-wide)) {
+    .kbody > article > .ka:has(+ :is(.kp-media, .kp-wide, .kvideo)) {
       padding-bottom: var(--space-32);
     }
     .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]):first-child,
