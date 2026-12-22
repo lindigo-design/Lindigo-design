@@ -65,7 +65,8 @@ const caseBlocks = {
   }),
   slides: block({
     label: 'Slides',
-    description: 'One or more large images (1352 × 760), one under another, each with an optional caption.',
+    description:
+      'One or more large images (1352 × 760), one under another, each with an optional caption. Tick “Keep proportions” to show images whole, at their own height.',
     ContentView: ({ value }) => `${value.slides.length} ${value.slides.length === 1 ? 'image' : 'images'}: ${value.slides.map((s) => s.alt).join(', ')}`,
     schema: {
       slides: fields.array(
@@ -82,6 +83,11 @@ const caseBlocks = {
           itemLabel: (props) => props.fields.alt.value || 'Slide',
         },
       ),
+      keepRatio: fields.checkbox({
+        label: 'Keep proportions',
+        description: 'Show each image whole, at its own height, without cropping it to 1352 × 760.',
+        defaultValue: false,
+      }),
     },
   }),
   video: block({
