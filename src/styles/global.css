@@ -102,6 +102,8 @@
   /* м'який вихід для появи тексту й фото (як на bbf.com) */
   --ease-reveal: cubic-bezier(0.4, 0, 0.1, 1);
   --dur-btn: 0.5s;
+  /* перетікання між сторінками: коротко, щоб сайт не здавався повільним */
+  --dur-page: 0.25s;
 
   /* Бічні поля блоків: 80 px на 1512, менші на вужчих екранах. Вміст не ширший за 1800 px:
      на дуже широких екранах стоїть по центру (100 % — ширина блоку, тож працює в padding).
@@ -769,6 +771,40 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ---------- Перехід між сторінками (рішення власниці 23.12.2026) ----------
+   Легке перетікання (crossfade) старої сторінки в нову за посиланням — засобами браузера (View Transitions),
+   без JS і без ClientRouter Astro: сторінка завантажується як звичайно, скрипти працюють як були.
+   Chrome, Edge, Safari 18.2+; в інших браузерах — звичайний перехід. З «менше руху» вимкнено.
+   Шапка однакова на всіх сторінках — не перетікає, одразу стоїть нова.
+   Посилання з меню й шапки — без перетікання (там воно блимає): src/scripts/page-transition.ts. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-page);
+  animation-timing-function: var(--ease-out-in);
+}
+
+[data-header] {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
 }
 
 /* ---------- Текстові стилі ----------

@@ -270,6 +270,9 @@ const menuLabel = ui[locale].menu.label;
 </style>
 
 <script>
+  // Посилання з меню й шапки — без перетікання сторінок
+  import '../scripts/page-transition';
+
   // Сторінку прокрутили — шапка отримує фон (клас is-scrolled)
   const header = document.querySelector<HTMLElement>('[data-header]');
   if (header) {

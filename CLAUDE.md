@@ -129,6 +129,12 @@
 
 - `aspect-ratio` тільки через `--aspect-*`, назва за роллю картинки: `--aspect-work-card`, `--aspect-about-photo`, `--aspect-principles-photo`, `--aspect-review-photo`, `--aspect-photo-wide`, `--aspect-case-slide`, `--aspect-case-wide`, `--aspect-case-next` та ін. (повний перелік — у `global.css`).
 
+## Рух і анімації
+
+- Правила руху — у скілі `lindigo-motion` (`.claude/skills/lindigo-motion/SKILL.md`): де живе код, поява при прокрутці через атрибути `data-split` / `data-reveal-*`, мікровзаємодії в CSS компонента, перехід між сторінками через CSS View Transitions, «зменшити рух», тривалості. Перелік наявних анімацій — [docs/animations.md](docs/animations.md).
+- Бібліотек анімації (GSAP тощо) і Tailwind немає: CSS і маленькі скрипти з `src/scripts/`.
+- Після переходу на іншу сторінку й повернення «Назад» усі блоки мають бути видно: анімація не може лишати їх прозорими.
+
 ## Компоненти
 
 Спільні компоненти: `Button`, `Field`, `WorkCard`, `SliderNav`, `Header`, `Menu`, `Footer`, `ThemeSwitch`, `LangSwitch`, `Logo`. Новий блок збираємо з них і з токенів (скіл `build-screen`).
