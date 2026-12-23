@@ -6,6 +6,7 @@
  * (рішення власниці, 13.12.2026; у макеті 712 × 760). Фон — тюльпани на 20 %
  * (на «Контактах» без фону: background={false}, рішення власниці 14.12.2026).
  * Відгуки беруться з ui[locale].reviews.items; лічильник рахує тільки заповнені відгуки.
+ * Цитату можна розбити на абзаци порожнім рядком.
  * Стрілки з'являються, лише коли відгуків більше одного (у макеті їх немає).
  */
 import { Image } from 'astro:assets';
@@ -55,7 +56,13 @@ const [open, close] = marks[locale];
       t.items.map((item, i) => (
         <figure class="review" hidden={i !== 0} data-slide>
           <blockquote class="review__quote">
-            <p>{open}{keepLastWords(item.quote)}{close}</p>
+            {item.quote.split(/\n\s*\n/).map((para, j, all) => (
+              <p>
+                {j === 0 && open}
+                {keepLastWords(para.trim())}
+                {j === all.length - 1 && close}
+              </p>
+            ))}
           </blockquote>
           <figcaption class="review__author">
             <span class="review__name">{item.author}</span>
@@ -205,7 +212,12 @@ const [open, close] = marks[locale];
     }
   }
 
+  /* Відгук з кількох абзаців (у тексті розділені порожнім рядком): лапки — на початку першого
+     й у кінці останнього, між абзацами 16 */
   .review__quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
     margin: 0;
   }
 

@@ -226,7 +226,7 @@ export const ui = {
       ],
       more: 'Le studio',
     },
-    // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
+    // ЧЕРНЕТКА перекладу назв (Figma, варіант 2) — на вичитку; текст відгуку — справжній (від власниці, 23.12.2026)
     reviews: {
       eyebrow: 'Avis',
       title: 'Ce que disent nos clients',
@@ -238,9 +238,12 @@ export const ui = {
       items: [
         {
           slug: 'datatixx',
-          quote: 'Lindigo a créé notre identité et notre site, et a participé au design de notre service web. Elle a d’abord étudié notre activité et nos utilisateurs, puis elle a commencé à dessiner.',
-          author: 'Malcolm Duff, PDG SaS DataTixx',
-          meta: 'datixxia · branding, site web, design de service web',
+          // абзаци розділені порожнім рядком
+          quote: `Depuis la création de ma première entreprise en 1987, j’ai employé de nombreux développeurs et designers talentueux, mais aucun ne possédait la remarquable polyvalence de Yana${NBSP}Levchenko.
+
+Ses créations, de notre logo et de notre site web à une plateforme sophistiquée d’intelligence économique, se distinguent par leur caractère innovant, leur intuitivité et leur qualité esthétique. Elles ont conféré à nos produits une identité distinctive et mémorable. Je la recommande sans la moindre réserve.`,
+          author: 'Malcolm Duff',
+          meta: `Président-fondateur de DataTixx${NBSP}SAS`,
         },
       ],
     },
@@ -602,7 +605,7 @@ export const ui = {
       ],
       more: 'About the studio',
     },
-    // ЧЕРНЕТКА перекладу з української (Figma, варіант 2) — на вичитку
+    // ЧЕРНЕТКА перекладу назв (Figma, варіант 2) — на вичитку; текст відгуку — справжній (від власниці, 23.12.2026)
     reviews: {
       eyebrow: 'Testimonials',
       title: 'What clients say',
@@ -613,9 +616,12 @@ export const ui = {
       items: [
         {
           slug: 'datatixx',
-          quote: 'Lindigo created our identity and website and contributed to the design of our web service. She first studied our business and users, and only then started designing.',
-          author: 'Malcolm Duff, PDG SaS DataTixx',
-          meta: 'datixxia · branding, website, web service design',
+          // абзаци розділені порожнім рядком
+          quote: `Since founding my first company in 1987, I have employed numerous talented developers and designers, but none with the remarkable versatility of Yana${NBSP}Levchenko.
+
+Her designs, from our logo and website to a sophisticated business intelligence platform, have been innovative, intuitive and visually compelling. They have given our products a distinctive and memorable identity. I recommend her without reservation.`,
+          author: 'Malcolm Duff',
+          meta: `Founder & CEO, DataTixx${NBSP}SAS`,
         },
       ],
     },
@@ -980,9 +986,13 @@ export const ui = {
       items: [
         {
           slug: 'datatixx',
-          quote: 'Lindigo створила нашу айдентику й сайт і долучилась до дизайну вебсервісу. Спершу вона вивчила наш бізнес і користувачів, а потім почала малювати.',
-          author: 'Malcolm Duff, PDG SaS DataTixx',
-          meta: 'datixxia · брендинг, сайт, дизайн вебсервісу',
+          // ЧЕРНЕТКА перекладу з англійської й французької (власниця дала EN і FR), на вичитку.
+          // Абзаци розділені порожнім рядком
+          quote: `Відтоді як 1987${NBSP}року я заснував свою першу компанію, я працював з багатьма талановитими розробниками й дизайнерами, але жоден з${NBSP}них не мав такої дивовижної універсальності, як Яна${NBSP}Левченко.
+
+Її дизайн, від нашого логотипа й сайту до складної платформи бізнес-аналітики, інноваційний, зрозумілий і візуально виразний. Він дав нашим продуктам самобутній образ, який запам’ятовується. Я рекомендую її без жодних застережень.`,
+          author: 'Malcolm Duff',
+          meta: `Засновник і генеральний директор DataTixx${NBSP}SAS`,
         },
       ],
     },
