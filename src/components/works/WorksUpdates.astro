@@ -115,7 +115,9 @@ const meta = (d: (typeof latest)[number]['data']) =>
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: scale calc(var(--dur-btn) * 2) var(--ease-out-in);
+    transition:
+      scale calc(var(--dur-btn) * 2) var(--ease-out-in),
+      filter var(--dur-press) var(--ease-out-in);
   }
 
   .wu-card__name {
@@ -155,6 +157,10 @@ const meta = (d: (typeof latest)[number]['data']) =>
   .wu-card:hover .wu-card__name,
   .wu-card:focus-within .wu-card__name {
     color: var(--text-accent);
+  }
+  /* Натискання (мишею, пальцем, Enter): фото ледь темніє — відгук без руху й масштабу (рішення власниці 23.12.2026) */
+  .wu-card:has(.wu-card__link:active) .wu-card__media :global(img) {
+    filter: var(--press-filter);
   }
 
   /* сфера й тип — ближче до назви (4), опис — на крок більший */
