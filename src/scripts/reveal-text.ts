@@ -3,14 +3,13 @@
  * Слова [data-reveal-text] .reveal-word спершу сірі (--text-supplement) і по черзі набувають основного кольору:
  * починає, коли верх абзацу на 85 % висоти екрана, закінчує, коли його низ на 50 %.
  * Блок може закінчити раніше: data-reveal-end="0.7" — низ абзацу на 70 % висоти екрана (коротша проявка).
- * Гортання назад знову робить слова сірими. Без JS і з «менше руху» в системі текст одразу звичайний.
+ * Гортання назад знову робить слова сірими. Без JS текст одразу звичайний. З «зменшити рух» працює так само:
+ * це лише зміна кольору, без руху (рішення власниці 23.12.2026).
  */
 const START = 0.85;
 const END = 0.5;
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-if (!reduceMotion) {
+{
   document.querySelectorAll<HTMLElement>('[data-reveal-text]').forEach((el) => {
     const words = Array.from(el.querySelectorAll<HTMLElement>('.reveal-word'));
     if (!words.length) return;

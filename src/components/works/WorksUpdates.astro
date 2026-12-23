@@ -204,6 +204,12 @@ const meta = (d: (typeof latest)[number]['data']) =>
       transition: none;
     }
   }
+  /* «Зменшити рух»: без наближення й зсуву при наведенні та фокусі (рішення власниці 23.12.2026) */
+  @media (prefers-reduced-motion: reduce) {
+    .wu-card__media :global(img) {
+      scale: none !important;
+    }
+  }
 </style>
 
 <script>

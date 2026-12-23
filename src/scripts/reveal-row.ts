@@ -5,18 +5,15 @@
  * data-reveal-at="0.85" на ряді — запуск раніше (частка висоти екрана).
  * Також тоді, коли сторінку перескочили (End, якір) і ряд уже вище екрана.
  * Картки виходять по черзі зліва направо: номер картки --n ставимо тут.
- * З «зменшити рух» нічого не робимо: стилі появи тоді вимкнені, картки видно одразу.
+ * З «зменшити рух» запускаємо так само: стилі лишають тільки проявлення, без руху (global.css).
  *
  * [data-reveal-each] — для карток у кілька рядів (напр. «Етапи»): кожна картка з'являється сама,
  * коли її верх дійшов до тієї самої межі. Картки, що дійшли одночасно (один ряд), — по черзі зліва направо.
  * [data-reveal-group] — те саме для карток, що лежать не прямо в списку, а глибше (напр. колонки блогу):
  * картки позначені [data-reveal-item]. Одночасні йдуть по черзі за положенням: згори вниз, зліва направо.
  */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 document.querySelectorAll<HTMLElement>('[data-reveal-row], [data-reveal-soft]').forEach((row) => {
   Array.from(row.children).forEach((item, i) => (item as HTMLElement).style.setProperty('--n', String(i)));
-  if (reduceMotion) return;
   const at = Number(row.dataset.revealAt) || 0.6;
   let pending = 0;
   const reveal = () => {
@@ -34,7 +31,6 @@ document.querySelectorAll<HTMLElement>('[data-reveal-row], [data-reveal-soft]').
 });
 
 document.querySelectorAll<HTMLElement>('[data-reveal-each], [data-reveal-group]').forEach((list) => {
-  if (reduceMotion) return;
   const at = Number(list.dataset.revealAt) || 0.6;
   const group = list.hasAttribute('data-reveal-group');
   let waiting = (group ? Array.from(list.querySelectorAll('[data-reveal-item]')) : Array.from(list.children)) as HTMLElement[];

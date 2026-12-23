@@ -202,6 +202,13 @@ const total = pad(t.items.length);
     }
   }
 
+  /* «Зменшити рух»: картки не зменшуються під час прокрутки; затемнення накритої лишається (рішення власниці 23.12.2026) */
+  @media (prefers-reduced-motion: reduce) {
+    .sv-stage {
+      transform: none;
+    }
+  }
+
   /* накрита картка — темніша, з відтінком акценту (--cover від 0 до 1 задає скрипт) */
   .sv-stage::after {
     content: '';

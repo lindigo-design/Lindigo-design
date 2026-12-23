@@ -330,6 +330,18 @@ const photoRows = splitRows.length ? `${splitRows[0]} / span ${splitRows.length}
     }
   }
 
+  /* «Зменшити рух»: фото в тексті лише проявляється, без обрізки й наближення (рішення власниці 23.12.2026) */
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .philo__text[data-split] .philo__photo {
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-reveal);
+      transition-delay: calc(var(--split-lines, 6) * 0.12s + 0.2s);
+    }
+    :global(html.js) .philo__text[data-split]:global(.is-in) .philo__photo {
+      opacity: 1;
+    }
+  }
+
   /* Екрани вужчі за --philo-fit (1680 у «Філософії»): маніфест, фото й проміжок зменшуються разом з екраном
      (повний розмір — від цієї ширини, щоб половини рядків уміщались і на 1512) */
   @media (min-width: 1101px) {

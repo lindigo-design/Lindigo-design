@@ -190,4 +190,10 @@ const link = localePath(locale, href);
       align-self: stretch;
     }
   }
+  /* «Зменшити рух»: без наближення й зсуву при наведенні та фокусі (рішення власниці 23.12.2026) */
+  @media (prefers-reduced-motion: reduce) {
+    .kn__cover :global(img) {
+      scale: none !important;
+    }
+  }
 </style>

@@ -337,6 +337,15 @@ const coverOf = (path: string) => cards.find((a) => path === `/blog/${a.slug}/`)
       padding-inline: var(--space-16);
     }
   }
+  /* «Зменшити рух»: без наближення й зсуву при наведенні та фокусі (рішення власниці 23.12.2026) */
+  @media (prefers-reduced-motion: reduce) {
+    .wb__link :global(.wb__preview) {
+      transform: translateY(-50%) !important;
+    }
+    .wb__link .wb__arrow {
+      transform: none !important;
+    }
+  }
 </style>
 
 <script>
