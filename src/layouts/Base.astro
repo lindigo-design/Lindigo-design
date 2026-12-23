@@ -9,6 +9,13 @@ import { analyticsEnabled } from '../data/analytics';
 import { locales, localePath, type Locale } from '../i18n/ui';
 // Спільна картинка для шерингу (1200 × 630, JPG) — для сторінок без власної; замінити файл можна в src/assets/og/
 import defaultShareImage from '../assets/og/share.jpg';
+// Шрифти першого екрана — попереднє завантаження (preload) під мову сторінки: шрифт приходить разом зі сторінкою,
+// і заголовок не перескакує, коли запасний шрифт змінюється на Unbounded (CLS у PageSpeed, 23.12.2026).
+// Ті самі файли, що підключає global.css через @fontsource-variable, — Vite дає їм ту саму адресу.
+import unboundedLatin from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
+import unboundedCyrillic from '@fontsource-variable/unbounded/files/unbounded-cyrillic-wght-normal.woff2?url';
+import mulishLatin from '@fontsource-variable/mulish/files/mulish-latin-wght-normal.woff2?url';
+import mulishCyrillic from '@fontsource-variable/mulish/files/mulish-cyrillic-wght-normal.woff2?url';
 
 interface Props {
   locale: Locale;
@@ -36,6 +43,8 @@ const isPreview =
 const og = await getImage({ src: image ?? defaultShareImage, width: 1200, format: 'jpg', quality: 85 });
 const ogImage = new URL(og.src, site);
 const ogLocale = { fr: 'fr_FR', en: 'en_GB', uk: 'uk_UA' }[locale];
+// Українська — кирилиця, французька й англійська — латиниця
+const fontPreloads = locale === 'uk' ? [unboundedCyrillic, mulishCyrillic] : [unboundedLatin, mulishLatin];
 // Файли з public/ — разом із base сайту (/Lindigo-design на тимчасовій копії)
 const asset = (file: string) => `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/${file}`;
 ---
@@ -45,6 +54,7 @@ const asset = (file: string) => `${(import.meta.env.BASE_URL ?? '/').replace(/\/
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {fontPreloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <title>{title}</title>
     <meta name="description" content={description} />
     {isPreview ? <meta name="robots" content="noindex, nofollow" /> : noindex && <meta name="robots" content="noindex" />}
