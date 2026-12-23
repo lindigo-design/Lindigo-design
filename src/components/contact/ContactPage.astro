@@ -40,7 +40,7 @@ const path = '/contact/';
     <ContactForm locale={locale} />
     <ContactNext locale={locale} />
     <ServiceMarquee services={tags.tags} servicesLabel={tags.tagsLabel} industries={tags.industries} industriesLabel={tags.industriesLabel} />
-    <Reviews locale={locale} background={false} motion />
+    <Reviews locale={locale} variant="square" background={false} motion />
     <Faq locale={locale} content={t.faq} motion />
     <Cta locale={locale} content={t.cta} links={{ message: '/calculator/', call: '/realisations/' }} photo={ctaTulip} photoPosition="50% 9%" narrow />
   </main>
