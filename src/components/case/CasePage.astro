@@ -70,7 +70,7 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
   {preview && <PreviewBar locale={locale} kind="work" slug={slug} branch={preview.branch} />}
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
-  <main data-protect-media>
+  <main>
     <CaseHero
       locale={locale}
       name={d.title}
@@ -115,30 +115,7 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
   <Footer locale={locale} path={path} />
 </Base>
 
-<script>
-  // Захист картинок кейса (рішення власниці 21.12.2026): без меню правого кліку («Зберегти як…») і без перетягування.
-  // Від скріншота не захищає, лише ускладнює. Картинки-посилання («Наступний проєкт», «Інші роботи») не чіпаємо.
-  const isProtected = (target: EventTarget | null) =>
-    target instanceof Element &&
-    target.matches('img, video') &&
-    !target.closest('a') &&
-    target.closest('[data-protect-media]') !== null;
-
-  for (const type of ['contextmenu', 'dragstart'] as const) {
-    document.addEventListener(type, (e) => {
-      if (isProtected(e.target)) e.preventDefault();
-    });
-  }
-</script>
-
 <style is:global>
-  /* на телефоні — без меню довгого натискання («Зберегти зображення») */
-  [data-protect-media] :is(img, video):not(a *) {
-    -webkit-touch-callout: none;
-    -webkit-user-drag: none;
-    user-select: none;
-  }
-
   /*
    * Markdoc загортає текст кейса в <article>, тому правила — для .kbody > article > …
    * Звичайний текст кейса між блоками (абзаци, заголовки, списки з редактора Keystatic).
