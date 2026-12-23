@@ -109,6 +109,7 @@
 ### Типографіка
 
 - Шрифти: Unbounded (`--font-display`) — Display, Heading, кнопки й навігація; Mulish (`--font-body`) — текст, мітки й підписи; Rockidate (`--font-script`) — рукописні акценти, тільки латиницею.
+- Шрифти першого екрана (Unbounded і Mulish, кирилиця для `uk`, латиниця для `fr`/`en`) попередньо завантажуються (`preload` у `src/layouts/Base.astro`), а запасні шрифти `Unbounded Fallback` і `Mulish Fallback` у `global.css` підігнані під їхні розміри — щоб заголовок не зсувався, коли приходить шрифт (CLS). Новий шрифт — так само.
 - Стилі тексту — токени `--text-<стиль>` з частинами `--line-height`, `--font-weight`, `--letter-spacing` і готові класи `.type-<стиль>`. На планшеті (до 1100 px) і телефоні (до 640 px) ті самі змінні мають менші значення.
 - Нова система: `display-xl`, `display-l`, `h1`–`h5`, `script-xl`, `script-m`, `body-xl`, `body-l`, `body-m`, `body-s`, `button-l`, `button-m`, `nav`, `label`, `caption`.
 - Старі стилі, поки є в неперенесених блоках: `display`, `body-lead`, `title-16`, `label-m`, `label-s`, `h1-mobile`, `h2-mobile`, `h4-mobile`, `title-18`.

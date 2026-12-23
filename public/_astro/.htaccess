@@ -1,5 +1,13 @@
 # Hostinger: файли збірки Astro мають відбиток вмісту в назві (напр. Hero.BqqhEiTA.js),
-# тож після оновлення сайту назва зміниться — браузер може зберігати їх рік і не перепитувати
+# тож після оновлення сайту назва зміниться — браузер може зберігати їх рік і не перепитувати.
+# Обгортка FilesMatch потрібна: правило для картинок і шрифтів з кореневого .htaccess (тиждень) — теж FilesMatch,
+# а такі секції застосовуються після звичайних і перебивали рік (PageSpeed 23.12.2026: webp і woff2 — 7 днів).
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 year"
+</IfModule>
 <IfModule mod_headers.c>
-  Header set Cache-Control "public, max-age=31536000, immutable"
+  <FilesMatch ".+">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 </IfModule>

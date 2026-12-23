@@ -10,6 +10,28 @@
   font-display: swap;
 }
 
+/* Запасні шрифти з розмірами Unbounded і Mulish (рішення власниці 23.12.2026, CLS у PageSpeed): поки справжній шрифт
+   ще вантажиться, текст набрано системним шрифтом, підігнаним під ширину й висоту рядка оригіналу, — після заміни
+   заголовок майже не зсувається. Числа — з метрик файлів шрифтів (@capsizecss/unpack) відносно Arial
+   (Arimo й Liberation Sans мають ті самі метрики): size-adjust = середня ширина літери шрифту / Arial. */
+@font-face {
+  font-family: 'Unbounded Fallback';
+  src: local('Arial'), local('ArialMT'), local('Arimo'), local('Liberation Sans'), local('Helvetica'), local('Roboto');
+  size-adjust: 135.9%;
+  ascent-override: 73.2%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Mulish Fallback';
+  src: local('Arial'), local('ArialMT'), local('Arimo'), local('Liberation Sans'), local('Helvetica'), local('Roboto');
+  size-adjust: 101.7%;
+  ascent-override: 98.8%;
+  descent-override: 24.6%;
+  line-gap-override: 0%;
+}
+
 /* ==========================================================================
    НОВА ДИЗАЙН-СИСТЕМА (Figma «Lindigo design new site», сторінка Design System, 13.12.2026)
    Палітра milk / burgundy / graphite / plum і семантичні ролі для темної й світлої теми.
@@ -94,8 +116,8 @@
   --red-700: #b3261e;
 
   /* Шрифти */
-  --font-display: 'Unbounded Variable', system-ui, sans-serif;
-  --font-body: 'Mulish Variable', system-ui, sans-serif;
+  --font-display: 'Unbounded Variable', 'Unbounded Fallback', system-ui, sans-serif;
+  --font-body: 'Mulish Variable', 'Mulish Fallback', system-ui, sans-serif;
 
   /* Рух */
   --ease-out-in: cubic-bezier(0.76, 0, 0.24, 1);
