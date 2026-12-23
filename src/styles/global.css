@@ -892,6 +892,15 @@ a {
   }
 }
 
+/* ---------- Захист картинок на всіх сторінках (рішення власниці 23.12.2026) ----------
+   На телефоні — без меню довгого натискання («Зберегти зображення»), без перетягування й виділення.
+   Правий клік прибирає src/scripts/protect-media.ts. Картинки-посилання не чіпаємо. */
+:is(img, video, canvas):not(a *) {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

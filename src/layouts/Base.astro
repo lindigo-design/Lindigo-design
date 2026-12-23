@@ -54,6 +54,8 @@ const asset = (file: string) => `${(import.meta.env.BASE_URL ?? '/').replace(/\/
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- без кнопки Pinterest «Зберегти» на картинках (захист фото, src/scripts/protect-media.ts) -->
+    <meta name="pinterest" content="nopin" />
     {fontPreloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -106,3 +108,8 @@ const asset = (file: string) => `${(import.meta.env.BASE_URL ?? '/').replace(/\/
     {analyticsEnabled && <CookieConsent locale={locale} />}
   </body>
 </html>
+
+<script>
+  // Картинки й відео не зберігаються правим кліком і не перетягуються — на всіх сторінках
+  import '../scripts/protect-media';
+</script>
