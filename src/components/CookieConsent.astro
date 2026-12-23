@@ -54,6 +54,20 @@ const tick = 'M6 10.5l2.6 2.5L14 7.5';
     <span data-consent-action="granted"><Button variant="secondary" arrow={false}>{t.accept}</Button></span>
   </div>
 </section>
+<!-- Банер показуємо одразу з першим кадром, а не після всіх модулів сторінки: на телефоні він найбільший
+     блок екрана, і PageSpeed чекав на нього (LCP 3,0 с, 23.12.2026). Та сама перевірка, що read() нижче;
+     кнопки оживляє модуль. Без JS банер лишається схованим, як і раніше. -->
+<script is:inline>
+  (function () {
+    var b = document.currentScript && document.currentScript.previousElementSibling;
+    if (!b || !b.hasAttribute('data-consent-banner')) return;
+    try {
+      var s = JSON.parse(localStorage.getItem('lindigo-consent') || 'null');
+      if (s && (s.v === 'granted' || s.v === 'denied') && Date.now() - s.t < Number(b.dataset.days) * 864e5) return;
+    } catch (e) {}
+    b.hidden = false;
+  })();
+</script>
 
 <dialog class="cset" aria-labelledby="cset-title" data-consent-dialog data-lenis-prevent>
   <div class="cset__head">
