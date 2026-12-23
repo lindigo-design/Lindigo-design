@@ -460,10 +460,8 @@ const navState = single ? { 'aria-disabled': 'true', 'aria-describedby': 'works-
     cursor: default;
   }
 
+  /* «Зменшити рух»: зміна кейсу лишається плавним проявленням (case-in — лише прозорість) */
   @media (prefers-reduced-motion: reduce) {
-    .case.is-entering {
-      animation: none;
-    }
     .case__cover :global(img) {
       transition: none;
     }

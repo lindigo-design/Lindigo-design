@@ -112,4 +112,10 @@ const { locale, slug, data: d, sizes = '(max-width: 640px) 100vw, (max-width: 11
       transition: none;
     }
   }
+  /* «Зменшити рух»: без наближення й зсуву при наведенні та фокусі (рішення власниці 23.12.2026) */
+  @media (prefers-reduced-motion: reduce) {
+    .kc__cover :global(img) {
+      scale: none !important;
+    }
+  }
 </style>

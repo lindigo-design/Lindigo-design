@@ -656,9 +656,15 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
     width: 100%;
   }
 
+  /* «Зменшити рух»: меню не виїжджає знизу, а проявляється на місці */
   @media (prefers-reduced-motion: reduce) {
     .wc__sheet[open] {
-      animation: none;
+      animation-name: wc-sheet-fade;
+    }
+  }
+  @keyframes wc-sheet-fade {
+    from {
+      opacity: 0;
     }
   }
 
@@ -1053,6 +1059,13 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
     .wc__featured-more {
       padding-inline: 0;
       color: var(--text-accent);
+    }
+  }
+  /* «Зменшити рух»: без наближення й зсуву при наведенні та фокусі (рішення власниці 23.12.2026) */
+  @media (prefers-reduced-motion: reduce) {
+    .wc__cover :global(img),
+    .wc__featured-img {
+      scale: none !important;
     }
   }
 </style>

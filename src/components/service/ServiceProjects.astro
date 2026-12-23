@@ -644,6 +644,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
       transition: none !important;
     }
   }
+  /* «Зменшити рух»: без наближення й зсуву при наведенні та фокусі (рішення власниці 23.12.2026) */
+  @media (prefers-reduced-motion: reduce) {
+    .card__media :global(img) {
+      scale: none !important;
+    }
+  }
 </style>
 
 <script>

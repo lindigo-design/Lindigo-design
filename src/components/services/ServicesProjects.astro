@@ -218,6 +218,12 @@ const items = t.items.map((item) => ({ ...item, ...covers[item.slug] }));
       gap: var(--space-16);
     }
   }
+  /* «Зменшити рух»: без наближення й зсуву при наведенні та фокусі (рішення власниці 23.12.2026) */
+  @media (prefers-reduced-motion: reduce) {
+    .sv-project :global(.sv-project__cover) {
+      transform: none !important;
+    }
+  }
 </style>
 
 <script>

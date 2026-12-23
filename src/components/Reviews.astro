@@ -385,10 +385,8 @@ const [open, close] = marks[locale];
     }
   }
 
+  /* «Зменшити рух»: зміна відгуку лишається плавним проявленням (review-in — лише прозорість) */
   @media (prefers-reduced-motion: reduce) {
-    .review.is-entering {
-      animation: none;
-    }
     .reviews__case,
     .reviews__case :global(.reviews__arrow) {
       transition: none;

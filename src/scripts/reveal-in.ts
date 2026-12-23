@@ -14,9 +14,9 @@
  * Текст першого екрана ([data-intro], див. global.css) запускаємо одразу після завантаження, затримку задають стилі.
  *
  * Запуск один раз, коли верх елемента дійшов до 90 % висоти екрана (або елемент уже вище екрана —
- * сторінку перескочили). Без JS і з «зменшити рух» усе видно одразу.
+ * сторінку перескочили). Без JS усе видно одразу. З «зменшити рух» запускаємо так само, але стилі
+ * лишають тільки проявлення — без підйому, обрізки й масштабу (розділ «Зменшити рух» у global.css).
  */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const targets = document.querySelectorAll<HTMLElement>('[data-split], [data-reveal-clip], [data-reveal-in], [data-reveal-block]');
 
 function split(el: HTMLElement) {
@@ -62,7 +62,7 @@ function markLines(el: HTMLElement) {
   el.style.setProperty('--split-lines', String(line + 1));
 }
 
-if (!reduceMotion && targets.length) {
+if (targets.length) {
   targets.forEach((el) => {
     if (el.hasAttribute('data-split')) split(el);
   });

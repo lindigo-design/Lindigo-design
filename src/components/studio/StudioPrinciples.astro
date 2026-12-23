@@ -196,6 +196,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
       translate: none;
     }
   }
+
+  /* «Зменшити рух»: лише проявлення по черзі, без підйому (рішення власниці 23.12.2026) */
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .st-pr__item {
+      opacity: 0;
+      transition: opacity 0.8s var(--ease-out-in) calc(var(--n, 0) * 0.15s + 0.2s);
+    }
+    :global(html.js) .st-pr__list.is-visible .st-pr__item {
+      opacity: 1;
+    }
+  }
 </style>
 
 <script>
