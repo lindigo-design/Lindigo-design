@@ -1,0 +1,252 @@
+---
+/**
+ * Блок Markdoc «Problem / Solution» (кейс POLYVA · e-commerce): дві половини розміром зі слайд.
+ * Ліворуч — фото-фон (картинка з Keystatic) і текст проблеми поверх нього, по центру; унизу — рядок тегів.
+ * Праворуч — суцільний колір бренду кейса (поле «Panel colour», hex) із заголовком рішення і пронумерованими пунктами.
+ * Тексти — у файлі кейса, тож кожна мова має свій переклад. Кольори панелі й фото не міняються з темою:
+ * це кольори бренду клієнта, а текст на них світлий (milk) або темний (graphite) — поле «Text on photo».
+ * На планшеті й телефоні половини стоять одна під одною.
+ */
+import AssetImage from '../../AssetImage.astro';
+import { workImage } from '../../../data/work-images';
+import { keepLastWords } from '../../../i18n/ui';
+import { blockId } from './block-id';
+
+interface Props {
+  image?: string;
+  problemLabel?: string;
+  problemTitle?: string;
+  problemText?: string;
+  problemTags?: string;
+  solutionLabel?: string;
+  solutionTitle?: string;
+  items?: { title?: string; text?: string }[];
+  footer?: string;
+  color?: string;
+  tone?: 'dark' | 'light';
+}
+
+const {
+  image,
+  problemLabel = '',
+  problemTitle = '',
+  problemText = '',
+  problemTags = '',
+  solutionLabel = '',
+  solutionTitle = '',
+  items = [],
+  footer = '',
+  color = '',
+  tone = 'dark',
+} = Astro.props;
+
+const src = image ? workImage(image) : undefined;
+// Колір панелі — тільки справжній hex, інакше запасний колір палітри
+const panel = /^#[0-9a-f]{3,8}$/i.test(color.trim()) ? `--kps-panel: ${color.trim()}` : undefined;
+const id = blockId('kps', problemTitle + solutionTitle);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+{
+  (problemTitle || solutionTitle) && (
+    <div class="kps" data-reveal-block>
+      <section class:list={['kps__half kps__problem', `kps__problem--${tone}`]} aria-labelledby={`${id}-p`}>
+        {src && <AssetImage class="kps__bg" src={src} alt="" widths={[768, 1352, 2000]} quality={85} sizes="(max-width: 1100px) 94vw, 676px" />}
+        {problemLabel && <p class="kps__label">{problemLabel}</p>}
+        <div class="kps__middle kps__middle--center">
+          <h3 class="kps__title" id={`${id}-p`}>{problemTitle}</h3>
+          {problemText && <p class="kps__text">{keepLastWords(problemText)}</p>}
+        </div>
+        {problemTags && <p class="kps__label kps__foot">{problemTags}</p>}
+      </section>
+
+      <section class="kps__half kps__solution" style={panel} aria-labelledby={`${id}-s`}>
+        {solutionLabel && <p class="kps__label">{solutionLabel}</p>}
+        <div class="kps__middle">
+          <h3 class="kps__title" id={`${id}-s`}>{solutionTitle}</h3>
+          {items.length > 0 && (
+            <ol class="kps__list">
+              {items.map((item, i) => (
+                <li class="kps__item">
+                  <span class="kps__num" aria-hidden="true">{pad(i + 1)}</span>
+                  <div class="kps__body">
+                    {item.title && <h4 class="kps__item-title">{item.title}</h4>}
+                    {item.text && <p class="kps__item-text">{keepLastWords(item.text)}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+        {footer && <p class="kps__label kps__foot">{footer}</p>}
+      </section>
+    </div>
+  )
+}
+
+<script>
+  import '../../../scripts/reveal-in';
+</script>
+
+<style>
+  .kps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* розмір слайда 1352 × 760; якщо тексту більше, блок росте, обидві половини однакові */
+    aspect-ratio: var(--aspect-case-slide);
+    overflow: hidden;
+    border-radius: var(--radius-8);
+  }
+
+  /* поза розділом — бічні поля і відступ згори, як у інших блоків кейса */
+  :global(.kbody > article) > .kps {
+    margin: var(--space-120) var(--gutter) 0;
+  }
+
+  .kps__half {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-48);
+    padding: var(--space-64) var(--space-96);
+    text-align: center;
+  }
+
+  .kps__problem {
+    isolation: isolate;
+    background: var(--milk-100);
+    color: var(--graphite-950);
+  }
+
+  .kps__problem--light {
+    background: var(--graphite-900);
+    color: var(--milk-50);
+  }
+
+  .kps__problem :global(.kps__bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kps__solution {
+    background: var(--kps-panel, var(--burgundy-700));
+    color: var(--milk-50);
+  }
+
+  .kps__label {
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .kps__middle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    width: 100%;
+    text-align: left;
+  }
+
+  .kps__middle--center {
+    gap: var(--space-24);
+    text-align: center;
+  }
+
+  .kps__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    color: inherit;
+  }
+
+  .kps__text {
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-body-m--letter-spacing);
+  }
+
+  .kps__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--milk-200);
+  }
+
+  .kps__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-16);
+    padding-block: var(--space-20);
+    border-bottom: 1px solid var(--milk-200);
+  }
+
+  .kps__num,
+  .kps__item-title {
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .kps__num {
+    font-weight: var(--text-label--font-weight);
+    color: var(--milk-200);
+  }
+
+  .kps__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .kps__item-title {
+    margin: 0;
+    font-weight: var(--text-label-m--font-weight);
+    color: inherit;
+  }
+
+  .kps__item-text {
+    font-weight: var(--text-body-s--font-weight);
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+    letter-spacing: var(--text-body-s--letter-spacing);
+    color: var(--milk-100);
+  }
+
+  @media (max-width: 1100px) {
+    .kps {
+      grid-template-columns: minmax(0, 1fr);
+      aspect-ratio: auto;
+    }
+    .kps__half {
+      padding: var(--space-96) var(--space-56);
+    }
+  }
+
+  @media (max-width: 640px) {
+    :global(.kbody > article) > .kps {
+      margin-top: var(--space-56);
+    }
+    .kps__half {
+      gap: var(--space-32);
+      padding: var(--space-56) var(--space-20);
+    }
+    .kps__middle {
+      gap: var(--space-24);
+    }
+  }
+</style>

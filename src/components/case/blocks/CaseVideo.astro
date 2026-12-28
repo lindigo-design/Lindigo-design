@@ -18,9 +18,11 @@ interface Props {
   caption?: boolean;
   posterImage?: WorkImageSrc | null;
   cover?: boolean;
+  /** Відео ціле, своєї висоти, без обрізання до 1352 × 760 (як keepRatio у Slides) */
+  keepRatio?: boolean;
 }
 
-const { video, poster, alt = '', caption = false, posterImage, cover = false } = Astro.props;
+const { video, poster, alt = '', caption = false, posterImage, cover = false, keepRatio = false } = Astro.props;
 const src = video ? workVideo(video) : undefined;
 const posterSrc = posterImage ?? (poster ? workImage(poster) : undefined);
 const posterUrl =
@@ -29,7 +31,7 @@ const posterUrl =
 
 {
   src && (
-    <figure class:list={['kvideo', { 'kvideo--cover': cover }]}>
+    <figure class:list={['kvideo', { 'kvideo--cover': cover, 'kvideo--natural': keepRatio }]}>
       <video
         class="kvideo__media"
         src={src}
@@ -92,6 +94,10 @@ const posterUrl =
     object-fit: cover;
     border-radius: var(--radius-8);
     background: var(--bg-surface);
+  }
+
+  .kvideo--natural .kvideo__media {
+    aspect-ratio: auto;
   }
 
   .kvideo__caption {
