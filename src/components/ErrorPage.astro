@@ -38,12 +38,14 @@ const bgWidths = [768, 1280, 1920, 2752];
 const mail = `mailto:${contactInfo.email}`;
 
 /** Перша й остання цифра (середня — фото квітів) і рукописне слово над ними */
-const look: Record<ErrorCode, { digits: [string, string]; word: string }> = {
-  '404': { digits: ['4', '4'], word: 'oops' },
-  '500': { digits: ['5', '0'], word: 'pause' },
-  '503': { digits: ['5', '3'], word: 'soon' },
+// bearing — порожні поля гліфів Unbounded (у em): праве в першої цифри, ліве в другої.
+// Ними вирівнюємо проміжок від краю цифри до фото, щоб з обох боків він був однаковий (--space-12).
+const look: Record<ErrorCode, { digits: [string, string]; word: string; bearing: [number, number] }> = {
+  '404': { digits: ['4', '4'], word: 'oops', bearing: [0.0218, 0.0156] },
+  '500': { digits: ['5', '0'], word: 'pause', bearing: [0.0406, 0.0469] },
+  '503': { digits: ['5', '3'], word: 'soon', bearing: [0.0406, 0.0313] },
 };
-const { digits, word } = look[code];
+const { digits, word, bearing } = look[code];
 
 /** Однолітерні слова не в кінці рядка, останнє слово не саме; французька — нерозривний пробіл перед : ; ? ! */
 const nb = (s: string) => keepLastWords(s.replace(/(?<=^|[\s«(])(\p{L})\s/gu, '$1 ').replace(/ ([:;?!»])/g, ' $1'));
@@ -95,13 +97,13 @@ const base = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '');
           <p class="err__place">{hero.place}</p>
         </div>
 
-        <p class="err__digits" aria-hidden="true">
-          <span>{digits[0]}</span>
+        <p class="err__digits" aria-hidden="true" style={`--err-rsb: ${bearing[0]}em; --err-lsb: ${bearing[1]}em`}>
+          <span class="err__digit err__digit--first">{digits[0]}</span>
           <span class="err__zero">
             <Image src={zero} alt="" widths={[240, 480, 720]} sizes="(max-width: 640px) 92px, (max-width: 1100px) 150px, 208px" class="err__zero-img" />
             <span class="err__word">{word}</span>
           </span>
-          <span>{digits[1]}</span>
+          <span class="err__digit err__digit--last">{digits[1]}</span>
         </p>
 
         <h1 class="err__title type-h2" id="err-title"><span class="visually-hidden">{code}. </span>{nb(t.title)}</h1>
@@ -245,6 +247,16 @@ const base = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '');
     font-size: var(--text-display-404);
     line-height: var(--text-display-404--line-height);
     letter-spacing: var(--text-display-404--letter-spacing);
+  }
+
+  /* Однаковий проміжок до фото з обох боків: прибираємо порожні поля гліфів
+     і інтервал після першої цифри (letter-spacing додається й після останньої літери) */
+  .err__digit--first {
+    margin-right: calc(-1 * var(--text-display-404--letter-spacing) - var(--err-rsb, 0em));
+  }
+
+  .err__digit--last {
+    margin-left: calc(-1 * var(--err-lsb, 0em));
   }
 
   .err__zero {
