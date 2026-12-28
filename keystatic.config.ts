@@ -107,6 +107,68 @@ const caseBlocks = {
         description: 'What the video shows. Read aloud by screen readers; shown under the video if the box below is ticked.',
       }),
       caption: fields.checkbox({ label: 'Show the description as a caption under the video', defaultValue: false }),
+      keepRatio: fields.checkbox({
+        label: 'Keep proportions',
+        description: 'Show the video whole, at its own height, without cropping it to 1352 × 760 (for videos that are not 16:9).',
+        defaultValue: false,
+      }),
+    },
+  }),
+  split: block({
+    label: 'Split',
+    description:
+      'Two halves the size of a slide: an image with text on it on the left, a looping video on the right. Write the texts in each language.',
+    ContentView: ({ value }) => `Split: ${value.label || value.alt || 'image + video'}`,
+    schema: {
+      image: imageField('Left image', 'Fills the left half, best 1352 × 1520 pixels. Leave empty space at the top and bottom for the text.'),
+      alt: fields.text({ label: 'Left image · description', description: 'What the image shows. Read aloud by screen readers.' }),
+      label: fields.text({ label: 'Left · small label', description: 'Top left, in capitals. One or two lines.', multiline: true }),
+      text: fields.text({ label: 'Left · text', description: 'At the bottom, in capitals. One or two sentences.', multiline: true }),
+      highlight: fields.text({ label: 'Left · highlight', description: 'Part of the text above to show in the brand colour. Copy it exactly. Optional.' }),
+      accent: fields.text({ label: 'Highlight colour', description: 'Hex code, e.g. #2228A8.' }),
+      video: fields.file({
+        label: 'Right video',
+        description: `MP4 without sound, fills the right half. ${SHARED_IMAGES}`,
+        ...workImages,
+      }),
+      poster: imageField('Right video · still image', 'A frame from the video, shown while it loads.'),
+      videoAlt: fields.text({ label: 'Right video · description', description: 'What the video shows. Read aloud by screen readers.' }),
+      videoLabel: fields.text({ label: 'Right · small label', description: 'Top right, in capitals. One or two lines.', multiline: true }),
+    },
+  }),
+  problem: block({
+    label: 'Problem / Solution',
+    description:
+      'Two halves the size of a slide: the problem written over a photo on the left, the solution with numbered points on a brand colour on the right. Write the texts in each language.',
+    ContentView: ({ value }) => [value.problemTitle, value.solutionTitle].filter(Boolean).join(' → '),
+    schema: {
+      image: imageField('Background photo', 'Photo without text behind the problem, best 1352 × 1520 pixels or larger.'),
+      tone: fields.select({
+        label: 'Text on photo',
+        options: [
+          { label: 'Dark text (light photo)', value: 'dark' },
+          { label: 'Light text (dark photo)', value: 'light' },
+        ],
+        defaultValue: 'dark',
+      }),
+      problemLabel: fields.text({ label: 'Problem · small label', description: 'At the top, e.g. The problem.' }),
+      problemTitle: fields.text({ label: 'Problem · heading', validation: { isRequired: true } }),
+      problemText: fields.text({ label: 'Problem · paragraph', multiline: true }),
+      problemTags: fields.text({ label: 'Problem · bottom line', description: 'Short words at the bottom, e.g. Unique pieces · Unclear size.' }),
+      color: fields.text({
+        label: 'Panel colour',
+        description: 'The brand colour behind the solution, as a hex code, e.g. #2128A8. Text on it is light, so pick a dark colour.',
+      }),
+      solutionLabel: fields.text({ label: 'Solution · small label', description: 'At the top, e.g. The solution.' }),
+      solutionTitle: fields.text({ label: 'Solution · heading', multiline: true, validation: { isRequired: true } }),
+      items: fields.array(
+        fields.object({
+          title: fields.text({ label: 'Title', description: 'A few words, shown in capitals.' }),
+          text: fields.text({ label: 'Text', description: 'One sentence.', multiline: true }),
+        }),
+        { label: 'Solution · points', itemLabel: (props) => props.fields.title.value || 'Point' },
+      ),
+      footer: fields.text({ label: 'Solution · bottom line', description: 'E.g. POLYVA · E-commerce.' }),
     },
   }),
   picture: block({
@@ -288,7 +350,7 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
       content: fields.markdoc({
         label: 'Case study',
         description:
-          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Points. You can also write plain text, headings and lists between blocks.',
+          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Points, Problem / Solution, Split. You can also write plain text, headings and lists between blocks.',
         options: {
           image: false,
           table: false,
