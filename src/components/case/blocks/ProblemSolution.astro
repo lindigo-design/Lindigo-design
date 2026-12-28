@@ -134,6 +134,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
     object-fit: cover;
   }
 
+  /* Світлий шар поверх фото: фото світлішає, текст читається краще (на темному фото — темний шар) */
+  .kps__problem::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--milk-100);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .kps__problem--light::after {
+    background: var(--graphite-950);
+  }
+
   .kps__solution {
     background: var(--kps-panel, var(--burgundy-700));
     color: var(--milk-50);
