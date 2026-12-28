@@ -114,6 +114,28 @@ const caseBlocks = {
       }),
     },
   }),
+  split: block({
+    label: 'Split',
+    description:
+      'Two halves the size of a slide: an image with text on it on the left, a looping video on the right. Write the texts in each language.',
+    ContentView: ({ value }) => `Split: ${value.label || value.alt || 'image + video'}`,
+    schema: {
+      image: imageField('Left image', 'Fills the left half, best 1352 × 1520 pixels. Leave empty space at the top and bottom for the text.'),
+      alt: fields.text({ label: 'Left image · description', description: 'What the image shows. Read aloud by screen readers.' }),
+      label: fields.text({ label: 'Left · small label', description: 'Top left, in capitals. One or two lines.', multiline: true }),
+      text: fields.text({ label: 'Left · text', description: 'At the bottom, in capitals. One or two sentences.', multiline: true }),
+      highlight: fields.text({ label: 'Left · highlight', description: 'Part of the text above to show in the brand colour. Copy it exactly. Optional.' }),
+      accent: fields.text({ label: 'Highlight colour', description: 'Hex code, e.g. #2228A8.' }),
+      video: fields.file({
+        label: 'Right video',
+        description: `MP4 without sound, fills the right half. ${SHARED_IMAGES}`,
+        ...workImages,
+      }),
+      poster: imageField('Right video · still image', 'A frame from the video, shown while it loads.'),
+      videoAlt: fields.text({ label: 'Right video · description', description: 'What the video shows. Read aloud by screen readers.' }),
+      videoLabel: fields.text({ label: 'Right · small label', description: 'Top right, in capitals. One or two lines.', multiline: true }),
+    },
+  }),
   problem: block({
     label: 'Problem / Solution',
     description:
@@ -328,7 +350,7 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
       content: fields.markdoc({
         label: 'Case study',
         description:
-          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Points, Problem / Solution. You can also write plain text, headings and lists between blocks.',
+          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Points, Problem / Solution, Split. You can also write plain text, headings and lists between blocks.',
         options: {
           image: false,
           table: false,

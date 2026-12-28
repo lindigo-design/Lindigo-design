@@ -1,0 +1,198 @@
+---
+/**
+ * Блок Markdoc «Split» (кейс POLYVA · e-commerce, екран favicon): дві половини розміром зі слайд.
+ * Ліворуч — картинка на всю половину, поверх неї підпис угорі ліворуч і текст унизу по центру
+ * (частину тексту можна виділити кольором бренду — поле «Highlight»). Праворуч — відео по колу з підписом угорі праворуч.
+ * Тексти — у файлі кейса, тож кожна мова має свій переклад. Кольори на картинці й відео не міняються з темою:
+ * текст на картинці темний (graphite), на відео — світлий (milk).
+ * На планшеті й телефоні половини стоять одна під одною.
+ */
+import { getImage } from 'astro:assets';
+import AssetImage from '../../AssetImage.astro';
+import { workImage } from '../../../data/work-images';
+import { workVideo } from '../../../data/work-videos';
+import { keepLastWords } from '../../../i18n/ui';
+
+interface Props {
+  image?: string;
+  alt?: string;
+  label?: string;
+  text?: string;
+  highlight?: string;
+  accent?: string;
+  video?: string;
+  poster?: string;
+  videoAlt?: string;
+  videoLabel?: string;
+}
+
+const { image, alt = '', label = '', text = '', highlight = '', accent = '', video, poster, videoAlt = '', videoLabel = '' } = Astro.props;
+
+const imageSrc = image ? workImage(image) : undefined;
+const videoSrc = video ? workVideo(video) : undefined;
+const posterSrc = poster ? workImage(poster) : undefined;
+const posterUrl =
+  posterSrc === undefined ? undefined : typeof posterSrc === 'string' ? posterSrc : (await getImage({ src: posterSrc, width: 1352, format: 'webp' })).src;
+
+// Колір виділення — тільки справжній hex
+const accentStyle = /^#[0-9a-f]{3,8}$/i.test(accent.trim()) ? `--ksp-accent: ${accent.trim()}` : undefined;
+// Текст, поділений на «до виділення», виділення і «після»
+const body = keepLastWords(text);
+const mark = highlight ? keepLastWords(highlight) : '';
+const at = mark ? body.indexOf(mark) : -1;
+const parts = at < 0 ? null : [body.slice(0, at), mark, body.slice(at + mark.length)];
+const lines = (value: string) => value.split(/\n/).filter(Boolean);
+---
+
+{
+  (imageSrc || videoSrc) && (
+    <div class="ksp" style={accentStyle} data-reveal-block>
+      <div class="ksp__half ksp__left">
+        {imageSrc && <AssetImage class="ksp__media" src={imageSrc} alt={alt} widths={[768, 1352]} quality={90} sizes="(max-width: 1100px) 94vw, 676px" />}
+        {label && (
+          <p class="ksp__label">
+            {lines(label).map((line, i) => (i ? [<br />, line] : line))}
+          </p>
+        )}
+        {text && (
+          <p class="ksp__text">
+            {parts ? [parts[0], <span class="ksp__mark">{parts[1]}</span>, parts[2]] : body}
+          </p>
+        )}
+      </div>
+
+      <figure class="ksp__half ksp__right">
+        {videoSrc && (
+          <video
+            class="ksp__media"
+            src={videoSrc}
+            poster={posterUrl}
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label={videoAlt || undefined}
+            data-case-video
+          />
+        )}
+        {videoLabel && (
+          <figcaption class="ksp__label ksp__label--end">
+            {lines(videoLabel).map((line, i) => (i ? [<br />, line] : line))}
+          </figcaption>
+        )}
+      </figure>
+    </div>
+  )
+}
+
+<script>
+  import '../../../scripts/reveal-in';
+  // Вимкнена анімація в системі: відео не грає саме, лишаємо кнопки плеєра (як у блоці Video)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('.ksp [data-case-video]').forEach((v) => {
+      v.autoplay = false;
+      v.pause();
+      v.controls = true;
+    });
+  }
+</script>
+
+<style>
+  .ksp {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    aspect-ratio: var(--aspect-case-slide);
+    overflow: hidden;
+    border-radius: var(--radius-8);
+  }
+
+  /* поза розділом — бічні поля і відступ згори, як у інших блоків кейса */
+  :global(.kbody > article) > .ksp {
+    margin: var(--space-120) var(--gutter) 0;
+  }
+
+  .ksp__half {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-32);
+    margin: 0;
+    padding: var(--space-56);
+  }
+
+  .ksp__left {
+    background: var(--milk-100);
+    color: var(--graphite-950);
+  }
+
+  .ksp__right {
+    align-items: flex-end;
+    background: var(--graphite-900);
+    color: var(--milk-50);
+  }
+
+  .ksp__half :global(.ksp__media) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ksp__label {
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .ksp__label--end {
+    text-align: right;
+  }
+
+  .ksp__text {
+    padding-inline: var(--space-24);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .ksp__mark {
+    color: var(--ksp-accent, var(--burgundy-700));
+  }
+
+  @media (max-width: 1100px) {
+    .ksp {
+      grid-template-columns: minmax(0, 1fr);
+      aspect-ratio: auto;
+    }
+    .ksp__half {
+      aspect-ratio: var(--aspect-case-half);
+    }
+  }
+
+  @media (max-width: 640px) {
+    :global(.kbody > article) > .ksp {
+      margin-top: var(--space-56);
+    }
+    .ksp__half {
+      padding: var(--space-24) var(--space-20);
+    }
+    .ksp__text {
+      padding-inline: 0;
+      font-size: var(--text-body-s);
+      line-height: var(--text-body-s--line-height);
+    }
+  }
+</style>

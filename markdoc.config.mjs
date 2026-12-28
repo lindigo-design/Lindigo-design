@@ -71,6 +71,22 @@ export default defineMarkdocConfig({
         footer: { type: String },
       },
     },
+    split: {
+      render: component('./src/components/case/blocks/Split.astro'),
+      selfClosing: true,
+      attributes: {
+        image: { type: String },
+        alt: { type: String },
+        label: { type: String },
+        text: { type: String },
+        highlight: { type: String },
+        accent: { type: String },
+        video: { type: String },
+        poster: { type: String },
+        videoAlt: { type: String },
+        videoLabel: { type: String },
+      },
+    },
     points: {
       render: component('./src/components/case/blocks/Points.astro'),
       selfClosing: true,

@@ -22,6 +22,7 @@ import CaseImage from '../components/case/blocks/CaseImage.astro';
 import CaseVideo from '../components/case/blocks/CaseVideo.astro';
 import Points from '../components/case/blocks/Points.astro';
 import ProblemSolution from '../components/case/blocks/ProblemSolution.astro';
+import Split from '../components/case/blocks/Split.astro';
 import Step from '../components/blog/article/Step.astro';
 import Narrow from '../components/blog/article/Narrow.astro';
 import Columns from '../components/blog/article/Columns.astro';
@@ -57,7 +58,7 @@ export const keystaticCollection = (kind: PreviewKind, lang: Locale) =>
 
 /** Блоки Markdoc — як у markdoc.config.mjs (ті самі компоненти, що бере збірка) */
 const tags = {
-  work: { chapter: Chapter, statement: Statement, slides: Slides, picture: CaseImage, video: CaseVideo, points: Points, problem: ProblemSolution },
+  work: { chapter: Chapter, statement: Statement, slides: Slides, picture: CaseImage, video: CaseVideo, points: Points, problem: ProblemSolution, split: Split },
   blog: { step: Step, narrow: Narrow, columns: Columns, column: Column, lead: Lead, example: Example, note: Note, checklist: Checklist, photo: Photo, compare: Compare, quote: Quote, cta: Cta },
 };
 
