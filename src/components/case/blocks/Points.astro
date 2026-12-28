@@ -3,7 +3,7 @@
  * Блок Markdoc «Points» (у Fleurs de Matisa — п'ять ідей знака, у POLYVA — шість літер логотипа): колонки з лінією згори,
  * назва H4, текст Unbounded Body M. Номерів немає (рішення власниці 21.12.2026: вони перебивали основне).
  * Якщо всі назви — одна-дві літери, вони великі: H1 акцентом.
- * 5 або 6 колонок на комп'ютері, 2 на планшеті, 1 на телефоні.
+ * 5 або 6 колонок на комп'ютері (4 пункти — 4 колонки на всю ширину), 2 на планшеті, 1 на телефоні.
  */
 import { keepLastWords } from '../../../i18n/ui';
 
@@ -12,12 +12,14 @@ interface Props {
 }
 
 const { items = [] } = Astro.props;
+// 4 пункти — на всю ширину, по чотири колонки (POLYVA · e-commerce); інакше 5 або 6 колонок, як було
+const columns = items.length === 4 ? 4 : Math.min(Math.max(items.length, 5), 6);
 const letters = items.length > 0 && items.every((item) => [...item.title.trim()].length <= 2);
 ---
 
 {
   items.length > 0 && (
-    <ul class="kp-ideas" style={`--points: ${Math.min(Math.max(items.length, 5), 6)}`}>
+    <ul class="kp-ideas" style={`--points: ${columns}`}>
       {items.map((item) => (
         <li class="kp-idea">
           <h3 class:list={['kp-idea__title', { 'kp-idea__title--big': letters }]}>{item.title}</h3>
