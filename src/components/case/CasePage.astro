@@ -95,6 +95,27 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
 
     <div class="kbody">
       <Content />
+      {/* Звичайний текст кейса (абзаци, підзаголовки, списки з Keystatic) з'являється, як вступ розділу:
+          кожен елемент — коли заходить на екран (reveal-in.ts), а кілька підряд — по черзі згори вниз,
+          крок 0,15 с, скільки б їх не було. Після вступу розділу відлік іде далі, наче вступ — перший.
+          Inline — щоб атрибути стояли до запуску reveal-in.ts. */}
+      <script is:inline>
+        (function () {
+          var sel = 'p, h2, h3, h4, ul, ol';
+          document.querySelectorAll('.kbody > article, .kbody .ks__main').forEach(function (box) {
+            var i = 0;
+            Array.prototype.forEach.call(box.children, function (el) {
+              if (el.matches(sel) && !el.className) {
+                el.setAttribute('data-reveal-block', '');
+                el.style.setProperty('--reveal-delay', (i * 0.15).toFixed(2) + 's');
+                i += 1;
+              } else {
+                i = el.classList.contains('ks__intro') ? 1 : 0;
+              }
+            });
+          });
+        })();
+      </script>
     </div>
 
     {
