@@ -1,0 +1,218 @@
+---
+/**
+ * Слайд 7: «Sounds familiar?» — дев'ять цитат навколо великого заголовка. Картки трохи повернуті й повільно дрейфують
+ * (у Figma — 2 с, на сайті тихіше), заголовок проявляється з прозорого. Зі «зменшити рух» картки стоять.
+ */
+import type { Locale } from '../../../i18n/ui';
+import type { AtlasonaText } from '../../../i18n/atlasona';
+import { rich } from './rich';
+
+interface Props {
+  locale: Locale;
+  t: AtlasonaText;
+}
+
+const { locale, t } = Astro.props;
+const v = t.voices;
+
+/** Поворот і зсув униз кожної картки — з макета (порядок цитат такий самий, як у src/i18n/atlasona.ts) */
+const place = [
+  { r: 6, y: 0 },
+  { r: -5, y: 'var(--space-40)' },
+  { r: 8, y: 'var(--space-80)' },
+  { r: -7, y: 'var(--space-96)' },
+  { r: 5, y: 'var(--space-32)' },
+  { r: 4, y: 'var(--space-64)' },
+  { r: 3, y: 0 },
+  { r: -4, y: 0 },
+  { r: -6, y: 'var(--space-40)' },
+];
+
+const card = (n: number) => {
+  const q = v.quotes[n];
+  return { q, style: `--r: ${place[n].r}deg; --y: ${place[n].y}; --n: ${n}` };
+};
+const top = [0, 1, 2, 3, 4].map(card);
+const bottom = [5, 6, 7, 8].map(card);
+---
+
+<section class="atl-panel atl-voices">
+  <ul class="atl-voices__row" data-reveal-row>
+    {
+      top.map(({ q, style }) => (
+        <li class="atl-voices__item" style={style}>
+          <figure class={`atl-quote atl-quote--${q.tone}`}>
+            <blockquote set:html={rich(q.text, locale)} />
+            <figcaption>{q.name}</figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+  <h2 class="atl-voices__title" data-reveal-in>{v.title}</h2>
+  <ul class="atl-voices__row atl-voices__row--bottom" data-reveal-row>
+    {
+      bottom.map(({ q, style }) => (
+        <li class="atl-voices__item" style={style}>
+          <figure class={`atl-quote atl-quote--${q.tone}`}>
+            <blockquote set:html={rich(q.text, locale)} />
+            <figcaption>{q.name}</figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .atl-voices {
+    padding-inline: var(--space-24);
+  }
+
+  .atl-voices__row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .atl-voices__row--bottom {
+    justify-content: space-around;
+  }
+
+  .atl-voices__item {
+    width: 18%;
+    margin-top: var(--y);
+  }
+
+  .atl-quote {
+    margin: 0;
+    padding: var(--space-20);
+    border-radius: var(--radius-12);
+    background: var(--atl-surface-1);
+    rotate: var(--r);
+  }
+
+  .atl-quote--violet {
+    background: var(--atl-violet);
+    color: var(--atl-ink);
+  }
+
+  .atl-quote--volt {
+    background: var(--atl-volt);
+    color: var(--atl-ink);
+  }
+
+  .atl-quote blockquote {
+    overflow-wrap: break-word;
+    hyphens: auto;
+    margin: 0 0 var(--space-16);
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .atl-quote figcaption {
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+    color: var(--atl-text-secondary);
+  }
+
+  .atl-quote--violet figcaption,
+  .atl-quote--volt figcaption {
+    color: var(--atl-ink);
+  }
+
+  /* Великий заголовок посередині, картки трохи заходять на нього */
+  .atl-voices__title {
+    position: relative;
+    z-index: 0;
+    margin: calc(var(--space-24) * -1) 0;
+    font-size: var(--text-display-xl);
+    font-weight: 800;
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--text-display-xl--letter-spacing);
+    text-align: center;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--atl-text);
+  }
+
+  /* Заголовок проявляється з ледь видного, як у Figma (0,1 → 1) */
+  :global(html.js) .atl-voices__title {
+    opacity: 0.1;
+    transition: opacity 1.4s var(--ease-reveal);
+  }
+
+  :global(html.js) .atl-voices__title:global(.is-in) {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .atl-quote {
+      animation: atl-drift 9s ease-in-out infinite alternate both;
+      animation-delay: calc(var(--n) * -1.7s);
+    }
+  }
+
+  @keyframes atl-drift {
+    from {
+      translate: 0 0;
+      rotate: var(--r);
+    }
+
+    to {
+      translate: var(--space-12) calc(var(--space-12) * -1);
+      rotate: calc(var(--r) * 0.6);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .atl-voices__row {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-24) var(--space-16);
+    }
+
+    .atl-voices__item {
+      width: 30%;
+      margin-top: 0;
+    }
+
+    .atl-voices__title {
+      margin: var(--space-48) 0;
+      font-size: var(--text-display-l);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .atl-voices {
+      padding-inline: var(--space-12);
+    }
+
+    .atl-voices__item {
+      width: 46%;
+    }
+
+    .atl-quote {
+      rotate: calc(var(--r) * 0.5);
+      padding: var(--space-16);
+    }
+
+    .atl-voices__title {
+      margin: var(--space-32) 0;
+      font-size: var(--text-h1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .atl-quote {
+      animation: none;
+    }
+  }
+</style>

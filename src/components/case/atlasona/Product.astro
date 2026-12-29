@@ -1,0 +1,407 @@
+---
+/** Слайди 13–18: UI-дизайн (вхід), онбординг, головний екран, спільне планування й спогади, кабінет майстрів. */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import type { AtlasonaText } from '../../../i18n/atlasona';
+import Feature from './Feature.astro';
+import { rich, lines } from './rich';
+import uiSplash from '../../../assets/work/atlasona/ui-splash.jpg';
+import uiLogin from '../../../assets/work/atlasona/ui-login.jpg';
+import uiSignup from '../../../assets/work/atlasona/ui-signup.jpg';
+import onbPhoto from '../../../assets/work/atlasona/onboarding-photo.jpg';
+import onbScreens from '../../../assets/work/atlasona/onboarding-screens.jpg';
+import main1 from '../../../assets/work/atlasona/main-1.jpg';
+import main2 from '../../../assets/work/atlasona/main-2.jpg';
+import main3 from '../../../assets/work/atlasona/main-3.jpg';
+import main4 from '../../../assets/work/atlasona/main-4.jpg';
+import main5 from '../../../assets/work/atlasona/main-5.jpg';
+import main6 from '../../../assets/work/atlasona/main-6.jpg';
+import planTogether from '../../../assets/work/atlasona/plan-together.jpg';
+import memories from '../../../assets/work/atlasona/memories.jpg';
+import makersPhone from '../../../assets/work/atlasona/makers-phone.jpg';
+import makersScreens from '../../../assets/work/atlasona/makers-screens.jpg';
+
+interface Props {
+  locale: Locale;
+  t: AtlasonaText;
+}
+
+const { locale, t } = Astro.props;
+const uiShots = [uiSplash, uiLogin, uiSignup];
+const mainShots = [main1, main2, main3, main4, main5, main6];
+const g = t.together;
+---
+
+<!-- UI-дизайн: старт, вхід, реєстрація -->
+<section class="atl-panel atl-panel--screen atl-ui">
+  <p class="atl-label atl-center" data-reveal-block>{t.screens.label}</p>
+  <h2 class="atl-title atl-title--indent atl-ui__title" data-split set:html={lines(t.screens.title, locale)} />
+  <div class="atl-ui__grid">
+    {
+      t.screens.items.map((item, n) => (
+        <figure class={`atl-ui__item atl-ui__item--${n + 1}`} data-reveal-block>
+          <Image src={uiShots[n]} alt={item.alt} widths={[400, 800]} sizes="(max-width: 640px) 45vw, 22vw" />
+          <figcaption>
+            <h3 class="atl-ui__name">{item.title}</h3>
+            <p class="atl-ui__text" set:html={rich(item.text, locale)} />
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<!-- Онбординг -->
+<section class="atl-onb">
+  <div class="atl-panel atl-onb__top">
+    <div class="atl-onb__body">
+      <p class="atl-label" data-reveal-block>{t.onboarding.label}</p>
+      <h2 class="atl-title atl-title--indent atl-onb__title" data-split set:html={lines(t.onboarding.title, locale)} />
+      <p class="atl-text atl-onb__text" data-reveal-block set:html={rich(t.onboarding.text, locale)} />
+    </div>
+    <div class="atl-onb__photo" data-reveal-block>
+      <Image src={onbPhoto} alt={t.onboarding.altPhoto} widths={[640, 1235]} sizes="(max-width: 640px) 100vw, 50vw" />
+    </div>
+  </div>
+  <Image class="atl-shot" src={onbScreens} alt={t.onboarding.altScreens} widths={[768, 1352, 2400]} sizes="(max-width: 640px) 100vw, 90vw" data-reveal-block />
+</section>
+
+<!-- Головний екран -->
+<section class="atl-panel atl-panel--screen atl-main">
+  <p class="atl-label atl-center" data-reveal-block>{t.main.label}</p>
+  <h2 class="atl-title atl-title--indent atl-main__title" data-split set:html={lines(t.main.title, locale)} />
+  <p class="atl-main__lines" data-reveal-block set:html={lines(t.main.lines, locale)} />
+  <ul class="atl-main__grid" data-reveal-each>
+    {
+      mainShots.map((src, n) => (
+        <li>
+          <Image src={src} alt={t.main.alts[n]} widths={[400, 800]} sizes="(max-width: 640px) 45vw, 28vw" />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<!-- Разом і після вечора -->
+<section class="atl-panel atl-panel--mauve atl-together">
+  <div class="atl-together__row">
+    <div class="atl-together__media" data-reveal-block>
+      <Image src={planTogether} alt={g.plan.alt} widths={[600, 1131]} sizes="(max-width: 640px) 100vw, 45vw" />
+    </div>
+    <div class="atl-together__body">
+      <p class="atl-label atl-together__label" data-reveal-block>{g.plan.label}</p>
+      <h2 class="atl-title" data-split set:html={rich(g.plan.title, locale, {}, { last: false })} />
+      <p class="atl-together__text" data-reveal-block set:html={rich(g.plan.text, locale)} />
+    </div>
+  </div>
+  <div class="atl-together__row atl-together__row--flip">
+    <div class="atl-together__body">
+      <p class="atl-label atl-together__label" data-reveal-block>{g.after.label}</p>
+      <h2 class="atl-title" data-split set:html={lines(g.after.title, locale)} />
+      <p class="atl-together__text" data-reveal-block set:html={rich(g.after.text, locale)} />
+    </div>
+    <div class="atl-together__media" data-reveal-block>
+      <Image src={memories} alt={g.after.alt} widths={[640, 1276]} sizes="(max-width: 640px) 100vw, 45vw" />
+    </div>
+  </div>
+</section>
+
+<!-- Для майстрів -->
+<Feature locale={locale} label={t.makers.label} title={t.makers.title} text={t.makers.text} image={makersPhone} alt={t.makers.alt} />
+<Image class="atl-shot" src={makersScreens} alt={t.makers.altScreens} widths={[768, 1352, 2400]} sizes="(max-width: 640px) 100vw, 90vw" data-reveal-block />
+
+<style>
+  .atl-center {
+    text-align: center;
+  }
+
+  /* ---------- UI-дизайн ---------- */
+  .atl-ui__title {
+    padding-inline-start: 10%;
+  }
+
+  .atl-ui__title :global(.atl-line:first-child) {
+    color: var(--atl-volt);
+  }
+
+  /* Три телефони сходинками: старт посередині вгорі, вхід ліворуч, реєстрація праворуч нижче */
+  .atl-ui__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--grid-gap);
+    margin-top: var(--space-40);
+  }
+
+  .atl-ui__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-32);
+    margin: 0;
+  }
+
+  .atl-ui__item :global(img) {
+    flex: none;
+    width: 50%;
+    height: auto;
+  }
+
+  .atl-ui__item--1 {
+    grid-column: 4 / 11;
+    grid-row: 1;
+  }
+
+  .atl-ui__item--2 {
+    grid-column: 1 / 7;
+    grid-row: 2;
+    margin-top: calc(var(--space-80) * -1);
+  }
+
+  .atl-ui__item--3 {
+    flex-direction: row-reverse;
+    grid-column: 7 / 13;
+    grid-row: 2;
+    margin-top: var(--space-40);
+  }
+
+  .atl-ui__item--1 :global(img) {
+    width: 43%;
+  }
+
+  .atl-ui__name {
+    margin: 0 0 var(--space-12);
+    font-size: var(--text-body-l);
+    font-weight: 700;
+    line-height: var(--text-body-l--line-height);
+  }
+
+  .atl-ui__text {
+    margin: 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--atl-text-secondary);
+  }
+
+  /* ---------- Онбординг ---------- */
+  .atl-onb {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+  }
+
+  .atl-onb__top {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--space-48);
+    padding: 0;
+  }
+
+  .atl-onb__body {
+    padding: var(--pad-y) 0 var(--pad-y) var(--pad-x);
+  }
+
+  .atl-onb__title {
+    --atl-indent: var(--space-80);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+  }
+
+  .atl-onb__title :global(.atl-line + .atl-line) {
+    color: var(--atl-volt);
+  }
+
+  .atl-onb__text {
+    max-width: calc(var(--space-56) * 10);
+    margin: var(--space-40) 0 0 var(--space-80);
+  }
+
+  .atl-onb__photo {
+    overflow: hidden;
+    border-radius: var(--radius-16);
+  }
+
+  .atl-onb__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Головний екран ---------- */
+  .atl-main__title :global(.atl-line:first-child) {
+    color: var(--atl-volt);
+  }
+
+  .atl-main__lines {
+    margin: var(--space-40) 0 var(--space-64);
+    font-family: var(--font-atlasona);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    text-align: end;
+    color: var(--atl-text-secondary);
+  }
+
+  :lang(uk) .atl-main__lines {
+    font-family: var(--font-display);
+  }
+
+  .atl-main__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-40) var(--space-64);
+    margin: 0;
+    padding: 0 var(--space-40);
+    list-style: none;
+  }
+
+  .atl-main__grid li:nth-child(3n + 2) {
+    margin-top: var(--space-64);
+  }
+
+  .atl-main__grid li:nth-child(3n) {
+    margin-top: var(--space-120);
+  }
+
+  .atl-main__grid :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Разом і після вечора ---------- */
+  .atl-together {
+    display: grid;
+    gap: var(--space-64);
+  }
+
+  .atl-together__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--space-48);
+  }
+
+  .atl-together__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* На лілово-сірому коралова мітка й сірий текст мали б замалий контраст — тут лаймова мітка й білий текст */
+  .atl-together__label {
+    color: var(--atl-volt);
+  }
+
+  .atl-together .atl-title :global(.atl-c-v) {
+    color: var(--atl-volt);
+  }
+
+  .atl-together__text {
+    margin: var(--space-24) 0 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--atl-text);
+  }
+
+  /* ---------- Планшет ---------- */
+  @media (max-width: 1100px) {
+    .atl-ui__grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-40);
+    }
+
+    .atl-ui__item--1,
+    .atl-ui__item--2,
+    .atl-ui__item--3 {
+      grid-column: 1;
+      grid-row: auto;
+      flex-direction: row;
+      margin-top: 0;
+    }
+
+    .atl-ui__item :global(img),
+    .atl-ui__item--1 :global(img) {
+      width: 40%;
+    }
+
+    .atl-onb__text {
+      margin-left: 0;
+    }
+
+    .atl-onb__title {
+      font-size: var(--text-h3);
+      line-height: var(--text-h3--line-height);
+    }
+
+    .atl-main__lines {
+      text-align: start;
+    }
+
+    .atl-main__grid {
+      gap: var(--space-32);
+      padding: 0;
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .atl-ui__title {
+      padding-inline-start: 0;
+    }
+
+    .atl-ui__item {
+      gap: var(--space-20);
+    }
+
+    .atl-ui__item :global(img),
+    .atl-ui__item--1 :global(img) {
+      width: 45%;
+    }
+
+    .atl-onb__top,
+    .atl-together__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-24);
+    }
+
+    .atl-onb__body {
+      padding: var(--space-24) var(--pad-x) 0;
+    }
+
+    .atl-onb__title {
+      --atl-indent: var(--space-40);
+    }
+
+    .atl-onb__text {
+      max-width: none;
+      margin: var(--space-24) 0 0;
+    }
+
+    .atl-main__lines {
+      margin: var(--space-24) 0 var(--space-40);
+      font-size: var(--text-h4);
+      line-height: var(--text-h4--line-height);
+    }
+
+    .atl-main__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-20);
+    }
+
+    .atl-main__grid li:nth-child(n) {
+      margin-top: 0;
+    }
+
+    .atl-main__grid li:nth-child(2n) {
+      margin-top: var(--space-40);
+    }
+
+    .atl-together {
+      gap: var(--space-48);
+    }
+
+    .atl-together__row--flip .atl-together__media {
+      order: -1;
+    }
+  }
+</style>

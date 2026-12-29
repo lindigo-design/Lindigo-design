@@ -1,0 +1,190 @@
+---
+/** Фінал кейса: лаймовий блок-підсумок замість «Thanks for scrolling / Follow» (рішення власниці). Далі — «Інші роботи» й форма. */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import type { AtlasonaText } from '../../../i18n/atlasona';
+import { rich } from './rich';
+import owlWink from '../../../assets/work/atlasona/owl-wink.png';
+import phones from '../../../assets/work/atlasona/summary-phones.png';
+
+interface Props {
+  locale: Locale;
+  t: AtlasonaText;
+}
+
+const { locale, t } = Astro.props;
+const s = t.summary;
+---
+
+<section class="atl-panel atl-summary">
+  <div class="atl-summary__top">
+    <p class="atl-label atl-summary__label" data-reveal-block>{s.label}</p>
+    <div class="atl-summary__head">
+      <span class="atl-summary__owl" data-reveal-block>
+        <Image src={owlWink} alt={s.altOwl} widths={[120, 240]} sizes="120px" />
+      </span>
+      <h2 class="atl-title atl-summary__title" data-split set:html={rich(s.title, locale)} />
+    </div>
+  </div>
+  <div class="atl-summary__body">
+    <p class="atl-summary__text" data-reveal-block set:html={rich(s.text, locale)} />
+    <ul class="atl-summary__stats" data-reveal-row>
+      {
+        s.stats.map((st) => (
+          <li>
+            <span class="atl-summary__value" set:html={rich(st.value, locale, {}, { last: false })} />
+            <span class="atl-summary__stat-text" set:html={rich(st.text, locale)} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="atl-summary__note" data-reveal-block set:html={rich(s.note, locale)} />
+  </div>
+  <div class="atl-summary__media" data-reveal-block>
+    <Image src={phones} alt={s.altPhones} widths={[600, 1000, 1600]} sizes="(max-width: 640px) 100vw, 55vw" />
+  </div>
+</section>
+
+<style>
+  .atl-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    column-gap: var(--space-120);
+    row-gap: 0;
+    padding-bottom: 0;
+    gap: var(--space-48);
+    background: var(--atl-volt);
+    color: var(--atl-ink);
+  }
+
+  .atl-summary__top {
+    grid-column: 1 / -1;
+  }
+
+  .atl-summary__label {
+    color: var(--atl-ink);
+  }
+
+  .atl-summary__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  /* Сова в темній «пігулці», як на останньому слайді */
+  .atl-summary__owl {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--space-120);
+    height: calc(var(--space-160) + var(--space-20));
+    border-radius: var(--radius-full);
+    background: var(--atl-ink);
+  }
+
+  .atl-summary__owl :global(img) {
+    width: 80%;
+    height: auto;
+  }
+
+  .atl-summary__title {
+    color: var(--atl-ink);
+  }
+
+  .atl-summary__text {
+    max-width: calc(var(--space-160) * 4.5);
+    margin: 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+
+  .atl-summary__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24);
+    margin: var(--space-40) 0 0;
+    padding: var(--space-24) 0 0;
+    border-top: 1px solid var(--atl-ink-soft);
+    list-style: none;
+  }
+
+  .atl-summary__stats li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-8);
+  }
+
+  .atl-summary__value {
+    font-family: var(--font-atlasona);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+  }
+
+  :lang(uk) .atl-summary__value {
+    font-family: var(--font-display);
+  }
+
+  .atl-summary__stat-text {
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .atl-summary__note {
+    margin: var(--space-32) 0 0;
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+  }
+
+  /* Телефони стоять на нижньому краї картки, як на слайді */
+  .atl-summary__media {
+    align-self: end;
+  }
+
+  .atl-summary__body {
+    padding: var(--space-40) 0 var(--pad-y);
+  }
+
+  /* Телефони трохи менші за колонку, притиснуті до правого краю */
+  .atl-summary__media :global(img) {
+    display: block;
+    width: 85%;
+    margin-inline-start: auto;
+    height: auto;
+  }
+
+  @media (max-width: 1100px) {
+    .atl-summary {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .atl-summary__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .atl-summary__body {
+      padding-bottom: 0;
+    }
+
+    .atl-summary__media {
+      max-width: calc(var(--space-160) * 4);
+    }
+
+    .atl-summary__media :global(img) {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .atl-summary__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-20);
+    }
+
+    .atl-summary__owl {
+      width: var(--space-80);
+      height: var(--space-120);
+    }
+  }
+</style>

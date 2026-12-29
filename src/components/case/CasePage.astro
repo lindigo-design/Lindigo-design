@@ -18,6 +18,7 @@ import CaseForm from './CaseForm.astro';
 import CaseImage from './blocks/CaseImage.astro';
 import CaseVideo from './blocks/CaseVideo.astro';
 import PreviewBar from '../PreviewBar.astro';
+import AtlasonaCase from './atlasona/AtlasonaCase.astro';
 import { casePageText } from '../../i18n/case';
 import { titleFit } from '../../data/title-fit';
 import type { Locale } from '../../i18n/ui';
@@ -54,6 +55,9 @@ const facts = [
   { label: t.facts.year, value: d.year },
   { label: t.facts.format, value: d.format },
 ].filter((f) => f.value);
+
+/** Кейси з окремим шаблоном тіла (текст з Keystatic не показується; поля — шапка, картка, SEO — беруться звідти) */
+const custom = slug === 'atlasona';
 
 const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
 ---
@@ -93,8 +97,10 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
       )
     }
 
-    <div class="kbody">
-      <Content />
+    {custom && <AtlasonaCase locale={locale} />}
+
+    <div class="kbody" hidden={custom}>
+      {!custom && <Content />}
       {/* Звичайний текст кейса (абзаци, підзаголовки, списки з Keystatic) з'являється, як вступ розділу:
           кожен елемент — коли заходить на екран (reveal-in.ts), а кілька підряд — по черзі згори вниз,
           крок 0,15 с, скільки б їх не було. Після вступу розділу відлік іде далі, наче вступ — перший.
