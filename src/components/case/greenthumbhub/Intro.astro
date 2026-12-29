@@ -118,7 +118,12 @@ const t = gthIntro[locale];
 
     /* на вузькому кадрі — більше екрана ноутбука (він праворуч на фото) */
     .gth-intro :global(.gth-intro__photo) {
-      object-position: 45% 100%;
+      object-position: 32% 100%;
+    }
+
+    /* напис GreenThumbHub на телефоні не показуємо: назва вже в шапці кейсу */
+    .gth-intro__mark {
+      display: none;
     }
 
     .gth-intro__text {
