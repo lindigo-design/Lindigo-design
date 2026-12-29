@@ -220,15 +220,20 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
       grid-template-rows: none;
     }
 
+    /* у картинках багато порожнього поля й тінь збоку: ширші за колонку, самі пристрої — по центру */
     .gth-concl__phones {
-      width: 80%;
-      margin-right: auto;
-      margin: var(--space-24) auto 0;
+      width: 120%;
+      margin: var(--space-8) -4% 0 -16%;
     }
 
     .gth-concl__bottom {
       grid-template-columns: minmax(0, 1fr);
       margin-top: var(--space-24);
+    }
+
+    .gth-concl__tablet {
+      width: 110%;
+      margin-inline: -16% -6%;
     }
 
     .gth-concl__text {

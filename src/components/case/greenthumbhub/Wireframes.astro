@@ -2,7 +2,8 @@
 /**
  * Слайд «Wireframes» кейса GreenThumbHub (Figma «GTH — Design System», Behance, 60993:16761).
  * Фото листя з дощем на весь слайд, мітка й абзац — живим текстом; нижче — два ряди вайрфреймів (картинки, експорт з Figma)
- * на напівпрозорому темному тлі, ряди виходять за краї слайда.
+ * на напівпрозорому темному тлі — безкінечні стрічки (верхня вліво, нижня вправо, 110 с; при наведенні стоять;
+ * із «зменшити рух» — нерухомі).
  * Абзац у макеті — Deep Moss з лаймовим акцентом. Лаймовий текст на світлому фото не дає контрасту 4,5,
  * тому акцент — лаймова «маркерна» підкладка під текстом кольору Deep Moss.
  */
@@ -12,8 +13,8 @@ import { gthScreensText } from '../../../i18n/greenthumbhub/screens';
 import Tag from './Tag.astro';
 import { rich } from './rich';
 import bg from '../../../assets/work/greenthumbhub/wireframes-bg.jpg';
-import row1 from '../../../assets/work/greenthumbhub/wireframes-1.webp';
-import row2 from '../../../assets/work/greenthumbhub/wireframes-2.webp';
+import row1 from '../../../assets/work/greenthumbhub/wireframes-loop-1.webp';
+import row2 from '../../../assets/work/greenthumbhub/wireframes-loop-2.webp';
 
 interface Props {
   locale: Locale;
@@ -21,6 +22,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = gthScreensText[locale].wireframes;
+const sizes = '(max-width: 640px) 700px, (max-width: 1100px) 1100px, 1352px';
+// Ряди — безкінечні стрічки: чотири копії картинки поспіль (верхній ряд обрізано по цілих екранах, він вужчий за слайд),
+// стрічка зсувається на половину своєї ширини й починає знову
+const rows = [
+  { src: row1, alt: t.altRow1, back: false },
+  { src: row2, alt: t.altRow2, back: true },
+];
 ---
 
 <section class="gth-panel gth-panel--bleed gth-wf">
@@ -29,9 +37,16 @@ const t = gthScreensText[locale].wireframes;
     <Tag label={t.tag} tone="sun" />
     <p class="gth-lead gth-wf__lead" data-reveal-block set:html={rich(t.lead, locale)} />
   </div>
-  <div class="gth-wf__mosaic">
-    <Image class="gth-wf__row" src={row1} alt={t.altRow1} widths={[900, 1600, 2000]} sizes="(max-width: 640px) 700px, (max-width: 1100px) 1100px, 1352px" data-reveal-block />
-    <Image class="gth-wf__row gth-wf__row--end" src={row2} alt={t.altRow2} widths={[900, 1600, 2000]} sizes="(max-width: 640px) 700px, (max-width: 1100px) 1100px, 1352px" data-reveal-block />
+  <div class="gth-wf__mosaic" data-reveal-block>
+    {
+      rows.map((row) => (
+        <div class:list={['gth-wf__track', { 'gth-wf__track--back': row.back }]}>
+          {[0, 1, 2, 3].map((i) => (
+            <Image class="gth-wf__row" src={row.src} alt={i === 0 ? row.alt : ''} aria-hidden={i === 0 ? undefined : 'true'} widths={[900, 1600, 2000]} sizes={sizes} />
+          ))}
+        </div>
+      ))
+    }
   </div>
 </section>
 
@@ -92,10 +107,41 @@ const t = gthScreensText[locale].wireframes;
     background: linear-gradient(180deg, var(--gth-wire-shade-0) 0%, var(--gth-wire-shade-50) 40%, var(--gth-wire-shade-80) 100%);
   }
 
-  .gth-wf__row {
+  /* Стрічка: дві копії ряду з проміжком; верхня їде вліво, нижня — вправо; при наведенні стоїть */
+  .gth-wf__track {
+    display: flex;
+    width: max-content;
+    animation: gth-wf-marquee 110s linear infinite;
+  }
+
+  .gth-wf__track--back {
+    animation-direction: reverse;
+  }
+
+  .gth-wf__mosaic:hover .gth-wf__track {
+    animation-play-state: paused;
+  }
+
+  .gth-wf__track :global(.gth-wf__row) {
     display: block;
-    width: 100%;
-    height: auto;
+    flex: none;
+    /* висота — як у ряду на всю ширину слайда; проміжок — як між екранами всередині картинки */
+    width: auto;
+    height: calc(var(--space-160) * 2 + var(--space-56));
+    margin-inline-end: var(--space-20);
+  }
+
+  @keyframes gth-wf-marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  /* «Зменшити рух»: ряди стоять */
+  @media (prefers-reduced-motion: reduce) {
+    .gth-wf__track {
+      animation: none;
+    }
   }
 
   @media (max-width: 1100px) {
@@ -107,16 +153,10 @@ const t = gthScreensText[locale].wireframes;
       text-indent: var(--space-48);
     }
 
-    /* Ряди вищі, ніж дає ширина слайда: вайрфрейми лишаються читабельними, краї обрізано;
-       перший ряд — по центру, другий — притиснутий праворуч, як у макеті */
-    .gth-wf__row {
+    /* Ряди вищі, ніж дає ширина слайда: вайрфрейми лишаються читабельними, ширина — з висоти */
+    .gth-wf__track :global(.gth-wf__row) {
       height: calc(var(--space-160) * 2);
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .gth-wf__row--end {
-      object-position: right;
+      margin-inline-end: var(--space-16);
     }
   }
 
@@ -134,8 +174,9 @@ const t = gthScreensText[locale].wireframes;
       text-indent: 0;
     }
 
-    .gth-wf__row {
+    .gth-wf__track :global(.gth-wf__row) {
       height: calc(var(--space-160) + var(--space-40));
+      margin-inline-end: var(--space-8);
     }
   }
 </style>

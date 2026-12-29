@@ -99,6 +99,8 @@
 | [case/atlasona/Voices.astro](../src/components/case/atlasona/Voices.astro) | Кейс Atlasona: цитати «Знайомо?» дрейфують (`atl-drift`), заголовок проявляється з 0,1 до 1 (`data-reveal-in`) | 9 с по колу; 1,4 с | цитати стоять, проявлення — так |
 | [case/atlasona/Research.astro](../src/components/case/atlasona/Research.astro) | Кейс Atlasona: два ряди вайрфреймів — біжуча стрічка ліворуч (`atl-marquee`) | 90 і 110 с | ні |
 | [case/atlasona/System.astro](../src/components/case/atlasona/System.astro) | Кейс Atlasona: карусель кольорів палітри, зміна кольору кожні 3 с (скрипт у компоненті), кнопка паузи; поза екраном стоїть | 0,8 с на зміну | ні (кнопки немає) |
+| [case/greenthumbhub/Wireframes.astro](../src/components/case/greenthumbhub/Wireframes.astro) | Кейс GreenThumbHub: два ряди вайрфреймів — безкінечні стрічки, верхня вліво, нижня вправо (`gth-wf-marquee`); при наведенні стоять | 110 с | ні (стоять) |
+| [case/greenthumbhub/CatalogZoneCard.astro](../src/components/case/greenthumbhub/CatalogZoneCard.astro) | Кейс GreenThumbHub: жива картка «Add to zone» за анімацією з Figma — «палець» відкриває список зон, пункти по черзі, вибір, «Add to garden» → «Added»; грає лише на екрані | 8,5 с по колу | ні (картка з відкритим списком) |
 
 Ще близько 50 компонентів мають звичайні переходи для наведення й фокусу (колір, лінія, збільшення фото). Вони тут не перелічені.
 
