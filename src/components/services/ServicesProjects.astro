@@ -10,13 +10,15 @@
  * зліва, щоб було видно, що проєктів більше, ніж влазить на екран. Для скрінрідера лічильник прихований.
  * Обкладинка — посилання на кейс (Luigi Contessi і Marishami поки ведуть на «Усі проєкти»);
  * назва для скрінрідера — у підписі (visually-hidden).
+ * Наведення й фокус: поверх розмитої обкладинки — напрями, назва, короткий опис і «Дивитися кейс»
+ * (Figma «Картка кейсу · стрічка», 260:24749). Для скрінрідера опис прихований: назву дає підпис.
  */
 import { Image } from 'astro:assets';
 import ArrowHand from '../HandArrow.astro';
 import luigi from '../../assets/services/overview/direction-shop.jpg';
 import marishami from '../../assets/services/overview/direction-brand.jpg';
 import { uiuxProjects } from '../../data/uiux-projects';
-import { localePath, type Locale } from '../../i18n/ui';
+import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 import type { ProjectSlug, ServicesText } from '../../i18n/services';
 
 interface Props {
@@ -56,6 +58,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <a class="sv-project" href={item.href} draggable="false">
             <Image class="sv-project__cover" src={item.cover} alt="" widths={[664, 1328]} sizes="(max-width: 640px) 85vw, 664px" loading="lazy" draggable="false" />
             <span class="visually-hidden">{item.caption}</span>
+            <span class="sv-project__info" aria-hidden="true">
+              <span class="sv-project__head">
+                <span class="sv-project__tags">{item.tags}</span>
+                <span class="sv-project__name">{item.name}</span>
+              </span>
+              <span class="sv-project__text">{keepLastWords(item.text)}</span>
+              <span class="sv-project__view">
+                {keepLastWords(t.view)}
+                <ArrowHand class="sv-project__arrow" width="69" height="45" />
+              </span>
+            </span>
           </a>
         </li>
       ))
@@ -248,6 +261,87 @@ const pad = (n: number) => String(n).padStart(2, '0');
     transform: scale(1.04);
   }
 
+  /* Опис при наведенні й фокусі: розмита напівпрозора підкладка на всю обкладинку, текст унизу.
+     Підкладка (--bg-overlay) темна в обох темах, тож текст завжди світлий — кольори темної теми з палітри
+     (та сама прозорість, що в ролях --text-secondary 80 %, --text-tertiary 64 %, --border-subtle 16 %) */
+  .sv-project__info {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: var(--space-16);
+    padding: var(--space-24);
+    border: 1px solid color-mix(in srgb, var(--milk-100) 16%, transparent);
+    border-radius: var(--radius-8);
+    background: var(--bg-overlay);
+    -webkit-backdrop-filter: blur(var(--space-12));
+    backdrop-filter: blur(var(--space-12));
+    opacity: 0;
+    transition: opacity var(--dur-btn) var(--ease-out-in);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .sv-project:hover .sv-project__info {
+      opacity: 1;
+    }
+  }
+  .sv-project:focus-visible .sv-project__info {
+    opacity: 1;
+  }
+
+  .sv-project__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .sv-project__tags {
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--milk-100) 64%, transparent);
+  }
+  .sv-project__name {
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+    color: var(--milk-100);
+  }
+  .sv-project__text {
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: color-mix(in srgb, var(--milk-100) 80%, transparent);
+  }
+  /* «Дивитися кейс» — як текстова кнопка «Усі проєкти»: рукописна стрілка повертається на −4° */
+  .sv-project__view {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4) 0 var(--space-4) var(--space-4);
+    color: var(--burgundy-100);
+    font-family: var(--font-display);
+    font-weight: var(--text-button-m--font-weight);
+    font-size: var(--text-button-m);
+    line-height: var(--text-button-m--line-height);
+  }
+  .sv-project__view :global(.sv-project__arrow) {
+    flex-shrink: 0;
+    transition: transform var(--dur-btn) var(--ease-out-in);
+  }
+  @media (hover: hover) {
+    .sv-project:hover :global(.sv-project__arrow) {
+      transform: rotate(-4deg);
+    }
+  }
+  .sv-project:focus-visible :global(.sv-project__arrow) {
+    transform: rotate(-4deg);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .sv-project :global(.sv-project__cover),
     .sv-projects__bar-fill,
@@ -284,7 +378,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   /* «Зменшити рух»: без наближення й зсуву при наведенні та фокусі (рішення власниці 23.12.2026) */
   @media (prefers-reduced-motion: reduce) {
-    .sv-project :global(.sv-project__cover) {
+    .sv-project :global(.sv-project__cover),
+    .sv-project :global(.sv-project__arrow) {
       transform: none !important;
     }
   }
