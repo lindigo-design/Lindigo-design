@@ -1,0 +1,267 @@
+---
+/** Слайд 2: «Make today worth remembering» — вступ із совою й пігулкою в тексті, телефони на лаймовому й фото з вулиці. */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import type { AtlasonaText } from '../../../i18n/atlasona';
+import { rich, lines } from './rich';
+import phones from '../../../assets/work/atlasona/intro-phones.png';
+import street from '../../../assets/work/atlasona/intro-street.jpg';
+import owlRock from '../../../assets/work/atlasona/owl-rock.png';
+import owlDark from '../../../assets/work/atlasona/svg/logo-owl-dark.svg';
+import owlVolt from '../../../assets/work/atlasona/svg/logo-owl.svg';
+import wordmark from '../../../assets/work/atlasona/svg/wordmark.svg?raw';
+
+interface Props {
+  locale: Locale;
+  t: AtlasonaText;
+}
+
+const { locale, t } = Astro.props;
+const i = t.intro;
+
+const owl = `<img class="atl-intro__owl" src="${owlRock.src}" width="${owlRock.width}" height="${owlRock.height}" alt="" />`;
+const pill = `<span class="atl-intro__pill"><img src="${owlDark.src}" width="${owlDark.width}" height="${owlDark.height}" alt="" />${rich(i.pill, locale, {}, { last: false })}</span>`;
+---
+
+<section class="atl-panel atl-intro">
+  <div class="atl-intro__head">
+    <h2 class="atl-title atl-intro__title" data-split set:html={lines(i.title, locale)} />
+    <p class="atl-intro__lead" data-reveal-block set:html={rich(i.lead, locale, { owl, pill })} />
+  </div>
+
+  <div class="atl-intro__media" data-reveal-row>
+    <div class="atl-intro__phones">
+      <Image src={phones} alt={i.altPhones} widths={[480, 760, 1300]} sizes="(max-width: 640px) 100vw, 50vw" />
+    </div>
+    <div class="atl-intro__street">
+      <Image src={street} alt={i.altStreet} widths={[480, 760, 1400]} sizes="(max-width: 640px) 100vw, 50vw" />
+      <span class="atl-intro__wordmark" set:html={wordmark} />
+      <p class="atl-intro__overlay" set:html={rich(i.overlay, locale)} />
+      <div class="atl-intro__push" lang="en" aria-hidden="true">
+        <span class="atl-intro__push-icon"><img src={owlVolt.src} width={owlVolt.width} height={owlVolt.height} alt="" /></span>
+        <span class="atl-intro__push-text">
+          <span class="atl-intro__push-title">A wheel just freed up</span>
+          <span class="atl-intro__push-meta">Sat 11:00 · Térra Studio · one tap and it’s yours —&nbsp;no&nbsp;rush</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .atl-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+    padding: var(--pad-y) var(--space-16) var(--space-16);
+  }
+
+  .atl-intro__head {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-48);
+    padding: 0 var(--pad-x) var(--space-48);
+    text-align: center;
+  }
+
+  .atl-intro__title {
+    color: var(--atl-volt);
+  }
+
+  .atl-intro__lead {
+    max-width: calc(var(--space-160) * 6);
+    margin: 0;
+    font-size: var(--text-body-xl);
+    font-weight: 600;
+    line-height: 175%;
+    letter-spacing: var(--text-body-xl--letter-spacing);
+    text-align: start;
+    color: var(--atl-text);
+  }
+
+  .atl-intro__lead :global(.atl-intro__owl) {
+    display: inline-block;
+    width: auto;
+    height: 2em;
+    margin-inline: var(--space-8);
+    vertical-align: middle;
+  }
+
+  .atl-intro__lead :global(.atl-intro__pill) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    margin-inline: var(--space-4);
+    padding: var(--space-4) var(--space-16) var(--space-4) var(--space-8);
+    border-radius: var(--radius-full);
+    background: var(--atl-volt);
+    font-size: var(--text-body-m);
+    font-weight: 700;
+    line-height: var(--text-body-m--line-height);
+    color: var(--atl-ink);
+    vertical-align: middle;
+    rotate: -3deg;
+    white-space: nowrap;
+  }
+
+  .atl-intro__lead :global(.atl-intro__pill img) {
+    width: var(--space-28);
+    height: auto;
+  }
+
+  .atl-intro__media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+
+  .atl-intro__phones,
+  .atl-intro__street {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-16);
+  }
+
+  .atl-intro__phones {
+    background: var(--atl-volt);
+  }
+
+  .atl-intro__phones :global(img) {
+    position: absolute;
+    inset: var(--space-24);
+    width: calc(100% - var(--space-48));
+    height: calc(100% - var(--space-48));
+    object-fit: contain;
+  }
+
+  .atl-intro__street :global(img:first-child) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .atl-intro__wordmark {
+    position: absolute;
+    top: var(--space-32);
+    left: var(--space-32);
+    width: 25%;
+    color: var(--atl-volt);
+  }
+
+  .atl-intro__wordmark :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .atl-intro__overlay {
+    position: absolute;
+    top: var(--space-32);
+    right: var(--space-32);
+    width: 48%;
+    margin: 0;
+    font-size: var(--text-body-m);
+    font-weight: 700;
+    line-height: var(--text-body-m--line-height);
+    text-transform: uppercase;
+    color: var(--atl-text);
+  }
+
+  .atl-intro__push {
+    position: absolute;
+    right: var(--space-24);
+    bottom: var(--space-24);
+    left: var(--space-24);
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    max-width: calc(var(--space-160) * 3);
+    margin-inline: auto;
+    padding: var(--space-12) var(--space-16);
+    border: 1px solid var(--atl-white-12);
+    border-radius: var(--radius-16);
+    background: var(--atl-ink-soft);
+    backdrop-filter: blur(var(--space-16));
+  }
+
+  .atl-intro__push-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--space-48);
+    height: var(--space-48);
+    border-radius: var(--radius-8);
+    background: var(--atl-night);
+  }
+
+  .atl-intro__push-icon img {
+    width: var(--space-32);
+    height: auto;
+  }
+
+  .atl-intro__push-text {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .atl-intro__push-title {
+    font-size: var(--text-body-l);
+    font-weight: 700;
+    line-height: var(--text-body-l--line-height);
+  }
+
+  .atl-intro__push-meta {
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+    color: var(--atl-text-secondary);
+  }
+
+  @media (max-width: 1100px) {
+    .atl-intro__overlay {
+      font-size: var(--text-body-s);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .atl-intro {
+      padding: var(--pad-y) var(--space-8) var(--space-8);
+    }
+
+    .atl-intro__head {
+      gap: var(--space-32);
+      padding: 0 var(--space-12) var(--space-24);
+    }
+
+    .atl-intro__media {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .atl-intro__phones :global(img) {
+      position: static;
+      width: 100%;
+      height: auto;
+      padding: var(--space-20);
+    }
+
+    .atl-intro__wordmark {
+      top: var(--space-20);
+      left: var(--space-20);
+    }
+
+    .atl-intro__overlay {
+      top: var(--space-20);
+      right: var(--space-20);
+    }
+
+    .atl-intro__push {
+      right: var(--space-12);
+      bottom: var(--space-12);
+      left: var(--space-12);
+      padding: var(--space-8) var(--space-12);
+    }
+
+    .atl-intro__push-title {
+      font-size: var(--text-body-m);
+    }
+  }
+</style>

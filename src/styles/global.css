@@ -58,6 +58,31 @@
   --graphite-a-16: #25232129;
   --graphite-a-80: #252321cc;
 
+  /* Кейс Atlasona (src/components/case/atlasona/): кольори бренду застосунку з Figma «Atlasona» (змінні Atlasona/…).
+     Не міняються з темою: слайди кейса — завжди темні картки «нічна слива» на звичайному фоні сайту (рішення власниці 29.12.2026). */
+  --atl-night: #140618; /* Base/Night — тло кейса */
+  --atl-surface-1: #1e1626; /* Base/Surface-1 — панелі слайдів */
+  --atl-surface-2: #291f33; /* Base/Surface-2 */
+  --atl-border: #382c45; /* Base/Border — рамки й панелі */
+  --atl-mauve: #594d63; /* тло мокапів «Мої плани» і «Плануйте разом» */
+  --atl-screen: #100e11; /* тло слайдів з екранами (UI design, Main screen) */
+  --atl-volt: #d7f65a; /* Accent/Volt — головний акцент */
+  --atl-violet: #8b7cf6; /* Accent/Violet — мітки, другий акцент */
+  --atl-coral: #ff6b5e; /* Accent/Coral */
+  --atl-electric: #4353ff; /* Accent/Electric (Atlas Blue) */
+  --atl-pink: #f7a8d8; /* Accent/Pink (Dusk Pink) */
+  --atl-ink: #17180f; /* Text/On-accent — текст на лаймовому */
+  --atl-ink-soft: #17180fbf; /* текст на лаймовому, другорядний */
+  --atl-text: #ffffff; /* Text/Primary */
+  --atl-text-secondary: #bdbdbe; /* Text/Secondary */
+  --atl-text-tertiary: #ffffff7a; /* Text/Tertiary */
+  --atl-text-disabled: #ffffff52; /* Text/Disabled — рамки пігулок */
+  --atl-white-4: #ffffff0a; /* Alpha/White-4 — тло карток персони */
+  --atl-white-8: #ffffff14; /* Alpha/White-8 */
+  --atl-white-12: #ffffff1f; /* рамки карток етапів */
+  --atl-violet-16: #8b7cf629; /* Alpha/Violet-16 */
+  --atl-volt-16: #d7f65a29; /* Alpha/Volt-16 */
+
   /* Семантичні ролі — темна тема (Figma Color · Dark) */
   --bg-page: var(--graphite-950);
   --bg-surface: var(--graphite-900);
@@ -118,6 +143,8 @@
   /* Шрифти */
   --font-display: 'Unbounded Variable', 'Unbounded Fallback', system-ui, sans-serif;
   --font-body: 'Mulish Variable', 'Mulish Fallback', system-ui, sans-serif;
+  /* Заголовки кейса Atlasona (fr, en). Кирилиці в шрифті немає — для uk кейс бере --font-display (Unbounded) */
+  --font-atlasona: 'Special Gothic Expanded One', 'Unbounded Variable', 'Unbounded Fallback', system-ui, sans-serif;
 
   /* Рух */
   --ease-out-in: cubic-bezier(0.76, 0, 0.24, 1);

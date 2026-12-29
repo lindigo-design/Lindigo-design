@@ -1,0 +1,614 @@
+---
+/**
+ * Слайди 3–6: «Meet Atlas», етапи проєкту (картки 01–03 повільно пливуть), «Про проєкт» і «Проблема» (сова летить).
+ * Рух, що є лише тут (плавання карток, політ сови), — у стилях нижче; зі «зменшити рух» його немає.
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import type { AtlasonaText } from '../../../i18n/atlasona';
+import { rich, lines } from './rich';
+import owlWink from '../../../assets/work/atlasona/owl-wink.png';
+import owlWings from '../../../assets/work/atlasona/owl-wings.png';
+import owlFlying from '../../../assets/work/atlasona/owl-flying.png';
+import appIcon from '../../../assets/work/atlasona/app-icon-phone.png';
+import icInfinity from '../../../assets/work/atlasona/svg/ic-infinity.svg';
+import icSliders from '../../../assets/work/atlasona/svg/ic-sliders.svg';
+import icDiamond from '../../../assets/work/atlasona/svg/ic-diamond.svg';
+
+interface Props {
+  locale: Locale;
+  t: AtlasonaText;
+}
+
+const { locale, t } = Astro.props;
+const problemIcons = [icInfinity, icSliders, icDiamond];
+---
+
+<!-- Meet Atlas -->
+<section class="atl-panel atl-panel--surface atl-atlas">
+  <Image class="atl-atlas__owl" src={owlWink} alt={t.atlas.alt} widths={[240, 380]} sizes="(max-width: 640px) 50vw, 20vw" data-reveal-block />
+  <div class="atl-atlas__body">
+    <p class="atl-label" data-reveal-block>{t.atlas.label}</p>
+    <h2 class="atl-title atl-atlas__title" data-split set:html={lines(t.atlas.title, locale)} />
+    <p class="atl-text" data-reveal-block set:html={rich(t.atlas.text, locale)} />
+    <ul class="atl-pills" data-reveal-row>
+      {t.atlas.pills.map((p, n) => <li class:list={['atl-pill', { 'atl-pill--on': n === 0 }]}>{p}</li>)}
+    </ul>
+  </div>
+</section>
+
+<!-- Етапи проєкту -->
+<section class="atl-panel atl-timeline">
+  <p class="atl-label" data-reveal-block>{t.timeline.label}</p>
+  <h2 class="atl-title atl-timeline__title" data-split set:html={lines(t.timeline.title, locale)} />
+  <ol class="atl-timeline__list" data-reveal-row>
+    {
+      t.timeline.stages.map((s, n) => (
+        <li class="atl-timeline__item">
+          <div class={`atl-stage atl-stage--${n + 1}`}>
+            <span class="atl-stage__num" aria-hidden="true">
+              0{n + 1}
+            </span>
+            <div class="atl-stage__body">
+              <h3 class="atl-stage__name">{s.name}</h3>
+              <ul class="atl-stage__tags">
+                {s.tags.map((tag, k) => <li class:list={['atl-stage__tag', { 'atl-stage__tag--on': k === s.accent }]}>{tag}</li>)}
+              </ul>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<!-- Про проєкт -->
+<section class="atl-panel atl-panel--surface atl-about">
+  <p class="atl-label" data-reveal-block>{t.about.label}</p>
+  <h2 class="atl-title atl-about__title" data-split set:html={lines(t.about.title, locale)} />
+  <ul class="atl-about__cards" data-reveal-row>
+    {
+      t.about.cards.map((c, n) => (
+        <li class:list={['atl-about__card', { 'atl-about__card--on': n === 0 }]}>
+          <h3 class="atl-about__card-title">{c.title}</h3>
+          <p class="atl-about__card-text" set:html={rich(c.text, locale)} />
+        </li>
+      ))
+    }
+  </ul>
+  <div class="atl-about__bottom">
+    <div class="atl-about__left">
+      <Image class="atl-about__owl" src={owlWings} alt={t.about.altOwl} widths={[600, 1200]} sizes="(max-width: 640px) 100vw, 45vw" data-reveal-block />
+      <dl class="atl-about__facts" data-reveal-block>
+        {
+          t.about.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <Image class="atl-about__phone" src={appIcon} alt={t.about.altPhone} widths={[600, 1000, 1600]} sizes="(max-width: 640px) 100vw, 45vw" data-reveal-block />
+  </div>
+</section>
+
+<!-- Проблема -->
+<section class="atl-panel atl-panel--surface atl-problem">
+  <div class="atl-problem__head">
+    <div>
+      <p class="atl-label" data-reveal-block>{t.problem.label}</p>
+      <h2 class="atl-title atl-problem__title" data-split set:html={lines(t.problem.title, locale)} />
+    </div>
+    <div class="atl-problem__owl" data-reveal-block>
+      <Image src={owlFlying} alt="" widths={[370, 741]} sizes="(max-width: 640px) 60vw, 25vw" />
+    </div>
+  </div>
+  <ul class="atl-problem__cards" data-reveal-row>
+    {
+      t.problem.cards.map((c, n) => (
+        <li class="atl-problem__card">
+          <span class="atl-icon atl-icon--coral">
+            <img src={problemIcons[n].src} width={problemIcons[n].width} height={problemIcons[n].height} alt="" />
+          </span>
+          <h3 class="atl-problem__card-title">{c.title}</h3>
+          <p class="atl-problem__card-text" set:html={rich(c.text, locale)} />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  /* ---------- Meet Atlas ---------- */
+  .atl-atlas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    align-items: center;
+    gap: var(--space-64);
+  }
+
+  .atl-atlas__owl {
+    width: 100%;
+    max-width: calc(var(--space-160) * 2);
+    height: auto;
+    justify-self: center;
+  }
+
+  .atl-atlas__body {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-24);
+  }
+
+  .atl-atlas__body .atl-label {
+    margin: 0;
+  }
+
+  .atl-atlas__title :global(.atl-line + .atl-line) {
+    color: var(--atl-volt);
+  }
+
+  /* ---------- Етапи проєкту ---------- */
+  .atl-timeline__title {
+    margin-bottom: var(--space-64);
+  }
+
+  .atl-timeline__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .atl-timeline__item {
+    width: 52%;
+  }
+
+  .atl-timeline__item:nth-child(2) {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(var(--space-32) * -1);
+    margin-left: 48%;
+  }
+
+  .atl-timeline__item:nth-child(3) {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(var(--space-24) * -1);
+    margin-left: 5%;
+  }
+
+  .atl-stage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+    overflow: hidden;
+    padding: var(--space-24) var(--space-32) var(--space-24) 0;
+    border: 1px solid var(--atl-white-12);
+    border-radius: var(--radius-16);
+    background: var(--atl-white-4);
+    backdrop-filter: blur(var(--space-24));
+  }
+
+  .atl-stage--2 {
+    border-color: transparent;
+    background: var(--atl-text-secondary);
+    color: var(--atl-ink);
+  }
+
+  .atl-stage--3 {
+    border-color: transparent;
+    background: var(--atl-volt);
+    color: var(--atl-ink);
+  }
+
+  /* Велика цифра обрізана лівим краєм картки */
+  .atl-stage__num {
+    flex: none;
+    margin-left: calc(var(--space-24) * -1);
+    font-size: var(--text-display-xl);
+    font-weight: 800;
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--text-display-xl--letter-spacing);
+    color: var(--atl-text-secondary);
+  }
+
+  .atl-stage--2 .atl-stage__num {
+    color: var(--atl-mauve);
+  }
+
+  .atl-stage--3 .atl-stage__num {
+    color: var(--atl-ink);
+  }
+
+  .atl-stage__body {
+    display: grid;
+    justify-items: end;
+    gap: var(--space-16);
+  }
+
+  .atl-stage__name {
+    margin: 0;
+    font-size: var(--text-h4);
+    font-weight: 800;
+    line-height: var(--text-h4--line-height);
+    text-transform: uppercase;
+  }
+
+  .atl-stage__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .atl-stage__tag {
+    padding: var(--space-8) var(--space-16);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-full);
+    font-size: var(--text-body-s);
+    font-weight: 600;
+    line-height: var(--text-body-s--line-height);
+    text-transform: uppercase;
+  }
+
+  .atl-stage--1 .atl-stage__tag {
+    border-color: var(--atl-white-12);
+  }
+
+  .atl-stage__tag--on {
+    border-color: var(--atl-volt);
+    background: var(--atl-volt);
+    color: var(--atl-ink);
+  }
+
+  .atl-stage--3 .atl-stage__tag--on {
+    border-color: var(--atl-ink);
+    background: var(--atl-ink);
+    color: var(--atl-volt);
+  }
+
+  /* Картки повільно пливуть, кожна у свій такт (у Figma — блукання на 2 с, на сайті тихіше) */
+  @media (prefers-reduced-motion: no-preference) {
+    .atl-stage {
+      animation: atl-float 7s ease-in-out infinite alternate both;
+    }
+
+    .atl-stage--2 {
+      animation-duration: 8s;
+      animation-delay: -3s;
+    }
+
+    .atl-stage--3 {
+      animation-duration: 9s;
+      animation-delay: -5s;
+    }
+  }
+
+  @keyframes atl-float {
+    from {
+      translate: 0 0;
+    }
+
+    to {
+      translate: var(--space-12) calc(var(--space-16) * -1);
+    }
+  }
+
+  /* ---------- Про проєкт ---------- */
+  .atl-about {
+    padding-bottom: 0;
+  }
+
+  .atl-about__title {
+    margin-bottom: var(--space-48);
+  }
+
+  .atl-about__title :global(.atl-line + .atl-line) {
+    color: var(--atl-violet);
+  }
+
+  .atl-about__cards {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .atl-about__card {
+    padding: var(--space-24) var(--space-28);
+    border-radius: var(--radius-16);
+    background: var(--atl-surface-2);
+  }
+
+  .atl-about__card--on {
+    background: var(--atl-volt);
+    color: var(--atl-ink);
+  }
+
+  .atl-about__card-title {
+    margin: 0 0 var(--space-12);
+    font-family: var(--font-atlasona);
+    font-size: var(--text-h3);
+    font-weight: 400;
+    line-height: var(--text-h3--line-height);
+    color: var(--atl-volt);
+  }
+
+  :lang(uk) .atl-about__card-title {
+    font-family: var(--font-display);
+  }
+
+  .atl-about__card--on .atl-about__card-title {
+    color: var(--atl-ink);
+  }
+
+  .atl-about__card-text {
+    margin: 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--atl-text-secondary);
+  }
+
+  .atl-about__card--on .atl-about__card-text {
+    color: var(--atl-ink);
+  }
+
+  .atl-about__bottom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--space-24);
+  }
+
+  .atl-about__left {
+    display: grid;
+    gap: var(--space-24);
+    padding-bottom: var(--pad-y);
+  }
+
+  .atl-about__owl {
+    width: 90%;
+    height: auto;
+    margin-top: calc(var(--space-40) * -1);
+  }
+
+  .atl-about__facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-24);
+    margin: 0;
+    padding: var(--space-20) var(--space-24);
+    border: 1px solid var(--atl-border);
+    border-radius: var(--radius-12);
+  }
+
+  .atl-about__facts dt {
+    margin-bottom: var(--space-8);
+    font-size: var(--text-label);
+    font-weight: 700;
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--atl-text-tertiary);
+  }
+
+  .atl-about__facts dd {
+    margin: 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  /* Телефон з іконкою — у правому нижньому куті, до самого краю панелі */
+  .atl-about__phone {
+    width: calc(100% + var(--pad-x));
+    max-width: none;
+    height: auto;
+    margin-right: calc(var(--pad-x) * -1);
+  }
+
+  /* ---------- Проблема ---------- */
+  .atl-problem__head {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-40);
+    margin-bottom: var(--space-48);
+  }
+
+  .atl-problem__title :global(.atl-line + .atl-line) {
+    color: var(--atl-volt);
+  }
+
+  .atl-problem__owl :global(img) {
+    display: block;
+    width: 100%;
+    max-width: calc(var(--space-160) * 2.5);
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .atl-problem__owl :global(img) {
+      animation: atl-fly 6s ease-in-out infinite alternate both;
+    }
+  }
+
+  /* Політ сови: невелика петля з нахилом і ледь помітним наближенням */
+  @keyframes atl-fly {
+    0% {
+      translate: 0 0;
+      rotate: 0deg;
+      scale: 1;
+    }
+
+    50% {
+      translate: calc(var(--space-24) * -1) calc(var(--space-12) * -1);
+      rotate: -4deg;
+      scale: 1.05;
+    }
+
+    100% {
+      translate: var(--space-16) var(--space-8);
+      rotate: 3deg;
+      scale: 1;
+    }
+  }
+
+  .atl-problem__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .atl-problem__card {
+    padding: var(--space-28) var(--space-24);
+    border-radius: var(--radius-16);
+    background: var(--atl-night);
+  }
+
+  .atl-icon {
+    display: grid;
+    place-items: center;
+    width: var(--space-40);
+    height: var(--space-40);
+    margin-bottom: var(--space-20);
+    border-radius: 50%;
+  }
+
+  .atl-icon img {
+    width: var(--space-24);
+    height: var(--space-24);
+  }
+
+  .atl-icon--coral {
+    background: var(--atl-coral);
+  }
+
+  .atl-problem__card-title {
+    margin: 0 0 var(--space-16);
+    font-size: var(--text-h5);
+    font-weight: 800;
+    line-height: var(--text-h5--line-height);
+  }
+
+  .atl-problem__card-text {
+    margin: 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--atl-text-secondary);
+  }
+
+  /* ---------- Планшет ---------- */
+  @media (max-width: 1100px) {
+    .atl-atlas {
+      gap: var(--space-40);
+    }
+
+    .atl-timeline__item {
+      width: 70%;
+    }
+
+    .atl-timeline__item:nth-child(2) {
+      margin-left: 30%;
+    }
+
+    .atl-timeline__item:nth-child(3) {
+      margin-left: 0;
+    }
+
+    .atl-about__cards,
+    .atl-problem__cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .atl-stage__num {
+      font-size: var(--text-display-l);
+    }
+  }
+
+  /* ---------- Телефон ---------- */
+  @media (max-width: 640px) {
+    .atl-atlas {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-24);
+    }
+
+    .atl-atlas__owl {
+      max-width: 50%;
+    }
+
+    .atl-timeline__title {
+      margin-bottom: var(--space-40);
+    }
+
+    .atl-timeline__list {
+      gap: var(--space-12);
+    }
+
+    .atl-timeline__item,
+    .atl-timeline__item:nth-child(2),
+    .atl-timeline__item:nth-child(3) {
+      width: 100%;
+      margin: 0;
+    }
+
+    .atl-stage {
+      padding: var(--space-20) var(--space-20) var(--space-20) 0;
+    }
+
+    .atl-stage__num {
+      margin-left: calc(var(--space-12) * -1);
+      font-size: var(--text-h1);
+    }
+
+    .atl-about__bottom {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .atl-about__left {
+      padding-bottom: 0;
+    }
+
+    .atl-about__owl {
+      margin-top: 0;
+    }
+
+    .atl-about__facts {
+      flex-direction: column;
+    }
+
+    .atl-problem__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-24);
+      margin-bottom: var(--space-32);
+    }
+
+    .atl-problem__owl {
+      order: -1;
+      width: 60%;
+      justify-self: end;
+    }
+  }
+
+  /* «Зменшити рух»: нічого не пливе й не летить */
+  @media (prefers-reduced-motion: reduce) {
+    .atl-stage,
+    .atl-problem__owl :global(img) {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,224 @@
+---
+/**
+ * Тіло сторінки кейса Atlasona — окремий шаблон замість тексту з Keystatic (рішення власниці 29.12.2026).
+ * За кейсом на Behance (Figma «Atlasona», сторінка behance 259:3480, зібраний кейс 299:4025).
+ * Шапка, обкладинка, «Інші роботи» й форма — спільні, з CasePage.astro; тут — слайди між обкладинкою й «Іншими роботами».
+ *
+ * Настрій продукту лишається всередині кейса: тло «нічна слива», акцент volt і шрифт заголовків Special Gothic Expanded One
+ * (для uk — Unbounded: у Special Gothic немає кирилиці). Кольори — токени --atl-* у global.css, однакові в обох темах:
+ * усередині кейса завжди темно, зі світлою темою змінюються лише меню, форма й футер.
+ * Тексти — src/i18n/atlasona.ts (редагуються в коді), розмітка кольорів у рядках — rich.ts.
+ */
+import '@fontsource/special-gothic-expanded-one/latin-400.css';
+import '@fontsource/special-gothic-expanded-one/latin-ext-400.css';
+import type { Locale } from '../../../i18n/ui';
+import { atlasonaText } from '../../../i18n/atlasona';
+import Intro from './Intro.astro';
+import Story from './Story.astro';
+import Voices from './Voices.astro';
+import Research from './Research.astro';
+import System from './System.astro';
+import Product from './Product.astro';
+import Summary from './Summary.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = atlasonaText[locale];
+---
+
+<div class="atl">
+  <Intro locale={locale} t={t} />
+  <Story locale={locale} t={t} />
+  <Voices locale={locale} t={t} />
+  <Research locale={locale} t={t} />
+  <System locale={locale} t={t} />
+  <Product locale={locale} t={t} />
+  <Summary locale={locale} t={t} />
+</div>
+
+<script>
+  import '../../../scripts/reveal-in';
+  import '../../../scripts/reveal-row';
+</script>
+
+<style is:global>
+  /*
+   * Спільне для всіх слайдів кейса. Кожен слайд — панель із заокругленими кутами на тлі нічної сливи,
+   * як на Behance; між панелями — 24 (на телефоні 16), увесь кейс — один блок: 120 зверху й знизу (56 на телефоні).
+   */
+  .atl {
+    --pad-y: var(--space-96);
+    --pad-x: var(--space-80);
+    --atl-indent: var(--space-160);
+    /* контур фокусу помітний на темному тлі в обох темах */
+    --border-focus: var(--atl-volt);
+    display: grid;
+    /* minmax(0, 1fr): біжуча стрічка вайрфреймів не розтягує колонку ширше за екран */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+    padding: var(--space-120) var(--gutter);
+    color: var(--atl-text);
+    font-family: var(--font-body);
+  }
+
+  /* Заголовки всередині кейса — кольору свого блоку, а не ролі --heading (у світлій темі вона темна) */
+  .atl :where(h2, h3, h4) {
+    color: inherit;
+  }
+
+  .atl-panel {
+    position: relative;
+    overflow: hidden;
+    padding: var(--pad-y) var(--pad-x);
+    border-radius: var(--radius-16);
+    background: var(--atl-night);
+  }
+
+  .atl-panel--surface {
+    background: var(--atl-surface-1);
+  }
+
+  .atl-panel--screen {
+    background: var(--atl-screen);
+  }
+
+  .atl-panel--mauve {
+    background: var(--atl-mauve);
+  }
+
+  /* Картинка-слайд на всю ширину (мокапи з власним тлом) */
+  .atl-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-16);
+  }
+
+  .atl-label {
+    margin: 0 0 var(--space-24);
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    font-weight: 700;
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--atl-violet);
+  }
+
+  .atl-title {
+    margin: 0;
+    font-family: var(--font-atlasona);
+    font-size: var(--text-h1);
+    font-weight: 400;
+    line-height: var(--text-h1--line-height);
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--atl-text);
+    text-wrap: balance;
+  }
+
+  /* У Special Gothic немає кирилиці: українською заголовки — Unbounded (рішення власниці) */
+  :lang(uk) .atl .atl-title {
+    font-family: var(--font-display);
+  }
+
+  .atl-line {
+    display: block;
+  }
+
+  /* Другий рядок заголовка зсунуто праворуч, як на слайдах */
+  .atl-title--indent .atl-line + .atl-line {
+    padding-inline-start: var(--atl-indent);
+  }
+
+  .atl-text {
+    margin: 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--atl-text-secondary);
+  }
+
+  .atl-c-v {
+    color: var(--atl-volt);
+  }
+
+  .atl-c-i {
+    color: var(--atl-violet);
+  }
+
+  .atl-c-p {
+    color: var(--atl-pink);
+  }
+
+  .atl-c-e {
+    color: var(--atl-electric);
+  }
+
+  .atl-c-c {
+    color: var(--atl-coral);
+  }
+
+  .atl-c-w {
+    font-weight: 700;
+    color: var(--atl-text);
+  }
+
+  /* Пігулки (теги): обведені, перша — заповнена кольором */
+  .atl-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .atl-pill {
+    padding: var(--space-12) var(--space-20);
+    border: 1px solid var(--atl-white-12);
+    border-radius: var(--radius-full);
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    line-height: var(--text-body-m--line-height);
+    text-transform: uppercase;
+    color: var(--atl-volt);
+  }
+
+  .atl-pill--on {
+    border-color: var(--atl-volt);
+    background: var(--atl-volt);
+    color: var(--atl-ink);
+  }
+
+  @media (max-width: 1100px) {
+    .atl {
+      --pad-y: var(--space-64);
+      --pad-x: var(--space-40);
+      --atl-indent: var(--space-80);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .atl {
+      --pad-y: var(--space-40);
+      --pad-x: var(--space-20);
+      --atl-indent: var(--space-40);
+      gap: var(--space-16);
+      padding-block: var(--space-56);
+    }
+
+    /* Широкий шрифт великими літерами: довгі слова («запам’ятається») на телефоні вміщаються лише в H2 */
+    .atl-title {
+      font-size: var(--text-h2);
+      line-height: var(--text-h2--line-height);
+    }
+
+    .atl-pill {
+      padding: var(--space-8) var(--space-16);
+      font-size: var(--text-body-s);
+    }
+  }
+</style>

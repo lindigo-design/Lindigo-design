@@ -1,0 +1,101 @@
+---
+/** Слайди 12 і 17 («Built for night light», «Built for the makers too»): текст ліворуч, телефон крупним планом праворуч. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Locale } from '../../../i18n/ui';
+import { rich, lines } from './rich';
+
+interface Props {
+  locale: Locale;
+  label: string;
+  title: [string, string];
+  text: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+const { locale, label, title, text, image, alt } = Astro.props;
+---
+
+<section class="atl-panel atl-feature">
+  <div class="atl-feature__body">
+    <p class="atl-label" data-reveal-block>{label}</p>
+    <h2 class="atl-title atl-title--indent" data-split set:html={lines(title, locale)} />
+    <p class="atl-text atl-feature__text" data-reveal-block set:html={rich(text, locale)} />
+  </div>
+  <div class="atl-feature__media" data-reveal-block>
+    <Image src={image} alt={alt} widths={[640, 1297]} sizes="(max-width: 640px) 100vw, 50vw" />
+  </div>
+</section>
+
+<style>
+  .atl-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--space-48);
+    padding: 0;
+  }
+
+  /* У половині ширини заголовок H1 широким шрифтом не вміщається — тут H2, зсув другого рядка менший */
+  .atl-feature :global(.atl-title) {
+    --atl-indent: var(--space-80);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+  }
+
+  .atl-feature__body {
+    padding: var(--pad-y) 0 var(--pad-y) var(--pad-x);
+  }
+
+  .atl-feature :global(.atl-line + .atl-line) {
+    color: var(--atl-volt);
+  }
+
+  .atl-feature__text {
+    max-width: calc(var(--space-160) * 2.5);
+    margin: var(--space-56) 0 0 var(--space-80);
+  }
+
+  .atl-feature__media {
+    overflow: hidden;
+    border-radius: var(--radius-16);
+  }
+
+  .atl-feature__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 1100px) {
+    .atl-feature__text {
+      margin-left: 0;
+    }
+
+    .atl-feature :global(.atl-title) {
+      font-size: var(--text-h3);
+      line-height: var(--text-h3--line-height);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .atl-feature {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-24);
+    }
+
+    .atl-feature__body {
+      padding: var(--space-24) var(--pad-x) 0;
+    }
+
+    .atl-feature :global(.atl-title) {
+      --atl-indent: var(--space-40);
+    }
+
+    .atl-feature__text {
+      max-width: none;
+      margin: var(--space-24) 0 0;
+    }
+  }
+</style>

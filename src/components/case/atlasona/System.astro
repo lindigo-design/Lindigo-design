@@ -1,0 +1,354 @@
+---
+/**
+ * Слайди 10–12: три телефони, дизайн-система (шрифти й колір) і «Built for night light».
+ * Колір — карусель, як компонент у Figma (314:4789): великий зразок і три наступні по колу змінюються самі.
+ * Кнопка зупиняє зміну; поза екраном і зі «зменшити рух» карусель стоїть. Повна палітра для читачів екрана — списком.
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import type { AtlasonaText } from '../../../i18n/atlasona';
+import Feature from './Feature.astro';
+import threePhones from '../../../assets/work/atlasona/three-phones.jpg';
+import nightPhone from '../../../assets/work/atlasona/night-phone.jpg';
+import atelier from '../../../assets/work/atlasona/svg/atelier.svg?raw';
+import manrope from '../../../assets/work/atlasona/svg/manrope.svg?raw';
+
+interface Props {
+  locale: Locale;
+  t: AtlasonaText;
+}
+
+const { locale, t } = Astro.props;
+const s = t.system;
+
+/** Палітра Atlasona в порядку каруселі з Figma; bg/fg — токени --atl-* */
+const colours = [
+  { name: 'Volt', hex: '#D7F65A', bg: '--atl-volt', fg: '--atl-ink' },
+  { name: 'Night plum', hex: '#140618', bg: '--atl-night', fg: '--atl-text' },
+  { name: 'Violet', hex: '#8B7CF6', bg: '--atl-violet', fg: '--atl-ink' },
+  { name: 'Coral', hex: '#FF6B5E', bg: '--atl-coral', fg: '--atl-ink' },
+  { name: 'Surface', hex: '#1E1626', bg: '--atl-surface-1', fg: '--atl-text' },
+  { name: 'Atlas Blue', hex: '#4353FF', bg: '--atl-electric', fg: '--atl-text' },
+  { name: 'Dusk Pink', hex: '#F7A8D8', bg: '--atl-pink', fg: '--atl-ink' },
+];
+const slot = (k: number) => colours[k % colours.length];
+const swatchStyle = (k: number) => `--sw-bg: var(${slot(k).bg}); --sw-fg: var(${slot(k).fg})`;
+---
+
+<Image class="atl-shot" src={threePhones} alt={t.showcaseAlt} widths={[768, 1352, 2400]} sizes="(max-width: 640px) 100vw, 90vw" data-reveal-block />
+
+<section class="atl-system">
+  <div class="atl-panel atl-panel--surface atl-type" data-reveal-block>
+    <h2 class="atl-label atl-system__label">{s.typography}</h2>
+    <div class="atl-type__specimens">
+      <div class="atl-type__item">
+        <span class="atl-type__atelier" set:html={atelier} />
+        <span class="visually-hidden">Atelier</span>
+        <p class="atl-type__caption">{s.atelier}</p>
+      </div>
+      <div class="atl-type__item">
+        <p class="atl-type__gothic">Special Gothic</p>
+        <p class="atl-type__caption">{s.gothic}</p>
+      </div>
+      <div class="atl-type__item">
+        <span class="atl-type__manrope" set:html={manrope} />
+        <span class="visually-hidden">Manrope</span>
+        <ul class="atl-pills atl-type__weights">
+          {s.weights.map((wgt, n) => <li class:list={['atl-pill', { 'atl-pill--on': n === 3 }]}>{wgt}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="atl-colour" data-atl-colour data-colours={JSON.stringify(colours)} data-reveal-block>
+    <h2 class="visually-hidden">{s.colour}</h2>
+    <ul class="visually-hidden">
+      {colours.map((c) => <li>{c.name} {c.hex}</li>)}
+    </ul>
+    <div class="atl-colour__big atl-swatch" style={swatchStyle(0)} data-slot aria-hidden="true">
+      <span class="atl-label atl-colour__label">{s.colour}</span>
+      <span class="atl-colour__name" data-name>{slot(0).name}</span>
+      <span class="atl-swatch__hex" data-hex>{slot(0).hex}</span>
+    </div>
+    <div class="atl-colour__small" aria-hidden="true">
+      {
+        [1, 2, 3].map((k) => (
+          <div class="atl-swatch" style={swatchStyle(k)} data-slot>
+            <span class="atl-swatch__name" data-name>
+              {slot(k).name}
+            </span>
+            <span class="atl-swatch__hex" data-hex>
+              {slot(k).hex}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+    <button class="atl-colour__toggle" type="button" aria-pressed="false" data-pause={s.pause} data-play={s.play} aria-label={s.pause}>
+      <span class="atl-colour__icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</section>
+
+<Feature locale={locale} label={t.night.label} title={t.night.title} text={t.night.text} image={nightPhone} alt={t.night.alt} />
+
+<script>
+  type Colour = { name: string; hex: string; bg: string; fg: string };
+
+  document.querySelectorAll<HTMLElement>('[data-atl-colour]').forEach((box) => {
+    const colours: Colour[] = JSON.parse(box.dataset.colours || '[]');
+    const slots = Array.from(box.querySelectorAll<HTMLElement>('[data-slot]'));
+    const toggle = box.querySelector<HTMLButtonElement>('.atl-colour__toggle');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let timer = 0;
+    let visible = false;
+    let paused = false;
+
+    const paint = () => {
+      slots.forEach((el, k) => {
+        const c = colours[(index + k) % colours.length];
+        el.style.setProperty('--sw-bg', `var(${c.bg})`);
+        el.style.setProperty('--sw-fg', `var(${c.fg})`);
+        el.querySelector('[data-name]')!.textContent = c.name;
+        el.querySelector('[data-hex]')!.textContent = c.hex;
+      });
+    };
+
+    const update = () => {
+      const run = visible && !paused && !still.matches;
+      if (run && !timer) {
+        timer = window.setInterval(() => {
+          index = (index + 1) % colours.length;
+          paint();
+        }, 3000);
+      } else if (!run && timer) {
+        clearInterval(timer);
+        timer = 0;
+      }
+    };
+
+    toggle?.addEventListener('click', () => {
+      paused = !paused;
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', (paused ? toggle.dataset.play : toggle.dataset.pause) || '');
+      update();
+    });
+
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      update();
+    }).observe(box);
+
+    still.addEventListener('change', update);
+  });
+</script>
+
+<style>
+  .atl-system {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    gap: var(--space-12);
+  }
+
+  /* ---------- Шрифти ---------- */
+  .atl-type {
+    display: grid;
+    align-content: start;
+    padding: var(--space-32);
+  }
+
+  .atl-system__label {
+    color: var(--atl-volt);
+  }
+
+  .atl-type__specimens {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-48);
+    padding: var(--space-48) 0 var(--space-24);
+    text-align: center;
+  }
+
+  .atl-type__item {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-12);
+  }
+
+  .atl-type__atelier {
+    width: 60%;
+    color: var(--atl-volt);
+  }
+
+  .atl-type__manrope {
+    width: calc(var(--space-160) + var(--space-56));
+    color: var(--atl-text-secondary);
+  }
+
+  .atl-type__atelier :global(svg),
+  .atl-type__manrope :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Назва шрифту — самим шрифтом, і українською теж: це зразок шрифту продукту */
+  .atl-type__gothic {
+    margin: 0;
+    font-family: var(--font-atlasona);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    text-transform: uppercase;
+  }
+
+  .atl-type__caption {
+    margin: 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--atl-text-secondary);
+  }
+
+  .atl-type__weights {
+    justify-content: center;
+    margin-top: var(--space-8);
+  }
+
+  /* ---------- Колір ---------- */
+  .atl-colour {
+    position: relative;
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+    gap: var(--space-12);
+  }
+
+  .atl-swatch {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: var(--space-160);
+    padding: var(--space-16);
+    border-radius: var(--radius-16);
+    background: var(--sw-bg);
+    box-shadow: inset 0 0 0 1px var(--atl-border);
+    color: var(--sw-fg);
+    transition:
+      background-color 0.8s var(--ease-reveal),
+      color 0.8s var(--ease-reveal);
+  }
+
+  .atl-colour__big {
+    padding: var(--space-24);
+  }
+
+  .atl-colour__label {
+    margin: 0;
+    color: inherit;
+  }
+
+  .atl-colour__name {
+    font-family: var(--font-atlasona);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .atl-colour__small {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+
+  .atl-swatch__name {
+    font-size: var(--text-label);
+    font-weight: 700;
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .atl-swatch__hex {
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+  }
+
+  /* Пауза / відтворення — коло в правому верхньому куті великого зразка */
+  .atl-colour__toggle {
+    position: absolute;
+    top: var(--space-16);
+    right: var(--space-16);
+    display: grid;
+    place-items: center;
+    width: var(--space-40);
+    height: var(--space-40);
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: var(--atl-night);
+    color: var(--atl-text);
+    cursor: pointer;
+    transition: background-color var(--dur-btn) var(--ease-out-in);
+  }
+
+  .atl-colour__toggle:hover {
+    background: var(--atl-surface-2);
+  }
+
+  /* Дві риски — пауза; трикутник — відтворення */
+  .atl-colour__icon {
+    width: var(--space-12);
+    height: var(--space-12);
+    border-inline: var(--space-4) solid currentColor;
+  }
+
+  .atl-colour__toggle[aria-pressed='true'] .atl-colour__icon {
+    border: 0;
+    background: currentColor;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .atl-colour__toggle {
+      display: none;
+    }
+
+    .atl-swatch {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .atl-system {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .atl-type {
+      padding: var(--space-20);
+    }
+
+    .atl-type__specimens {
+      gap: var(--space-32);
+      padding-top: var(--space-24);
+    }
+
+    .atl-type__atelier {
+      width: 80%;
+    }
+
+    .atl-type__gothic {
+      font-size: var(--text-h4);
+    }
+
+    .atl-swatch {
+      min-height: var(--space-120);
+      padding: var(--space-12);
+    }
+
+    .atl-colour__name {
+      font-size: var(--text-h2);
+    }
+  }
+</style>

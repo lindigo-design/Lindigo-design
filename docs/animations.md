@@ -95,6 +95,10 @@
 | [service/ServiceMarquee.astro](../src/components/service/ServiceMarquee.astro) | Дві біжучі стрічки на сторінках послуг, одна вліво, друга вправо | 90 і 130 с | ні |
 | [works/WorksCatalog.astro](../src/components/works/WorksCatalog.astro) | Меню фільтра на телефоні виїжджає знизу (`wc-sheet-in`) | 0,4 с | плавність — так |
 | [Directions.astro](../src/components/Directions.astro) | Стос карток (через `stack-cards.ts`) | — | — |
+| [case/atlasona/Story.astro](../src/components/case/atlasona/Story.astro) | Кейс Atlasona: картки етапів 01–03 повільно пливуть (`atl-float`), сова в «Проблемі» летить (`atl-fly`) | 7–9 с і 6 с, по колу | ні (стоять) |
+| [case/atlasona/Voices.astro](../src/components/case/atlasona/Voices.astro) | Кейс Atlasona: цитати «Знайомо?» дрейфують (`atl-drift`), заголовок проявляється з 0,1 до 1 (`data-reveal-in`) | 9 с по колу; 1,4 с | цитати стоять, проявлення — так |
+| [case/atlasona/Research.astro](../src/components/case/atlasona/Research.astro) | Кейс Atlasona: два ряди вайрфреймів — біжуча стрічка ліворуч (`atl-marquee`) | 90 і 110 с | ні |
+| [case/atlasona/System.astro](../src/components/case/atlasona/System.astro) | Кейс Atlasona: карусель кольорів палітри, зміна кольору кожні 3 с (скрипт у компоненті), кнопка паузи; поза екраном стоїть | 0,8 с на зміну | ні (кнопки немає) |
 
 Ще близько 50 компонентів мають звичайні переходи для наведення й фокусу (колір, лінія, збільшення фото). Вони тут не перелічені.
 
