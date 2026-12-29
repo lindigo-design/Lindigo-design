@@ -74,7 +74,7 @@ const en: AtlasonaText = {
   atlas: {
     label: 'Meet Atlas',
     title: ['Not a search bar.', 'A companion.'],
-    text: 'Atlas starts with a feeling, not a filter. It asks one good question, remembers what mattered, and explains every pick — “because you loved the ceramics workshop”, never “trending now”.',
+    text: 'Atlas starts with a feeling, not a filter. It asks one good question, remembers what mattered, and explains every pick - “because you loved the ceramics workshop”, never “trending now”.',
     pills: ['Conversation-first', 'Picks with reasons', 'Honest memory'],
     alt: 'Atlas, the owl companion with a backpack and a compass, giving a thumbs up',
   },
@@ -93,11 +93,11 @@ const en: AtlasonaText = {
     cards: [
       {
         title: 'The idea',
-        text: 'A marketplace for local experiences — pottery wheels, sunrise walks, six-seat dinners — with Atlas: a companion that starts from how you feel, not what you search.',
+        text: 'A marketplace for local experiences - pottery wheels, sunrise walks, six-seat dinners - with Atlas: a companion that starts from how you feel, not what you search.',
       },
       {
         title: 'The audience',
-        text: 'One marketplace, two sides: people who want a better evening — and the local makers who create them. You’ll meet both later in the case.',
+        text: 'One marketplace, two sides: people who want a better evening - and the local makers who create them. You’ll meet both later in the case.',
       },
       {
         title: 'The context',
@@ -117,14 +117,14 @@ const en: AtlasonaText = {
     title: ['Free time slips away', 'unnoticed.'],
     cards: [
       { title: 'Endless feeds', text: 'Discovery apps optimize for scrolling, not for going. Curiosity gets spent on the couch.' },
-      { title: 'Filter interrogation', text: '“Category? Date? Price?” — but people rarely know what they want. They know how they feel.' },
-      { title: 'Hidden gems stay hidden', text: 'The best of the city — six-seat workshops, sunrise walks — never wins an algorithm built on volume.' },
+      { title: 'Filter interrogation', text: '“Category? Date? Price?” - but people rarely know what they want. They know how they feel.' },
+      { title: 'Hidden gems stay hidden', text: 'The best of the city - six-seat workshops, sunrise walks - never wins an algorithm built on volume.' },
     ],
   },
   voices: {
     title: 'Sounds familiar?',
     quotes: [
-      { text: 'I scroll for 40 minutes — and we end up at the same three bars again.', name: 'Léa, 24, Paris', tone: 'violet' },
+      { text: 'I scroll for 40 minutes - and we end up at the same three bars again.', name: 'Léa, 24, Paris', tone: 'violet' },
       { text: 'Instagram shows me ads. The good stuff in my city stays hidden.', name: 'Marco, 27, Milan', tone: 'dark' },
       { text: 'Big venues are everywhere. The tiny pottery studio? I found it by accident.', name: 'Sofia, 25, Porto', tone: 'dark' },
       { text: 'Planning one evening for four friends takes forty messages and zero decisions.', name: 'Tom, 29, Berlin', tone: 'violet' },
@@ -132,7 +132,7 @@ const en: AtlasonaText = {
       { text: 'I do not want more options. I want one good answer for tonight.', name: 'David, 28, Amsterdam', tone: 'volt' },
       { text: 'A good evening should not feel like a research project.', name: 'Camille, 26', tone: 'violet' },
       { text: 'By the time I hear about something good, the tickets are gone.', name: 'Anna, 23, Kraków', tone: 'dark' },
-      { text: 'I run candle workshops. People love them — they just never find me.', name: 'Marta, 31, workshop host', tone: 'dark' },
+      { text: 'I run candle workshops. People love them - they just never find me.', name: 'Marta, 31, workshop host', tone: 'dark' },
     ],
   },
   feeling: {
@@ -148,11 +148,11 @@ const en: AtlasonaText = {
     title: 'Meet Camille',
     goal: {
       title: 'Goal',
-      items: ['An evening that feels chosen — not scrolled.', 'Booking in minutes, price with no surprises.', 'Keeping the moments that were worth it.'],
+      items: ['An evening that feels chosen - not scrolled.', 'Booking in minutes, price with no surprises.', 'Keeping the moments that were worth it.'],
     },
     frustrations: {
       title: 'Frustrations',
-      items: ['40 minutes of scrolling — still no plan.', 'Group chats that never reach a decision.', 'The best places she hears about too late.'],
+      items: ['40 minutes of scrolling - still no plan.', 'Group chats that never reach a decision.', 'The best places she hears about too late.'],
     },
     motivation: {
       title: 'Motivation',
@@ -163,21 +163,21 @@ const en: AtlasonaText = {
     meta: '29 · Lyon · local explorer',
     alt: 'Portrait of Camille, a smiling young woman with dark curly hair, on an evening street',
     others: [
-      { name: 'Tomás Ribeiro', meta: '34 · digital nomad — new city, three free evenings' },
-      { name: 'Élodie Berger', meta: '41 · ceramicist — the maker side of the marketplace' },
+      { name: 'Tomás Ribeiro', meta: '34 · digital nomad - new city, three free evenings' },
+      { name: 'Élodie Berger', meta: '41 · ceramicist - the maker side of the marketplace' },
     ],
   },
   wireframes: {
     label: 'Wireframes',
     title: ['Turning [[v:curiosity]]', 'into a clear journey.'],
-    lines: ['The wireframes became the foundation', 'for how [[v:Atlasona]] thinks and responds —', '[[v:discover, understand, decide, book, experience, remember.]]'],
+    lines: ['The wireframes became the foundation', 'for how [[v:Atlasona]] thinks and responds -', '[[v:discover, understand, decide, book, experience, remember.]]'],
     alt: 'Lo-fi wireframes of Atlasona: onboarding, home, picks, experience details, booking, plans and memories',
   },
   showcaseAlt: 'Three Atlasona screens on phones: My plans, Léa voted and Plan with Léa',
   system: {
     typography: 'Typography',
-    atelier: 'display — the brand’s handwriting',
-    gothic: 'headings — loud, geometric, uppercase',
+    atelier: 'display - the brand’s handwriting',
+    gothic: 'headings - loud, geometric, uppercase',
     weights: ['Regular', 'Medium', 'Semibold', 'Extrabold'],
     colour: 'Colour',
     pause: 'Pause colours',
@@ -186,7 +186,7 @@ const en: AtlasonaText = {
   night: {
     label: 'Designed for after dark',
     title: ['Built for', '[[v:night light]]'],
-    text: '[[w:Deep plum instead]] of white glare — comfortable on a street at 21:00. [[w:Volt accents work]] like neon signs: they point only to what matters. [[w:One hand, one glance, one tap.]]',
+    text: '[[w:Deep plum instead]] of white glare - comfortable on a street at 21:00. [[w:Volt accents work]] like neon signs: they point only to what matters. [[w:One hand, one glance, one tap.]]',
     alt: 'Close-up of the “For your evening” screen with Atlas’s pick: a photography walk at golden hour',
   },
   screens: {
@@ -195,7 +195,7 @@ const en: AtlasonaText = {
     items: [
       {
         title: 'Get started',
-        text: 'The door into Atlasona: one screen, one promise, one button. Log in and sign-up stay short — the real questions come later, in a friendly form.',
+        text: 'The door into Atlasona: one screen, one promise, one button. Log in and sign-up stay short - the real questions come later, in a friendly form.',
         alt: 'Atlasona splash screen with the owl logo and the line “Make today worth remembering”',
       },
       {
@@ -213,16 +213,16 @@ const en: AtlasonaText = {
   onboarding: {
     label: 'Onboarding',
     title: ['From hello', '[[v:to first picks]]'],
-    text: '[[w:Every ask explains itself.]] [[v:Interests, budget, location]] — each question shows what the user gets for answering, and each has a way out: [[w:skip, browse first]], “I’ll type my area”. [[w:Atlas states]] what it remembers and where to edit it — trust is part of the flow, not a settings page.',
+    text: '[[w:Every ask explains itself.]] [[v:Interests, budget, location]] - each question shows what the user gets for answering, and each has a way out: [[w:skip, browse first]], “I’ll type my area”. [[w:Atlas states]] what it remembers and where to edit it - trust is part of the flow, not a settings page.',
     altPhoto: 'Hands holding a phone with the onboarding screen “Your city is deeper than you think”',
     altScreens: 'Five onboarding screens over an evening city: interests, evenings, budget, location and a book-in-two-taps promise',
   },
   main: {
     label: 'Main screen',
     title: ['[[v:One good answer]]', 'instead of a feed.'],
-    lines: ['One greeting, one question, three picks.', 'No endless scroll to fight —', '[[v:the screen ends where the decision begins.]]'],
+    lines: ['One greeting, one question, three picks.', 'No endless scroll to fight -', '[[v:the screen ends where the decision begins.]]'],
     alts: [
-      'Home screen: “Good evening, Camille” and four moods — Relax, Connect, Learn, Move',
+      'Home screen: “Good evening, Camille” and four moods - Relax, Connect, Learn, Move',
       'Choosing the kind of new: hands-on craft, behind a camera, in the kitchen, city and culture',
       'For your evening: Atlas’s pick and two more options with reasons',
       'Experience details: photography walk at golden hour, host, price and reviews',
@@ -234,27 +234,27 @@ const en: AtlasonaText = {
     plan: {
       label: 'Co-planning',
       title: 'Plan it [[v:together]]',
-      text: 'Send three picks, both vote, book for two. The friend votes in a browser — no app needed. Split payment built in.',
+      text: 'Send three picks, both vote, book for two. The friend votes in a browser - no app needed. Split payment built in.',
       alt: 'Two co-planning screens: Plan with Léa and Léa voted, with a booking for two',
     },
     after: {
       label: 'After the evening',
       title: ['[[v:What stays]]', 'after the evening.'],
-      text: 'Every evening becomes a memory: a photo, a few words, a stamp in the craft passport. Atlas remembers what you loved — and you can see, edit or delete everything it keeps.',
+      text: 'Every evening becomes a memory: a photo, a few words, a stamp in the craft passport. Atlas remembers what you loved - and you can see, edit or delete everything it keeps.',
       alt: 'Three screens: Your memories, the profile with what Atlas remembers, and the map of experiences',
     },
   },
   makers: {
     label: 'Designed for after dark',
     title: ['Built for the', '[[v:makers too]]'],
-    text: '[[w:Atlasona]] is built for small local makers — pottery studios, photo walks, supper clubs. [[w:Every host gets honest math (9% fee, no add-ons),]] a fair start instead of a bottom-of-feed burial, one inbox for all bookings — and a share kit that turns their own poster into new guests.',
+    text: '[[w:Atlasona]] is built for small local makers - pottery studios, photo walks, supper clubs. [[w:Every host gets honest math (9% fee, no add-ons),]] a fair start instead of a bottom-of-feed burial, one inbox for all bookings - and a share kit that turns their own poster into new guests.',
     alt: 'The listing preview for makers: “Pottery for absolute beginners” as the right guest will see it',
     altScreens: 'Maker screens over a pottery studio: dashboard, price and capacity, schedule, cover and a new experience',
   },
   summary: {
     label: 'Result',
     title: 'From a feeling to a booked evening',
-    text: 'Atlasona connects both sides of a local marketplace: people who want a better evening and the makers who create it. Atlas starts from a feeling, explains every pick and remembers only what the person allows. Behind the case are research, structure and a full design system — from wireframes to a clickable prototype.',
+    text: 'Atlasona connects both sides of a local marketplace: people who want a better evening and the makers who create it. Atlas starts from a feeling, explains every pick and remembers only what the person allows. Behind the case are research, structure and a full design system - from wireframes to a clickable prototype.',
     stats: [
       { value: '60+', text: 'hi-fi screens' },
       { value: '3', text: 'picks instead of an endless feed' },
@@ -279,7 +279,7 @@ const fr: AtlasonaText = {
   atlas: {
     label: 'Voici Atlas',
     title: ['Pas une barre de recherche.', 'Un compagnon.'],
-    text: 'Atlas part d’une émotion, pas d’un filtre. Il pose une bonne question, retient ce qui a compté et explique chaque suggestion — « parce que vous avez adoré l’atelier de céramique », jamais « tendance du moment ».',
+    text: 'Atlas part d’une émotion, pas d’un filtre. Il pose une bonne question, retient ce qui a compté et explique chaque suggestion - « parce que vous avez adoré l’atelier de céramique », jamais « tendance du moment ».',
     pills: ['La conversation d’abord', 'Des choix argumentés', 'Une mémoire honnête'],
     alt: 'Atlas, le hibou compagnon avec un sac à dos et une boussole, lève le pouce',
   },
@@ -298,11 +298,11 @@ const fr: AtlasonaText = {
     cards: [
       {
         title: 'L’idée',
-        text: 'Une marketplace d’expériences locales — tour de potier, balades au lever du soleil, dîners à six couverts — avec Atlas, un compagnon qui part de ce que vous ressentez, pas de ce que vous cherchez.',
+        text: 'Une marketplace d’expériences locales - tour de potier, balades au lever du soleil, dîners à six couverts - avec Atlas, un compagnon qui part de ce que vous ressentez, pas de ce que vous cherchez.',
       },
       {
         title: 'Le public',
-        text: 'Une marketplace, deux côtés : ceux qui veulent une meilleure soirée — et les créateurs locaux qui la rendent possible. Vous les rencontrerez tous les deux plus loin.',
+        text: 'Une marketplace, deux côtés : ceux qui veulent une meilleure soirée - et les créateurs locaux qui la rendent possible. Vous les rencontrerez tous les deux plus loin.',
       },
       {
         title: 'Le contexte',
@@ -322,17 +322,17 @@ const fr: AtlasonaText = {
     title: ['Le temps libre file', 'sans qu’on le voie.'],
     cards: [
       { title: 'Des fils sans fin', text: 'Les apps de découverte sont faites pour scroller, pas pour sortir. La curiosité s’épuise sur le canapé.' },
-      { title: 'L’interrogatoire des filtres', text: '« Catégorie ? Date ? Prix ? » — mais on sait rarement ce qu’on veut. On sait ce qu’on ressent.' },
+      { title: 'L’interrogatoire des filtres', text: '« Catégorie ? Date ? Prix ? » - mais on sait rarement ce qu’on veut. On sait ce qu’on ressent.' },
       {
         title: 'Les pépites restent cachées',
-        text: 'Le meilleur de la ville — ateliers de six places, balades au lever du soleil — ne gagne jamais face à un algorithme fondé sur le volume.',
+        text: 'Le meilleur de la ville - ateliers de six places, balades au lever du soleil - ne gagne jamais face à un algorithme fondé sur le volume.',
       },
     ],
   },
   voices: {
     title: 'Ça vous parle ?',
     quotes: [
-      { text: 'Je scrolle pendant 40 minutes — et on finit dans les trois mêmes bars.', name: 'Léa, 24 ans, Paris', tone: 'violet' },
+      { text: 'Je scrolle pendant 40 minutes - et on finit dans les trois mêmes bars.', name: 'Léa, 24 ans, Paris', tone: 'violet' },
       { text: 'Instagram me montre des pubs. Les bonnes adresses de ma ville restent cachées.', name: 'Marco, 27 ans, Milan', tone: 'dark' },
       { text: 'Les grandes salles sont partout. Le petit atelier de poterie ? Je l’ai trouvé par hasard.', name: 'Sofia, 25 ans, Porto', tone: 'dark' },
       { text: 'Organiser une soirée à quatre, c’est quarante messages et zéro décision.', name: 'Tom, 29 ans, Berlin', tone: 'violet' },
@@ -340,7 +340,7 @@ const fr: AtlasonaText = {
       { text: 'Je ne veux pas plus d’options. Je veux une bonne réponse pour ce soir.', name: 'David, 28 ans, Amsterdam', tone: 'volt' },
       { text: 'Une bonne soirée ne devrait pas ressembler à un projet de recherche.', name: 'Camille, 26 ans', tone: 'violet' },
       { text: 'Le temps que j’entende parler d’un bon plan, il n’y a plus de billets.', name: 'Anna, 23 ans, Cracovie', tone: 'dark' },
-      { text: 'J’anime des ateliers de bougies. Les gens adorent — ils ne me trouvent juste jamais.', name: 'Marta, 31 ans, animatrice d’ateliers', tone: 'dark' },
+      { text: 'J’anime des ateliers de bougies. Les gens adorent - ils ne me trouvent juste jamais.', name: 'Marta, 31 ans, animatrice d’ateliers', tone: 'dark' },
     ],
   },
   feeling: {
@@ -356,11 +356,11 @@ const fr: AtlasonaText = {
     title: 'Voici Camille',
     goal: {
       title: 'Objectif',
-      items: ['Une soirée choisie — pas scrollée.', 'Réserver en quelques minutes, sans surprise sur le prix.', 'Garder les moments qui en valaient la peine.'],
+      items: ['Une soirée choisie - pas scrollée.', 'Réserver en quelques minutes, sans surprise sur le prix.', 'Garder les moments qui en valaient la peine.'],
     },
     frustrations: {
       title: 'Frustrations',
-      items: ['40 minutes de scroll — et toujours pas de plan.', 'Des discussions de groupe qui n’aboutissent jamais.', 'Les meilleures adresses, elle les découvre trop tard.'],
+      items: ['40 minutes de scroll - et toujours pas de plan.', 'Des discussions de groupe qui n’aboutissent jamais.', 'Les meilleures adresses, elle les découvre trop tard.'],
     },
     motivation: {
       title: 'Motivation',
@@ -371,8 +371,8 @@ const fr: AtlasonaText = {
     meta: '29 ans · Lyon · exploratrice de sa ville',
     alt: 'Portrait de Camille, une jeune femme souriante aux cheveux bruns bouclés, dans une rue le soir',
     others: [
-      { name: 'Tomás Ribeiro', meta: '34 ans · nomade digital — nouvelle ville, trois soirées libres' },
-      { name: 'Élodie Berger', meta: '41 ans · céramiste — le côté créateurs de la marketplace' },
+      { name: 'Tomás Ribeiro', meta: '34 ans · nomade digital - nouvelle ville, trois soirées libres' },
+      { name: 'Élodie Berger', meta: '41 ans · céramiste - le côté créateurs de la marketplace' },
     ],
   },
   wireframes: {
@@ -388,8 +388,8 @@ const fr: AtlasonaText = {
   showcaseAlt: 'Trois écrans Atlasona sur téléphone : My plans, Léa voted et Plan with Léa',
   system: {
     typography: 'Typographie',
-    atelier: 'display — l’écriture de la marque',
-    gothic: 'titres — affirmés, géométriques, en capitales',
+    atelier: 'display - l’écriture de la marque',
+    gothic: 'titres - affirmés, géométriques, en capitales',
     weights: ['Regular', 'Medium', 'Semibold', 'Extrabold'],
     colour: 'Couleurs',
     pause: 'Mettre les couleurs en pause',
@@ -398,7 +398,7 @@ const fr: AtlasonaText = {
   night: {
     label: 'Pensé pour la nuit',
     title: ['Conçu pour', '[[v:la lumière du soir]]'],
-    text: '[[w:Un prune profond plutôt qu’un blanc éblouissant]] — confortable dans la rue à 21 h. [[w:Les accents volt agissent]] comme des enseignes au néon : ils ne montrent que l’essentiel. [[w:Une main, un regard, un geste.]]',
+    text: '[[w:Un prune profond plutôt qu’un blanc éblouissant]] - confortable dans la rue à 21 h. [[w:Les accents volt agissent]] comme des enseignes au néon : ils ne montrent que l’essentiel. [[w:Une main, un regard, un geste.]]',
     alt: 'Gros plan sur l’écran « For your evening » avec le choix d’Atlas : une balade photo à l’heure dorée',
   },
   screens: {
@@ -407,7 +407,7 @@ const fr: AtlasonaText = {
     items: [
       {
         title: 'Commencer',
-        text: 'La porte d’entrée d’Atlasona : un écran, une promesse, un bouton. Connexion et inscription restent courtes — les vraies questions arrivent plus tard, avec bienveillance.',
+        text: 'La porte d’entrée d’Atlasona : un écran, une promesse, un bouton. Connexion et inscription restent courtes - les vraies questions arrivent plus tard, avec bienveillance.',
         alt: 'Écran de démarrage d’Atlasona avec le logo hibou et la phrase « Make today worth remembering »',
       },
       {
@@ -425,16 +425,16 @@ const fr: AtlasonaText = {
   onboarding: {
     label: 'Onboarding',
     title: ['Du bonjour', '[[v:aux premières suggestions]]'],
-    text: '[[w:Chaque demande s’explique.]] [[v:Centres d’intérêt, budget, localisation]] — chaque question montre ce que l’on gagne à répondre, et chacune a une porte de sortie : [[w:passer, explorer d’abord]], « je saisis mon quartier ». [[w:Atlas indique]] ce qu’il retient et où le modifier — la confiance fait partie du parcours, pas d’une page de réglages.',
+    text: '[[w:Chaque demande s’explique.]] [[v:Centres d’intérêt, budget, localisation]] - chaque question montre ce que l’on gagne à répondre, et chacune a une porte de sortie : [[w:passer, explorer d’abord]], « je saisis mon quartier ». [[w:Atlas indique]] ce qu’il retient et où le modifier - la confiance fait partie du parcours, pas d’une page de réglages.',
     altPhoto: 'Des mains tiennent un téléphone avec l’écran d’onboarding « Your city is deeper than you think »',
     altScreens: 'Cinq écrans d’onboarding sur fond de ville le soir : centres d’intérêt, soirées, budget, localisation et réservation en deux gestes',
   },
   main: {
     label: 'Écran principal',
     title: ['[[v:Une bonne réponse]]', 'plutôt qu’un fil.'],
-    lines: ['Un bonjour, une question, trois suggestions.', 'Pas de scroll sans fin à combattre —', '[[v:l’écran s’arrête là où commence la décision.]]'],
+    lines: ['Un bonjour, une question, trois suggestions.', 'Pas de scroll sans fin à combattre -', '[[v:l’écran s’arrête là où commence la décision.]]'],
     alts: [
-      'Écran d’accueil : « Good evening, Camille » et quatre humeurs — Relax, Connect, Learn, Move',
+      'Écran d’accueil : « Good evening, Camille » et quatre humeurs - Relax, Connect, Learn, Move',
       'Choisir le genre de nouveauté : artisanat, photo, cuisine, ville et culture',
       'For your evening : le choix d’Atlas et deux autres options, chacune avec sa raison',
       'Détails d’une expérience : balade photo à l’heure dorée, hôte, prix et avis',
@@ -446,27 +446,27 @@ const fr: AtlasonaText = {
     plan: {
       label: 'Planifier à deux',
       title: 'Planifier [[v:ensemble]]',
-      text: 'Envoyez trois suggestions, votez tous les deux, réservez pour deux. L’ami vote dans son navigateur — sans application. Le paiement partagé est intégré.',
+      text: 'Envoyez trois suggestions, votez tous les deux, réservez pour deux. L’ami vote dans son navigateur - sans application. Le paiement partagé est intégré.',
       alt: 'Deux écrans de planification à deux : Plan with Léa et Léa voted, avec une réservation pour deux',
     },
     after: {
       label: 'Après la soirée',
       title: ['[[v:Ce qui reste]]', 'après la soirée.'],
-      text: 'Chaque soirée devient un souvenir : une photo, quelques mots, un tampon dans le passeport des savoir-faire. Atlas retient ce que vous avez aimé — et vous pouvez voir, modifier ou effacer tout ce qu’il garde.',
+      text: 'Chaque soirée devient un souvenir : une photo, quelques mots, un tampon dans le passeport des savoir-faire. Atlas retient ce que vous avez aimé - et vous pouvez voir, modifier ou effacer tout ce qu’il garde.',
       alt: 'Trois écrans : Your memories, le profil avec ce que retient Atlas et la carte des expériences',
     },
   },
   makers: {
     label: 'Pensé pour la nuit',
     title: ['Conçu aussi', '[[v:pour les créateurs]]'],
-    text: '[[w:Atlasona]] est pensée pour les petits créateurs locaux — ateliers de poterie, balades photo, tables d’hôtes. [[w:Chaque hôte a droit à des comptes honnêtes (9 % de commission, sans frais cachés)]], à un vrai départ au lieu d’être enterré en bas du fil, à une seule messagerie pour toutes les réservations — et à un kit de partage qui transforme sa propre affiche en nouveaux clients.',
+    text: '[[w:Atlasona]] est pensée pour les petits créateurs locaux - ateliers de poterie, balades photo, tables d’hôtes. [[w:Chaque hôte a droit à des comptes honnêtes (9 % de commission, sans frais cachés)]], à un vrai départ au lieu d’être enterré en bas du fil, à une seule messagerie pour toutes les réservations - et à un kit de partage qui transforme sa propre affiche en nouveaux clients.',
     alt: 'L’aperçu d’une annonce pour les créateurs : « Pottery for absolute beginners », tel que le verra la bonne personne',
     altScreens: 'Écrans des créateurs sur fond d’atelier de poterie : tableau de bord, prix et capacité, planning, couverture et nouvelle expérience',
   },
   summary: {
     label: 'Résultat',
     title: 'D’une émotion à une soirée réservée',
-    text: 'Atlasona réunit les deux côtés d’une marketplace locale : ceux qui veulent une meilleure soirée et les créateurs qui la rendent possible. Atlas part d’une émotion, explique chaque suggestion et ne retient que ce que la personne autorise. Derrière ce cas : recherche, architecture et design system complet — des wireframes au prototype cliquable.',
+    text: 'Atlasona réunit les deux côtés d’une marketplace locale : ceux qui veulent une meilleure soirée et les créateurs qui la rendent possible. Atlas part d’une émotion, explique chaque suggestion et ne retient que ce que la personne autorise. Derrière ce cas : recherche, architecture et design system complet - des wireframes au prototype cliquable.',
     stats: [
       { value: '60+', text: 'écrans haute fidélité' },
       { value: '3', text: 'suggestions au lieu d’un fil sans fin' },
@@ -482,7 +482,7 @@ const fr: AtlasonaText = {
 const uk: AtlasonaText = {
   intro: {
     title: ['Нехай сьогодні', 'запам’ятається'],
-    lead: '[[p:Atlasona]] — маркетплейс вражень {owl}, який починає з того, [[v:що ви відчуваєте]]. Ми продумали {pill} [[e:кожне питання]], [[p:кожну причину]], [[c:кожне нагадування]]. І допомагаємо провести цей день добре.',
+    lead: '[[p:Atlasona]] - маркетплейс вражень {owl}, який починає з того, [[v:що ви відчуваєте]]. Ми продумали {pill} [[e:кожне питання]], [[p:кожну причину]], [[c:кожне нагадування]]. І допомагаємо провести цей день добре.',
     pill: 'ваш компаньйон',
     overlay: 'Найкраще у вашому місті ніколи не потрапляє у великі добірки. Воно живе в Atlasona.',
     altPhones: 'Екрани онбордингу Atlasona на чотирьох телефонах',
@@ -491,7 +491,7 @@ const uk: AtlasonaText = {
   atlas: {
     label: 'Знайомтеся: Atlas',
     title: ['Не пошуковий рядок.', 'Компаньйон.'],
-    text: 'Atlas починає з відчуття, а не з фільтра. Він ставить одне влучне питання, пам’ятає, що було важливим, і пояснює кожну пропозицію — «бо вам сподобався майстер-клас із кераміки», а не «зараз у тренді».',
+    text: 'Atlas починає з відчуття, а не з фільтра. Він ставить одне влучне питання, пам’ятає, що було важливим, і пояснює кожну пропозицію - «бо вам сподобався майстер-клас із кераміки», а не «зараз у тренді».',
     pills: ['Спершу розмова', 'Вибір з поясненням', 'Чесна пам’ять'],
     alt: 'Atlas, сова-компаньйон з рюкзаком і компасом, показує великий палець',
   },
@@ -510,11 +510,11 @@ const uk: AtlasonaText = {
     cards: [
       {
         title: 'Ідея',
-        text: 'Маркетплейс локальних вражень — гончарний круг, прогулянки на світанку, вечері на шість гостей — з Atlas: компаньйоном, який починає з того, що ви відчуваєте, а не з того, що шукаєте.',
+        text: 'Маркетплейс локальних вражень - гончарний круг, прогулянки на світанку, вечері на шість гостей - з Atlas: компаньйоном, який починає з того, що ви відчуваєте, а не з того, що шукаєте.',
       },
       {
         title: 'Аудиторія',
-        text: 'Один маркетплейс, дві сторони: люди, які хочуть кращого вечора, — і локальні майстри, які його створюють. Далі в кейсі ви познайомитеся з обома.',
+        text: 'Один маркетплейс, дві сторони: люди, які хочуть кращого вечора, - і локальні майстри, які його створюють. Далі в кейсі ви познайомитеся з обома.',
       },
       {
         title: 'Контекст',
@@ -534,25 +534,25 @@ const uk: AtlasonaText = {
     title: ['Вільний час спливає', 'непомітно.'],
     cards: [
       { title: 'Нескінченні стрічки', text: 'Застосунки для пошуку розваг створені для прокрутки, а не для того, щоб кудись піти. Цікавість витрачається на дивані.' },
-      { title: 'Допит фільтрами', text: '«Категорія? Дата? Ціна?» — але люди рідко знають, чого хочуть. Вони знають, що відчувають.' },
+      { title: 'Допит фільтрами', text: '«Категорія? Дата? Ціна?» - але люди рідко знають, чого хочуть. Вони знають, що відчувають.' },
       {
         title: 'Перлини лишаються схованими',
-        text: 'Найкраще в місті — майстер-класи на шість місць, прогулянки на світанку — ніколи не перемагає алгоритм, побудований на обсягах.',
+        text: 'Найкраще в місті - майстер-класи на шість місць, прогулянки на світанку - ніколи не перемагає алгоритм, побудований на обсягах.',
       },
     ],
   },
   voices: {
     title: 'Знайомо?',
     quotes: [
-      { text: 'Я гортаю 40 хвилин — і ми знову опиняємося в тих самих трьох барах.', name: 'Леа, 24, Париж', tone: 'violet' },
+      { text: 'Я гортаю 40 хвилин - і ми знову опиняємося в тих самих трьох барах.', name: 'Леа, 24, Париж', tone: 'violet' },
       { text: 'Instagram показує мені рекламу. Найцікавіше в моєму місті лишається схованим.', name: 'Марко, 27, Мілан', tone: 'dark' },
       { text: 'Великі заклади всюди. А маленьку гончарну студію я знайшла випадково.', name: 'Софія, 25, Порту', tone: 'dark' },
-      { text: 'Спланувати вечір на чотирьох — це сорок повідомлень і нуль рішень.', name: 'Том, 29, Берлін', tone: 'violet' },
+      { text: 'Спланувати вечір на чотирьох - це сорок повідомлень і нуль рішень.', name: 'Том, 29, Берлін', tone: 'violet' },
       { text: 'Я весь час зберігаю місця. Побувала хіба що у двох.', name: 'Ніна, 22, Відень', tone: 'dark' },
       { text: 'Мені не треба більше варіантів. Мені потрібна одна добра відповідь на сьогоднішній вечір.', name: 'Давид, 28, Амстердам', tone: 'volt' },
       { text: 'Хороший вечір не має бути схожим на дослідницький проєкт.', name: 'Камілла, 26', tone: 'violet' },
       { text: 'Поки я дізнаюся про щось хороше, квитків уже немає.', name: 'Анна, 23, Краків', tone: 'dark' },
-      { text: 'Я проводжу майстер-класи зі свічок. Людям подобається — от тільки мене ніхто не знаходить.', name: 'Марта, 31, ведуча майстер-класів', tone: 'dark' },
+      { text: 'Я проводжу майстер-класи зі свічок. Людям подобається - от тільки мене ніхто не знаходить.', name: 'Марта, 31, ведуча майстер-класів', tone: 'dark' },
     ],
   },
   feeling: {
@@ -572,7 +572,7 @@ const uk: AtlasonaText = {
     },
     frustrations: {
       title: 'Що дратує',
-      items: ['40 хвилин прокрутки — а плану досі немає.', 'Групові чати, де ніхто ні до чого не доходить.', 'Про найкращі місця вона дізнається запізно.'],
+      items: ['40 хвилин прокрутки - а плану досі немає.', 'Групові чати, де ніхто ні до чого не доходить.', 'Про найкращі місця вона дізнається запізно.'],
     },
     motivation: {
       title: 'Мотивація',
@@ -581,10 +581,10 @@ const uk: AtlasonaText = {
     },
     name: 'Камілла Моро',
     meta: '29 · Ліон · дослідниця свого міста',
-    alt: 'Портрет Камілли — усміхненої молодої жінки з темним кучерявим волоссям на вечірній вулиці',
+    alt: 'Портрет Камілли - усміхненої молодої жінки з темним кучерявим волоссям на вечірній вулиці',
     others: [
-      { name: 'Томаш Рібейру', meta: '34 · цифровий кочівник — нове місто, три вільні вечори' },
-      { name: 'Елоді Берже', meta: '41 · керамістка — сторона майстрів у маркетплейсі' },
+      { name: 'Томаш Рібейру', meta: '34 · цифровий кочівник - нове місто, три вільні вечори' },
+      { name: 'Елоді Берже', meta: '41 · керамістка - сторона майстрів у маркетплейсі' },
     ],
   },
   wireframes: {
@@ -596,8 +596,8 @@ const uk: AtlasonaText = {
   showcaseAlt: 'Три екрани Atlasona на телефонах: My plans, Léa voted і Plan with Léa',
   system: {
     typography: 'Типографіка',
-    atelier: 'display — почерк бренду',
-    gothic: 'заголовки — гучні, геометричні, великими літерами',
+    atelier: 'display - почерк бренду',
+    gothic: 'заголовки - гучні, геометричні, великими літерами',
     weights: ['Regular', 'Medium', 'Semibold', 'Extrabold'],
     colour: 'Колір',
     pause: 'Зупинити зміну кольорів',
@@ -606,7 +606,7 @@ const uk: AtlasonaText = {
   night: {
     label: 'Дизайн для темряви',
     title: ['Створено для', '[[v:вечірнього світла]]'],
-    text: '[[w:Глибокий сливовий замість сліпучого білого]] — комфортно на вулиці о 21:00. [[w:Акценти кольору volt працюють]] як неонові вивіски: показують лише головне. [[w:Одна рука, один погляд, один дотик.]]',
+    text: '[[w:Глибокий сливовий замість сліпучого білого]] - комфортно на вулиці о 21:00. [[w:Акценти кольору volt працюють]] як неонові вивіски: показують лише головне. [[w:Одна рука, один погляд, один дотик.]]',
     alt: 'Великий план екрана «For your evening» з вибором Atlas: фотопрогулянка в золоту годину',
   },
   screens: {
@@ -615,17 +615,17 @@ const uk: AtlasonaText = {
     items: [
       {
         title: 'Початок',
-        text: 'Двері в Atlasona: один екран, одна обіцянка, одна кнопка. Вхід і реєстрація короткі — справжні питання з’являться пізніше, у дружній формі.',
+        text: 'Двері в Atlasona: один екран, одна обіцянка, одна кнопка. Вхід і реєстрація короткі - справжні питання з’являться пізніше, у дружній формі.',
         alt: 'Стартовий екран Atlasona з логотипом-совою і фразою «Make today worth remembering»',
       },
       {
         title: 'Вхід',
-        text: 'Одне поле, один дотик — і ви знову тут. Вхід через Apple і Google для тих, хто не любить паролі.',
+        text: 'Одне поле, один дотик - і ви знову тут. Вхід через Apple і Google для тих, хто не любить паролі.',
         alt: 'Екран Welcome back: пошта, пароль і вхід через Apple або Google',
       },
       {
         title: 'Створення акаунта',
-        text: 'Коротка форма з підказками до пароля просто під час введення і без сюрпризів. Обіцянка приватності — частина сценарію, а не посилання у футері.',
+        text: 'Коротка форма з підказками до пароля просто під час введення і без сюрпризів. Обіцянка приватності - частина сценарію, а не посилання у футері.',
         alt: 'Форма Create your account з підказками до пароля й обіцянкою приватності',
       },
     ],
@@ -633,16 +633,16 @@ const uk: AtlasonaText = {
   onboarding: {
     label: 'Онбординг',
     title: ['Від привітання', '[[v:до перших пропозицій]]'],
-    text: '[[w:Кожне запитання пояснює себе.]] [[v:Інтереси, бюджет, локація]] — кожне питання показує, що людина отримає за відповідь, і в кожного є вихід: [[w:пропустити, спершу подивитися]], «я введу свій район». [[w:Atlas каже]], що саме пам’ятає і де це змінити, — довіра стає частиною сценарію, а не сторінкою налаштувань.',
+    text: '[[w:Кожне запитання пояснює себе.]] [[v:Інтереси, бюджет, локація]] - кожне питання показує, що людина отримає за відповідь, і в кожного є вихід: [[w:пропустити, спершу подивитися]], «я введу свій район». [[w:Atlas каже]], що саме пам’ятає і де це змінити, - довіра стає частиною сценарію, а не сторінкою налаштувань.',
     altPhoto: 'Руки тримають телефон з екраном онбордингу «Your city is deeper than you think»',
     altScreens: 'П’ять екранів онбордингу на тлі вечірнього міста: інтереси, вечори, бюджет, локація й бронювання у два дотики',
   },
   main: {
     label: 'Головний екран',
     title: ['[[v:Одна добра відповідь]]', 'замість стрічки.'],
-    lines: ['Одне привітання, одне питання, три пропозиції.', 'Жодної нескінченної прокрутки —', '[[v:екран закінчується там, де починається рішення.]]'],
+    lines: ['Одне привітання, одне питання, три пропозиції.', 'Жодної нескінченної прокрутки -', '[[v:екран закінчується там, де починається рішення.]]'],
     alts: [
-      'Головний екран: «Good evening, Camille» і чотири настрої — Relax, Connect, Learn, Move',
+      'Головний екран: «Good evening, Camille» і чотири настрої - Relax, Connect, Learn, Move',
       'Вибір, чого нового спробувати: ремесло, фото, кухня, місто й культура',
       'For your evening: вибір Atlas і ще два варіанти, кожен з поясненням',
       'Деталі враження: фотопрогулянка в золоту годину, ведучий, ціна й відгуки',
@@ -654,34 +654,34 @@ const uk: AtlasonaText = {
     plan: {
       label: 'Спільне планування',
       title: 'Плануйте [[v:разом]]',
-      text: 'Надішліть три пропозиції, проголосуйте вдвох, забронюйте на двох. Друг голосує в браузері — застосунок не потрібен. Оплату можна розділити одразу.',
+      text: 'Надішліть три пропозиції, проголосуйте вдвох, забронюйте на двох. Друг голосує в браузері - застосунок не потрібен. Оплату можна розділити одразу.',
       alt: 'Два екрани спільного планування: Plan with Léa і Léa voted, з бронюванням на двох',
     },
     after: {
       label: 'Після вечора',
       title: ['[[v:Що лишається]]', 'після вечора.'],
-      text: 'Кожен вечір стає спогадом: фото, кілька слів, штамп у паспорті майстерності. Atlas пам’ятає, що вам сподобалося, — і все, що він зберігає, можна переглянути, змінити або видалити.',
+      text: 'Кожен вечір стає спогадом: фото, кілька слів, штамп у паспорті майстерності. Atlas пам’ятає, що вам сподобалося, - і все, що він зберігає, можна переглянути, змінити або видалити.',
       alt: 'Три екрани: Your memories, профіль із тим, що пам’ятає Atlas, і мапа вражень',
     },
   },
   makers: {
     label: 'Дизайн для темряви',
     title: ['Створено також', '[[v:для майстрів]]'],
-    text: '[[w:Atlasona]] створено для маленьких локальних майстрів — гончарних студій, фотопрогулянок, домашніх вечер. [[w:Кожен господар отримує чесну математику (комісія 9 %, без доплат)]], справедливий старт замість місця в самому низу стрічки, одну скриньку для всіх бронювань — і набір для поширення, який перетворює його власну афішу на нових гостей.',
-    alt: 'Попередній перегляд оголошення для майстрів: «Pottery for absolute beginners» — так його побачить потрібна людина',
+    text: '[[w:Atlasona]] створено для маленьких локальних майстрів - гончарних студій, фотопрогулянок, домашніх вечер. [[w:Кожен господар отримує чесну математику (комісія 9 %, без доплат)]], справедливий старт замість місця в самому низу стрічки, одну скриньку для всіх бронювань - і набір для поширення, який перетворює його власну афішу на нових гостей.',
+    alt: 'Попередній перегляд оголошення для майстрів: «Pottery for absolute beginners» - так його побачить потрібна людина',
     altScreens: 'Екрани для майстрів на тлі гончарної студії: панель, ціна й місткість, розклад, обкладинка і нове враження',
   },
   summary: {
     label: 'Результат',
     title: 'Від відчуття до заброньованого вечора',
-    text: 'Atlasona поєднує дві сторони локального маркетплейсу: людей, які хочуть кращого вечора, і майстрів, які його створюють. Atlas починає з відчуття, пояснює кожну пропозицію і пам’ятає лише те, що дозволила людина. За кейсом — дослідження, структура й повна дизайн-система: від вайрфреймів до клікабельного прототипу.',
+    text: 'Atlasona поєднує дві сторони локального маркетплейсу: людей, які хочуть кращого вечора, і майстрів, які його створюють. Atlas починає з відчуття, пояснює кожну пропозицію і пам’ятає лише те, що дозволила людина. За кейсом - дослідження, структура й повна дизайн-система: від вайрфреймів до клікабельного прототипу.',
     stats: [
       { value: '60+', text: 'hi-fi екранів' },
       { value: '3', text: 'пропозиції замість нескінченної стрічки' },
       { value: '9 %', text: 'чесна комісія для майстрів, без доплат' },
       { value: '2', text: 'сторони маркетплейсу: гості й майстри' },
     ],
-    note: 'Atlasona — навчальний проєкт. Імена, місця й ціни в інтерфейсі вигадані.',
+    note: 'Atlasona - навчальний проєкт. Імена, місця й ціни в інтерфейсі вигадані.',
     altOwl: 'Сова Atlas показує великий палець',
     altPhones: 'Екрани Craft passport і «How was the photography walk?»',
   },

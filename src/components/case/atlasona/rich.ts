@@ -2,7 +2,7 @@
  * Тексти кейса Atlasona (src/i18n/atlasona.ts) → HTML для set:html.
  * [[v:…]] volt, [[i:…]] violet, [[p:…]] pink, [[e:…]] electric, [[c:…]] coral, [[w:…]] білий жирніший.
  * Ще ставить нерозривні пробіли: французька типографіка (перед ; ! ? : », після «, перед %),
- * перед тире, після однолітерних слів в українській і перед останнім словом (щоб воно не лишалося саме в рядку).
+ * перед тире (і перед дефісом-тире « - »), після однолітерних слів в українській і перед останнім словом (щоб воно не лишалося саме в рядку).
  */
 import type { Locale } from '../../../i18n/ui';
 
@@ -20,7 +20,7 @@ export function typo(text: string, locale: Locale, { last = true } = {}): string
       .replace(/« /g, `«${NBSP}`);
   }
   if (locale === 'uk') s = s.replace(/(^|[\s(«])([ізвуайоІЗВУАЙО]) /g, `$1$2${NBSP}`);
-  s = s.replace(/(\d) %/g, `$1${NNBSP}%`).replace(/ —/g, `${NBSP}—`);
+  s = s.replace(/(\d) %/g, `$1${NNBSP}%`).replace(/ —/g, `${NBSP}—`).replace(/ - /g, `${NBSP}- `).replace(/ -$/g, `${NBSP}-`);
   if (last) s = s.replace(/ (\S+)$/, `${NBSP}$1`);
   return s;
 }
