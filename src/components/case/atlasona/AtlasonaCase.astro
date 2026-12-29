@@ -42,6 +42,7 @@ const t = atlasonaText[locale];
 <script>
   import '../../../scripts/reveal-in';
   import '../../../scripts/reveal-row';
+  import './fit-lines';
 </script>
 
 <style is:global>
@@ -109,6 +110,8 @@ const t = atlasonaText[locale];
   }
 
   .atl-title {
+    min-width: 0;
+    max-width: 100%;
     margin: 0;
     font-family: var(--font-atlasona);
     font-size: var(--text-h1);
