@@ -50,7 +50,7 @@ const s = t.summary;
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     align-items: center;
-    column-gap: var(--space-48);
+    column-gap: var(--space-120);
     row-gap: 0;
     padding-bottom: 0;
     gap: var(--space-48);
@@ -145,9 +145,11 @@ const s = t.summary;
     padding: var(--space-40) 0 var(--pad-y);
   }
 
+  /* Телефони трохи менші за колонку, притиснуті до правого краю */
   .atl-summary__media :global(img) {
     display: block;
-    width: 100%;
+    width: 85%;
+    margin-inline-start: auto;
     height: auto;
   }
 
@@ -166,6 +168,10 @@ const s = t.summary;
 
     .atl-summary__media {
       max-width: calc(var(--space-160) * 4);
+    }
+
+    .atl-summary__media :global(img) {
+      width: 100%;
     }
   }
 

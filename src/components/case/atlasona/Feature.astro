@@ -20,10 +20,8 @@ const { locale, label, title, text, image, alt } = Astro.props;
 <section class="atl-panel atl-feature">
   <div class="atl-feature__body">
     <p class="atl-label" data-reveal-block>{label}</p>
-    <div class="atl-feature__fit">
-      <h2 class="atl-title atl-title--indent" data-split set:html={lines(title, locale)} />
-      <p class="atl-text atl-feature__text" data-reveal-block set:html={rich(text, locale)} />
-    </div>
+    <h2 class="atl-title atl-title--indent" data-split set:html={lines(title, locale)} />
+    <p class="atl-text atl-feature__text" data-reveal-block set:html={rich(text, locale)} />
   </div>
   <div class="atl-feature__media" data-reveal-block>
     <Image src={image} alt={alt} widths={[640, 1297]} sizes="(max-width: 640px) 100vw, 50vw" />
@@ -54,21 +52,10 @@ const { locale, label, title, text, image, alt } = Astro.props;
     color: var(--atl-volt);
   }
 
-  /*
-   * Абзац — завширшки з другий рядок заголовка («makers too», «pour les créateurs»), вирівняний по ширині.
-   * Ширину обгортки задає заголовок: contain: inline-size не дає абзацу її розтягувати.
-   */
-  .atl-feature__fit {
-    --atl-indent: var(--space-80);
-    width: fit-content;
-    max-width: 100%;
-  }
-
+  /* Абзац однакової ширини в усіх слайдах-«фічах» і онбордингу, вирівняний ліворуч */
   .atl-feature__text {
-    contain: inline-size;
-    margin: var(--space-56) 0 0 var(--atl-indent);
-    text-align: justify;
-    hyphens: auto;
+    max-width: calc(var(--space-56) * 10);
+    margin: var(--space-56) 0 0 var(--space-80);
   }
 
   .atl-feature__media {
@@ -99,20 +86,13 @@ const { locale, label, title, text, image, alt } = Astro.props;
       padding: var(--space-24) var(--pad-x) 0;
     }
 
-    .atl-feature__fit,
     .atl-feature :global(.atl-title) {
       --atl-indent: var(--space-40);
     }
 
-    /* На телефоні заголовок вузький — абзац на всю ширину картки, без вирівнювання по ширині */
-    .atl-feature__fit {
-      width: auto;
-    }
-
     .atl-feature__text {
-      contain: none;
+      max-width: none;
       margin: var(--space-24) 0 0;
-      text-align: start;
     }
   }
 </style>
