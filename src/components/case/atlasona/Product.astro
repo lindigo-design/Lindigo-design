@@ -139,10 +139,12 @@ const g = t.together;
     margin: 0;
   }
 
+  /* У картинці телефона справа тінь (~15 %), зліва порожнє поле (~12 %): ховаємо їх у проміжок, щоб текст стояв ближче до телефона */
   .atl-ui__item :global(img) {
     flex: none;
     width: 50%;
     height: auto;
+    margin-inline-end: -6%;
   }
 
   .atl-ui__item--1 {
@@ -165,6 +167,10 @@ const g = t.together;
 
   .atl-ui__item--1 :global(img) {
     width: 43%;
+  }
+
+  .atl-ui__item--3 :global(img) {
+    margin-inline: -5% 0;
   }
 
   .atl-ui__name {
@@ -322,6 +328,7 @@ const g = t.together;
     .atl-ui__item :global(img),
     .atl-ui__item--1 :global(img) {
       width: 40%;
+      margin-inline: 0 -5%;
     }
 
     .atl-onb__text {
