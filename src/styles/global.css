@@ -128,7 +128,7 @@
   --gth-error: #904a41; /* Schemes/Error — текст чипа «Most likely» */
   --gth-ink-pill: #171a14e6; /* темна «пігулка» поверх фото (Garden) */
   --aspect-gth-garden: 1260 / 1308; /* картки слайда Garden (фото лаванди й телефон) */
-  --aspect-gth-photo-phone: 4 / 3; /* фото-картки Problem і Solution на телефоні */
+  --aspect-gth-photo-phone: 4 / 3; /* фото-картка Problem на телефоні */
   /* gth-b */
   --gth-secondary: #56624a; /* Schemes/Secondary — списки персони (Personas) */
   --gth-error-ink: #73342c; /* Schemes/On Error Container — іконка «Frustrations» */
