@@ -33,7 +33,15 @@ export interface ServicesText {
     /** Поки немає тексту рішення: показуємо назву напряму і цей рядок */
     pending: string;
   };
-  projects: { eyebrow: string; title: string; all: string; items: { slug: ProjectSlug; caption: string }[] };
+  projects: {
+    eyebrow: string;
+    title: string;
+    all: string;
+    /** Кнопка в картці при наведенні */
+    view: string;
+    /** caption — назва посилання для скрінрідера; tags, name, text — опис при наведенні (Figma «Картка кейсу · стрічка», 260:24749) */
+    items: { slug: ProjectSlug; caption: string; tags: string; name: string; text: string }[];
+  };
   directions: {
     eyebrow: string;
     /** Великий заголовок блоку (Display L) */
@@ -129,11 +137,13 @@ const uk: ServicesText = {
     eyebrow: 'Портфоліо',
     title: 'Вибрані проєкти',
     all: 'Усі проєкти',
+    view: 'Дивитися кейс',
     items: [
-      { slug: 'datatixx', caption: 'DataTixx – сайт' },
-      { slug: 'frelia', caption: 'Frelia – застосунок і брендинг' },
-      { slug: 'luigi-contessi', caption: 'Luigi Contessi – персональний сайт з e-commerce' },
-      { slug: 'marishami', caption: 'Marishami – салон краси в Каннах' },
+      { slug: 'datatixx', caption: 'DataTixx – сайт', tags: 'Брендинг · Сайт · Вебсервіс', name: 'DataTixx', text: 'Сайт, який простими словами пояснює складний сервіс аналітики публічних тендерів.' },
+      { slug: 'frelia', caption: 'Frelia – застосунок і брендинг', tags: 'Брендинг · Застосунок', name: 'Frelia', text: 'Теплий бренд і дизайн цифрового сервісу для тварин та людей, які їх люблять.' },
+      // Описи Luigi Contessi й Marishami — з плану (docs/plan.md) і старого кейсу Fleurs de Matisa
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi – персональний сайт з e-commerce', tags: 'Сайт · E-commerce · Фото', name: 'Luigi Contessi', text: 'Персональний сайт з інтернет-магазином і фотозйомкою для нього.' },
+      { slug: 'marishami', caption: 'Marishami – салон краси в Каннах', tags: 'Брендинг · Логотип', name: 'Marishami', text: 'Логотип для салону краси в Каннах.' },
     ],
   },
   directions: {
@@ -337,11 +347,13 @@ const en: ServicesText = {
     eyebrow: 'Portfolio',
     title: 'Selected projects',
     all: 'All projects',
+    view: 'View case',
     items: [
-      { slug: 'datatixx', caption: 'DataTixx – website' },
-      { slug: 'frelia', caption: 'Frelia – app and branding' },
-      { slug: 'luigi-contessi', caption: 'Luigi Contessi – personal website with e-commerce' },
-      { slug: 'marishami', caption: 'Marishami – beauty salon in Cannes' },
+      { slug: 'datatixx', caption: 'DataTixx – website', tags: 'Branding · Website · Web service', name: 'DataTixx', text: 'A website that explains a complex public tender analytics service in plain words.' },
+      { slug: 'frelia', caption: 'Frelia – app and branding', tags: 'Branding · App', name: 'Frelia', text: 'A warm brand identity and digital service design for pets and the people who love them.' },
+      // Описи Luigi Contessi й Marishami — з плану (docs/plan.md) і старого кейсу Fleurs de Matisa
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi – personal website with e-commerce', tags: 'Website · E-commerce · Photo', name: 'Luigi Contessi', text: 'A personal website with an online shop and a dedicated photo shoot.' },
+      { slug: 'marishami', caption: 'Marishami – beauty salon in Cannes', tags: 'Branding · Logo', name: 'Marishami', text: 'A logo for a beauty salon in Cannes.' },
     ],
   },
   directions: {
@@ -545,11 +557,13 @@ const fr: ServicesText = {
     eyebrow: 'Portfolio',
     title: 'Sélection de projets',
     all: 'Tous les projets',
+    view: 'Voir le projet',
     items: [
-      { slug: 'datatixx', caption: 'DataTixx – site web' },
-      { slug: 'frelia', caption: 'Frelia – application et branding' },
-      { slug: 'luigi-contessi', caption: 'Luigi Contessi – site personnel avec espace e-commerce' },
-      { slug: 'marishami', caption: 'Marishami – institut de beauté à Cannes' },
+      { slug: 'datatixx', caption: 'DataTixx – site web', tags: 'Branding · Site web · Service web', name: 'DataTixx', text: 'Un site qui explique simplement un service complexe d’analyse des appels d’offres publics.' },
+      { slug: 'frelia', caption: 'Frelia – application et branding', tags: 'Branding · Application', name: 'Frelia', text: 'Une marque chaleureuse et le design d’un service numérique destiné aux animaux de compagnie et à ceux qui les aiment.' },
+      // Описи Luigi Contessi й Marishami — з плану (docs/plan.md) і старого кейсу Fleurs de Matisa
+      { slug: 'luigi-contessi', caption: 'Luigi Contessi – site personnel avec espace e-commerce', tags: 'Site web · E-commerce · Photo', name: 'Luigi Contessi', text: 'Un site personnel avec boutique en ligne et un shooting photo dédié.' },
+      { slug: 'marishami', caption: 'Marishami – institut de beauté à Cannes', tags: 'Branding · Logo', name: 'Marishami', text: 'Un logo pour un institut de beauté à Cannes.' },
     ],
   },
   directions: {
