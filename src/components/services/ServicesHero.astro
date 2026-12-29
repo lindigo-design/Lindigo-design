@@ -8,10 +8,13 @@
  * Знизу: опис Body L під пунктиром і дві кнопки — «Обговорити проєкт» і «Розрахувати вартість» (оновлення 14.12.2026,
  * Figma «Hero · оновлено · Послуги» 96:49275). Будова — як у першому екрані послуги: заголовок посередині вільного місця, низ притиснутий.
  * Фарба від мишки — спільний HeroPaint, як на перших екранах інших сторінок.
+ * Праворуч унизу — картка «Остання робота» (WorkCard), як на головній і сторінці «Роботи»: останні оновлення портфоліо.
  */
 import { Image } from 'astro:assets';
 import Button from '../Button.astro';
 import HeroPaint from '../HeroPaint.astro';
+import WorkCard from '../WorkCard.astro';
+import type { FeaturedWork } from '../../data/featured';
 import bg from '../../assets/backgrounds/services-poppies.jpg';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
 
@@ -29,9 +32,11 @@ interface Props {
   };
   /** Рукописний напис після заголовка (декор) */
   script?: string;
+  /** Роботи для картки «Остання робота» */
+  works?: FeaturedWork[];
 }
 
-const { locale, content: t, script } = Astro.props;
+const { locale, content: t, script, works = [] } = Astro.props;
 ---
 
 <section class="svh" aria-labelledby="svh-title">
@@ -57,12 +62,15 @@ const { locale, content: t, script } = Astro.props;
     </div>
   </div>
 
-  <div class="svh__intro">
-    <p class="svh__lead" data-intro="lead" data-intro-line data-split>{keepLastWords(t.lead)}</p>
-    <div class="svh__actions" data-intro="actions">
-      <Button href={localePath(locale, '/contact/#contact-form')} variant="primary">{t.primary}</Button>
-      <Button href={localePath(locale, '/calculator/')} variant="secondary">{t.secondary}</Button>
+  <div class="svh__bottom" data-intro-card>
+    <div class="svh__intro">
+      <p class="svh__lead" data-intro="lead" data-intro-line data-split>{keepLastWords(t.lead)}</p>
+      <div class="svh__actions" data-intro="actions">
+        <Button href={localePath(locale, '/contact/#contact-form')} variant="primary">{t.primary}</Button>
+        <Button href={localePath(locale, '/calculator/')} variant="secondary">{t.secondary}</Button>
+      </div>
     </div>
+    {works.length > 0 && <WorkCard locale={locale} works={works} />}
   </div>
 </section>
 
@@ -192,7 +200,17 @@ const { locale, content: t, script } = Astro.props;
     }
   }
 
-  /* ---------- Опис і кнопка ---------- */
+  /* ---------- Низ: опис, кнопки, картка (як у першому екрані «Робіт») ---------- */
+  .svh__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-48);
+  }
+  .svh__bottom > :global(.work-card) {
+    flex-shrink: 0;
+  }
+
   .svh__intro {
     display: flex;
     flex-direction: column;
@@ -224,11 +242,16 @@ const { locale, content: t, script } = Astro.props;
     .svh {
       padding-top: var(--space-128);
     }
-    .svh__intro {
+    .svh__bottom {
+      flex-direction: column;
+      align-items: stretch;
       margin-top: var(--space-48);
     }
     .svh__lead {
       max-width: none;
+    }
+    .svh__bottom > :global(.work-card) {
+      width: min(100%, 480px);
     }
     /* «SERVICES» в один рядок між полями (≈ 6,9 em) */
     .svh__title {
@@ -265,12 +288,33 @@ const { locale, content: t, script } = Astro.props;
       align-items: stretch;
       gap: var(--space-12);
     }
+    .svh__bottom > :global(.work-card) {
+      width: 100%;
+    }
   }
-  /* Планшет: кнопки по центру (рішення власниці, 15.12.2026) */
+  /* Планшет: кнопки по центру, під ними картка останньої роботи на ширину ряду кнопок — як у «Роботах»
+     (рішення власниці, 15.12.2026) */
   @media (min-width: 641px) and (max-width: 1100px) {
+    .svh__bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) fit-content(100%) minmax(0, 1fr);
+      gap: var(--space-32) 0;
+    }
+    .svh__intro {
+      display: contents;
+    }
+    .svh__lead {
+      grid-column: 1 / -1;
+    }
     .svh__actions {
-      align-self: stretch;
+      grid-column: 2;
       justify-content: center;
+    }
+    .svh__bottom > :global(.work-card) {
+      grid-column: 2;
+      width: 100%;
+      margin-top: var(--space-16);
+      contain: inline-size;
     }
   }
 </style>
