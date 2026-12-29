@@ -5,7 +5,7 @@ import type { Locale } from '../../../i18n/ui';
 import type { AtlasonaText } from '../../../i18n/atlasona';
 import { rich } from './rich';
 import owlWink from '../../../assets/work/atlasona/owl-wink.png';
-import phones from '../../../assets/work/atlasona/summary-phones.jpg';
+import phones from '../../../assets/work/atlasona/summary-phones.png';
 
 interface Props {
   locale: Locale;
@@ -41,7 +41,7 @@ const s = t.summary;
     <p class="atl-summary__note" data-reveal-block set:html={rich(s.note, locale)} />
   </div>
   <div class="atl-summary__media" data-reveal-block>
-    <Image src={phones} alt={s.altPhones} widths={[520, 1027]} sizes="(max-width: 640px) 100vw, 55vw" />
+    <Image src={phones} alt={s.altPhones} widths={[600, 1000, 1600]} sizes="(max-width: 640px) 100vw, 55vw" />
   </div>
 </section>
 
@@ -139,7 +139,6 @@ const s = t.summary;
   /* Телефони стоять на нижньому краї картки, як на слайді */
   .atl-summary__media {
     align-self: end;
-    margin-right: calc(var(--pad-x) * -1);
   }
 
   .atl-summary__body {
@@ -167,7 +166,6 @@ const s = t.summary;
 
     .atl-summary__media {
       max-width: calc(var(--space-160) * 4);
-      margin-right: 0;
     }
   }
 
