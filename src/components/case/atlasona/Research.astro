@@ -145,7 +145,7 @@ const rows = [
       rows.map((row, r) => (
         <div class={`atl-wire__row atl-wire__row--${r + 1}`} aria-hidden="true">
           <div class="atl-wire__track">
-            {[...row, ...row].map((src) => (
+            {[...row, ...row, ...row, ...row].map((src) => (
               <Image src={src} alt="" widths={[220, 440]} sizes="220px" loading="lazy" />
             ))}
           </div>
@@ -491,7 +491,7 @@ const rows = [
     border-radius: var(--radius-12);
   }
 
-  /* Біжуча стрічка: доріжка з двох однакових половин зсувається на половину — і так по колу */
+  /* Біжуча стрічка: доріжка з чотирьох однакових копій (щоб вистачало й на широкому екрані) зсувається на одну копію — і так по колу */
   @media (prefers-reduced-motion: no-preference) {
     .atl-wire__track {
       animation: atl-marquee 90s linear infinite;
@@ -504,7 +504,7 @@ const rows = [
 
   @keyframes atl-marquee {
     to {
-      translate: calc(-50% - var(--wire-gap) / 2) 0;
+      translate: calc((-100% - var(--wire-gap)) / 4) 0;
     }
   }
 
