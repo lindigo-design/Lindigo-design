@@ -26,11 +26,13 @@ interface Props {
   actions: { label: string; href: string }[];
   /** Картка праворуч унизу (блог: «Нова стаття») */
   card?: { label: string; footer: string; item: FeaturedWork };
+  /** Картка «Остання робота» праворуч унизу (сторінка «Роботи»): гортає роботи по колу */
+  works?: FeaturedWork[];
 }
 
 /** Ширина заголовка «Роботи» в em (виміряно в браузері, з запасом): за нею заголовок зменшується, щоб уміститися між полями */
 const worksFit: Record<Locale, number> = { uk: 5.1, en: 3.9, fr: 8.6 };
-const { locale, content: t, fit = worksFit, actions, card } = Astro.props;
+const { locale, content: t, fit = worksFit, actions, card, works } = Astro.props;
 ---
 
 <section class="wh" aria-labelledby="wh-title" style={`--fit: ${fit[locale]}`}>
@@ -66,6 +68,7 @@ const { locale, content: t, fit = worksFit, actions, card } = Astro.props;
       </div>
     </div>
     {card && <WorkCard locale={locale} works={[card.item]} label={card.label} footer={card.footer} />}
+    {!card && works && works.length > 0 && <WorkCard locale={locale} works={works} />}
   </div>
 </section>
 

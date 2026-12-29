@@ -21,6 +21,8 @@ import ServicesStages from './ServicesStages.astro';
 import ctaTulip from '../../assets/process/tulips-bg.jpg';
 import { ui, type Locale } from '../../i18n/ui';
 import { servicesText } from '../../i18n/services';
+import { featuredWorks } from '../../data/featured';
+import { latestWorks } from '../../data/latest-works';
 
 interface Props {
   locale: Locale;
@@ -29,6 +31,8 @@ interface Props {
 const { locale } = Astro.props;
 const t = servicesText[locale];
 const path = '/services/';
+// Картка «Остання робота» в першому екрані — як на головній: нові кейси з Keystatic, далі роботи з макета
+const works = await latestWorks(locale, { fallback: featuredWorks });
 const hero = {
   crumbs: t.hero.crumbs,
   crumbsLabel: ui[locale].uiux.hero.crumbsLabel,
@@ -45,7 +49,7 @@ const hero = {
   <Header locale={locale} path={path} />
   <Menu locale={locale} path={path} />
   <main>
-    <ServicesHero locale={locale} content={hero} script="what we do" />
+    <ServicesHero locale={locale} content={hero} script="what we do" works={works} />
     <ServicesSituations locale={locale} content={t.situations} directions={t.directions.items} />
     <ServicesProjects locale={locale} content={t.projects} />
     <ServicesDirections locale={locale} content={t.directions} />

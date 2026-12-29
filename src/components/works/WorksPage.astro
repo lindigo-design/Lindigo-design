@@ -10,6 +10,8 @@ import Header from '../Header.astro';
 import Menu from '../Menu.astro';
 import Footer from '../Footer.astro';
 import Cta from '../Cta.astro';
+import { featuredWorks } from '../../data/featured';
+import { latestWorks } from '../../data/latest-works';
 import WorksHero from './WorksHero.astro';
 import WorksCatalog from './WorksCatalog.astro';
 import WorksUpdates from './WorksUpdates.astro';
@@ -25,6 +27,8 @@ interface Props {
 const { locale } = Astro.props;
 const t = worksText[locale];
 const path = '/realisations/';
+// Картка «Остання робота» в першому екрані — як на головній: нові кейси з Keystatic, далі роботи з макета
+const works = await latestWorks(locale, { fallback: featuredWorks });
 ---
 
 <Base locale={locale} title={t.meta.title} description={t.meta.description} path={path}>
@@ -34,6 +38,7 @@ const path = '/realisations/';
     <WorksHero
       locale={locale}
       content={t.hero}
+      works={works}
       actions={[
         { label: ui[locale].cta.message, href: localePath(locale, '/contact/#contact-form') },
         { label: ui[locale].heroCalc, href: localePath(locale, '/calculator/') },
