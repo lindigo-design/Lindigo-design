@@ -1,0 +1,120 @@
+---
+/**
+ * Слайд «Шлях користувача» (Figma «GTH — Design System», 61025:15293):
+ * світлий контейнер на всю ширину з фото ноутбука між каменями з мохом; мітка ліворуч угорі,
+ * заголовок у два рядки — по центру, у світлій верхній частині фото, між каменями.
+ * На планшеті й телефоні мітка й заголовок стоять над фото.
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthSystemText } from '../../../i18n/greenthumbhub/system';
+import Tag from './Tag.astro';
+import { rich } from './rich';
+import laptop from '../../../assets/work/greenthumbhub/userpath-laptop.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthSystemText[locale].userPath;
+---
+
+<section id="gth-userpath" class="gth-panel gth-panel--bleed gth-path">
+  <div class="gth-path__head">
+    <Tag label={t.tag} tone="sun" class="gth-path__tag" />
+    <h2 class="gth-title gth-path__title" data-split>
+      <span class="gth-path__line" set:html={rich(t.title[0], locale)} />
+      <span class="gth-path__line" set:html={rich(t.title[1], locale)} />
+    </h2>
+  </div>
+  <Image
+    class="gth-path__img"
+    src={laptop}
+    alt={t.alt}
+    widths={[640, 1000, 1400, 2000]}
+    sizes="(max-width: 640px) 100vw, 90vw"
+    data-reveal-block
+  />
+</section>
+
+<style>
+  .gth-path {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    background: var(--gth-mist);
+  }
+
+  /* Текст і фото в одній клітинці: текст поверх світлої верхньої частини фото */
+  .gth-path__head,
+  .gth-path__img {
+    grid-area: 1 / 1;
+  }
+
+  .gth-path__head {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    padding: var(--space-48) var(--space-48) 0 var(--space-80);
+  }
+
+  .gth-path__head :global(.gth-path__tag) {
+    position: absolute;
+    top: var(--space-48);
+    left: var(--space-80);
+  }
+
+  .gth-path__title {
+    justify-self: center;
+    max-width: 44%;
+    padding-top: var(--space-64);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    text-align: center;
+  }
+
+  .gth-path__line {
+    display: block;
+  }
+
+  .gth-path__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 1100px) {
+    .gth-path__head,
+    .gth-path__img {
+      grid-area: auto;
+    }
+
+    .gth-path__head {
+      gap: var(--space-24);
+      padding: var(--space-40) var(--space-32) var(--space-24);
+    }
+
+    .gth-path__head :global(.gth-path__tag) {
+      position: static;
+      justify-self: start;
+    }
+
+    .gth-path__title {
+      justify-self: start;
+      max-width: none;
+      padding-top: 0;
+      font-size: var(--text-h2);
+      line-height: var(--text-h2--line-height);
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-path__head {
+      gap: var(--space-16);
+      padding: var(--space-32) var(--space-20) var(--space-16);
+    }
+  }
+</style>

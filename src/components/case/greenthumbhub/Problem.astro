@@ -1,0 +1,327 @@
+---
+/**
+ * Слайд «Problem» кейса GreenThumbHub (Figma 60982:6843): чотири картки двома рядами.
+ * Ряд 1: фото з хостами (мітка «The root of the problem» поверх фото, бо темного фону фрейму немає) і картка
+ * «Gardens grow. Memory doesn’t.» з питаннями садівника. Ряд 2: кремова картка про різних садівників і фото
+ * грядки під агроволокном з міткою «Challenge».
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthStory } from '../../../i18n/greenthumbhub/story';
+import { rich, plain } from './rich';
+import Tag from './Tag.astro';
+import drop from '../../../assets/work/greenthumbhub/svg/story-drop.svg?raw';
+import frost from '../../../assets/work/greenthumbhub/svg/story-frost.svg?raw';
+import photoAi from '../../../assets/work/greenthumbhub/svg/story-photo-ai.svg?raw';
+import homeEco from '../../../assets/work/greenthumbhub/svg/story-home-eco.svg?raw';
+import calendar from '../../../assets/work/greenthumbhub/svg/story-calendar.svg?raw';
+import hosta from '../../../assets/work/greenthumbhub/problem-hosta.jpg';
+import fleece from '../../../assets/work/greenthumbhub/problem-frost.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthStory[locale].problem;
+const questions = [
+  { icon: drop, tone: 'water', text: t.head.questions[0] },
+  { icon: frost, tone: 'frost', text: t.head.questions[1] },
+  { icon: photoAi, tone: 'sun', text: t.head.questions[2] },
+];
+const people = [
+  { icon: homeEco, ...t.gardeners.beginner },
+  { icon: calendar, ...t.gardeners.expert },
+];
+---
+
+<section class="gth-problem">
+  <div class="gth-problem__photo gth-problem__photo--hosta" data-reveal-block>
+    <Image src={hosta} alt={t.altPhoto} widths={[700, 1100, 1374]} sizes="(max-width: 1100px) 100vw, 58vw" class="gth-problem__img" />
+    <Tag label={t.label} tone="leaf" class="gth-problem__tag" />
+  </div>
+
+  <div class="gth-panel gth-problem__card gth-problem__card--head">
+    <h2 class="gth-title gth-problem__title" data-split set:html={rich(t.head.title, locale)} />
+    <p class="gth-subtitle gth-problem__sub" data-reveal-block set:html={rich(t.head.sub, locale)} />
+    <ul class="gth-problem__questions" data-reveal-row>
+      {
+        questions.map((q) => (
+          <li class="gth-problem__question">
+            <span class={`gth-problem__icon gth-problem__icon--${q.tone}`} set:html={q.icon} />
+            <span set:html={plain(q.text, locale)} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="gth-problem__tip" data-reveal-block>
+      <span>{t.head.tip[0]}</span>
+      <span set:html={plain(t.head.tip[1], locale)} />
+    </p>
+  </div>
+
+  <div class="gth-panel gth-panel--cream gth-problem__card">
+    <h2 class="gth-title gth-problem__title" data-split set:html={rich(t.gardeners.title, locale)} />
+    <p class="gth-subtitle gth-problem__sub" data-reveal-block set:html={rich(t.gardeners.text, locale)} />
+    <ul class="gth-problem__people" data-reveal-row>
+      {
+        people.map((p) => (
+          <li class="gth-problem__person">
+            <span class="gth-problem__person-head">
+              <span class="gth-problem__icon gth-problem__icon--lime" set:html={p.icon} />
+              <span class="gth-problem__person-title">{p.title}</span>
+            </span>
+            <span class="gth-problem__person-note" set:html={plain(p.note, locale)} />
+            <span class="gth-problem__need" set:html={plain(p.need, locale)} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="gth-problem__both" data-reveal-block set:html={rich(t.gardeners.both, locale)} />
+  </div>
+
+  <div class="gth-problem__photo" data-reveal-block>
+    <Image src={fleece} alt={t.challenge.altPhoto} widths={[700, 1100, 1600]} sizes="(max-width: 1100px) 100vw, 50vw" class="gth-problem__img" />
+    <Tag label={t.challenge.label} tone="lavender" class="gth-problem__tag" />
+  </div>
+</section>
+
+<style>
+  .gth-problem {
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    gap: var(--space-24);
+  }
+
+  .gth-problem > :nth-child(1) {
+    grid-column: span 14;
+  }
+
+  .gth-problem > :nth-child(2) {
+    grid-column: span 10;
+  }
+
+  .gth-problem > :nth-child(3),
+  .gth-problem > :nth-child(4) {
+    grid-column: span 12;
+  }
+
+  .gth-problem__photo {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(var(--space-160) * 2.5);
+    border-radius: var(--radius-16);
+  }
+
+  .gth-problem__photo :global(.gth-problem__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Обрізка як у макеті: видно руки й хости в центрі кадру */
+  .gth-problem__photo--hosta :global(.gth-problem__img) {
+    object-position: 50% 60%;
+  }
+
+  .gth-problem__photo :global(.gth-problem__tag) {
+    position: absolute;
+    top: var(--space-20);
+    left: var(--space-20);
+  }
+
+  .gth-problem__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-20);
+    --pad-y: var(--space-40);
+    --pad-x: var(--space-40);
+    background: var(--gth-surface-container);
+  }
+
+  .gth-problem__card.gth-panel--cream {
+    background: var(--gth-cream);
+  }
+
+  .gth-problem__title {
+    margin-bottom: var(--space-8);
+    color: var(--gth-leaf);
+  }
+
+  /* Друга частина заголовка — з нового рядка, як у макеті */
+  .gth-problem__title :global(.gth-c-g) {
+    display: block;
+  }
+
+  .gth-problem__sub {
+    color: var(--gth-ink);
+  }
+
+  .gth-problem__questions,
+  .gth-problem__people {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-problem__question {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-8) var(--space-20) var(--space-8) var(--space-8);
+    border-radius: var(--radius-full);
+    background: var(--gth-white);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-ink);
+  }
+
+  .gth-problem__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--space-40);
+    height: var(--space-40);
+    border-radius: 50%;
+  }
+
+  .gth-problem__icon :global(svg) {
+    width: var(--space-20);
+    height: var(--space-20);
+  }
+
+  .gth-problem__icon--water {
+    background: var(--gth-water-soft);
+    color: var(--gth-water);
+  }
+
+  .gth-problem__icon--frost {
+    background: var(--gth-frost-soft);
+    color: var(--gth-lavender);
+  }
+
+  .gth-problem__icon--sun {
+    background: var(--gth-sun-container);
+    color: var(--gth-sun-icon);
+  }
+
+  .gth-problem__icon--lime {
+    background: var(--gth-lime-container);
+    color: var(--gth-leaf-deep);
+  }
+
+  /* Іконки tabler/andrsrxn у макеті менші за своє поле 20 */
+  .gth-problem__icon--sun :global(svg),
+  .gth-problem__icon--lime :global(svg) {
+    width: var(--space-16);
+    height: var(--space-16);
+  }
+
+  .gth-problem__tip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-8);
+    margin: 0;
+    padding: var(--space-8) var(--space-16);
+    border: 1px dashed var(--gth-text-secondary);
+    border-radius: var(--radius-full);
+    font-size: var(--text-body-m);
+    font-weight: 500;
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-text-secondary);
+  }
+
+  .gth-problem__people {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: stretch;
+    gap: var(--space-16);
+  }
+
+  .gth-problem__person {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+    padding: var(--space-20);
+    border-radius: var(--radius-16);
+    background: var(--gth-white);
+  }
+
+  .gth-problem__person-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  .gth-problem__person-title {
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-ink);
+  }
+
+  .gth-problem__person-note {
+    font-size: var(--text-body-m);
+    font-weight: 500;
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-text-secondary);
+  }
+
+  .gth-problem__need {
+    margin-top: auto;
+    padding: var(--space-8) var(--space-16);
+    border-radius: var(--radius-full);
+    background: var(--gth-lime);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-moss);
+  }
+
+  .gth-problem__both {
+    margin: 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-ink);
+  }
+
+  @media (max-width: 1100px) {
+    .gth-problem > :nth-child(n) {
+      grid-column: 1 / -1;
+    }
+
+    .gth-problem__photo {
+      min-height: 0;
+      aspect-ratio: var(--aspect-photo-wide);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-problem {
+      gap: var(--space-16);
+    }
+
+    .gth-problem__card {
+      --pad-y: var(--space-24);
+      --pad-x: var(--space-20);
+    }
+
+    .gth-problem__photo {
+      aspect-ratio: var(--aspect-gth-photo-phone);
+    }
+
+    .gth-problem__question {
+      font-size: var(--text-body-m);
+    }
+
+    .gth-problem__people {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,636 @@
+---
+/**
+ * Слайд «User personas» кейса GreenThumbHub (Figma «Behance case Final», 07 · Meet Viktor 60982:7075):
+ * головна персона Віктор (фото, «Його сад сьогодні», нотатки, мета, що заважає, мотивація) і ще три персони внизу.
+ * Бежевий слайд, картки — кольорами кейса. На планшеті фото й «світ Віктора» в ряд, мета й перешкоди під ними;
+ * на телефоні все одне під одним.
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthResearch } from '../../../i18n/greenthumbhub/research';
+import Tag from './Tag.astro';
+import { rich, plain } from './rich';
+import viktor from '../../../assets/work/greenthumbhub/personas-viktor.jpg';
+import sophie from '../../../assets/work/greenthumbhub/personas-sophie.jpg';
+import margaret from '../../../assets/work/greenthumbhub/personas-margaret.jpg';
+import lucas from '../../../assets/work/greenthumbhub/personas-lucas.jpg';
+import icPeople from '../../../assets/work/greenthumbhub/svg/personas-people.svg?raw';
+import icHeart from '../../../assets/work/greenthumbhub/svg/personas-heart.svg?raw';
+import icCheck from '../../../assets/work/greenthumbhub/svg/personas-check.svg?raw';
+import icQuestion from '../../../assets/work/greenthumbhub/svg/personas-question.svg?raw';
+import icChevron from '../../../assets/work/greenthumbhub/svg/personas-chevron.svg?raw';
+import icSuccess from '../../../assets/work/greenthumbhub/svg/personas-success.svg?raw';
+import badge from '../../../assets/work/greenthumbhub/svg/badge.svg?raw';
+import wordmark from '../../../assets/work/greenthumbhub/svg/wordmark.svg?raw';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthResearch[locale].personas;
+const photos = [sophie, margaret, lucas];
+---
+
+<section class="gth-panel gth-panel--beige gth-personas">
+  <div class="gth-personas__head">
+    <Tag label={t.tag} tone="lavender" />
+    <p class="gth-personas__pill" data-reveal-block>
+      <span class="gth-personas__pill-icon" set:html={icPeople} />
+      {t.pill}
+    </p>
+  </div>
+  <h2 class="gth-title gth-personas__title" data-split set:html={rich(t.title, locale)} />
+
+  <div class="gth-personas__main">
+    <figure class="gth-personas__photo" data-reveal-block>
+      <Image src={viktor} alt={t.viktor.alt} widths={[400, 512]} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 30vw" />
+      <figcaption>
+        <span class="gth-personas__name">{t.viktor.name}</span>
+        <span class="gth-personas__meta">{t.viktor.meta[0]}<br />{t.viktor.meta[1]}</span>
+      </figcaption>
+    </figure>
+
+    <div class="gth-personas__world" data-reveal-block>
+      <div class="gth-personas__mini">
+        <p class="gth-personas__mini-title">{t.garden.title}</p>
+        <ul class="gth-personas__zones">
+          {
+            t.garden.zones.map((z) => (
+              <li>
+                {z.name} <b>{z.count}</b>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="gth-personas__mini gth-personas__notes">
+        <p class="gth-personas__notes-back">{t.notes.back}</p>
+        <p class="gth-personas__mini-title">{t.notes.title}</p>
+        <p class="gth-personas__notes-date">{t.notes.date}</p>
+        <ul class="gth-personas__todo">
+          {t.notes.items.map((item) => <li set:html={plain(item, locale)} />)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="gth-personas__lists">
+      <div class="gth-personas__card" data-reveal-block>
+        <h3 class="gth-personas__card-title">
+          <span class="gth-personas__icon gth-personas__icon--lime" set:html={icHeart} />
+          {t.goal.title}
+        </h3>
+        <ul class="gth-personas__list">
+          {
+            t.goal.items.map((item) => (
+              <li>
+                <span class="gth-personas__mark gth-personas__mark--check" set:html={icCheck} />
+                <span set:html={rich(item, locale)} />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="gth-personas__card" data-reveal-block>
+        <h3 class="gth-personas__card-title">
+          <span class="gth-personas__icon gth-personas__icon--sun" set:html={icQuestion} />
+          {t.frustrations.title}
+        </h3>
+        <ul class="gth-personas__list">
+          {
+            t.frustrations.items.map((item) => (
+              <li>
+                <span class="gth-personas__mark gth-personas__mark--chevron" set:html={icChevron} />
+                <span set:html={rich(item, locale)} />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gth-personas__motivation" data-reveal-block>
+    <h3 class="gth-personas__card-title">
+      <span class="gth-personas__icon gth-personas__icon--lavender" set:html={icSuccess} />
+      {t.motivation.title}
+    </h3>
+    <blockquote class="gth-personas__quote" set:html={rich(t.motivation.quote, locale)} />
+    <div class="gth-personas__wishes">
+      <span class="gth-personas__wishes-label">{t.motivation.wishesLabel}</span>
+      <ul>
+        {t.motivation.wishes.map((w) => <li set:html={plain(w, locale)} />)}
+      </ul>
+    </div>
+    <p class="gth-personas__sign">
+      <span class="gth-personas__badge" set:html={badge} />
+      <span class="gth-personas__sign-text">
+        <span class="gth-personas__wordmark" set:html={wordmark} />
+        <span class="visually-hidden">GreenThumbHub. </span>
+        <span>{t.motivation.signature}</span>
+      </span>
+    </p>
+  </div>
+
+  <ul class="gth-personas__others" data-reveal-row>
+    {
+      t.others.map((p, i) => (
+        <li class="gth-personas__other">
+          <div class="gth-personas__other-top">
+            <Image class="gth-personas__avatar" src={photos[i]} alt={p.alt} widths={[200, 400]} sizes="100px" />
+            <div>
+              <h3 class="gth-personas__other-name">{p.name}</h3>
+              <p class="gth-personas__other-meta" set:html={plain(p.meta, locale)} />
+            </div>
+          </div>
+          <p class="gth-personas__other-quote" set:html={rich(p.quote, locale)} />
+          <ul class="gth-personas__pains">
+            {p.pains.map((pain) => <li set:html={plain(pain, locale)} />)}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .gth-personas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-28);
+  }
+
+  .gth-personas__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+  }
+
+  .gth-personas__pill {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    margin: 0;
+    padding: var(--space-12) var(--space-24);
+    border-radius: var(--radius-full);
+    background: var(--gth-lime);
+    color: var(--gth-moss);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+
+  .gth-personas__pill-icon,
+  .gth-personas__pill-icon :global(svg) {
+    display: block;
+    width: var(--space-24);
+    height: var(--space-24);
+  }
+
+  .gth-personas__title {
+    color: var(--gth-moss);
+  }
+
+  /* Верхній ряд: фото · «світ Віктора» · мета й перешкоди (у макеті 798 · 488 · 1201) */
+  .gth-personas__main {
+    display: grid;
+    grid-template-columns: minmax(0, 798fr) minmax(0, 488fr) minmax(0, 1201fr);
+    gap: var(--space-20);
+  }
+
+  .gth-personas__photo {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(var(--space-160) * 3);
+    margin: 0;
+    border-radius: var(--radius-16);
+  }
+
+  .gth-personas__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gth-personas__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 55%, var(--gth-photo-shade));
+  }
+
+  .gth-personas__photo figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-24) var(--space-28);
+    color: var(--gth-white);
+  }
+
+  .gth-personas__name {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: var(--text-h3--font-weight);
+    line-height: var(--text-h3--line-height);
+  }
+
+  .gth-personas__meta {
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-neutral-chip);
+  }
+
+  .gth-personas__world {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: var(--space-20);
+  }
+
+  .gth-personas__mini {
+    display: grid;
+    align-content: start;
+    gap: var(--space-8);
+    padding: var(--space-16) var(--space-20);
+    border-radius: var(--radius-16);
+    background: var(--gth-linen);
+    box-shadow: 0 var(--space-4) var(--space-16) var(--gth-shadow);
+  }
+
+  .gth-personas__mini-title {
+    margin: 0;
+    font-size: var(--text-body-l);
+    font-weight: 600;
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-ink);
+  }
+
+  .gth-personas__zones {
+    display: grid;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-personas__zones li {
+    width: fit-content;
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+    background: var(--gth-white);
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+    color: var(--gth-ink);
+  }
+
+  .gth-personas__zones b {
+    font-weight: 600;
+    color: var(--gth-leaf);
+  }
+
+  .gth-personas__notes-back {
+    margin: 0;
+    font-size: var(--text-body-s);
+    font-weight: 600;
+    line-height: var(--text-body-s--line-height);
+    color: var(--gth-notes-ink);
+  }
+
+  .gth-personas__notes .gth-personas__mini-title {
+    margin-block-end: calc(var(--space-8) * -1);
+  }
+
+  .gth-personas__notes-date {
+    margin: 0;
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+    color: var(--gth-text-secondary);
+  }
+
+  .gth-personas__todo {
+    display: grid;
+    gap: var(--space-8);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-ink);
+  }
+
+  /* Порожній кружечок, як у нотатках телефона */
+  .gth-personas__todo li {
+    position: relative;
+    padding-inline-start: var(--space-24);
+  }
+
+  .gth-personas__todo li::before {
+    content: '';
+    position: absolute;
+    top: var(--space-4);
+    left: 0;
+    width: var(--space-16);
+    height: var(--space-16);
+    border: 1px solid var(--gth-outline);
+    border-radius: 50%;
+  }
+
+  .gth-personas__lists {
+    display: grid;
+    gap: var(--space-20);
+  }
+
+  .gth-personas__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-20);
+    padding: var(--space-20) var(--space-32);
+    border-radius: var(--radius-16);
+    background: var(--gth-lime-soft);
+    box-shadow: 0 var(--space-4) var(--space-16) var(--gth-shadow);
+  }
+
+  .gth-personas__card-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 500;
+    line-height: var(--text-h4--line-height);
+    color: var(--gth-moss);
+  }
+
+  .gth-personas__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--space-48);
+    height: var(--space-48);
+    border-radius: 50%;
+  }
+
+  .gth-personas__icon :global(svg) {
+    width: var(--space-24);
+    height: var(--space-24);
+  }
+
+  .gth-personas__icon--lime {
+    background: var(--gth-lime);
+    color: var(--gth-leaf);
+  }
+
+  .gth-personas__icon--sun {
+    background: var(--gth-sun-container);
+    color: var(--gth-error-ink);
+  }
+
+  .gth-personas__icon--lavender {
+    background: var(--gth-lavender);
+    color: var(--gth-white);
+  }
+
+  .gth-personas__list {
+    display: grid;
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-secondary);
+  }
+
+  .gth-personas__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+
+  .gth-personas__mark {
+    flex: none;
+    width: var(--space-24);
+    height: var(--space-24);
+    margin-top: var(--space-4);
+  }
+
+  .gth-personas__mark :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gth-personas__mark--check {
+    color: var(--gth-leaf);
+  }
+
+  .gth-personas__mark--chevron {
+    color: var(--gth-sun);
+  }
+
+  .gth-personas__motivation {
+    display: grid;
+    gap: var(--space-20);
+    padding: var(--space-32);
+    border-radius: var(--radius-16);
+    background: var(--gth-lime);
+    color: var(--gth-moss);
+    box-shadow: 0 var(--space-4) var(--space-16) var(--gth-shadow);
+  }
+
+  .gth-personas__quote {
+    margin: 0;
+    font-size: var(--text-body-xl);
+    font-weight: 500;
+    line-height: var(--text-body-xl--line-height);
+    text-wrap: pretty;
+  }
+
+  .gth-personas__wishes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .gth-personas__wishes-label {
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    color: var(--gth-secondary);
+  }
+
+  .gth-personas__wishes ul {
+    display: contents;
+    list-style: none;
+  }
+
+  .gth-personas__wishes li {
+    padding: var(--space-4) var(--space-16);
+    border-radius: var(--radius-full);
+    background: var(--gth-white-70);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .gth-personas__sign {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    margin: 0;
+  }
+
+  .gth-personas__badge,
+  .gth-personas__badge :global(svg) {
+    display: block;
+    flex: none;
+    width: var(--space-64);
+    height: var(--space-64);
+  }
+
+  .gth-personas__sign-text {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-4);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-secondary);
+  }
+
+  .gth-personas__wordmark {
+    color: var(--gth-moss);
+  }
+
+  .gth-personas__wordmark :global(svg) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: var(--space-24);
+  }
+
+  .gth-personas__others {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-20);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-personas__other {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: var(--space-24);
+    border-radius: var(--radius-16);
+    background: var(--gth-cream);
+  }
+
+  .gth-personas__other-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+  }
+
+  .gth-personas__other-top :global(.gth-personas__avatar) {
+    flex: none;
+    width: calc(var(--space-96) + var(--space-4));
+    height: var(--space-120);
+    border-radius: var(--radius-full);
+    object-fit: cover;
+  }
+
+  .gth-personas__other-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 500;
+    line-height: var(--text-h4--line-height);
+    color: var(--gth-ink);
+  }
+
+  .gth-personas__other-meta {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-text-secondary);
+  }
+
+  .gth-personas__other-quote {
+    flex: 1;
+    margin: 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-ink);
+  }
+
+  .gth-personas__pains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-personas__pains li {
+    padding: var(--space-4) var(--space-16);
+    border-radius: var(--radius-full);
+    background: var(--gth-lavender-chip);
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-lavender-ink);
+  }
+
+  @media (max-width: 1100px) {
+    .gth-personas__main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gth-personas__lists {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gth-personas__others {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-personas {
+      gap: var(--space-20);
+    }
+
+    .gth-personas__main,
+    .gth-personas__lists {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gth-personas__photo {
+      min-height: auto;
+      aspect-ratio: var(--aspect-gth-persona);
+    }
+
+    .gth-personas__card,
+    .gth-personas__motivation {
+      padding: var(--space-20);
+    }
+
+    .gth-personas__other {
+      padding: var(--space-20);
+    }
+
+    .gth-personas__other-top :global(.gth-personas__avatar) {
+      width: var(--space-80);
+      height: var(--space-96);
+    }
+  }
+</style>

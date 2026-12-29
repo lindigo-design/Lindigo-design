@@ -19,6 +19,7 @@ import CaseImage from './blocks/CaseImage.astro';
 import CaseVideo from './blocks/CaseVideo.astro';
 import PreviewBar from '../PreviewBar.astro';
 import AtlasonaCase from './atlasona/AtlasonaCase.astro';
+import GreenThumbHubCase from './greenthumbhub/GreenThumbHubCase.astro';
 import { casePageText } from '../../i18n/case';
 import { titleFit } from '../../data/title-fit';
 import type { Locale } from '../../i18n/ui';
@@ -57,7 +58,7 @@ const facts = [
 ].filter((f) => f.value);
 
 /** Кейси з окремим шаблоном тіла (текст з Keystatic не показується; поля — шапка, картка, SEO — беруться звідти) */
-const custom = slug === 'atlasona';
+const custom = slug === 'atlasona' || slug === 'greenthumbhub';
 
 const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
 ---
@@ -89,15 +90,17 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
       fitPhone={fitPhone}
     />
 
+    {/* GreenThumbHub: обкладинка — перший слайд кейса з написами (greenthumbhub/Intro.astro), тому тут її не показуємо */}
     {
-      d.coverVideo ? (
+      slug === 'greenthumbhub' ? null : d.coverVideo ? (
         <CaseVideo video={d.coverVideo} posterImage={d.cover} alt={d.coverAlt} cover />
       ) : (
         d.cover && <CaseImage image={d.cover} alt={d.coverAlt} cover />
       )
     }
 
-    {custom && <AtlasonaCase locale={locale} />}
+    {slug === 'atlasona' && <AtlasonaCase locale={locale} />}
+    {slug === 'greenthumbhub' && <GreenThumbHubCase locale={locale} />}
 
     <div class="kbody" hidden={custom}>
       {!custom && <Content />}

@@ -1,0 +1,563 @@
+---
+/**
+ * Слайд «Research» кейса GreenThumbHub (Figma «Behance case Final», 08 · Research 61014:6490):
+ * темний слайд з радіальним зеленим градієнтом — вступ, чотири цифри, емоційна крива сезону Віктора
+ * (крива — inline SVG за точками з макета, підписи точок і етапів — живий текст) і п’ять пар «ризик → рішення».
+ * На телефоні крива гортається вбік усередині своєї картки.
+ */
+import type { Locale } from '../../../i18n/ui';
+import { gthResearch } from '../../../i18n/greenthumbhub/research';
+import Tag from './Tag.astro';
+import { rich, plain } from './rich';
+import icPeople from '../../../assets/work/greenthumbhub/svg/personas-people.svg?raw';
+import icArrow from '../../../assets/work/greenthumbhub/svg/season-arrow.svg?raw';
+import icSchedule from '../../../assets/work/greenthumbhub/svg/season-schedule.svg?raw';
+import icEdit from '../../../assets/work/greenthumbhub/svg/season-edit.svg?raw';
+import icError from '../../../assets/work/greenthumbhub/svg/season-error.svg?raw';
+import icChat from '../../../assets/work/greenthumbhub/svg/season-chat.svg?raw';
+import icFrost from '../../../assets/work/greenthumbhub/svg/season-frost.svg?raw';
+import icHome from '../../../assets/work/greenthumbhub/svg/season-home.svg?raw';
+import icAdd from '../../../assets/work/greenthumbhub/svg/season-add.svg?raw';
+import icRain from '../../../assets/work/greenthumbhub/svg/season-rain.svg?raw';
+import icPhotoAi from '../../../assets/work/greenthumbhub/svg/season-photoai.svg?raw';
+import icCalendar from '../../../assets/work/greenthumbhub/svg/season-calendar.svg?raw';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthResearch[locale].season;
+const c = t.curve;
+
+/** Точки кривої з макета (полотно 2560 × 520): x, y у відсотках; good — «усе добре» (зелена) чи «ризик піти» (помаранчева) */
+const points = [
+  { x: 9.53, y: 50, good: true },
+  { x: 29.77, y: 69.38, good: false },
+  { x: 50, y: 30.62, good: true },
+  { x: 70.23, y: 79.08, good: false },
+  { x: 90.47, y: 15.38, good: true },
+];
+const curve = 'M244 260C503 260 503 360.8 762 360.8C1021 360.8 1021 159.2 1280 159.2C1539 159.2 1539 411.2 1798 411.2C2057 411.2 2057 80 2316 80';
+const risks = [icSchedule, icEdit, icError, icChat, icFrost];
+const fixes = [icHome, icAdd, icRain, icPhotoAi, icCalendar];
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section class="gth-panel gth-panel--night gth-season">
+  <div class="gth-season__head">
+    <Tag label={t.tag} tone="moss" />
+    <p class="gth-season__pill" data-reveal-block>
+      <span class="gth-season__pill-icon" set:html={icPeople} />
+      {t.pill}
+    </p>
+  </div>
+
+  <div class="gth-season__intro">
+    <h2 class="gth-title gth-season__title" data-split>
+      <span class="gth-season__line gth-c-y" set:html={plain(t.title[0], locale)} />
+      <span class="gth-season__line" set:html={plain(t.title[1], locale)} />
+    </h2>
+    <p class="gth-text gth-season__text" data-reveal-block set:html={rich(t.text, locale)} />
+  </div>
+
+  <ul class="gth-season__numbers" data-reveal-row>
+    {
+      t.numbers.map((n) => (
+        <li>
+          <span class="gth-season__num">{n.value}</span>
+          <span set:html={rich(n.text, locale)} />
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="gth-season__curve" data-reveal-block>
+    <div class="gth-season__curve-head">
+      <h3 class="gth-season__curve-title">{c.title}</h3>
+      <ul class="gth-season__legend">
+        <li><span class="gth-season__dot gth-season__dot--good"></span>{c.legend[0]}</li>
+        <li><span class="gth-season__dot gth-season__dot--risk"></span>{c.legend[1]}</li>
+      </ul>
+    </div>
+    <div class="gth-season__chart-scroll" tabindex="0" role="region" aria-label={c.title}>
+      <div class="gth-season__chart">
+        <div class="gth-season__canvas" role="img" aria-label={c.label}>
+          <svg class="gth-season__svg" viewBox="0 0 2560 520" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gth-season-fill" x1="0" y1="80" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+                <stop class="gth-season__stop-top" offset="0" />
+                <stop class="gth-season__stop-bottom" offset="1" />
+              </linearGradient>
+            </defs>
+            <path d={`${curve}V520H244V260Z`} fill="url(#gth-season-fill)" />
+            <path class="gth-season__line-path" d={curve} fill="none" vector-effect="non-scaling-stroke" />
+          </svg>
+          {
+            points.map((p, i) => (
+              <span
+                class:list={['gth-season__point', p.good ? 'is-good' : 'is-risk']}
+                style={`--x: ${p.x}; --y: ${p.y};`}
+                aria-hidden="true"
+              >
+                <span class="gth-season__mood">{c.points[i]}</span>
+              </span>
+            ))
+          }
+        </div>
+        <ol class="gth-season__stages" aria-hidden="true">
+          {c.stages.map((s) => <li>{s}</li>)}
+        </ol>
+      </div>
+    </div>
+    <p class="gth-season__note" set:html={rich(c.note, locale)} />
+  </div>
+
+  <div class="gth-season__quit">
+    <h3 class="gth-subtitle gth-season__quit-title" data-split set:html={rich(t.quit.title, locale)} />
+    <p class="gth-season__keys" data-reveal-block>
+      <span class="gth-season__key gth-season__key--risk">{t.quit.legend[0]}</span>
+      <span class="gth-season__key gth-season__key--fix">{t.quit.legend[1]}</span>
+    </p>
+    <ol class="gth-season__pairs" data-reveal-row>
+      {
+        t.quit.pairs.map((p, i) => (
+          <li class="gth-season__pair">
+            <p class="gth-season__card gth-season__card--risk">
+              <span class="gth-season__card-top">
+                <span class="gth-season__icon" set:html={risks[i]} />
+                <span class="gth-season__card-num" aria-hidden="true">{num(i)}</span>
+              </span>
+              <span class="visually-hidden">{t.quit.legend[0]}: </span>
+              <span set:html={rich(p.risk, locale)} />
+            </p>
+            <span class="gth-season__arrow" set:html={icArrow} />
+            <p class="gth-season__card gth-season__card--fix">
+              <span class="gth-season__card-top">
+                <span class="gth-season__icon" set:html={fixes[i]} />
+                <span class="gth-season__card-num" aria-hidden="true">{num(i)}</span>
+              </span>
+              <span class="visually-hidden">{t.quit.legend[1]}: </span>
+              <span set:html={rich(p.fix, locale)} />
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .gth-season {
+    display: grid;
+    gap: var(--space-40);
+    background: radial-gradient(ellipse at center, var(--gth-forest-1) 0%, var(--gth-forest-2) 50%, var(--gth-forest-3) 100%);
+  }
+
+  .gth-season__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+  }
+
+  .gth-season__pill {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    margin: 0;
+    padding: var(--space-12) var(--space-24);
+    border-radius: var(--radius-full);
+    background: var(--gth-lime);
+    color: var(--gth-moss);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+
+  .gth-season__pill-icon,
+  .gth-season__pill-icon :global(svg) {
+    display: block;
+    width: var(--space-24);
+    height: var(--space-24);
+  }
+
+  .gth-season__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--space-160) * 3));
+    align-items: start;
+    gap: var(--space-40) var(--space-64);
+  }
+
+  .gth-season__title {
+    color: var(--gth-white);
+  }
+
+  .gth-season__line {
+    display: block;
+  }
+
+  .gth-season__text {
+    color: var(--gth-outline-variant);
+  }
+
+  .gth-season__numbers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-season__numbers li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-20);
+    border-radius: var(--radius-16);
+    background: var(--gth-linen);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-ink);
+  }
+
+  .gth-season__num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--space-48);
+    height: var(--space-48);
+    border-radius: 50%;
+    background: var(--gth-lime);
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    color: var(--gth-leaf);
+  }
+
+  /* Картка з кривою */
+  .gth-season__curve {
+    display: grid;
+    gap: var(--space-12);
+    padding: var(--space-32) var(--space-32) var(--space-28);
+    border-radius: var(--radius-16);
+    background: var(--gth-linen);
+    color: var(--gth-ink);
+  }
+
+  .gth-season__curve-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+
+  .gth-season__curve-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h5);
+    font-weight: 500;
+    line-height: var(--text-h5--line-height);
+  }
+
+  .gth-season__legend {
+    display: flex;
+    gap: var(--space-16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+    color: var(--gth-text-secondary);
+  }
+
+  .gth-season__legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .gth-season__dot {
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: 50%;
+  }
+
+  .gth-season__dot--good {
+    background: var(--gth-leaf);
+  }
+
+  .gth-season__dot--risk {
+    background: var(--gth-sun);
+  }
+
+  .gth-season__chart-scroll {
+    overflow-x: auto;
+    margin-inline: calc(var(--space-16) * -1);
+    padding: var(--space-32) var(--space-16) 0;
+  }
+
+  .gth-season__chart {
+    min-width: calc(var(--space-160) * 4);
+  }
+
+  .gth-season__canvas {
+    position: relative;
+    aspect-ratio: var(--aspect-gth-curve);
+  }
+
+  .gth-season__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .gth-season__stop-top {
+    stop-color: var(--gth-lime);
+    stop-opacity: 0.75;
+  }
+
+  .gth-season__stop-bottom {
+    stop-color: var(--gth-lime);
+    stop-opacity: 0;
+  }
+
+  .gth-season__line-path {
+    stroke: var(--gth-leaf);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  /* Точка на кривій: коло з обводкою, над ним — пігулка з настроєм */
+  .gth-season__point {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    width: var(--space-16);
+    height: var(--space-16);
+    border: var(--space-4) solid currentColor;
+    border-radius: 50%;
+    background: var(--gth-linen);
+    transform: translate(-50%, -50%);
+  }
+
+  .gth-season__point.is-good {
+    color: var(--gth-leaf);
+  }
+
+  .gth-season__point.is-risk {
+    color: var(--gth-sun);
+  }
+
+  .gth-season__mood {
+    position: absolute;
+    bottom: calc(100% + var(--space-12));
+    left: 50%;
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    line-height: var(--text-body-m--line-height);
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  .is-good .gth-season__mood {
+    background: var(--gth-lime-soft);
+    color: var(--gth-moss);
+  }
+
+  .is-risk .gth-season__mood {
+    background: var(--gth-sun-container);
+    color: var(--gth-sun-ink);
+  }
+
+  .gth-season__stages {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: var(--space-12) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    text-align: center;
+    color: var(--gth-text-secondary);
+  }
+
+  .gth-season__note {
+    margin: var(--space-12) 0 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+
+  /* Пари «ризик → рішення» */
+  .gth-season__quit {
+    display: grid;
+    gap: var(--space-20);
+  }
+
+  .gth-season__quit-title {
+    color: var(--gth-lime-container);
+  }
+
+  .gth-season__keys {
+    display: flex;
+    gap: var(--space-8);
+    margin: 0;
+  }
+
+  .gth-season__key {
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+    font-size: var(--text-body-s);
+    font-weight: 600;
+    line-height: var(--text-body-s--line-height);
+  }
+
+  .gth-season__key--risk {
+    background: var(--gth-sun-container);
+    color: var(--gth-sun-ink);
+  }
+
+  .gth-season__key--fix {
+    background: var(--gth-lime-soft);
+    color: var(--gth-leaf);
+  }
+
+  .gth-season__pairs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-season__pair {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    justify-items: center;
+  }
+
+  .gth-season__card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
+    width: 100%;
+    min-height: calc(var(--space-96) + var(--space-24));
+    margin: 0;
+    padding: var(--space-16);
+    border-radius: var(--radius-16);
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .gth-season__card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .gth-season__icon {
+    display: grid;
+    place-items: center;
+    width: var(--space-40);
+    height: var(--space-40);
+    border-radius: 50%;
+  }
+
+  .gth-season__icon :global(svg) {
+    width: var(--space-20);
+    height: var(--space-20);
+  }
+
+  .gth-season__card-num {
+    font-size: var(--text-caption);
+    font-weight: 600;
+  }
+
+  .gth-season__card--risk {
+    background: var(--gth-sun-container);
+    color: var(--gth-sun-deep);
+  }
+
+  .gth-season__card--risk .gth-season__icon {
+    background: var(--gth-white-70);
+    color: var(--gth-sun-ink);
+  }
+
+  .gth-season__card--risk .gth-season__card-num {
+    color: var(--gth-sun-ink);
+  }
+
+  .gth-season__card--fix {
+    background: var(--gth-lime-soft);
+    color: var(--gth-moss);
+  }
+
+  .gth-season__card--fix .gth-season__icon {
+    background: var(--gth-leaf);
+    color: var(--gth-white);
+  }
+
+  .gth-season__card--fix .gth-season__card-num {
+    color: var(--gth-leaf);
+  }
+
+  /* Стрілка вниз між ризиком і рішенням */
+  .gth-season__arrow {
+    display: grid;
+    place-items: center;
+    width: var(--space-28);
+    height: var(--space-28);
+    margin-block: var(--space-8);
+    border-radius: 50%;
+    background: var(--gth-leaf);
+    color: var(--gth-white);
+  }
+
+  .gth-season__arrow :global(svg) {
+    width: var(--space-16);
+    height: var(--space-16);
+    transform: rotate(90deg);
+  }
+
+  @media (max-width: 1100px) {
+    .gth-season__intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gth-season__numbers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gth-season__pairs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--space-24);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-season {
+      gap: var(--space-32);
+    }
+
+    .gth-season__numbers,
+    .gth-season__pairs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gth-season__curve {
+      padding: var(--space-20);
+    }
+
+    .gth-season__card {
+      min-height: auto;
+    }
+  }
+</style>

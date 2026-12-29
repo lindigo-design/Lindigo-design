@@ -1,0 +1,235 @@
+---
+/**
+ * Слайд кейса GreenThumbHub «ноутбук + картка + текст» (Figma «GTH — Design System», Behance: 61051:7222, 61053:7551,
+ * 61051:7251, 61056:7699, 61059:8125) — спільний для CatalogZone, Diagnosis, Forum, Redesign, Planner.
+ *
+ * Темний слайд з радіальним зеленим градієнтом, як на Behance. Ноутбук на постаменті — картинка, яка виходить за край слайда
+ * (обрізається контейнером); колонка — мітка, заголовок, абзац і картка інтерфейсу (теж картинка, без перемальовування екранів).
+ * На комп'ютері положення ноутбука й ширини колонки й картки — у відсотках від слайда, з макета (2753 × 1433), тож склад
+ * масштабується разом з шириною. На планшеті й телефоні — одне під одним: текст, картка, ноутбук унизу (постамент іде за нижній край).
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import type { FeatureText } from '../../../i18n/greenthumbhub/features';
+import { rich, plain } from './rich';
+
+interface Props {
+  locale: Locale;
+  t: FeatureText;
+  laptop: ImageMetadata;
+  /** Картка-картинка; замість неї можна передати живу картку в слоті card (CatalogZone) */
+  card?: ImageMetadata;
+  /** Бік колонки з текстом (ноутбук — з протилежного) */
+  side: 'left' | 'right';
+  /** Ноутбук: лівий край і ширина — % ширини слайда, верх — % висоти слайда (з макета) */
+  pos: { x: number; y: number; w: number };
+  /** Ширина колонки, % ширини слайда */
+  col: number;
+  /** Ширина картки, % ширини слайда */
+  card_w: number;
+  /** Картка поруч з текстом, а не під ним (каталог) */
+  beside?: boolean;
+  /** Висока картка (як екран телефона): на планшеті й телефоні — вужча */
+  tall?: boolean;
+}
+
+const { locale, t, laptop, card, side, pos, col, card_w, beside = false, tall = false } = Astro.props;
+const vars = [
+  `--lx: ${pos.x}%`,
+  `--ly: ${pos.y}%`,
+  `--lw: ${pos.w}%`,
+  `--col: ${col}%`,
+  // ширина картки — відносно колонки (у варіанті «поруч» — частка рядка колонки)
+  `--card: ${((card_w / col) * 100).toFixed(2)}%`,
+].join('; ');
+---
+
+<section
+  class:list={['gth-panel', 'gth-panel--night', 'gth-feature', `gth-feature--${side}`, { 'gth-feature--beside': beside, 'gth-feature--tall': tall }]}
+  style={vars}
+>
+  <div class="gth-feature__laptop" data-reveal-block>
+    <Image src={laptop} alt={t.altLaptop} widths={[800, 1200, 1600, 2000]} sizes="(max-width: 1100px) 100vw, 75vw" />
+  </div>
+  <div class="gth-feature__col">
+    <div class="gth-feature__intro">
+      <p class="gth-eyebrow" data-reveal-block set:html={plain(t.eyebrow, locale)} />
+      <h2 class="gth-subtitle gth-feature__title" data-split>
+        {t.title.map((line) => <span class="gth-feature__line" set:html={rich(line, locale)} />)}
+      </h2>
+      <p class="gth-feature__text" data-reveal-block set:html={rich(t.text, locale)} />
+    </div>
+    <div class="gth-feature__card" data-reveal-block>
+      {
+        Astro.slots.has('card') ? (
+          <slot name="card" />
+        ) : (
+          <Image src={card!} alt={t.altCard} widths={[400, 800, 1200]} sizes="(max-width: 640px) 90vw, (max-width: 1100px) 60vw, 30vw" />
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .gth-feature {
+    display: flex;
+    aspect-ratio: var(--aspect-gth-feature);
+    /* слайд росте, якщо текст довший (у контейнера overflow: hidden, тож автоматичного мінімуму немає) */
+    min-height: min-content;
+    padding-block: var(--space-56);
+    /* Радіальний зелений градієнт темних слайдів (Figma «Radial green gradient») */
+    background: radial-gradient(
+      ellipse 56% 42% at 50% 50%,
+      var(--gth-forest-1) 0%,
+      var(--gth-forest-2) 50%,
+      var(--gth-forest-3) 100%
+    );
+    color: var(--gth-linen);
+  }
+
+  .gth-feature__laptop {
+    position: absolute;
+    top: var(--ly);
+    left: var(--lx);
+    width: var(--lw);
+    pointer-events: none;
+  }
+
+  .gth-feature__laptop :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gth-feature__col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    width: var(--col);
+    padding-top: var(--space-24);
+  }
+
+  .gth-feature--right .gth-feature__col {
+    margin-inline-start: auto;
+  }
+
+  .gth-feature__intro {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  .gth-feature__title {
+    color: var(--gth-linen);
+  }
+
+  /* Рядки заголовка з макета (Spots on the leaves? / A photo shows what it is.) */
+  .gth-feature__line {
+    display: block;
+  }
+
+  .gth-feature__text {
+    margin: 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-outline-variant);
+    text-wrap: pretty;
+  }
+
+  .gth-feature__card {
+    width: var(--card);
+  }
+
+  .gth-feature__card > :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Каталог: текст і картка телефона поруч */
+  .gth-feature--beside .gth-feature__col {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-24);
+  }
+
+  .gth-feature--beside .gth-feature__intro {
+    flex: 1;
+    padding-top: var(--space-48);
+  }
+
+  .gth-feature--beside .gth-feature__card {
+    flex: none;
+  }
+
+  @media (max-width: 1100px) {
+    .gth-feature {
+      flex-direction: column;
+      gap: var(--space-40);
+      aspect-ratio: auto;
+      padding-block: var(--pad-y) 0;
+    }
+
+    .gth-feature__col,
+    .gth-feature--beside .gth-feature__col {
+      display: contents;
+    }
+
+    .gth-feature__intro,
+    .gth-feature--beside .gth-feature__intro {
+      order: 1;
+      max-width: calc(var(--space-160) * 4);
+      padding-top: 0;
+    }
+
+    .gth-feature__card,
+    .gth-feature--beside .gth-feature__card {
+      order: 2;
+      align-self: center;
+      width: 60%;
+    }
+
+    .gth-feature--tall .gth-feature__card {
+      width: 40%;
+    }
+
+    /* Ноутбук — останній, постамент іде за нижній край слайда; виходить за бічне поле з боку, де він був у макеті */
+    .gth-feature__laptop {
+      position: relative;
+      top: auto;
+      left: auto;
+      order: 3;
+      width: calc(100% + var(--pad-x));
+      /* постамент нижче ноутбука обрізаємо: на вузькому екрані він займав би пів слайда */
+      aspect-ratio: var(--aspect-case-slide);
+      overflow: hidden;
+    }
+
+    .gth-feature__laptop :global(img) {
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .gth-feature--right .gth-feature__laptop {
+      margin-inline-start: calc(-1 * var(--pad-x));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-feature {
+      gap: var(--space-32);
+    }
+
+    .gth-feature__card,
+    .gth-feature--beside .gth-feature__card {
+      width: 100%;
+    }
+
+    .gth-feature--tall .gth-feature__card {
+      width: 75%;
+    }
+  }
+</style>

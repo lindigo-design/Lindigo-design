@@ -1,0 +1,258 @@
+---
+/**
+ * Слайд «Solution» кейса GreenThumbHub (Figma 60982:6921): ліворуч телефон зі стартовим екраном Plant ID на зеленому градієнті
+ * (картинка з Figma) з міткою «Solution»; праворуч лаймова картка «Your weather. Your plants. One plan.» з чотирма функціями
+ * і пристроями, під нею — картка сповіщення про мороз (екран застосунку, картинка).
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthStory } from '../../../i18n/greenthumbhub/story';
+import { rich, plain } from './rich';
+import Tag from './Tag.astro';
+import calendar from '../../../assets/work/greenthumbhub/svg/story-calendar.svg?raw';
+import homeEco from '../../../assets/work/greenthumbhub/svg/story-home-eco.svg?raw';
+import camera from '../../../assets/work/greenthumbhub/svg/story-camera.svg?raw';
+import people from '../../../assets/work/greenthumbhub/svg/story-people.svg?raw';
+import phone from '../../../assets/work/greenthumbhub/solution-phone.jpg';
+import alert from '../../../assets/work/greenthumbhub/solution-alert.png';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthStory[locale].solution;
+const icons = [
+  { icon: calendar, tone: 'frost' },
+  { icon: homeEco, tone: 'lime' },
+  { icon: camera, tone: 'sun' },
+  { icon: people, tone: 'water' },
+];
+---
+
+<section class="gth-solution">
+  <div class="gth-solution__phone" data-reveal-block>
+    <Image src={phone} alt={t.altPhone} widths={[500, 800, 1042]} sizes="(max-width: 1100px) 100vw, 40vw" class="gth-solution__img" />
+    <Tag label={t.label} tone="sun" class="gth-solution__tag" />
+  </div>
+
+  <div class="gth-solution__side">
+    <div class="gth-panel gth-panel--lime gth-solution__card">
+      <h2 class="gth-title gth-solution__title" data-split set:html={rich(t.title, locale)} />
+      <ul class="gth-solution__features" data-reveal-row>
+        {
+          t.features.map((f, i) => (
+            <li class="gth-solution__feature">
+              <span class="gth-solution__feature-head">
+                <span class={`gth-solution__icon gth-solution__tone--${icons[i].tone}`} set:html={icons[i].icon} />
+                <span class="gth-solution__feature-title" set:html={plain(f.title, locale)} />
+              </span>
+              <span class={`gth-solution__chip gth-solution__tone--${icons[i].tone}`} set:html={plain(f.chip, locale)} />
+            </li>
+          ))
+        }
+      </ul>
+      <p class="gth-solution__devices" data-reveal-block>
+        <span>{t.devices.lead}</span>
+        {t.devices.items.map((d) => <span class="gth-solution__device">{d}</span>)}
+      </p>
+    </div>
+    <Image
+      src={alert}
+      alt={t.altAlert}
+      widths={[600, 1000, 1600]}
+      sizes="(max-width: 1100px) 100vw, 55vw"
+      class="gth-solution__alert"
+      data-reveal-block
+    />
+  </div>
+</section>
+
+<style>
+  .gth-solution {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-24);
+  }
+
+  .gth-solution__phone {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-16);
+  }
+
+  .gth-solution__phone :global(.gth-solution__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .gth-solution__phone :global(.gth-solution__tag) {
+    position: absolute;
+    top: var(--space-20);
+    left: var(--space-20);
+  }
+
+  .gth-solution__side {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .gth-solution__card {
+    display: grid;
+    gap: var(--space-24);
+    --pad-y: var(--space-40);
+    --pad-x: var(--space-40);
+  }
+
+  .gth-solution__title {
+    color: var(--gth-leaf);
+  }
+
+  .gth-solution__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-solution__feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+    padding: var(--space-16);
+    border-radius: var(--radius-16);
+    background: var(--gth-white);
+  }
+
+  .gth-solution__feature-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  .gth-solution__feature-title {
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-moss);
+  }
+
+  .gth-solution__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--space-40);
+    height: var(--space-40);
+    border-radius: 50%;
+  }
+
+  .gth-solution__icon :global(svg) {
+    width: var(--space-20);
+    height: var(--space-20);
+  }
+
+  .gth-solution__tone--frost.gth-solution__icon :global(svg),
+  .gth-solution__tone--lime.gth-solution__icon :global(svg) {
+    width: var(--space-16);
+    height: var(--space-16);
+  }
+
+  .gth-solution__chip {
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+  }
+
+  .gth-solution__tone--frost {
+    background: var(--gth-frost-soft);
+    color: var(--gth-lavender);
+  }
+
+  .gth-solution__tone--lime {
+    background: var(--gth-lime-container);
+    color: var(--gth-leaf-deep);
+  }
+
+  .gth-solution__tone--sun {
+    background: var(--gth-sun-container);
+    color: var(--gth-error);
+  }
+
+  /* Текст чипа «New answer»: синій Rain Blue на світло-блакитному не дає контрасту 4,5 — темніший синій чипа персони */
+  .gth-solution__tone--water {
+    background: var(--gth-water-soft);
+    color: var(--gth-water-ink);
+  }
+
+  .gth-solution__tone--water.gth-solution__icon {
+    color: var(--gth-water);
+  }
+
+  .gth-solution__devices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+    margin: 0;
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-moss);
+  }
+
+  .gth-solution__device {
+    padding: var(--space-4) var(--space-16);
+    border-radius: var(--radius-full);
+    background: var(--gth-moss);
+    color: var(--gth-lime);
+  }
+
+  .gth-solution :global(.gth-solution__alert) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-16);
+  }
+
+  @media (max-width: 1100px) {
+    .gth-solution {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gth-solution__phone {
+      aspect-ratio: var(--aspect-photo-wide);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-solution,
+    .gth-solution__side {
+      gap: var(--space-16);
+    }
+
+    .gth-solution__phone {
+      aspect-ratio: var(--aspect-gth-photo-phone);
+    }
+
+    .gth-solution__card {
+      --pad-y: var(--space-24);
+      --pad-x: var(--space-20);
+    }
+
+    .gth-solution__features {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gth-solution__feature-title,
+    .gth-solution__chip {
+      font-size: var(--text-body-m);
+    }
+  }
+</style>

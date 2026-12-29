@@ -1,0 +1,103 @@
+---
+/**
+ * Мітка слайда кейса GreenThumbHub: коло з паростком і «пігулка» з назвою (DESK RESEARCH, PROCESS…), як на Behance.
+ * Кольори — з кейса: lime (лаймова, текст Deep Moss), leaf (зелена), moss (темна), lavender, sun (помаранчева).
+ * На помаранчевому текст темний (Deep Moss), а не білий, як у макеті: білий на Sun Orange не дає контрасту 4,5.
+ */
+import sprout from '../../../assets/work/greenthumbhub/svg/sprout.svg?raw';
+
+interface Props {
+  label: string;
+  tone?: 'lime' | 'leaf' | 'moss' | 'lavender' | 'sun';
+  class?: string;
+}
+
+const { label, tone = 'lime', class: cls } = Astro.props;
+---
+
+<p class:list={['gth-tag', `gth-tag--${tone}`, cls]} data-reveal-block>
+  <span class="gth-tag__icon" set:html={sprout} />
+  <span class="gth-tag__text">{label}</span>
+</p>
+
+<style>
+  .gth-tag {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin: 0;
+    --tag-bg: var(--gth-lime);
+    --tag-fg: var(--gth-moss);
+  }
+
+  .gth-tag--leaf {
+    --tag-bg: var(--gth-leaf);
+    --tag-fg: var(--gth-linen);
+  }
+
+  .gth-tag--moss {
+    --tag-bg: var(--gth-moss);
+    --tag-fg: var(--gth-linen);
+  }
+
+  .gth-tag--lavender {
+    --tag-bg: var(--gth-lavender);
+    --tag-fg: var(--gth-white);
+  }
+
+  .gth-tag--sun {
+    --tag-bg: var(--gth-sun);
+    --tag-fg: var(--gth-moss);
+  }
+
+  .gth-tag__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--space-56);
+    height: var(--space-56);
+    border-radius: 50%;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+  }
+
+  .gth-tag__icon :global(svg) {
+    width: var(--space-32);
+    height: var(--space-32);
+  }
+
+  .gth-tag__text {
+    display: flex;
+    align-items: center;
+    height: var(--space-56);
+    padding-inline: var(--space-28);
+    border-radius: var(--radius-full);
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--font-body);
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .gth-tag__icon {
+      width: var(--space-40);
+      height: var(--space-40);
+    }
+
+    .gth-tag__icon :global(svg) {
+      width: var(--space-24);
+      height: var(--space-24);
+    }
+
+    .gth-tag__text {
+      height: var(--space-40);
+      padding-inline: var(--space-20);
+      font-size: var(--text-body-s);
+    }
+  }
+</style>

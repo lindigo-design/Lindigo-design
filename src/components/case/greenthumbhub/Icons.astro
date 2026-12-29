@@ -1,0 +1,146 @@
+---
+/**
+ * Слайд «Іконографіка» (Figma «GTH — Design System», 11 · Iconography 60982:7678): мітка, абзац праворуч
+ * (Leaf Green, головні слова — Deep Moss) і 26 іконок продукту в колах на лаймово-лляному градієнті.
+ * Темні кола (Deep Moss) — активні стани, як у макеті. Іконки — SVG з макета (svg/icons/), колір — currentColor.
+ */
+import type { Locale } from '../../../i18n/ui';
+import { gthSystemText } from '../../../i18n/greenthumbhub/system';
+import Tag from './Tag.astro';
+import { rich } from './rich';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthSystemText[locale].icons;
+
+const svgs = import.meta.glob<string>('../../../assets/work/greenthumbhub/svg/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const svg = (name: string) => svgs[`../../../assets/work/greenthumbhub/svg/icons/${name}.svg`] ?? '';
+
+/** Порядок і стани — як на слайді; small — іконки, що в макеті менші за коло 64 (групи tabler / andrsrxn) */
+const icons: { name: string; dark?: boolean; small?: boolean }[] = [
+  { name: 'sun' },
+  { name: 'rain' },
+  { name: 'frost' },
+  { name: 'water', dark: true },
+  { name: 'sprout', dark: true },
+  { name: 'garden' },
+  { name: 'calendar', small: true },
+  { name: 'community' },
+  { name: 'bell' },
+  { name: 'image' },
+  { name: 'camera' },
+  { name: 'balcony', dark: true },
+  { name: 'timer' },
+  { name: 'check', dark: true },
+  { name: 'add' },
+  { name: 'upload' },
+  { name: 'flash' },
+  { name: 'mail' },
+  { name: 'link' },
+  { name: 'download', dark: true },
+  { name: 'star' },
+  { name: 'delete', dark: true },
+  { name: 'photo-ai', dark: true, small: true },
+  { name: 'home-eco', small: true },
+  { name: 'grass' },
+  { name: 'chevron' },
+];
+---
+
+<section id="gth-icons" class="gth-panel gth-icons">
+  <Tag label={t.tag} tone="lime" />
+  <p class="gth-lead gth-icons__lead" data-reveal-block set:html={rich(t.lead, locale)} />
+  <ul class="gth-icons__set" role="list" aria-label={t.label} data-reveal-row style="--reveal-stagger: 0.04s">
+    {
+      icons.map((i) => (
+        <li class:list={['gth-icons__item', { 'is-dark': i.dark, 'is-small': i.small }]} set:html={svg(i.name)} />
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .gth-icons {
+    display: grid;
+    gap: var(--space-48);
+  }
+
+  .gth-icons__lead {
+    justify-self: end;
+    max-width: 32em;
+    color: var(--gth-leaf);
+  }
+
+  /* Іконки: 9 у ряд на комп'ютері (ширина ряду обмежена), далі переносяться самі */
+  .gth-icons__set {
+    --icon-circle: var(--space-80);
+    --icon-size: var(--space-32);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-20);
+    margin: 0;
+    padding: var(--space-64) max(var(--space-24), calc((100% - var(--icon-circle) * 9 - var(--space-20) * 8) / 2));
+    border-radius: var(--radius-16);
+    background: linear-gradient(180deg, var(--gth-lime-container) 0%, var(--gth-linen) 100%);
+    list-style: none;
+  }
+
+  .gth-icons__item {
+    display: grid;
+    place-items: center;
+    width: var(--icon-circle);
+    height: var(--icon-circle);
+    border-radius: 50%;
+    background: var(--gth-white);
+    color: var(--gth-moss);
+  }
+
+  .gth-icons__item.is-dark {
+    background: var(--gth-moss);
+    color: var(--gth-linen);
+  }
+
+  .gth-icons__item :global(svg) {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .gth-icons__item.is-small :global(svg) {
+    width: calc(var(--icon-size) * 0.8);
+    height: calc(var(--icon-size) * 0.8);
+  }
+
+  @media (max-width: 1100px) {
+    .gth-icons__lead {
+      justify-self: start;
+    }
+
+    .gth-icons__set {
+      --icon-circle: var(--space-64);
+      --icon-size: var(--space-28);
+      gap: var(--space-16);
+      padding: var(--space-48) var(--space-24);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-icons {
+      gap: var(--space-32);
+    }
+
+    .gth-icons__set {
+      --icon-circle: var(--space-48);
+      --icon-size: var(--space-24);
+      gap: var(--space-12);
+      padding: var(--space-32) var(--space-16);
+    }
+  }
+</style>

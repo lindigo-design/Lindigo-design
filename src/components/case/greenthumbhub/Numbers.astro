@@ -1,0 +1,279 @@
+---
+/**
+ * Слайд «Desk research» кейса GreenThumbHub (Figma 61074:2112): мітка, заголовок і питання праворуч,
+ * дві групи карток статистики з чипами персон, темно-зелений блок «What it means for GreenThumbHub» і джерела.
+ * Картки — однакової висоти в ряду, чипи притиснуті донизу. Остання картка першої групи («4 of 4») — лаймова.
+ */
+import type { Locale } from '../../../i18n/ui';
+import { gthStory, type PersonaKey } from '../../../i18n/greenthumbhub/story';
+import { rich, plain } from './rich';
+import Tag from './Tag.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthStory[locale].numbers;
+const names: Record<PersonaKey, string> = { viktor: 'Viktor', sophie: 'Sophie', lucas: 'Lucas', margaret: 'Margaret', all: t.all };
+const who = [...t.who.stats.map((s) => ({ ...s, match: false })), { ...t.who.match, match: true }];
+const groups = [
+  { title: t.who.title, stats: who },
+  { title: t.tech.title, stats: t.tech.stats.map((s) => ({ ...s, match: false })) },
+];
+---
+
+<section class="gth-panel gth-numbers">
+  <div class="gth-numbers__head">
+    <div class="gth-numbers__left">
+      <Tag label={t.label} tone="lime" />
+      <h2 class="gth-title gth-numbers__title" data-split set:html={rich(t.title, locale)} />
+    </div>
+    <p class="gth-text gth-numbers__intro" data-reveal-block set:html={rich(t.intro, locale)} />
+  </div>
+
+  {
+    groups.map((g) => (
+      <div class="gth-numbers__group">
+        <h3 class="gth-subtitle gth-numbers__group-title" data-reveal-block>
+          {g.title}
+        </h3>
+        <ul class="gth-numbers__grid" data-reveal-row>
+          {g.stats.map((s) => (
+            <li class:list={['gth-numbers__card', { 'gth-numbers__card--match': s.match }]}>
+              <span class="gth-numbers__value" set:html={plain(s.value, locale)} />
+              <span class="gth-numbers__text" set:html={rich(s.text, locale)} />
+              <span class="gth-numbers__chips">
+                {s.who.map((p) => (
+                  <span class={`gth-numbers__chip gth-numbers__chip--${p}`}>{names[p]}</span>
+                ))}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+
+  <div class="gth-numbers__means" data-reveal-block>
+    <h3 class="gth-numbers__means-title">{t.means.title}</h3>
+    <ul class="gth-numbers__list">
+      {t.means.items.map((it) => <li set:html={rich(it, locale)} />)}
+    </ul>
+  </div>
+
+  <p class="gth-numbers__sources" data-reveal-block set:html={rich(t.sources, locale)} />
+</section>
+
+<style>
+  .gth-numbers {
+    display: grid;
+    gap: var(--space-48);
+  }
+
+  .gth-numbers__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-40);
+  }
+
+  .gth-numbers__left {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .gth-numbers__title {
+    color: var(--gth-moss);
+  }
+
+  .gth-numbers__intro {
+    max-width: calc(var(--space-160) * 2.8);
+  }
+
+  .gth-numbers__group {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .gth-numbers__group-title {
+    color: var(--gth-moss);
+  }
+
+  .gth-numbers__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-numbers__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-height: calc(var(--space-160) + var(--space-40));
+    padding: var(--space-24);
+    border-radius: var(--radius-16);
+    background: var(--gth-white);
+  }
+
+  .gth-numbers__card--match {
+    background: var(--gth-lime);
+  }
+
+  .gth-numbers__value {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: var(--text-h3--line-height);
+    color: var(--gth-leaf);
+  }
+
+  .gth-numbers__card--match .gth-numbers__value {
+    color: var(--gth-moss);
+  }
+
+  .gth-numbers__text {
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-text);
+  }
+
+  .gth-numbers__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-16);
+  }
+
+  .gth-numbers__chip {
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+    font-size: var(--text-body-s);
+    font-weight: 600;
+    line-height: var(--text-body-s--line-height);
+    background: var(--gth-lime);
+    color: var(--gth-on-lime);
+  }
+
+  .gth-numbers__chip--sophie {
+    background: var(--gth-sun-chip);
+    color: var(--gth-sun-ink);
+  }
+
+  .gth-numbers__chip--lucas {
+    background: var(--gth-water-chip);
+    color: var(--gth-water-ink);
+  }
+
+  .gth-numbers__chip--margaret {
+    background: var(--gth-lavender-chip);
+    color: var(--gth-lavender-ink);
+  }
+
+  .gth-numbers__chip--all {
+    background: var(--gth-neutral-chip);
+    color: var(--gth-text-secondary);
+  }
+
+  /* На лаймовій картці чип Віктора — білий, щоб не зливався з тлом */
+  .gth-numbers__card--match .gth-numbers__chip--viktor {
+    background: var(--gth-white);
+  }
+
+  .gth-numbers__means {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-40);
+    padding: var(--space-32) var(--space-40);
+    border-radius: var(--radius-16);
+    background: var(--gth-moss);
+    color: var(--gth-linen);
+  }
+
+  .gth-numbers__means-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: var(--text-h4--font-weight);
+    line-height: var(--text-h4--line-height);
+    color: var(--gth-linen);
+  }
+
+  .gth-numbers__list {
+    display: grid;
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-numbers__list li {
+    position: relative;
+    padding-left: var(--space-20);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-linen-90);
+  }
+
+  /* Лаймова крапка перед пунктом */
+  .gth-numbers__list li::before {
+    position: absolute;
+    top: calc((1lh - var(--space-8)) / 2);
+    left: 0;
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: 50%;
+    background: var(--gth-lime);
+    content: '';
+  }
+
+  .gth-numbers__sources {
+    margin: calc(var(--space-24) * -1) 0 0;
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+    color: var(--gth-text-secondary);
+  }
+
+  @media (max-width: 1100px) {
+    .gth-numbers__head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .gth-numbers__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gth-numbers__means {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-20);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-numbers {
+      gap: var(--space-32);
+    }
+
+    .gth-numbers__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gth-numbers__card {
+      min-height: 0;
+      padding: var(--space-20);
+    }
+
+    .gth-numbers__means {
+      padding: var(--space-24) var(--space-20);
+    }
+
+    .gth-numbers__sources {
+      margin-top: calc(var(--space-12) * -1);
+    }
+  }
+</style>

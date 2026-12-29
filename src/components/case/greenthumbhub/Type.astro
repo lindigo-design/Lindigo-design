@@ -1,0 +1,313 @@
+---
+/**
+ * Слайд «Типографіка» (Figma «GTH — Design System», 07 · Typography 60985:8170): на фото монстери — мітка й абзац
+ * (лаймовий, назви шрифтів — білі), нижче дві картки зі зразками шрифтів продукту.
+ * Зразки («Alice», алфавіт, «Ag») — шрифтами кейса Alice й Onest: їх підключено лише тут. Підписи, мітки й чипи — шрифти сайту.
+ * Мітка в макеті кольору Frost — тут Lavender (Tag), найближчий колір кейса.
+ */
+import '@fontsource/alice/latin-400.css';
+import '@fontsource/alice/cyrillic-400.css';
+import '@fontsource-variable/onest/wght.css';
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthSystemText } from '../../../i18n/greenthumbhub/system';
+import Tag from './Tag.astro';
+import { rich } from './rich';
+import monstera from '../../../assets/work/greenthumbhub/type-monstera.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthSystemText[locale].type;
+const alphabet = 'Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz';
+/** Для української — ще й кирилиця: обидва шрифти її мають */
+const alphabetUk = 'Аа Бб Вв Гг Ґґ Дд Ее Єє Жж Зз Ии Іі Її Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф Хх Цц Чч Шш Щщ Юю Яя';
+const letters = locale === 'uk' ? alphabetUk : alphabet;
+
+const fonts = [
+  {
+    id: 'alice',
+    name: 'Alice',
+    label: t.headings,
+    weights: ['Regular'],
+    scale: t.scaleHeadings,
+    use: t.headingsUse,
+  },
+  {
+    id: 'onest',
+    name: 'Onest',
+    label: t.interface,
+    weights: ['Regular', 'Medium', 'SemiBold'],
+    scale: t.scaleInterface,
+    use: t.interfaceUse,
+  },
+];
+---
+
+<section id="gth-type" class="gth-panel gth-panel--night gth-type">
+  <Image class="gth-type__bg" src={monstera} alt="" widths={[1000, 1600]} sizes="90vw" />
+  <Tag label={t.tag} tone="lavender" class="gth-type__tag" />
+  <p class="gth-lead gth-type__lead" data-reveal-block set:html={rich(t.lead, locale)} />
+  <div class="gth-type__cards" data-reveal-row>
+    {
+      fonts.map((f) => (
+        <article class:list={['gth-type__card', `gth-type__card--${f.id}`]}>
+          <h3 class="gth-type__label">{f.label}</h3>
+          <ul class="gth-type__weights">
+            {f.weights.map((w, i) => <li class:list={['gth-type__weight', { 'is-on': i === 0 }]}>{w}</li>)}
+          </ul>
+          <p class="gth-type__name" lang="en">{f.name}</p>
+          <p class="gth-type__abc">{letters}</p>
+          <ul class="gth-type__scale">
+            {f.scale.map((s) => (
+              <li>
+                <span class="gth-type__ag" aria-hidden="true">Ag</span>
+                <span class="gth-type__size">{s}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="gth-type__use">
+            <span class="gth-type__use-label">{t.usedFor}</span>
+            <ul>
+              {f.use.map((u) => <li>{u}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .gth-type {
+    isolation: isolate;
+    display: grid;
+    gap: var(--space-40);
+    padding: var(--space-48);
+  }
+
+  /* Фото монстери з легким затемненням донизу */
+  .gth-type__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gth-type::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, var(--gth-shade-35) 0%, var(--gth-shade-55) 50%, var(--gth-shade-85) 100%);
+  }
+
+  .gth-type__lead {
+    justify-self: end;
+    max-width: 32em;
+    color: var(--gth-lime);
+  }
+
+  .gth-type__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-20);
+  }
+
+  .gth-type__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    min-width: 0;
+    padding: var(--space-40);
+    border-radius: var(--radius-16);
+    background: var(--gth-linen);
+    color: var(--gth-ink);
+  }
+
+  .gth-type__label {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body-l);
+    font-weight: 600;
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-leaf);
+  }
+
+  .gth-type__weights,
+  .gth-type__scale,
+  .gth-type__use ul {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-type__weights {
+    gap: var(--space-8);
+    margin-top: calc(var(--space-12) * -1);
+  }
+
+  .gth-type__weight {
+    padding: var(--space-8) var(--space-16);
+    border: 1px solid var(--gth-outline-variant);
+    border-radius: var(--radius-full);
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-text-secondary);
+  }
+
+  .gth-type__weight.is-on {
+    border-color: var(--gth-lime);
+    background: var(--gth-lime);
+    color: var(--gth-moss);
+  }
+
+  /* Зразки — шрифтами продукту */
+  .gth-type__name,
+  .gth-type__abc,
+  .gth-type__ag {
+    margin: 0;
+    color: var(--gth-ink);
+  }
+
+  .gth-type__card--alice :is(.gth-type__name, .gth-type__abc, .gth-type__ag) {
+    font-family: var(--font-gth-alice);
+    font-weight: 400;
+  }
+
+  .gth-type__card--onest :is(.gth-type__name, .gth-type__abc, .gth-type__ag) {
+    font-family: var(--font-gth-onest);
+    font-weight: 500;
+  }
+
+  .gth-type__name {
+    font-size: var(--text-display-l);
+    line-height: 110%;
+  }
+
+  .gth-type__abc {
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-text-secondary);
+  }
+
+  .gth-type__scale {
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-16);
+    margin-top: auto;
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--gth-outline-variant);
+  }
+
+  .gth-type__scale li {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .gth-type__ag {
+    line-height: 110%;
+  }
+
+  /* «Ag» — у масштабі шкали продукту (Display → Headline S, Title → Small) */
+  .gth-type__card--alice li:nth-child(1) .gth-type__ag {
+    font-size: var(--text-h1);
+  }
+
+  .gth-type__card--alice li:nth-child(2) .gth-type__ag {
+    font-size: var(--text-h2);
+  }
+
+  .gth-type__card--alice li:nth-child(3) .gth-type__ag {
+    font-size: var(--text-h3);
+  }
+
+  .gth-type__card--alice li:nth-child(4) .gth-type__ag {
+    font-size: var(--text-h4);
+  }
+
+  .gth-type__card--onest li:nth-child(1) .gth-type__ag {
+    font-size: var(--text-h4);
+  }
+
+  .gth-type__card--onest li:nth-child(2) .gth-type__ag {
+    font-size: var(--text-h5);
+  }
+
+  .gth-type__card--onest li:nth-child(3) .gth-type__ag {
+    font-size: var(--text-body-m);
+  }
+
+  .gth-type__card--onest li:nth-child(4) .gth-type__ag {
+    font-size: var(--text-body-s);
+  }
+
+  .gth-type__size {
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+    color: var(--gth-text-secondary);
+    white-space: nowrap;
+  }
+
+  .gth-type__use {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .gth-type__use-label {
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    margin-inline-end: var(--space-4);
+  }
+
+  .gth-type__use ul {
+    gap: var(--space-8);
+  }
+
+  .gth-type__use li {
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+    background: var(--gth-cream);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  @media (max-width: 1100px) {
+    .gth-type {
+      padding: var(--pad-y) var(--pad-x);
+    }
+
+    .gth-type__cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gth-type__lead {
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-type {
+      gap: var(--space-24);
+    }
+
+    .gth-type__card {
+      padding: var(--space-24);
+      gap: var(--space-20);
+    }
+
+    .gth-type__scale {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

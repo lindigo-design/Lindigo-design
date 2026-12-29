@@ -83,6 +83,126 @@
   --atl-violet-16: #8b7cf629; /* Alpha/Violet-16 */
   --atl-volt-16: #d7f65a29; /* Alpha/Volt-16 */
 
+  /* Кейс GreenThumbHub (src/components/case/greenthumbhub/): кольори продукту з Figma «GTH — Design System», сторінка Behance
+     (змінні Schemes/…, Lime, Sun, Water, Frost). Не міняються з темою: слайди кейса — однакові картки в обох темах (рішення власниці 29.12.2026). */
+  --gth-lime: #c6e66b; /* Fresh Lime — головний акцент */
+  --gth-lime-container: #ddf3a8; /* Schemes/Primary Container */
+  --gth-lime-soft: #eaf2dc; /* Schemes/Secondary Container */
+  --gth-leaf: #3f6b16; /* Leaf Green — Schemes/Primary */
+  --gth-moss: #1e3500; /* Deep Moss — Schemes/On Primary Container */
+  --gth-on-lime: #2a3d10; /* текст на лаймовому */
+  --gth-night: #181c12; /* Behance/background — тло темних слайдів */
+  --gth-linen: #f4f5f1; /* Soft Linen — Schemes/Surface */
+  --gth-linen-90: #f4f5f1e6; /* текст на темно-зеленому */
+  --gth-surface-variant: #e3e4d3; /* Schemes/Surface Variant — бежеві слайди */
+  --gth-surface-container: #eef0ea; /* Schemes/Surface Container */
+  --gth-cream: #f3eee0; /* Cream light */
+  --gth-white: #ffffff; /* картки на світлих слайдах */
+  --gth-ink: #171a14; /* Schemes/On Surface */
+  --gth-text: #2b3027; /* текст карток */
+  --gth-text-secondary: #5c6157; /* другорядний текст на світлому */
+  --gth-outline: #8a9182; /* Schemes/Outline */
+  --gth-outline-variant: #dde2d6; /* Schemes/Outline Variant */
+  --gth-lavender: #6a55c2; /* Lavender — Schemes/Tertiary */
+  --gth-frost: #7c68e0; /* Frost */
+  --gth-water: #2d8ce6; /* Rain Blue — Water */
+  --gth-sun: #f2952b; /* Sun Orange */
+  --gth-sun-container: #fdefd9; /* Sun Container */
+  /* Чипи персон (Desk research): тло й текст */
+  --gth-sun-chip: #fbd9b0;
+  --gth-sun-ink: #8a4b05;
+  --gth-water-chip: #cfe6fb;
+  --gth-water-ink: #1d5e9b;
+  --gth-lavender-chip: #e3dcfb;
+  --gth-lavender-ink: #4b3a9a;
+  --gth-neutral-chip: #e6e7e0;
+  --gth-intro-bg: #e8e8e8; /* тло фото першого слайда (ноутбук на моху) — під текстом на телефоні */
+  --aspect-gth-intro: 2760 / 2097; /* перший слайд, як на Behance */
+  --aspect-gth-intro-phone: 4 / 5; /* перший слайд на телефоні: місце для напису над ноутбуком */
+  /* gth: додаткові кольори секцій — кожна група дописує свої під своїм рядком-міткою */
+  /* gth-a */
+  --gth-water-soft: #d9ebff; /* тло іконки й чипа «вода» (Problem, Solution) */
+  --gth-frost-soft: #ebe3ff; /* тло іконки й чипа «мороз» */
+  --gth-sun-icon: #d9731a; /* іконка «фото листка» на помаранчевому тлі */
+  --gth-leaf-deep: #304f1a; /* іконки й текст чипа на лаймовому тлі */
+  --gth-error: #904a41; /* Schemes/Error — текст чипа «Most likely» */
+  --gth-ink-pill: #171a14e6; /* темна «пігулка» поверх фото (Garden) */
+  --aspect-gth-garden: 1260 / 1308; /* картки слайда Garden (фото лаванди й телефон) */
+  --aspect-gth-photo-phone: 4 / 3; /* фото-картки Problem і Solution на телефоні */
+  /* gth-b */
+  --gth-secondary: #56624a; /* Schemes/Secondary — списки персони (Personas) */
+  --gth-error-ink: #73342c; /* Schemes/On Error Container — іконка «Frustrations» */
+  --gth-notes-ink: #8a6400; /* «‹ Notes» у нотатках Віктора (жовтий iOS Notes, темніший для контрасту) */
+  --gth-sun-deep: #2a1a0a; /* текст карток ризиків (Season) */
+  --gth-photo-shade: #000000a6; /* затемнення низу фото Віктора під підписом */
+  --gth-shadow: #171a140f; /* SHADOW — тінь карток персони */
+  --gth-white-18: #ffffff2e; /* смуги етапів на таймлайні (Process) */
+  --gth-white-25: #ffffff40; /* лінії тижнів */
+  --gth-white-70: #ffffffb3; /* підписи тижнів; чипи бажань і тло іконок ризиків */
+  --gth-white-90: #ffffffe6; /* абзац на фото (Process) */
+  --gth-glass-dark: #20271533; /* темна матова картка поверх фото (Process) */
+  --gth-shade-39: #0d170863; /* затемнення фото монстери: ліворуч */
+  --gth-shade-13: #0d170821; /* праворуч */
+  --aspect-gth-camera: 1804 / 1330; /* фото «камера над базиліком» (PlantId) */
+  --aspect-gth-curve: 2560 / 520; /* емоційна крива сезону (Season) */
+  --aspect-gth-persona: 798 / 1015; /* фото Віктора на телефоні (Personas) */
+  /* gth-c */
+  --gth-mist: #eaeaea; /* світло-сіре тло фото «ноутбук на моху» (UserPath) — тло слайда на телефоні */
+  --gth-forest-1: #24400a; /* радіальний зелений градієнт темних слайдів (Flows, Colors): центр */
+  --gth-forest-2: #182908; /* середина */
+  --gth-forest-3: #0b1206; /* край */
+  --gth-shade-0: #0d170500; /* затемнення фото під світлим текстом (Colors, Type) */
+  --gth-shade-35: #0d170559;
+  --gth-shade-55: #0d17058c;
+  --gth-shade-85: #0d1705d9;
+  --gth-glass: #f9ffe5b3; /* матова картка поверх мокапа (Flows) */
+  --gth-water-light: #5aaef0; /* персона Lucas на карті шляхів */
+  --gth-lavender-light: #a996f2; /* персона Margaret на карті шляхів */
+  --gth-white-5: #ffffff0d; /* «привидні» чипи інших екранів */
+  --gth-white-6: #ffffff0f; /* кроки на карті шляхів */
+  --gth-white-14: #ffffff24; /* рамка кроків */
+  --gth-step-text: #e6eadf; /* текст кроків */
+  --gth-linen-70: #f4f5f1b3; /* другорядний текст на темному */
+  --gth-linen-60: #f4f5f199; /* підпис персони на темному */
+  --font-gth-alice: 'Alice', Georgia, 'Times New Roman', serif; /* шрифт заголовків продукту — лише зразки на слайді «Типографіка» */
+  --font-gth-onest: 'Onest Variable', 'Onest', system-ui, sans-serif; /* шрифт інтерфейсу продукту — лише зразки на слайді «Типографіка» */
+  /* gth-d1 */
+  --gth-veil-top: #0d170517; /* затемнення фото слайдів Wireframes і Onboarding: угорі */
+  --gth-veil-mid: #0d170596; /* …посередині */
+  --gth-veil-bottom: #0d1705cc; /* …унизу */
+  --gth-veil-0: #0d170500; /* …прозорий край (Onboarding: темніший туман лише над пристроями) */
+  --gth-wire-shade-0: #1b1f1700; /* тло мозаїки вайрфреймів: прозоре */
+  --gth-wire-shade-50: #1b1f1780; /* …напівпрозоре */
+  --gth-wire-shade-80: #1b1f17cc; /* …темне внизу */
+  --gth-glow-1: #24400a; /* радіальний зелений градієнт слайда Dashboard: центр */
+  --gth-glow-2: #182908; /* …середина */
+  --gth-glow-3: #0b1206; /* …краї */
+  --gth-leaf-20: #3f6b1633; /* розділювач на темному */
+  --gth-onboarding-edge: #192c01; /* колір країв слайда з кроками онбордингу (під картинкою) */
+  --gth-marker-shadow: #00000040; /* тінь помаранчевих маркерів 1–3 на слайді Dashboard */
+  --gth-fog: #eef0eab3; /* світлий «туман» за абзацом слайда Onboarding (Surface Container, 70 %) */
+  --gth-fog-0: #eef0ea00; /* …прозорий край */
+  /* gth-d2 */
+  --aspect-gth-feature: 2753 / 1433; /* слайди з ноутбуком і карткою (CatalogZone, Diagnosis, Forum, Redesign, Planner) на комп'ютері */
+  --aspect-gth-wordmark: 1690 / 178; /* напис GreenThumbHub у тексті підсумку (Conclusion) */
+  /* Жива картка «Add to zone» (CatalogZoneCard, Figma 61133:8441) */
+  --gth-zone-border: #d1d9cc; /* рамка списку зон, закритий */
+  --gth-zone-menu-border: #c7ccc2; /* рамка меню зон */
+  --gth-zone-selected: #e4f3be; /* вибрана зона в меню */
+  --gth-zone-hover: #1e350012; /* шар наведення на пункт меню */
+  --gth-zone-dot: #7fa83a; /* точка «підходить» */
+  --gth-zone-muted: #8a8f84; /* назва зони, що не підходить */
+  --gth-zone-warn: #c9731a; /* «Not a fit» */
+  --gth-zone-meta: #5a6253; /* Schemes/On Surface Variant */
+  --gth-tonal: #c8eea8; /* M3 Secondary Container — кнопка «Add to garden» */
+  --gth-tonal-text: #49672e; /* M3 Primary — текстова кнопка «Details» */
+  --gth-tertiary-container: #e7e0ff; /* пігулка «Best match» */
+  --gth-on-tertiary-container: #2f2170;
+  --gth-zone-shadow: #00000059; /* тінь картки */
+  --gth-zone-menu-shadow: #0000001f; /* тінь меню */
+  --gth-tap: #1e35002e; /* «палець»: коло */
+  --gth-tap-ring: #1e35008c; /* «палець»: обідок */
+
   /* Семантичні ролі — темна тема (Figma Color · Dark) */
   --bg-page: var(--graphite-950);
   --bg-surface: var(--graphite-900);
