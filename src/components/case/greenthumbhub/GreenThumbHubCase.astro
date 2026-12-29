@@ -1,0 +1,316 @@
+---
+/**
+ * Тіло сторінки кейса GreenThumbHub — окремий шаблон замість тексту з Keystatic (рішення власниці 29.12.2026).
+ * За кейсом на Behance (Figma «GTH — Design System», сторінка Behance 60913:71, зібраний кейс «Behance case Final» 60982:6764).
+ * Шапка, обкладинка (перший слайд — ноутбук на моху), «Інші роботи» й форма — спільні, з CasePage.astro;
+ * тут — слайди між обкладинкою й «Іншими роботами». Слайд «Thank you for watching» не беремо: далі на сторінці — «Інші роботи» й форма.
+ *
+ * Фон фрейму Behance не беремо: кожен слайд — окремий заокруглений контейнер на звичайному фоні сайту.
+ * Кольори — з кейса (токени --gth-* у global.css), однакові в обох темах. Шрифти описів — сайту (Unbounded і Mulish);
+ * шрифти кейса (Alice, Onest) — лише на слайді «Типографіка», де їх показано, і всередині картинок екранів.
+ * Тексти — src/i18n/greenthumbhub/*.ts (редагуються в коді), розмітка кольорів у рядках — rich.ts.
+ */
+import type { Locale } from '../../../i18n/ui';
+import Intro from './Intro.astro';
+import About from './About.astro';
+import Garden from './Garden.astro';
+import Numbers from './Numbers.astro';
+import Problem from './Problem.astro';
+import Solution from './Solution.astro';
+import Process from './Process.astro';
+import Personas from './Personas.astro';
+import PlantId from './PlantId.astro';
+import Season from './Season.astro';
+import UserPath from './UserPath.astro';
+import Flows from './Flows.astro';
+import CatalogShot from './CatalogShot.astro';
+import Colors from './Colors.astro';
+import Type from './Type.astro';
+import Icons from './Icons.astro';
+import Wireframes from './Wireframes.astro';
+import Onboarding from './Onboarding.astro';
+import Phones from './Phones.astro';
+import Dashboard from './Dashboard.astro';
+import CatalogZone from './CatalogZone.astro';
+import Diagnosis from './Diagnosis.astro';
+import Forum from './Forum.astro';
+import Redesign from './Redesign.astro';
+import Planner from './Planner.astro';
+import Conclusion from './Conclusion.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+/** Лише в npm run dev: ?only=Numbers,Problem — скрипт нижче лишає тільки ці слайди (для перевірки окремих слайдів знімками) */
+const dev = import.meta.env.DEV;
+---
+
+<div class="gth">
+  <div class="gth-slot" data-slide="Intro"><Intro locale={locale} /></div>
+  <div class="gth-slot" data-slide="About"><About locale={locale} /></div>
+  <div class="gth-slot" data-slide="Garden"><Garden locale={locale} /></div>
+  <div class="gth-slot" data-slide="Numbers"><Numbers locale={locale} /></div>
+  <div class="gth-slot" data-slide="Problem"><Problem locale={locale} /></div>
+  <div class="gth-slot" data-slide="Solution"><Solution locale={locale} /></div>
+  <div class="gth-slot" data-slide="Process"><Process locale={locale} /></div>
+  <div class="gth-slot" data-slide="Personas"><Personas locale={locale} /></div>
+  <div class="gth-slot" data-slide="PlantId"><PlantId locale={locale} /></div>
+  <div class="gth-slot" data-slide="Season"><Season locale={locale} /></div>
+  <div class="gth-slot" data-slide="UserPath"><UserPath locale={locale} /></div>
+  <div class="gth-slot" data-slide="Flows"><Flows locale={locale} /></div>
+  <div class="gth-slot" data-slide="CatalogShot"><CatalogShot locale={locale} /></div>
+  <div class="gth-slot" data-slide="Colors"><Colors locale={locale} /></div>
+  <div class="gth-slot" data-slide="Type"><Type locale={locale} /></div>
+  <div class="gth-slot" data-slide="Icons"><Icons locale={locale} /></div>
+  <div class="gth-slot" data-slide="Wireframes"><Wireframes locale={locale} /></div>
+  <div class="gth-slot" data-slide="Onboarding"><Onboarding locale={locale} /></div>
+  <div class="gth-slot" data-slide="Phones"><Phones locale={locale} /></div>
+  <div class="gth-slot" data-slide="Dashboard"><Dashboard locale={locale} /></div>
+  <div class="gth-slot" data-slide="CatalogZone"><CatalogZone locale={locale} /></div>
+  <div class="gth-slot" data-slide="Diagnosis"><Diagnosis locale={locale} /></div>
+  <div class="gth-slot" data-slide="Forum"><Forum locale={locale} /></div>
+  <div class="gth-slot" data-slide="Redesign"><Redesign locale={locale} /></div>
+  <div class="gth-slot" data-slide="Planner"><Planner locale={locale} /></div>
+  <div class="gth-slot" data-slide="Conclusion"><Conclusion locale={locale} /></div>
+</div>
+
+{
+  dev && (
+    <script is:inline>
+      (function () {
+        var only = new URLSearchParams(location.search).get('only');
+        if (!only) return;
+        var names = only.split(',');
+        document.querySelectorAll('.gth-slot').forEach(function (el) {
+          if (names.indexOf(el.getAttribute('data-slide')) < 0) el.remove();
+        });
+      })();
+    </script>
+  )
+}
+
+<script>
+  import '../../../scripts/reveal-in';
+  import '../../../scripts/reveal-row';
+
+  // Блоки з горизонтальною прокруткою (таймлайн Process, крива Season): поки праворуч є приховане, край згасає (data-more)
+  document.querySelectorAll<HTMLElement>('.gth-scroll').forEach((el) => {
+    const update = () => el.toggleAttribute('data-more', el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(el);
+  });
+</script>
+
+<style is:global>
+  /* Горизонтальна прокрутка: видима смуга (колір — --scroll-thumb / --scroll-track у блоці) і згасання правого краю */
+  .gth-scroll {
+    padding-bottom: var(--space-12);
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+
+  .gth-scroll::-webkit-scrollbar {
+    height: var(--space-4);
+  }
+
+  .gth-scroll::-webkit-scrollbar-track {
+    border-radius: var(--radius-full);
+    background: var(--scroll-track);
+  }
+
+  .gth-scroll::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-full);
+    background: var(--scroll-thumb);
+  }
+
+  .gth-scroll[data-more] {
+    mask-image: linear-gradient(90deg, var(--gth-ink) calc(100% - var(--space-64)), transparent);
+  }
+
+  /*
+   * Спільне для всіх слайдів кейса. Кожен слайд — контейнер із заокругленими кутами на звичайному фоні сайту, як на Behance;
+   * між контейнерами — 24 (на телефоні 16), увесь кейс — один блок: 120 зверху й знизу (56 на телефоні).
+   * Внутрішні відступи слайда — --pad-y / --pad-x (менші на планшеті й телефоні).
+   */
+  .gth {
+    --pad-y: var(--space-96);
+    --pad-x: var(--space-80);
+    /* контур фокусу помітний і на світлих, і на темних слайдах */
+    --border-focus: var(--gth-lavender);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+    padding: var(--space-120) var(--gutter);
+    color: var(--gth-ink);
+    font-family: var(--font-body);
+  }
+
+  /* Обгортка слайда (для ?only= у dev) не впливає на сітку */
+  .gth-slot {
+    display: contents;
+  }
+
+  /* Заголовки всередині кейса — кольору свого слайда, а не ролі --text-heading (вона міняється з темою) */
+  .gth :where(h2, h3, h4) {
+    color: inherit;
+  }
+
+  /* Контейнер слайда. Тло: linen (за замовчуванням), beige, cream, night (темний), moss, lime */
+  .gth-panel {
+    position: relative;
+    overflow: hidden;
+    padding: var(--pad-y) var(--pad-x);
+    border-radius: var(--radius-16);
+    background: var(--gth-linen);
+    color: var(--gth-ink);
+  }
+
+  .gth-panel--beige {
+    background: var(--gth-surface-variant);
+  }
+
+  .gth-panel--cream {
+    background: var(--gth-cream);
+  }
+
+  .gth-panel--night {
+    background: var(--gth-night);
+    color: var(--gth-linen);
+  }
+
+  .gth-panel--moss {
+    background: var(--gth-moss);
+    color: var(--gth-linen);
+  }
+
+  .gth-panel--lime {
+    background: var(--gth-lime);
+    color: var(--gth-moss);
+  }
+
+  /* Слайд без внутрішніх відступів (картинка або кілька карток на всю ширину) */
+  .gth-panel--bleed {
+    padding: 0;
+  }
+
+  /* Картинка-слайд на всю ширину (мокапи з власним тлом) */
+  .gth-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-16);
+  }
+
+  /* Заголовок слайда: Unbounded H2 (шрифт сайту), частина рядка — кольором кейса */
+  .gth-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: var(--text-h2--font-weight);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  /* Менший заголовок (H3) — підзаголовки слайдів, заголовки карток */
+  .gth-subtitle {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: var(--text-h4--font-weight);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+    color: inherit;
+  }
+
+  /* Великий абзац-«маніфест» слайда (кольорові частини — через rich()) */
+  .gth-lead {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body-xl);
+    font-weight: 500;
+    line-height: var(--text-body-xl--line-height);
+    color: inherit;
+    text-wrap: pretty;
+  }
+
+  .gth-text {
+    margin: 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-text-secondary);
+    text-wrap: pretty;
+  }
+
+  .gth-panel--night .gth-text,
+  .gth-panel--moss .gth-text {
+    color: var(--gth-linen-90);
+  }
+
+  /* Мітка над заголовком на слайдах з екранами (TODAY · DASHBOARD) */
+  .gth-eyebrow {
+    margin: 0;
+    font-size: var(--text-label);
+    font-weight: 700;
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--gth-leaf);
+  }
+
+  .gth-panel--night .gth-eyebrow,
+  .gth-panel--moss .gth-eyebrow {
+    color: var(--gth-lime);
+  }
+
+  .gth-c-l {
+    color: var(--gth-leaf);
+  }
+
+  .gth-c-y {
+    color: var(--gth-lime);
+  }
+
+  .gth-c-m {
+    font-weight: 600;
+    color: var(--gth-moss);
+  }
+
+  .gth-c-g {
+    color: var(--gth-text-secondary);
+  }
+
+  .gth-c-w {
+    color: var(--gth-white);
+  }
+
+  @media (max-width: 1100px) {
+    .gth {
+      --pad-y: var(--space-64);
+      --pad-x: var(--space-40);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth {
+      --pad-y: var(--space-40);
+      --pad-x: var(--space-20);
+      gap: var(--space-16);
+      padding-block: var(--space-56);
+    }
+
+    /* Заголовки карток і підзаголовки (Unbounded H4/H3) на телефоні — H5: довгі фрази не розтягуються на пів екрана */
+    .gth .gth-subtitle,
+    .gth .gth-flows__card-title,
+    .gth .gth-numbers__means-title,
+    .gth .gth-personas__card-title {
+      font-size: var(--text-h5);
+      line-height: var(--text-h5--line-height);
+    }
+  }
+</style>

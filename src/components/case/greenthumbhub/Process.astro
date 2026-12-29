@@ -1,0 +1,300 @@
+---
+/**
+ * Слайд «Process» кейса GreenThumbHub (Figma «Behance case Final», 04 · Process 60982:6984):
+ * таймлайн із п’яти етапів за сім тижнів у темній матовій картці поверх розмитого фото монстери.
+ * Смуги етапів стоять у доріжці за відсотками ширини (як у макеті: доріжка 2020 px = 7 тижнів).
+ * На вузьких екранах таймлайн гортається вбік усередині свого блоку (область з фокусом і підписом).
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthResearch } from '../../../i18n/greenthumbhub/research';
+import Tag from './Tag.astro';
+import { rich, plain } from './rich';
+import bg from '../../../assets/work/greenthumbhub/process-bg.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthResearch[locale].process;
+const b = t.bars;
+
+/** Смуга: s, e — початок і кінець у відсотках доріжки; kind — plan (звичайна), back (повернення, пунктир), fix (тести й правки) */
+type Bar = { text: string; s: number; e: number; kind: 'plan' | 'back' | 'fix' };
+const lanes: Bar[][] = [
+  [{ text: b.discover, s: 0, e: 27.7, kind: 'plan' }],
+  [
+    { text: b.define, s: 27.4, e: 55.3, kind: 'plan' },
+    { text: b.back, s: 65.6, e: 83.9, kind: 'back' },
+  ],
+  [
+    { text: b.design, s: 41.5, e: 67.3, kind: 'plan' },
+    { text: b.fixes, s: 67.3, e: 100, kind: 'fix' },
+  ],
+  [{ text: b.prototype, s: 67.3, e: 100, kind: 'plan' }],
+  [],
+];
+const weeks = Array.from({ length: 7 }, (_, i) => `${t.week} ${i + 1}`);
+---
+
+<section class="gth-panel gth-panel--bleed gth-process">
+  <Image class="gth-process__bg" src={bg} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="lazy" />
+  <div class="gth-process__card">
+    <Tag label={t.tag} tone="lime" />
+    <p class="gth-lead gth-process__lead" data-split="lines" set:html={rich(t.lead, locale)} />
+
+    <div class="gth-process__chart">
+      <div class="gth-process__scroll gth-scroll" tabindex="0" role="region" aria-label={t.label}>
+        <div class="gth-process__grid" data-reveal-block>
+          <div class="gth-process__axis" aria-hidden="true">
+            {weeks.map((w) => <span>{w}</span>)}
+          </div>
+          <ol class="gth-process__lanes">
+            {
+              t.stages.map((stage, i) => (
+                <li class="gth-process__lane">
+                  <span class="gth-process__stage">{stage}</span>
+                  <span class="gth-process__track">
+                    {lanes[i].map((bar) => (
+                      <span
+                        class:list={['gth-process__bar', `gth-process__bar--${bar.kind}`]}
+                        style={`--s: ${bar.s}; --e: ${bar.e};`}
+                        set:html={plain(bar.text, locale)}
+                      />
+                    ))}
+                    {i === 4 && (
+                      <span class="gth-process__tests" style="--s: 70.8; --e: 98.8;">
+                        {[1, 2, 3].map((n) => (
+                          <span class="gth-process__bar gth-process__bar--fix gth-process__test">{`${t.bars.test} ${n}`}</span>
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+      <ul class="gth-process__legend">
+        <li><span class="gth-process__key gth-process__key--plan"></span>{t.legend[0]}</li>
+        <li><span class="gth-process__key gth-process__key--back"></span>{t.legend[1]}</li>
+        <li><span class="gth-process__key gth-process__key--fix"></span>{t.legend[2]}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gth-process {
+    --label-w: calc(var(--space-160) + var(--space-40));
+    padding: var(--space-48);
+    color: var(--gth-white);
+  }
+
+  .gth-process__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Затемнення фото, як у макеті: зліва трохи темніше */
+  .gth-process::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to right, var(--gth-shade-39), var(--gth-shade-13));
+  }
+
+  .gth-process__card {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-64);
+    padding: var(--space-40);
+    border: 1px solid var(--gth-white-18);
+    border-radius: var(--radius-16);
+    background: var(--gth-glass-dark);
+    backdrop-filter: blur(var(--space-4));
+  }
+
+  .gth-process__lead {
+    max-width: calc(var(--space-160) * 6);
+    font-weight: 400;
+    color: var(--gth-white-90);
+  }
+
+  .gth-process__scroll {
+    --scroll-thumb: var(--gth-lime);
+    --scroll-track: var(--gth-white-14);
+    overflow-x: auto;
+    border-radius: var(--radius-8);
+  }
+
+  .gth-process__grid {
+    display: grid;
+    gap: var(--space-12);
+    min-width: calc(var(--space-160) * 6);
+  }
+
+  .gth-process__axis {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    margin-inline-start: var(--label-w);
+  }
+
+  .gth-process__axis span {
+    padding-inline-start: var(--space-8);
+    border-inline-start: 1px solid var(--gth-white-25);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-white-70);
+    white-space: nowrap;
+  }
+
+  .gth-process__lanes {
+    display: grid;
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-process__lane {
+    display: grid;
+    grid-template-columns: var(--label-w) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .gth-process__stage {
+    padding-inline-end: var(--space-12);
+    font-family: var(--font-display);
+    font-size: var(--text-body-m);
+    font-weight: 500;
+    line-height: var(--text-body-m--line-height);
+  }
+
+  /* Доріжка етапу: смуги стоять за відсотками її ширини */
+  .gth-process__track {
+    position: relative;
+    min-height: var(--space-48);
+    border-radius: var(--radius-12);
+    background: var(--gth-white-6);
+  }
+
+  .gth-process__bar,
+  .gth-process__tests {
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--s) * 1%);
+    width: calc((var(--e) - var(--s)) * 1%);
+  }
+
+  .gth-process__bar {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--space-12);
+    border-radius: var(--radius-12);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .gth-process__bar--plan {
+    background: var(--gth-white-18);
+    backdrop-filter: blur(var(--space-8));
+  }
+
+  .gth-process__bar--back {
+    border: 1px dashed var(--gth-lime);
+    background: var(--gth-white-18);
+    backdrop-filter: blur(var(--space-8));
+  }
+
+  .gth-process__bar--fix {
+    background: var(--gth-lime);
+    color: var(--gth-moss);
+  }
+
+  .gth-process__tests {
+    display: flex;
+    gap: var(--space-8);
+  }
+
+  .gth-process__test {
+    position: static;
+    flex: 1;
+    justify-content: center;
+    width: auto;
+  }
+
+  .gth-process__chart {
+    min-width: 0;
+  }
+
+  .gth-process__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12) var(--space-28);
+    margin: var(--space-12) 0 0;
+    padding: 0 0 0 var(--label-w);
+    list-style: none;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .gth-process__legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .gth-process__key {
+    width: var(--space-32);
+    height: var(--space-20);
+    border-radius: var(--radius-4);
+  }
+
+  .gth-process__key--plan {
+    background: var(--gth-white-18);
+  }
+
+  .gth-process__key--back {
+    border: 1px dashed var(--gth-lime);
+    background: var(--gth-white-18);
+  }
+
+  .gth-process__key--fix {
+    background: var(--gth-lime);
+  }
+
+  @media (max-width: 1100px) {
+    .gth-process {
+      padding: var(--space-24);
+    }
+
+    .gth-process__card {
+      gap: var(--space-40);
+      padding: var(--space-32);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-process {
+      --label-w: var(--space-160);
+      padding: var(--space-12);
+    }
+
+    .gth-process__card {
+      gap: var(--space-32);
+      padding: var(--space-20);
+    }
+
+    .gth-process__legend {
+      padding-inline-start: 0;
+    }
+  }
+</style>

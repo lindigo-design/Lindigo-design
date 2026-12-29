@@ -1,0 +1,16 @@
+---
+/** Слайд «Форум · запитати садівника» (Figma 61051:7251): ноутбук ліворуч, текст і картка питання праворуч. */
+import type { Locale } from '../../../i18n/ui';
+import { featuresText } from '../../../i18n/greenthumbhub/features';
+import FeatureSlide from './FeatureSlide.astro';
+import laptop from '../../../assets/work/greenthumbhub/forum-laptop.webp';
+import card from '../../../assets/work/greenthumbhub/forum-card.webp';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<FeatureSlide locale={locale} t={featuresText[locale].forum} laptop={laptop} card={card} side="right" pos={{ x: -11.94, y: 1.2, w: 79.32 }} col={30.2} card_w={17} tall />

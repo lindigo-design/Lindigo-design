@@ -1,0 +1,26 @@
+---
+/**
+ * Слайд з телефонами під кутом кейса GreenThumbHub (Figma «GTH — Design System», Behance, «Macbook · user path» 61044:56279) — лише картинка.
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthScreensText } from '../../../i18n/greenthumbhub/screens';
+import phones from '../../../assets/work/greenthumbhub/phones-iso.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthScreensText[locale].phones;
+---
+
+<figure class="gth-phones">
+  <Image class="gth-shot" src={phones} alt={t.alt} widths={[700, 1300, 2000]} sizes="(max-width: 1100px) 100vw, 1352px" data-reveal-block />
+</figure>
+
+<style>
+  .gth-phones {
+    margin: 0;
+  }
+</style>

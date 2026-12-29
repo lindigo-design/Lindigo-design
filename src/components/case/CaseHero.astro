@@ -33,6 +33,8 @@ interface Props {
 }
 
 const { locale, name, crumbsRoot, crumbsLabel, lines, subtitle, script, lead, facts, fit, fitPhone } = Astro.props;
+/** Один довгий рядок на всю ширину (GreenThumbHub): праворуч від нього підпису немає місця — він під кінцем рядка */
+const full = !lines[1] && fit > 10;
 ---
 
 <section class="kh" aria-labelledby="kh-title" style={`--fit: ${fit}; --fit-phone: ${fitPhone}`}>
@@ -49,7 +51,7 @@ const { locale, name, crumbsRoot, crumbsLabel, lines, subtitle, script, lead, fa
       <ShareLinks locale={locale} />
     </div>
 
-    <div class:list={['kh__lines', { 'kh__lines--sub': subtitle }]}>
+    <div class:list={['kh__lines', { 'kh__lines--sub': subtitle, 'kh__lines--full': full }]}>
       <h1 class="kh__title" id="kh-title">
         <span class="kh__line" data-intro="title">{lines[0]}</span>
         {lines[1] && <span class="kh__line kh__line--indent" data-intro="title-2">{lines[1]}</span>}
@@ -197,6 +199,12 @@ const { locale, name, crumbsRoot, crumbsLabel, lines, subtitle, script, lead, fa
   /* під підзаголовком підпис не заходить на нього: без підйому вгору */
   .kh__lines--sub .kh__script {
     translate: -10% 10%;
+  }
+
+  .kh__lines--full .kh__script {
+    left: auto;
+    right: 0;
+    translate: 0 5%;
   }
 
   /* вужче за 1320 підпис уже не влазить праворуч від рядка — кінчається разом із ним */

@@ -1,0 +1,16 @@
+---
+/** Слайд «Мій сад · AI-діагностика» (Figma 61053:7551): текст і картка діагностики ліворуч, ноутбук праворуч. */
+import type { Locale } from '../../../i18n/ui';
+import { featuresText } from '../../../i18n/greenthumbhub/features';
+import FeatureSlide from './FeatureSlide.astro';
+import laptop from '../../../assets/work/greenthumbhub/diagnosis-laptop.webp';
+import card from '../../../assets/work/greenthumbhub/diagnosis-card.webp';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<FeatureSlide locale={locale} t={featuresText[locale].diagnosis} laptop={laptop} card={card} side="left" pos={{ x: 39.7, y: 15.71, w: 69.1 }} col={31.5} card_w={27} />

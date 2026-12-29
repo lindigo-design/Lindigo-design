@@ -1,0 +1,233 @@
+---
+/**
+ * Слайд «Key screens · Dashboard» кейса GreenThumbHub (Figma «GTH — Design System», Behance, 61051:1010).
+ * Темний слайд з радіальним зеленим градієнтом: ліворуч ноутбук з дашбордом «Today» (картинка, виходить за лівий і нижній край),
+ * поверх нього — помаранчеві маркери 1–3 (позиції — з макета, у відсотках від картинки); праворуч — опис і пункти з тими самими номерами.
+ * На маркерах цифри Deep Moss, а не білі, як у макеті: білий на Sun Orange не дає контрасту 4,5.
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthScreensText } from '../../../i18n/greenthumbhub/screens';
+import Tag from './Tag.astro';
+import { rich } from './rich';
+import laptop from '../../../assets/work/greenthumbhub/dashboard-laptop.webp';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthScreensText[locale].dashboard;
+
+/** Центри маркерів на картинці ноутбука (Figma: маркери 61051:1045, :1047, :1049 у координатах обрізаної картинки) */
+const markers = [
+  { n: 1, x: 72.7, y: 24.9 },
+  { n: 2, x: 74.1, y: 59.2 },
+  { n: 3, x: 95.2, y: 18.4 },
+];
+---
+
+<section class="gth-panel gth-panel--night gth-dash">
+  <Tag label={t.tag} tone="lime" class="gth-dash__tag" />
+  <hgroup class="gth-dash__title">
+    <h2 class="gth-title" data-split set:html={rich(t.title[0], locale)} />
+    <!-- Другий рядок — окремий заголовок того самого стилю: так Title Case починає його з великої літери -->
+    <h3 class="gth-title" data-split set:html={rich(t.title[1], locale)} />
+  </hgroup>
+
+  <div class="gth-dash__copy">
+    <div class="gth-dash__intro" data-reveal-block>
+      <p class="gth-eyebrow gth-dash__eyebrow">{t.eyebrow}</p>
+      <h3 class="gth-subtitle gth-dash__subtitle" set:html={rich(t.subtitle, locale)} />
+      <p class="gth-text gth-dash__text" set:html={rich(t.text, locale)} />
+    </div>
+    <ol class="gth-dash__list" data-reveal-each>
+      {
+        t.items.map((item, i) => (
+          <li class="gth-dash__item">
+            <span class="gth-dash__num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h4 class="gth-dash__item-title" set:html={rich(item.title, locale)} />
+              <p class="gth-dash__item-text" set:html={rich(item.text, locale)} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <figure class="gth-dash__media" data-reveal-block>
+    <Image src={laptop} alt={t.alt} widths={[600, 1000, 1700]} sizes="(max-width: 1100px) 100vw, 860px" />
+    {
+      markers.map((m) => (
+        <span class="gth-dash__num gth-dash__num--big" style={`--x: ${m.x}%; --y: ${m.y}%`} aria-hidden="true">
+          {m.n}
+        </span>
+      ))
+    }
+  </figure>
+</section>
+
+<style>
+  .gth-dash {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--space-160) * 2.5));
+    grid-template-areas:
+      'tag tag'
+      'title title'
+      'media copy';
+    column-gap: var(--space-48);
+    padding-bottom: 0;
+    background: radial-gradient(ellipse at center, var(--gth-glow-1) 0%, var(--gth-glow-2) 50%, var(--gth-glow-3) 100%);
+  }
+
+  .gth-dash__tag {
+    grid-area: tag;
+  }
+
+  /* Між заголовком і ноутбуком — повітря, як у макеті (60 px при 1×) */
+  .gth-dash__title {
+    grid-area: title;
+    margin: var(--space-8) 0 var(--space-64);
+    text-align: end;
+    color: var(--gth-white);
+  }
+
+  /* Заголовок слайда — H3, як у макеті: так він уміщається у два рядки і не відсуває ноутбук */
+  .gth-dash__title :global(.gth-title) {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+
+  .gth-dash__copy {
+    grid-area: copy;
+    display: grid;
+    align-content: start;
+    gap: var(--space-20);
+    padding-block: var(--space-40) var(--pad-y);
+  }
+
+  .gth-dash__intro {
+    display: grid;
+    gap: var(--space-12);
+    padding-bottom: var(--space-20);
+    border-bottom: 1px solid var(--gth-leaf-20);
+  }
+
+  .gth-dash__eyebrow {
+    color: var(--gth-lime-container);
+  }
+
+  .gth-dash__subtitle,
+  .gth-dash__item-title {
+    color: var(--gth-lime-container);
+  }
+
+  .gth-dash__text,
+  .gth-dash__item-text {
+    color: var(--gth-outline-variant);
+  }
+
+  .gth-dash__list {
+    display: grid;
+    gap: var(--space-20);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-dash__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-16);
+  }
+
+  .gth-dash__item-title {
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--text-h5);
+    font-weight: var(--text-h5--font-weight);
+    line-height: var(--text-h5--line-height);
+  }
+
+  .gth-dash__item-text {
+    margin: 0;
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  /* Помаранчеве коло з номером і білою обвідкою — у пунктах і на ноутбуці */
+  .gth-dash__num {
+    display: grid;
+    place-items: center;
+    width: var(--space-32);
+    height: var(--space-32);
+    border: calc(var(--space-4) / 2) solid var(--gth-white);
+    border-radius: 50%;
+    background: var(--gth-sun);
+    box-shadow: 0 var(--space-4) var(--space-12) var(--gth-marker-shadow);
+    color: var(--gth-moss);
+    font-family: var(--font-display);
+    font-size: var(--text-body-m);
+    font-weight: 600;
+  }
+
+  .gth-dash__media {
+    grid-area: media;
+    position: relative;
+    align-self: end;
+    margin: 0;
+    margin-inline-start: calc(-1 * var(--pad-x));
+  }
+
+  .gth-dash__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gth-dash__num--big {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--space-40);
+    height: var(--space-40);
+    font-size: var(--text-body-l);
+    translate: -50% -50%;
+  }
+
+  @media (max-width: 1100px) {
+    .gth-dash {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'tag'
+        'title'
+        'copy'
+        'media';
+    }
+
+    .gth-dash__title {
+      margin-bottom: var(--space-24);
+      text-align: start;
+    }
+
+    .gth-dash__copy {
+      padding-block: var(--space-32) var(--space-24);
+    }
+
+    .gth-dash__media {
+      width: min(100%, calc(var(--space-160) * 5));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-dash__num--big {
+      width: var(--space-28);
+      height: var(--space-28);
+      font-size: var(--text-body-s);
+    }
+  }
+</style>

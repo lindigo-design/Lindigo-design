@@ -1,0 +1,5 @@
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="chat_bubble">
+<path id="icon" d="M3 33V6C3 5.175 3.29375 4.46875 3.88125 3.88125C4.46875 3.29375 5.175 3 6 3H30C30.825 3 31.5312 3.29375 32.1188 3.88125C32.7063 4.46875 33 5.175 33 6V24C33 24.825 32.7063 25.5312 32.1188 26.1188C31.5312 26.7063 30.825 27 30 27H9L3 33Z" fill="currentColor"/>
+</g>
+</svg>

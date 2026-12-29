@@ -1,0 +1,18 @@
+---
+/** Слайд «Каталог · додати в зону» (Figma 61051:7222): ноутбук ліворуч, текст і жива картка «Add to zone» поруч праворуч (CatalogZoneCard, анімація з макета). */
+import type { Locale } from '../../../i18n/ui';
+import { featuresText } from '../../../i18n/greenthumbhub/features';
+import FeatureSlide from './FeatureSlide.astro';
+import laptop from '../../../assets/work/greenthumbhub/catalog-zone-laptop.webp';
+import CatalogZoneCard from './CatalogZoneCard.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<FeatureSlide locale={locale} t={featuresText[locale].catalog} laptop={laptop} side="right" pos={{ x: -12.33, y: 6.17, w: 85.01 }} col={42} card_w={16.6} beside tall>
+  <CatalogZoneCard slot="card" alt={featuresText[locale].catalog.altCard} />
+</FeatureSlide>

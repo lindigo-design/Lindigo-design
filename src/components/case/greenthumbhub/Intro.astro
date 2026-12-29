@@ -1,0 +1,144 @@
+---
+/**
+ * Перший слайд кейса GreenThumbHub (Figma 01 · Intro 60982:6766) — він же обкладинка кейса: фото ноутбука на моху
+ * цілим, як на Behance (рішення власниці: низ не обрізати), поверх — пігулки «UX/UI · 2026», «Web · Mobile · Tablet»
+ * і великий напис GreenThumbHub (Deep Moss). Обкладинку з Keystatic CasePage для цього кейса не показує — фото те саме (cover.jpg).
+ * На телефоні фото вище (4 : 5), ноутбук притиснуто до низу, напис — над ним на тому самому світло-сірому тлі.
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthIntro } from '../../../i18n/greenthumbhub/intro';
+import cover from '../../../assets/work/greenthumbhub/cover.jpg';
+import wordmark from '../../../assets/work/greenthumbhub/svg/wordmark.svg?raw';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthIntro[locale];
+---
+
+<section class="gth-panel gth-panel--bleed gth-intro">
+  <Image
+    class="gth-intro__photo"
+    src={cover}
+    alt={t.alt}
+    widths={[640, 1000, 1400, 2000]}
+    sizes="(max-width: 640px) 100vw, 92vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="gth-intro__text">
+    <ul class="gth-intro__pills">
+      <li class="gth-intro__pill">{t.kind}</li>
+      <li class="gth-intro__pill gth-intro__pill--soft">{t.platforms}</li>
+    </ul>
+    <p class="gth-intro__mark">
+      <span set:html={wordmark} />
+      <span class="visually-hidden">GreenThumbHub</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .gth-intro {
+    aspect-ratio: var(--aspect-gth-intro);
+    background: var(--gth-intro-bg);
+  }
+
+  .gth-intro__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 100%;
+  }
+
+  .gth-intro__text {
+    position: relative;
+    display: grid;
+    gap: var(--space-24);
+    padding: var(--space-40) var(--space-48);
+    color: var(--gth-moss);
+  }
+
+  .gth-intro__pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-intro__pill {
+    padding: var(--space-8) var(--space-20);
+    border-radius: var(--radius-full);
+    background: var(--gth-lime);
+    font-size: var(--text-body-l);
+    font-weight: 600;
+    line-height: var(--text-body-l--line-height);
+  }
+
+  .gth-intro__pill--soft {
+    background: var(--gth-lime-container);
+  }
+
+  /* Напис — 45 % ширини слайда, як у макеті (1252 з 2760) */
+  .gth-intro__mark {
+    width: 45%;
+    margin: 0;
+  }
+
+  .gth-intro__mark :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 1100px) {
+    .gth-intro__text {
+      gap: var(--space-32);
+      padding: var(--space-32);
+    }
+
+    .gth-intro__pill {
+      font-size: var(--text-body-m);
+      line-height: var(--text-body-m--line-height);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-intro {
+      aspect-ratio: var(--aspect-gth-intro-phone);
+    }
+
+    /* на вузькому кадрі — більше екрана ноутбука (він праворуч на фото) */
+    .gth-intro :global(.gth-intro__photo) {
+      object-position: 32% 100%;
+    }
+
+    /* напис GreenThumbHub на телефоні не показуємо: назва вже в шапці кейсу */
+    .gth-intro__mark {
+      display: none;
+    }
+
+    .gth-intro__text {
+      gap: var(--space-24);
+      padding: var(--space-20);
+    }
+
+    .gth-intro__pill {
+      padding: var(--space-4) var(--space-12);
+      font-size: var(--text-body-s);
+      line-height: var(--text-body-s--line-height);
+    }
+
+    .gth-intro__mark {
+      width: 80%;
+    }
+  }
+</style>

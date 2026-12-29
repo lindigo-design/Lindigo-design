@@ -1,0 +1,160 @@
+---
+/**
+ * Слайд «About» кейса GreenThumbHub (Figma 60982:6788): великий напис GreenThumbHub праворуч,
+ * під ним абзац-«маніфест» з фото цвіту яблуні в «пігулці» на початку, унизу — підпис з G-монограмою.
+ * Абзац — шрифт сайту (Mulish), кольори частин — з кейса (сірий, Deep Moss, Leaf Green).
+ */
+import { getImage } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthStory } from '../../../i18n/greenthumbhub/story';
+import { rich } from './rich';
+import wordmark from '../../../assets/work/greenthumbhub/svg/wordmark.svg?raw';
+import badge from '../../../assets/work/greenthumbhub/svg/badge.svg?raw';
+import blossom from '../../../assets/work/greenthumbhub/about-blossom.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthStory[locale].about;
+
+/* Фото в «пігулці» стоїть усередині абзацу (обтікання), тому — готовий <img> рядком HTML */
+const img = await getImage({ src: blossom, width: 640, format: 'webp' });
+const photo = `<img class="gth-about__photo" src="${img.src}" width="640" height="${Math.round((640 * blossom.height) / blossom.width)}" alt="${t.altPhoto}" loading="lazy" decoding="async" />`;
+---
+
+<section class="gth-panel gth-panel--beige gth-about">
+  <p class="gth-about__wordmark" data-reveal-block>
+    <span class="gth-about__mark" set:html={wordmark} />
+    <span class="visually-hidden">GreenThumbHub</span>
+  </p>
+  <p class="gth-about__lead" data-reveal-block set:html={rich(t.lead, locale, { photo })} />
+  <div class="gth-about__sign" data-reveal-block>
+    <span class="gth-about__badge" set:html={badge} />
+    <div class="gth-about__sign-text">
+      <span class="gth-about__sign-mark" set:html={wordmark} />
+      <p>{t.signature}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gth-about {
+    display: grid;
+    gap: var(--space-48);
+  }
+
+  .gth-about__wordmark {
+    justify-self: end;
+    width: min(100%, calc(var(--space-160) * 5.3));
+    margin: 0;
+    color: var(--gth-leaf);
+  }
+
+  .gth-about__mark :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Абзац і підпис — одна колонка праворуч: підпис починається там, де й абзац (як у макеті) */
+  .gth-about__lead,
+  .gth-about__sign {
+    width: min(100%, calc(var(--space-160) * 6.7));
+    justify-self: end;
+  }
+
+  .gth-about__lead {
+    margin: 0;
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 150%;
+    color: var(--gth-text-secondary);
+  }
+
+  /* Фото-«пігулка» рівно на два рядки (2lh — дві висоти рядка абзацу), текст обтікає праворуч, з третього рядка — від лівого краю */
+  .gth-about__lead :global(.gth-about__photo) {
+    float: left;
+    width: calc(var(--space-160) + var(--space-40));
+    height: calc(2lh - var(--space-8));
+    margin: var(--space-4) var(--space-32) var(--space-4) 0;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+  }
+
+  .gth-about__sign {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    margin-top: var(--space-16);
+  }
+
+  .gth-about__badge :global(svg) {
+    display: block;
+    width: var(--space-64);
+    height: var(--space-64);
+  }
+
+  .gth-about__sign-text {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .gth-about__sign-mark {
+    color: var(--gth-moss);
+  }
+
+  .gth-about__sign-mark :global(svg) {
+    display: block;
+    width: calc(var(--space-160) + var(--space-80));
+    height: auto;
+  }
+
+  .gth-about__sign-text p {
+    margin: 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-text-secondary);
+  }
+
+  @media (max-width: 1100px) {
+    .gth-about__lead :global(.gth-about__photo) {
+      width: var(--space-160);
+      margin-right: var(--space-20);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-about {
+      gap: var(--space-28);
+    }
+
+    .gth-about__lead {
+      font-size: var(--text-h4);
+      line-height: 150%;
+    }
+
+    .gth-about__lead :global(.gth-about__photo) {
+      width: var(--space-96);
+      margin: var(--space-4) var(--space-12) var(--space-4) 0;
+    }
+
+    .gth-about__sign {
+      align-items: flex-start;
+    }
+
+    .gth-about__badge :global(svg) {
+      width: var(--space-48);
+      height: var(--space-48);
+    }
+
+    .gth-about__sign-mark :global(svg) {
+      width: var(--space-160);
+    }
+
+    .gth-about__sign-text p {
+      font-size: var(--text-body-m);
+    }
+  }
+</style>

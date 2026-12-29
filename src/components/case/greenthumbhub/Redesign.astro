@@ -1,0 +1,16 @@
+---
+/** Слайд «Мій сад · AI-редизайн» (Figma 61056:7699): ноутбук ліворуч, текст і кроки редизайну праворуч. */
+import type { Locale } from '../../../i18n/ui';
+import { featuresText } from '../../../i18n/greenthumbhub/features';
+import FeatureSlide from './FeatureSlide.astro';
+import laptop from '../../../assets/work/greenthumbhub/redesign-laptop.webp';
+import card from '../../../assets/work/greenthumbhub/redesign-card.webp';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<FeatureSlide locale={locale} t={featuresText[locale].redesign} laptop={laptop} card={card} side="right" pos={{ x: -9.92, y: 13.99, w: 91.28 }} col={30} card_w={21} />

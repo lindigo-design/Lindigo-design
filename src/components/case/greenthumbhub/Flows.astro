@@ -1,0 +1,512 @@
+---
+/**
+ * Слайд «Чотири садівники, чотири входи» (Figma «GTH — Design System», 18 · User flow — four paths 61074:1512).
+ * Темний контейнер з радіальним зеленим градієнтом:
+ *  1) мокап двох дашбордів (картинка з макета) і поверх нього праворуч унизу — матова картка «Different gardens…»;
+ *  2) мітка «Key screens», заголовок і абзац;
+ *  3) карта шляхів: персона → екран-вузол → п'ять кроків (останній — результат кольору персони), гілки — криві SVG;
+ *     праворуч — «хмара» інших екранів, частина ледь видна (як у макеті).
+ * На планшеті картка стоїть під мокапом, «хмара» — під картою; на телефоні гілки замінює вертикальна лінія кольору персони.
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthSystemText } from '../../../i18n/greenthumbhub/system';
+import Tag from './Tag.astro';
+import { rich, plain } from './rich';
+import devices from '../../../assets/work/greenthumbhub/flows-devices.png';
+import person from '../../../assets/work/greenthumbhub/svg/flows/person.svg?raw';
+import check from '../../../assets/work/greenthumbhub/svg/flows/check.svg?raw';
+import home from '../../../assets/work/greenthumbhub/svg/flows/home.svg?raw';
+import garden from '../../../assets/work/greenthumbhub/svg/flows/garden.svg?raw';
+import photo from '../../../assets/work/greenthumbhub/svg/flows/photo.svg?raw';
+import community from '../../../assets/work/greenthumbhub/svg/flows/community.svg?raw';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthSystemText[locale].flows;
+const hubIcons = { home, garden, photo, community };
+
+/** Гілки від вузла до п'яти кроків: viewBox 110 × 100, кінці — на серединах кроків (крок і проміжок однакові для всіх рядів) */
+const ends = [10, 30, 50, 70, 90];
+const curves = ends.map((y) => `M0 50 C60 50 50 ${y} 110 ${y}`);
+
+/**
+ * «Хмара» інших екранів: зсув ряду, проміжок у ряду і прозорість кожного чипа — як у макеті;
+ * blur — розмиті чипи (декор, прихований від читачів екрана).
+ */
+const cloud = [
+  { indent: 'var(--space-20)', gap: 'var(--space-32)', chips: [{ o: 0.9 }, { o: 0.45, blur: true }] },
+  { indent: 'var(--space-96)', gap: 'var(--space-20)', chips: [{ o: 0.6 }, { o: 0.8 }] },
+  { indent: '0', gap: 'var(--space-48)', chips: [{ o: 0.85 }, { o: 0.4, blur: true }] },
+  { indent: 'var(--space-56)', gap: 'var(--space-28)', chips: [{ o: 0.6 }, { o: 0.75 }] },
+  { indent: 'var(--space-96)', gap: 'var(--space-24)', chips: [{ o: 0.8 }, { o: 0.35, blur: true }] },
+  { indent: 'var(--space-28)', gap: 'var(--space-40)', chips: [{ o: 0.45, blur: true }, { o: 0.7 }] },
+  { indent: 'var(--space-80)', gap: 'var(--space-32)', chips: [{ o: 0.75 }, { o: 0.6 }] },
+  { indent: 'var(--space-8)', gap: 'var(--space-56)', chips: [{ o: 0.9 }, { o: 0.4, blur: true }] },
+  { indent: 'var(--space-48)', gap: 'var(--space-24)', chips: [{ o: 0.6 }, { o: 0.8 }] },
+  { indent: '0', gap: 'var(--space-32)', chips: [{ o: 0.85 }, { o: 0.45, blur: true }] },
+  { indent: 'var(--space-96)', gap: 'var(--space-20)', chips: [{ o: 0.6 }, { o: 0.7 }] },
+  { indent: 'var(--space-40)', gap: 'var(--space-48)', chips: [{ o: 0.7 }, { o: 0.35, blur: true }] },
+];
+---
+
+<section id="gth-flows" class="gth-panel gth-flows">
+  <div class="gth-flows__top">
+    <Image
+      class="gth-flows__devices"
+      src={devices}
+      alt={t.altDevices}
+      widths={[640, 1000, 1400, 2000]}
+      sizes="(max-width: 1100px) 100vw, 85vw"
+      data-reveal-block
+    />
+    <div class="gth-flows__card" data-reveal-block>
+      <p class="gth-flows__card-title" set:html={rich(t.card.title, locale)} />
+      <p class="gth-flows__card-text" set:html={rich(t.card.text, locale)} />
+    </div>
+  </div>
+
+  <div class="gth-flows__head">
+    <div class="gth-flows__intro">
+      <Tag label={t.tag} tone="lime" />
+      <h2 class="gth-title" data-split set:html={rich(t.title, locale)} />
+    </div>
+    <p class="gth-text gth-flows__text" data-reveal-block set:html={rich(t.text, locale)} />
+  </div>
+
+  <div class="gth-flows__body">
+    <ul class="gth-flows__map" role="list">
+      {
+        t.paths.map((p) => (
+          <li class:list={['gth-flows__path', `gth-flows__path--${p.tone}`]} data-reveal-block>
+            <div class="gth-flows__persona">
+              <span class="gth-flows__avatar" set:html={person} />
+              <span class="gth-flows__name">{p.name}</span>
+              <span class="gth-flows__meta" set:html={plain(p.meta, locale)} />
+            </div>
+            <span class="gth-flows__line" aria-hidden="true" />
+            <p class="gth-flows__hub">
+              <span class="gth-flows__hub-icon" set:html={hubIcons[p.icon]} />
+              <span set:html={plain(p.hub, locale)} />
+            </p>
+            <svg class="gth-flows__curves" viewBox="0 0 110 100" preserveAspectRatio="none" aria-hidden="true">
+              {curves.map((d, i) => <path d={d} class:list={{ 'is-last': i === curves.length - 1 }} />)}
+            </svg>
+            <ol class="gth-flows__steps">
+              {p.steps.map((s) => (
+                <li class="gth-flows__step">
+                  <span class="gth-flows__dot" aria-hidden="true" />
+                  <span set:html={plain(s, locale)} />
+                </li>
+              ))}
+              <li class="gth-flows__step gth-flows__step--out">
+                <span class="gth-flows__check" set:html={check} />
+                <span set:html={plain(p.outcome, locale)} />
+              </li>
+            </ol>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="gth-flows__cloud" aria-label={t.othersLabel} data-reveal-block>
+      {
+        cloud.map((row, r) => (
+          <li class="gth-flows__row" style={`--indent: ${row.indent}; --gap: ${row.gap}`}>
+            {row.chips.map((c, i) => (
+              <span
+                class:list={['gth-flows__ghost', { 'is-blur': c.blur }]}
+                style={`--o: ${c.o}`}
+                aria-hidden={c.blur ? 'true' : undefined}
+                set:html={plain(t.others[r][i], locale)}
+              />
+            ))}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .gth-flows {
+    display: grid;
+    gap: var(--space-48);
+    background: radial-gradient(ellipse at 50% 30%, var(--gth-forest-1) 0%, var(--gth-forest-2) 45%, var(--gth-forest-3) 100%);
+    color: var(--gth-linen);
+  }
+
+  /* 1. Мокап і матова картка поверх нього */
+  .gth-flows__top {
+    position: relative;
+    display: grid;
+  }
+
+  .gth-flows__devices {
+    display: block;
+    width: 88%;
+    height: auto;
+  }
+
+  .gth-flows__card {
+    position: absolute;
+    right: 0;
+    bottom: var(--space-12);
+    display: grid;
+    gap: var(--space-20);
+    width: 47%;
+    padding: var(--space-40);
+    border: 1px solid var(--gth-cream);
+    border-radius: var(--radius-16);
+    background: var(--gth-glass);
+    backdrop-filter: blur(var(--space-12));
+    color: var(--gth-moss);
+  }
+
+  .gth-flows__card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: var(--text-h4--font-weight);
+    line-height: var(--text-h4--line-height);
+    color: var(--gth-moss);
+  }
+
+  .gth-flows__card-text {
+    margin: 0;
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    color: var(--gth-text-secondary);
+  }
+
+  /* 2. Заголовок і абзац */
+  .gth-flows__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-24) var(--space-64);
+  }
+
+  .gth-flows__intro {
+    display: grid;
+    gap: var(--space-28);
+  }
+
+  .gth-flows__text {
+    max-width: 26em;
+    color: var(--gth-linen-70);
+  }
+
+  /* 3. Карта шляхів і «хмара» інших екранів */
+  .gth-flows__body {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-40);
+  }
+
+  .gth-flows__map,
+  .gth-flows__steps,
+  .gth-flows__cloud {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gth-flows__map {
+    display: grid;
+    gap: var(--space-40);
+  }
+
+  .gth-flows__path {
+    --tone: var(--gth-lime);
+    display: grid;
+    grid-template-columns: var(--space-96) var(--space-48) auto var(--space-56) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .gth-flows__path--sun {
+    --tone: var(--gth-sun);
+  }
+
+  .gth-flows__path--water {
+    --tone: var(--gth-water-light);
+  }
+
+  .gth-flows__path--lavender {
+    --tone: var(--gth-lavender-light);
+  }
+
+  .gth-flows__persona {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    text-align: center;
+  }
+
+  .gth-flows__avatar {
+    display: grid;
+    place-items: center;
+    width: var(--space-56);
+    height: var(--space-56);
+    margin-bottom: var(--space-4);
+    border: 1px solid color-mix(in srgb, var(--tone) 60%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+    box-shadow: 0 0 var(--space-12) color-mix(in srgb, var(--tone) 35%, transparent);
+    color: var(--tone);
+  }
+
+  .gth-flows__avatar :global(svg) {
+    width: var(--space-24);
+    height: var(--space-24);
+  }
+
+  .gth-flows__name {
+    font-size: var(--text-body-l);
+    font-weight: 600;
+    line-height: var(--text-body-l--line-height);
+    color: var(--tone);
+  }
+
+  .gth-flows__meta {
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+    color: var(--gth-linen-60);
+    white-space: nowrap;
+  }
+
+  .gth-flows__line {
+    height: 1px;
+    background: color-mix(in srgb, var(--tone) 60%, transparent);
+  }
+
+  .gth-flows__hub {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    margin: 0;
+    padding: var(--space-8) var(--space-20) var(--space-8) var(--space-8);
+    border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--tone) 10%, transparent);
+    font-size: var(--text-body-m);
+    font-weight: 600;
+    line-height: var(--text-body-m--line-height);
+    white-space: nowrap;
+  }
+
+  .gth-flows__hub-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--space-32);
+    height: var(--space-32);
+    border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
+    border-radius: 50%;
+    color: var(--tone);
+  }
+
+  .gth-flows__hub-icon :global(svg) {
+    width: var(--space-16);
+    height: var(--space-16);
+  }
+
+  /* Гілки тягнуться на всю висоту списку кроків */
+  .gth-flows__curves {
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .gth-flows__curves path {
+    fill: none;
+    stroke: var(--tone);
+    stroke-width: 1px;
+    stroke-opacity: 0.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .gth-flows__curves path.is-last {
+    stroke-opacity: 0.9;
+  }
+
+  .gth-flows__steps {
+    display: grid;
+    gap: var(--space-8);
+    justify-items: start;
+  }
+
+  .gth-flows__step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-4) var(--space-12) var(--space-4) var(--space-12);
+    border: 1px solid var(--gth-white-14);
+    border-radius: var(--radius-full);
+    background: var(--gth-white-6);
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-step-text);
+  }
+
+  .gth-flows__dot {
+    flex: none;
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: 50%;
+    background: var(--tone);
+  }
+
+  .gth-flows__step--out {
+    border-color: var(--tone);
+    background: var(--tone);
+    font-weight: 600;
+    color: var(--gth-moss);
+  }
+
+  .gth-flows__check {
+    display: grid;
+    flex: none;
+  }
+
+  .gth-flows__check :global(svg) {
+    width: var(--space-12);
+    height: var(--space-12);
+  }
+
+  /* «Хмара»: ряди чипів зі зсувом, частина розмита */
+  .gth-flows__cloud {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-12);
+    padding-block: var(--space-12) var(--space-20);
+  }
+
+  .gth-flows__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--gap);
+    padding-inline-start: var(--indent);
+  }
+
+  .gth-flows__ghost {
+    padding: var(--space-8) var(--space-16);
+    border: 1px solid var(--gth-white-14);
+    border-radius: var(--radius-full);
+    background: var(--gth-white-5);
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-m--line-height);
+    color: var(--gth-linen-70);
+    opacity: var(--o);
+    white-space: nowrap;
+  }
+
+  .gth-flows__ghost.is-blur {
+    filter: blur(1px);
+  }
+
+  @media (max-width: 1100px) {
+    .gth-flows__devices {
+      width: 100%;
+    }
+
+    .gth-flows__card {
+      position: static;
+      width: auto;
+      margin-top: var(--space-24);
+    }
+
+    .gth-flows__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gth-flows__row {
+      padding-inline-start: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gth-flows {
+      gap: var(--space-32);
+    }
+
+    /* хмару «Інші екрани» на телефоні не показуємо (рішення власниці) */
+    .gth-flows__cloud {
+      display: none;
+    }
+
+    /* пристрої більші: виходять за поля слайду, краї обрізає контейнер */
+    .gth-flows .gth-flows__devices {
+      width: 128%;
+      max-width: none;
+      margin-inline: -6% -22%;
+    }
+
+    .gth-flows__card {
+      padding: var(--space-24);
+      gap: var(--space-12);
+    }
+
+    /* Шлях на телефоні: персона й вузол в один ряд, кроки — під ними, з вертикальною лінією кольору персони */
+    .gth-flows__path {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-16);
+      align-items: center;
+    }
+
+    .gth-flows__persona {
+      grid-template-columns: auto auto;
+      justify-items: start;
+      column-gap: var(--space-12);
+      text-align: start;
+    }
+
+    .gth-flows__avatar {
+      grid-row: span 2;
+      width: var(--space-40);
+      height: var(--space-40);
+      margin: 0;
+    }
+
+    .gth-flows__line,
+    .gth-flows__curves {
+      display: none;
+    }
+
+    .gth-flows__hub {
+      justify-self: end;
+      white-space: normal;
+    }
+
+    .gth-flows__steps {
+      grid-column: 1 / -1;
+      margin-inline-start: var(--space-20);
+      padding-inline-start: var(--space-16);
+      border-inline-start: 1px solid color-mix(in srgb, var(--tone) 60%, transparent);
+    }
+
+    .gth-flows__cloud {
+      gap: var(--space-8);
+    }
+
+    .gth-flows__row {
+      gap: var(--space-8);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .gth-flows__path {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gth-flows__hub {
+      justify-self: start;
+    }
+  }
+</style>

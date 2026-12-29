@@ -1,0 +1,155 @@
+---
+/**
+ * Два слайди «Onboarding» кейса GreenThumbHub (Figma «GTH — Design System», Behance):
+ * 1) 61035:20603 — одна картинка слайда з Figma (туманний сад, ноутбук і три телефони; експорт власниці «07 · Onboarding n1»),
+ *    мітка й абзац — живим текстом у тумані;
+ * 2) 61039:55570 — кроки онбордингу на трьох телефонах і ноутбуці на зеленому тлі, лише картинка.
+ * Абзац — як у макеті: білий з лаймовим першим реченням, без підкладок (рішення власниці 29.12.2026; на світлому тумані
+ * контраст нижчий за 4,5).
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthScreensText } from '../../../i18n/greenthumbhub/screens';
+import Tag from './Tag.astro';
+import { rich } from './rich';
+import slide from '../../../assets/work/greenthumbhub/onboarding-slide.jpg';
+import steps from '../../../assets/work/greenthumbhub/onboarding-steps.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthScreensText[locale].onboarding;
+---
+
+<section class="gth-panel gth-onb">
+  <Image
+    class="gth-onb__slide"
+    src={slide}
+    alt={t.altDevices}
+    widths={[800, 1400, 2000, 2800]}
+    sizes="(max-width: 1100px) 100vw, 1352px"
+    data-reveal-block
+  />
+  <div class="gth-onb__head">
+    <Image class="gth-onb__fog" src={slide} alt="" widths={[800]} sizes="100vw" />
+    <Tag label={t.tag} tone="leaf" />
+    <p class="gth-lead gth-onb__lead" data-reveal-block set:html={rich(t.lead, locale)} />
+  </div>
+</section>
+
+<figure class="gth-onb-steps">
+  <Image class="gth-shot gth-onb-steps__img" src={steps} alt={t.altSteps} widths={[700, 1300, 2000]} sizes="(max-width: 1100px) 100vw, 1352px" data-reveal-block />
+</figure>
+
+<style>
+  /* Слайд — одна картинка з Figma (туман, ноутбук і телефони); мітка й абзац — живим текстом у тумані над пристроями */
+  .gth-onb {
+    display: grid;
+    padding: 0;
+    isolation: isolate;
+  }
+
+  .gth-onb__slide,
+  .gth-onb__head {
+    grid-area: 1 / 1;
+  }
+
+  /* Верх картинки світліший, ніж у макеті: легке затемнення туману під текстом, щоб лаймове речення читалося */
+  .gth-onb::before {
+    content: '';
+    grid-area: 1 / 1;
+    align-self: start;
+    height: 50%;
+    z-index: 1;
+    background: linear-gradient(180deg, var(--gth-veil-mid) 0%, var(--gth-veil-0) 100%);
+    pointer-events: none;
+  }
+
+  .gth-onb__slide {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gth-onb__head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-40);
+    align-self: start;
+    padding: var(--space-56) var(--pad-x) 0;
+  }
+
+  /* фон заголовка — лише на телефоні, де текст не вміщується в туман картинки */
+  .gth-onb__head :global(.gth-onb__fog) {
+    display: none;
+  }
+
+  /* Як у макеті: перше речення лаймом окремим рядком праворуч, далі білий текст — без підкладок */
+  .gth-onb__lead {
+    max-width: calc(var(--space-160) * 4);
+    margin: 0;
+    color: var(--gth-white);
+  }
+
+  .gth-onb__lead :global(.gth-c-y) {
+    display: block;
+    color: var(--gth-lime);
+    text-align: right;
+  }
+
+  /* Під прозорими кутами картинки — колір країв слайда */
+  .gth-onb-steps {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-16);
+    background: var(--gth-onboarding-edge);
+  }
+
+  .gth-onb-steps :global(.gth-onb-steps__img) {
+    border-radius: 0;
+  }
+
+  @media (max-width: 1100px) {
+    .gth-onb__head {
+      padding-top: var(--space-32);
+    }
+  }
+
+  /* Телефон: текст над картинкою, на тумані з тієї самої картинки */
+  @media (max-width: 640px) {
+    .gth-onb__slide,
+    .gth-onb__head {
+      grid-area: auto;
+    }
+
+    .gth-onb__head {
+      order: -1;
+      flex-direction: column;
+      gap: var(--space-24);
+      padding: var(--pad-y) var(--pad-x) var(--space-24);
+      overflow: hidden;
+    }
+
+    .gth-onb::before {
+      display: none;
+    }
+
+    /* лише туман з верху картинки (права половина, з деревами): картинка вчетверо ширша за блок */
+    .gth-onb__head :global(.gth-onb__fog) {
+      position: absolute;
+      top: 0;
+      left: -200%;
+      z-index: -1;
+      display: block;
+      width: 400%;
+      max-width: none;
+      height: auto;
+      filter: brightness(0.7);
+    }
+  }
+</style>

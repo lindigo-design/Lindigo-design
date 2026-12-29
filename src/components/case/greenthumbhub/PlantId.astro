@@ -1,0 +1,85 @@
+---
+/**
+ * Слайд «Розпізнавання рослини» кейса GreenThumbHub (Figma «Behance case Final», Solution section 60982:7068):
+ * лише картинки — фото «камера над базиліком» (60982:7069) і телефон з результатом (60982:7071).
+ * Темного тла фрейму Behance немає: фото — власний заокруглений контейнер, телефон — у темному контейнері
+ * кольору тла кейса (картинка телефона експортована на тому самому тлі). На телефоні — одне під одним.
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../../i18n/ui';
+import { gthResearch } from '../../../i18n/greenthumbhub/research';
+import camera from '../../../assets/work/greenthumbhub/plantid-camera-photo.webp';
+import phone from '../../../assets/work/greenthumbhub/plantid-phone.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = gthResearch[locale].plantId;
+---
+
+<section class="gth-plantid">
+  <div class="gth-plantid__camera" data-reveal-block>
+    <Image src={camera} alt={t.altCamera} widths={[800, 1200, 1804]} sizes="(max-width: 640px) 100vw, 70vw" />
+  </div>
+  <div class="gth-panel gth-panel--night gth-panel--bleed gth-plantid__phone" data-reveal-block>
+    <Image src={phone} alt={t.altPhone} widths={[400, 715]} sizes="(max-width: 640px) 80vw, 28vw" />
+  </div>
+</section>
+
+<style>
+  /* У макеті 1844 : 683 з проміжком 40 */
+  .gth-plantid {
+    display: grid;
+    grid-template-columns: minmax(0, 1844fr) minmax(0, 683fr);
+    gap: var(--space-24);
+  }
+
+  .gth-plantid__camera {
+    overflow: hidden;
+    border-radius: var(--radius-16);
+  }
+
+  .gth-plantid__camera :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-gth-camera);
+  }
+
+  .gth-plantid__phone {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+  }
+
+  /* Телефон заповнює контейнер на висоту фото, без обрізання: height 0 + min-height 100% —
+     картинка не розтягує ряд сітки, а бере висоту від фото ліворуч */
+  .gth-plantid__phone :global(img) {
+    display: block;
+    width: 100%;
+    height: 0;
+    min-height: 100%;
+    object-fit: contain;
+  }
+
+  @media (max-width: 640px) {
+    .gth-plantid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+
+    .gth-plantid__phone {
+      padding: var(--space-20);
+    }
+
+    .gth-plantid__phone :global(img) {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      min-height: 0;
+      max-height: calc(var(--space-160) * 3.5);
+    }
+  }
+</style>
