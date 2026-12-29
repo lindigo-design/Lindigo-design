@@ -116,6 +116,11 @@ const t = gthIntro[locale];
       aspect-ratio: var(--aspect-gth-intro-phone);
     }
 
+    /* на вузькому кадрі — більше екрана ноутбука (він праворуч на фото) */
+    .gth-intro :global(.gth-intro__photo) {
+      object-position: 45% 100%;
+    }
+
     .gth-intro__text {
       gap: var(--space-24);
       padding: var(--space-20);

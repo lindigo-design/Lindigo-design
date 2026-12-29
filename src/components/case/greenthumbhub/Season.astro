@@ -80,7 +80,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
         <li><span class="gth-season__dot gth-season__dot--risk"></span>{c.legend[1]}</li>
       </ul>
     </div>
-    <div class="gth-season__chart-scroll" tabindex="0" role="region" aria-label={c.title}>
+    <div class="gth-season__chart-scroll gth-scroll" tabindex="0" role="region" aria-label={c.title}>
       <div class="gth-season__chart">
         <div class="gth-season__canvas" role="img" aria-label={c.label}>
           <svg class="gth-season__svg" viewBox="0 0 2560 520" preserveAspectRatio="none" aria-hidden="true">
@@ -294,9 +294,11 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   }
 
   .gth-season__chart-scroll {
+    --scroll-thumb: var(--gth-leaf);
+    --scroll-track: var(--gth-outline-variant);
     overflow-x: auto;
     margin-inline: calc(var(--space-16) * -1);
-    padding: var(--space-32) var(--space-16) 0;
+    padding: var(--space-32) var(--space-16) var(--space-12);
   }
 
   .gth-season__chart {

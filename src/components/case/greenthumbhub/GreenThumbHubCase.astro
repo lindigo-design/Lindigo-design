@@ -95,9 +95,42 @@ const dev = import.meta.env.DEV;
 <script>
   import '../../../scripts/reveal-in';
   import '../../../scripts/reveal-row';
+
+  // Блоки з горизонтальною прокруткою (таймлайн Process, крива Season): поки праворуч є приховане, край згасає (data-more)
+  document.querySelectorAll<HTMLElement>('.gth-scroll').forEach((el) => {
+    const update = () => el.toggleAttribute('data-more', el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(el);
+  });
 </script>
 
 <style is:global>
+  /* Горизонтальна прокрутка: видима смуга (колір — --scroll-thumb / --scroll-track у блоці) і згасання правого краю */
+  .gth-scroll {
+    padding-bottom: var(--space-12);
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+
+  .gth-scroll::-webkit-scrollbar {
+    height: var(--space-4);
+  }
+
+  .gth-scroll::-webkit-scrollbar-track {
+    border-radius: var(--radius-full);
+    background: var(--scroll-track);
+  }
+
+  .gth-scroll::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-full);
+    background: var(--scroll-thumb);
+  }
+
+  .gth-scroll[data-more] {
+    mask-image: linear-gradient(90deg, var(--gth-ink) calc(100% - var(--space-64)), transparent);
+  }
+
   /*
    * Спільне для всіх слайдів кейса. Кожен слайд — контейнер із заокругленими кутами на звичайному фоні сайту, як на Behance;
    * між контейнерами — 24 (на телефоні 16), увесь кейс — один блок: 120 зверху й знизу (56 на телефоні).

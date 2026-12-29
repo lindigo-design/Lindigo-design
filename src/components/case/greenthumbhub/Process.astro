@@ -45,7 +45,7 @@ const weeks = Array.from({ length: 7 }, (_, i) => `${t.week} ${i + 1}`);
     <p class="gth-lead gth-process__lead" data-split="lines" set:html={rich(t.lead, locale)} />
 
     <div class="gth-process__chart">
-      <div class="gth-process__scroll" tabindex="0" role="region" aria-label={t.label}>
+      <div class="gth-process__scroll gth-scroll" tabindex="0" role="region" aria-label={t.label}>
         <div class="gth-process__grid" data-reveal-block>
           <div class="gth-process__axis" aria-hidden="true">
             {weeks.map((w) => <span>{w}</span>)}
@@ -129,6 +129,8 @@ const weeks = Array.from({ length: 7 }, (_, i) => `${t.week} ${i + 1}`);
   }
 
   .gth-process__scroll {
+    --scroll-thumb: var(--gth-lime);
+    --scroll-track: var(--gth-white-14);
     overflow-x: auto;
     border-radius: var(--radius-8);
   }
