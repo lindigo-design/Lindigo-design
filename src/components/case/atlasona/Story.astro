@@ -274,18 +274,20 @@ const problemIcons = [icInfinity, icSliders, icDiamond];
     color: var(--atl-volt);
   }
 
-  /* Картки повільно пливуть, кожна у свій такт (у Figma — блукання на 2 с, на сайті тихіше) */
+  /* Картки повільно пливуть, кожна у свій такт і своєю траєкторією (у Figma — блукання на 2 с, на сайті тихіше) */
   @media (prefers-reduced-motion: no-preference) {
     .atl-stage {
       animation: atl-float 7s ease-in-out infinite alternate both;
     }
 
     .atl-stage--2 {
+      animation-name: atl-float-2;
       animation-duration: 8s;
       animation-delay: -3s;
     }
 
     .atl-stage--3 {
+      animation-name: atl-float-3;
       animation-duration: 9s;
       animation-delay: -5s;
     }
@@ -298,6 +300,34 @@ const problemIcons = [icInfinity, icSliders, icDiamond];
 
     to {
       translate: var(--space-12) calc(var(--space-16) * -1);
+    }
+  }
+
+  @keyframes atl-float-2 {
+    from {
+      translate: 0 0;
+    }
+
+    50% {
+      translate: calc(var(--space-16) * -1) var(--space-4);
+    }
+
+    to {
+      translate: calc(var(--space-8) * -1) var(--space-16);
+    }
+  }
+
+  @keyframes atl-float-3 {
+    from {
+      translate: 0 0;
+    }
+
+    50% {
+      translate: var(--space-8) var(--space-12);
+    }
+
+    to {
+      translate: var(--space-16) calc(var(--space-4) * -1);
     }
   }
 
@@ -566,13 +596,13 @@ const problemIcons = [icInfinity, icSliders, icDiamond];
       margin: 0;
     }
 
+    /* На телефоні номери 01–03 обрізані краєм картки — прибрані */
     .atl-stage {
-      padding: var(--space-20) var(--space-20) var(--space-20) 0;
+      padding: var(--space-20);
     }
 
     .atl-stage__num {
-      margin-left: calc(var(--space-12) * -1);
-      font-size: var(--text-h1);
+      display: none;
     }
 
     .atl-about__bottom {

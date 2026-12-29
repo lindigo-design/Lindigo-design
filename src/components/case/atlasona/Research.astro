@@ -535,18 +535,47 @@ const rows = [
     }
   }
 
-  /* ---------- Телефон: плашки й заголовок — під фото ---------- */
+  /* ---------- Телефон: плашки менші й лишаються на фото, заголовок — під фото ---------- */
   @media (max-width: 640px) {
+    .atl-feeling {
+      display: grid;
+    }
+
+    .atl-feeling__media,
     .atl-feeling__chips {
-      position: static;
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-12);
-      padding: var(--space-20) var(--pad-x) 0;
+      grid-area: 1 / 1;
+    }
+
+    .atl-feeling__chips {
+      position: relative;
     }
 
     .atl-chip {
-      position: static;
+      max-width: 45%;
+      padding: var(--space-8) var(--space-12);
+      border-radius: var(--radius-8);
+    }
+
+    .atl-chip--coral {
+      top: auto;
+      bottom: var(--space-16);
+      left: var(--space-12);
+    }
+
+    .atl-chip--blue {
+      top: var(--space-12);
+      right: auto;
+      left: var(--space-12);
+    }
+
+    .atl-chip__title {
+      font-size: var(--text-caption);
+      line-height: var(--text-caption--line-height);
+    }
+
+    .atl-chip__text {
+      font-size: var(--text-caption);
+      line-height: var(--text-caption--line-height);
     }
 
     .atl-feeling__foot {
