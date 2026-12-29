@@ -436,6 +436,18 @@ const cloud = [
       gap: var(--space-32);
     }
 
+    /* хмару «Інші екрани» на телефоні не показуємо (рішення власниці) */
+    .gth-flows__cloud {
+      display: none;
+    }
+
+    /* пристрої більші: виходять за поля слайду, краї обрізає контейнер */
+    .gth-flows .gth-flows__devices {
+      width: 128%;
+      max-width: none;
+      margin-inline: -6% -22%;
+    }
+
     .gth-flows__card {
       padding: var(--space-24);
       gap: var(--space-12);
