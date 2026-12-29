@@ -270,5 +270,14 @@ const dev = import.meta.env.DEV;
       gap: var(--space-16);
       padding-block: var(--space-56);
     }
+
+    /* Заголовки карток і підзаголовки (Unbounded H4/H3) на телефоні — H5: довгі фрази не розтягуються на пів екрана */
+    .gth .gth-subtitle,
+    .gth .gth-flows__card-title,
+    .gth .gth-numbers__means-title,
+    .gth .gth-personas__card-title {
+      font-size: var(--text-h5);
+      line-height: var(--text-h5--line-height);
+    }
   }
 </style>
