@@ -4,7 +4,6 @@ import fleursDeMatisa from '../assets/works/covers/fleurs-de-matisa.jpg';
 import coeurDeCafe from '../assets/works/covers/coeur-de-cafe.jpg';
 import datatixx from '../assets/works/covers/datatixx.jpg';
 import luigiContessi from '../assets/works/covers/luigi-contessi.jpg';
-import haulOffroad from '../assets/works/covers/haul-offroad.jpg';
 import atlasona from '../assets/works/covers/atlasona.jpg';
 import frelia from '../assets/works/covers/frelia.jpg';
 import staryLev from '../assets/works/covers/stary-lev.jpg';
@@ -13,6 +12,7 @@ import solvia from '../assets/works/covers/solvia.jpg';
 import smart from '../assets/works/covers/smart.jpg';
 // копія обкладинки кейса з Keystatic: якщо обкладинку там замінять, картка каталогу не зламається
 import polyva from '../assets/works/covers/polyva.webp';
+import polyvaEcommerce from '../assets/works/covers/polyva-ecommerce.webp';
 
 /**
  * Каталог сторінки «Роботи» (Figma «Lindigo design new site», «Роботи · Editorial · Dark · v2 фільтр зверху» 78:40381,
@@ -44,7 +44,8 @@ const works = {
   coeurDeCafe: { slug: 'coeur-de-cafe', title: 'Cœur de café', types: ['branding'], sphere: 'restaurants', cover: coeurDeCafe },
   datatixx: { slug: 'datatixx', title: 'DataTixx', types: ['sites', 'branding'], sphere: 'finance', cover: datatixx },
   luigiContessi: { slug: 'luigi-contessi', title: 'Luigi Contessi', types: ['sites'], sphere: 'lifestyle', cover: luigiContessi },
-  haulOffroad: { slug: 'haul-offroad', title: 'Haul Offroad', types: ['shops'], sphere: 'auto', cover: haulOffroad },
+  // замість Haul Offroad (рішення Яни 29.12.2026): кейс з Keystatic, обкладинка — копія
+  polyvaEcommerce: { slug: 'polyva-ecommerce-ux-ui', title: 'POLYVA', types: ['shops', 'apps'], sphere: 'ecommerce', cover: polyvaEcommerce },
   atlasona: { slug: 'atlasona', title: 'Atlasona', types: ['apps'], sphere: 'ecommerce', cover: atlasona },
   frelia: { slug: 'frelia-ux-ui-design', title: 'Frelia', types: ['apps'], sphere: 'health', cover: frelia },
   // Назва перекладена (рішення Яни 24.11.2026, як на сторінці UI/UX)
@@ -102,7 +103,7 @@ export const workModules: WorkModule[] = [
     rows: [
       [
         { work: works.luigiContessi, size: 'site' },
-        { work: works.haulOffroad, size: 'site' },
+        { work: works.polyvaEcommerce, size: 'site' },
       ],
     ],
   },
