@@ -1,0 +1,121 @@
+---
+/**
+ * Блок Markdoc «Formula» (уперше — кейс Marishami): з чого складається знак — картки зі знаками «+» між ними і «=» перед останньою.
+ * Картка — картинка (іконка з назвою), під нею пояснення мовою сторінки. Лежить на світлому полі, однаковому в обох темах.
+ * На планшеті й телефоні — список: картка ліворуч, пояснення праворуч.
+ */
+import AssetImage from '../../AssetImage.astro';
+import { workImage } from '../../../data/work-images';
+import { keepLastWords } from '../../../i18n/ui';
+
+interface Props {
+  items?: { image: string; alt: string; text: string }[];
+}
+
+const items = (Astro.props.items ?? []).filter((item) => item.image);
+---
+
+{
+  items.length > 0 && (
+    <ul class="kfm" style={`--kfm-items: ${items.length}`}>
+      {items.map((item, i) => (
+        <li class="kfm__item">
+          <div class="kfm__card" data-sign={i === 0 ? undefined : i === items.length - 1 ? '=' : '+'}>
+            <AssetImage class="kfm__img" src={workImage(item.image)} alt={item.alt ?? ''} widths={[320, 640]} quality={90} sizes="(max-width: 1100px) 160px, 216px" />
+          </div>
+          <p class="kfm__text">{keepLastWords(item.text ?? '')}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .kfm {
+    display: grid;
+    grid-template-columns: repeat(var(--kfm-items), minmax(0, 1fr));
+    gap: var(--space-40);
+    margin: 0;
+    padding: var(--space-64) var(--space-48);
+    list-style: none;
+    border-radius: var(--radius-8);
+    background: var(--milk-100);
+    color: var(--graphite-950);
+  }
+
+  :global(.kbody > article) > .kfm {
+    margin: 0 var(--gutter);
+  }
+
+  .kfm__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .kfm__card {
+    position: relative;
+  }
+
+  .kfm__card :global(.kfm__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* знак між картками — посередині проміжку; для читача екрана його немає */
+  .kfm__card[data-sign]::before {
+    content: attr(data-sign) / '';
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: var(--space-40);
+    translate: 0 -50%;
+    color: var(--burgundy-500);
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    text-align: center;
+  }
+
+  .kfm__text {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-body-m--letter-spacing);
+  }
+
+  @media (max-width: 1100px) {
+    .kfm {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--space-40);
+    }
+    .kfm__item {
+      display: grid;
+      grid-template-columns: var(--space-160) minmax(0, 1fr);
+      align-items: center;
+    }
+    /* картки стоять одна під одною — знак між ними по вертикалі */
+    .kfm__card[data-sign]::before {
+      top: auto;
+      right: 0;
+      bottom: 100%;
+      width: 100%;
+      translate: 0 0;
+      line-height: var(--space-40);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kfm {
+      padding: var(--space-24) var(--space-20);
+    }
+    .kfm__item {
+      grid-template-columns: var(--space-120) minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+  }
+</style>

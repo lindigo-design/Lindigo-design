@@ -1,0 +1,320 @@
+---
+/**
+ * Блок Markdoc «Text slide» (уперше — кейс Marishami): слайд 1352 × 760, на картинці якого лишили порожнє місце під текст.
+ * Текст — живий, поверх картинки, тож кожна мова має свій переклад. Де він стоїть — поле «Text position» (place):
+ *   side — ліворуч по центру, вузька колонка; wide — ліворуч по центру, широка колонка (з рядками «назва — опис»);
+ *   top — угорі ліворуч; corner — маленький кут угорі ліворуч (мудборд); corners — текст унизу ліворуч, примітка вгорі праворуч;
+ *   gallery — заголовок угорі ліворуч, примітка внизу праворуч; end — праворуч під написом на картинці, примітка в куті.
+ * Кольори тексту на картинці не міняються з темою: tone="dark" — темний текст, "light" — світлий.
+ * На планшеті й телефоні текст стоїть над картинкою у кольорах теми, а в side, wide і gallery порожній край картинки обрізаний.
+ */
+import AssetImage from '../../AssetImage.astro';
+import { workImage } from '../../../data/work-images';
+import { keepLastWords } from '../../../i18n/ui';
+
+interface Props {
+  image?: string;
+  alt?: string;
+  place?: 'side' | 'wide' | 'top' | 'corner' | 'corners' | 'gallery' | 'end';
+  tone?: 'dark' | 'light';
+  label?: string;
+  title?: string;
+  text?: string;
+  items?: { title: string; text: string }[];
+  note?: string;
+}
+
+const { image, alt = '', place = 'side', tone = 'dark', label = '', title = '', text = '', items = [], note = '' } = Astro.props;
+const src = image ? workImage(image) : undefined;
+const lines = (value: string) => value.split(/\n/).filter(Boolean).map(keepLastWords);
+const hasText = Boolean(label || title || text || items.length);
+---
+
+{
+  src && (
+    <div class:list={['kts', `kts--${place}`, `kts--${tone}`]}>
+      <AssetImage class="kts__img" src={src} alt={alt} widths={[768, 1352, 2000]} quality={90} sizes="(max-width: 1512px) 94vw, 1352px" />
+      {hasText && (
+        <div class="kts__body" data-reveal-block>
+          {label && <p class="kts__label">{label}</p>}
+          {title && <h3 class="kts__title">{lines(title).map((line, i) => (i ? [<br />, line] : line))}</h3>}
+          {text && <p class="kts__text">{lines(text).map((line, i) => (i ? [<br />, line] : line))}</p>}
+          {items.length > 0 && (
+            <dl class="kts__rows">
+              {items.map((item) => (
+                <div class="kts__row">
+                  <dt class="kts__label">{item.title}</dt>
+                  <dd class="kts__text">{keepLastWords(item.text)}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      )}
+      {note && (
+        <p class="kts__note kts__text" data-reveal-block>
+          {lines(note).map((line, i) => (i ? [<br />, line] : line))}
+        </p>
+      )}
+    </div>
+  )
+}
+
+<script>
+  import '../../../scripts/reveal-in';
+</script>
+
+<style>
+  .kts {
+    --kts-title: var(--burgundy-900);
+    --kts-text: var(--graphite-950);
+    --kts-line: var(--milk-200);
+    position: relative;
+  }
+
+  .kts--light {
+    --kts-title: var(--milk-50);
+    --kts-text: var(--milk-50);
+  }
+
+  /* поза розділом — бічні поля, як у інших блоків кейса */
+  :global(.kbody > article) > .kts {
+    margin: 0 var(--gutter);
+  }
+
+  /* слайд останнім на сторінці — відступ до «Наступного проєкту», як у блоків кейса */
+  :global(.kbody > article) > .kts:last-child {
+    margin-bottom: var(--space-120);
+  }
+
+  .kts :global(.kts__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-case-slide);
+    object-fit: cover;
+    border-radius: var(--radius-8);
+  }
+
+  /* Місце тексту — частки слайда 1920 × 1080 з Figma, щоб текст лишався в порожній зоні картинки за будь-якої ширини */
+  .kts__body {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .kts--side .kts__body,
+  .kts--wide .kts__body {
+    top: 0;
+    bottom: 0;
+    left: 5%;
+    justify-content: center;
+  }
+
+  .kts--side .kts__body {
+    width: 29.5%;
+  }
+
+  .kts--wide .kts__body {
+    gap: var(--space-32);
+    width: 46%;
+  }
+
+  .kts--top .kts__body {
+    top: 7.4%;
+    left: 4.2%;
+    width: 44%;
+  }
+
+  .kts--corner .kts__body {
+    top: 12%;
+    left: 4.4%;
+    gap: var(--space-8);
+    width: 16%;
+  }
+
+  .kts--corners .kts__body {
+    bottom: 10%;
+    left: 6.3%;
+    width: 26%;
+  }
+
+  .kts--gallery .kts__body {
+    top: 5.2%;
+    left: 3.8%;
+    width: 24%;
+  }
+
+  .kts--end .kts__body {
+    top: 54%;
+    right: 0;
+    width: 50%;
+    padding-inline: var(--space-40);
+    text-align: center;
+  }
+
+  .kts__note {
+    position: absolute;
+    text-align: right;
+  }
+
+  .kts--corners .kts__note {
+    top: 10%;
+    right: 6.3%;
+    width: 26%;
+  }
+
+  .kts--gallery .kts__note {
+    right: 3.8%;
+    bottom: 5.2%;
+    width: 22%;
+  }
+
+  .kts--end .kts__note {
+    right: 5%;
+    bottom: 7%;
+    width: 20%;
+  }
+
+  .kts__label {
+    color: var(--kts-title);
+    font-family: var(--font-body);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .kts__title {
+    margin: 0;
+    color: var(--kts-title);
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+
+  .kts--wide .kts__title {
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+  }
+
+  .kts--corner .kts__title {
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  .kts__text {
+    margin: 0;
+    color: var(--kts-text);
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-body-m--letter-spacing);
+  }
+
+  .kts--corner .kts__text {
+    font-size: var(--text-body-s);
+    line-height: var(--text-body-s--line-height);
+  }
+
+  .kts__rows {
+    margin: 0;
+  }
+
+  .kts__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--space-24);
+    align-items: baseline;
+    padding-block: var(--space-12);
+    border-top: 1px solid var(--kts-line);
+  }
+
+  /* Невеликий ноутбук: слайд нижчий, а текст того самого розміру — ущільнюємо */
+  @media (max-width: 1360px) {
+    .kts--wide .kts__title {
+      font-weight: var(--text-h4--font-weight);
+      font-size: var(--text-h4);
+      line-height: var(--text-h4--line-height);
+      letter-spacing: var(--text-h4--letter-spacing);
+    }
+
+    .kts--wide .kts__body {
+      gap: var(--space-24);
+    }
+
+    .kts--top .kts__body {
+      gap: var(--space-8);
+    }
+
+    .kts__row {
+      padding-block: var(--space-8);
+    }
+  }
+
+  /* Планшет і телефон: текст над картинкою, у кольорах теми */
+  @media (max-width: 1100px) {
+    .kts {
+      --kts-title: var(--text-heading);
+      --kts-text: var(--text-secondary);
+      --kts-line: var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-24);
+    }
+
+    .kts.kts .kts__body,
+    .kts.kts .kts__note {
+      position: static;
+      width: auto;
+      padding-inline: 0;
+      text-align: left;
+    }
+
+    .kts__body {
+      order: -1;
+    }
+
+    /* порожній край картинки, де на комп'ютері стоїть текст, обрізаємо */
+    .kts:is(.kts--side, .kts--gallery) :global(.kts__img) {
+      aspect-ratio: var(--aspect-case-crop);
+    }
+
+    .kts--wide :global(.kts__img) {
+      aspect-ratio: var(--aspect-case-half);
+    }
+
+    .kts:is(.kts--side, .kts--wide) :global(.kts__img) {
+      object-position: right;
+    }
+
+    .kts--corner .kts__title {
+      font-weight: var(--text-h4--font-weight);
+      font-size: var(--text-h4);
+      line-height: var(--text-h4--line-height);
+    }
+
+    .kts--corner .kts__text {
+      font-size: var(--text-body-m);
+      line-height: var(--text-body-m--line-height);
+    }
+  }
+
+  @media (max-width: 640px) {
+    :global(.kbody > article) > .kts:last-child {
+      margin-bottom: var(--space-56);
+    }
+    .kts__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+</style>

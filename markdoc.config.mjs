@@ -94,6 +94,28 @@ export default defineMarkdocConfig({
         items: { type: Array },
       },
     },
+    textslide: {
+      render: component('./src/components/case/blocks/TextSlide.astro'),
+      selfClosing: true,
+      attributes: {
+        image: { type: String },
+        alt: { type: String },
+        place: { type: String, matches: ['side', 'wide', 'top', 'corner', 'corners', 'gallery', 'end'] },
+        tone: { type: String, matches: ['dark', 'light'] },
+        label: { type: String },
+        title: { type: String },
+        text: { type: String },
+        items: { type: Array },
+        note: { type: String },
+      },
+    },
+    formula: {
+      render: component('./src/components/case/blocks/Formula.astro'),
+      selfClosing: true,
+      attributes: {
+        items: { type: Array },
+      },
+    },
     // ---------- Статті блогу ----------
     step: {
       render: component('./src/components/blog/article/Step.astro'),

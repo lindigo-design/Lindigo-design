@@ -8,7 +8,7 @@
  * (браузер сам прокручує до обкладинки у фокусі).
  * Під стрічкою — лічильник «01 / 04» і тонка лінія з відрізком (Figma, 29.12.2026): показують, яка обкладинка
  * зліва, щоб було видно, що проєктів більше, ніж влазить на екран. Для скрінрідера лічильник прихований.
- * Обкладинка — посилання на кейс (Luigi Contessi і Marishami поки ведуть на «Усі проєкти»);
+ * Обкладинка — посилання на кейс (Luigi Contessi поки веде на «Усі проєкти»);
  * назва для скрінрідера — у підписі (visually-hidden).
  * Наведення й фокус: поверх розмитої обкладинки — напрями, назва, короткий опис і «Дивитися кейс»
  * (Figma «Картка кейсу · стрічка», 260:24749). Для скрінрідера опис прихований: назву дає підпис.
@@ -33,7 +33,7 @@ const covers: Record<ProjectSlug, { cover: ImageMetadata; href: string }> = {
   datatixx: { cover: uiux('datatixx'), href: localePath(locale, '/realisations/datatixx/') },
   frelia: { cover: uiux('frelia-ux-ui-design'), href: localePath(locale, '/realisations/frelia-ux-ui-design/') },
   'luigi-contessi': { cover: luigi, href: allHref },
-  marishami: { cover: marishami, href: allHref },
+  marishami: { cover: marishami, href: localePath(locale, '/realisations/marishami/') },
 };
 const items = t.items.map((item) => ({ ...item, ...covers[item.slug] }));
 const pad = (n: number) => String(n).padStart(2, '0');

@@ -235,11 +235,16 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
   }
 
   /* «Про проєкт» чи «Підсумок» і фото (чи відео) одразу під ним — одне ціле: менший відступ до фото (48, на телефоні 32) */
-  .kbody > article > .ka:has(+ :is(.kp-media, .kp-wide, .kvideo)) {
+  .kbody > article > .ka:has(+ :is(.kp-media, .kp-wide, .kvideo, .kts)) {
     padding-bottom: var(--space-48);
   }
   .kbody > article > .ka + .kvideo.kvideo {
     padding-top: 0;
+  }
+
+  /* слайди різних блоків поспіль (Text slide, Formula, Slides, Video) — проміжок, як між слайдами: 96, на телефоні 40 */
+  .kbody .ks__main > :is(.kslides, .kvideo, .kts, .kfm) + :is(.kslides, .kvideo, .kts, .kfm) {
+    margin-top: calc(var(--space-96) - var(--space-48));
   }
 
   /* підзаголовок у розділі після слайдів чи картинки — новий підрозділ: відступ як між блоками кейса (120, на телефоні 56).
@@ -277,7 +282,10 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
     .kbody .ks__main > :not(p, h2, h3, h4, ul, ol, .ks__intro) + :is(h2, h3):not([class]) {
       margin-top: calc(var(--space-56) - var(--space-32));
     }
-    .kbody > article > .ka:has(+ :is(.kp-media, .kp-wide, .kvideo)) {
+    .kbody .ks__main > :is(.kslides, .kvideo, .kts, .kfm) + :is(.kslides, .kvideo, .kts, .kfm) {
+      margin-top: calc(var(--space-40) - var(--space-32));
+    }
+    .kbody > article > .ka:has(+ :is(.kp-media, .kp-wide, .kvideo, .kts)) {
       padding-bottom: var(--space-32);
     }
     .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]):first-child,
