@@ -30,7 +30,6 @@ export interface FeaturesText {
     lead: string;
     text: string;
     altPhones: string;
-    altTablet: string;
   };
 }
 
@@ -76,7 +75,6 @@ const en: FeaturesText = {
     lead: 'Gardening should not depend on how much you know, how old you are or where you live.',
     text: '{logo} turns local weather into daily tasks — the same clear help for a first balcony and an old orchard. [[l:New features]] plug in as modules. Every block — [[l:zones, widgets, the forum, AI tools]] — is a separate module, so new features plug in without rebuilding the screens.',
     altPhones: 'Two phones with GreenThumbHub: “What plant is this?” and “Let’s save the basil”',
-    altTablet: 'A tablet and a phone with the GreenThumbHub basil page',
   },
 };
 
@@ -122,7 +120,6 @@ const fr: FeaturesText = {
     lead: 'Jardiner ne devrait dépendre ni de ce que l’on sait, ni de son âge, ni de l’endroit où l’on vit.',
     text: '{logo} transforme la météo locale en tâches du jour : la même aide claire pour un premier balcon que pour un vieux verger. [[l:Les nouvelles fonctions]] s’ajoutent comme des modules. Chaque bloc — [[l:zones, widgets, forum, outils d’IA]] — est un module à part : on ajoute des fonctions sans refaire les écrans.',
     altPhones: 'Deux téléphones avec GreenThumbHub : « What plant is this? » et « Let’s save the basil »',
-    altTablet: 'Une tablette et un téléphone ouverts sur la fiche du basilic dans GreenThumbHub',
   },
 };
 
@@ -168,7 +165,6 @@ const uk: FeaturesText = {
     lead: 'Садівництво не має залежати від того, скільки ви знаєте, скільки вам років чи де ви живете.',
     text: '{logo} перетворює місцеву погоду на щоденні завдання — та сама зрозуміла допомога і для першого балкона, і для старого саду. [[l:Нові функції]] додаються як модулі. Кожен блок — [[l:зони, віджети, форум, AI-інструменти]] — окремий модуль, тож нові функції з’являються без переробки екранів.',
     altPhones: 'Два телефони з GreenThumbHub: «What plant is this?» і «Let’s save the basil»',
-    altTablet: 'Планшет і телефон зі сторінкою базиліку в GreenThumbHub',
   },
 };
 
