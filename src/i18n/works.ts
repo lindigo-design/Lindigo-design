@@ -82,6 +82,8 @@ export const worksText: Record<Locale, WorksText> = {
     },
     spheres: {
       flowers: 'Квіти й подарунки',
+      beauty: 'Краса й догляд',
+      art: 'Мистецтво й подарунки',
       restaurants: 'Ресторани й кафе',
       finance: 'Фінанси й аналітика',
       lifestyle: 'Lifestyle',
@@ -165,6 +167,8 @@ export const worksText: Record<Locale, WorksText> = {
     },
     spheres: {
       flowers: 'Fleurs et cadeaux',
+      beauty: 'Beauté et soins',
+      art: 'Art et cadeaux',
       restaurants: 'Restaurants et cafés',
       finance: 'Finance et analyse',
       lifestyle: 'Lifestyle',
@@ -248,6 +252,8 @@ export const worksText: Record<Locale, WorksText> = {
     },
     spheres: {
       flowers: 'Flowers and gifts',
+      beauty: 'Beauty and care',
+      art: 'Art and gifts',
       restaurants: 'Restaurants and cafés',
       finance: 'Finance and analytics',
       lifestyle: 'Lifestyle',

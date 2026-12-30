@@ -40,9 +40,9 @@ export const workTitle = (w: Work, locale: Locale) => (typeof w.title === 'strin
 
 const works = {
   fleursDeMatisa: { slug: 'fleurs-de-matisa', title: 'Fleurs de Matisa', types: ['branding'], sphere: 'flowers', cover: fleursDeMatisa, coverPosition: '50% 0' },
-  polyva: { slug: 'polyva-brand-identity', title: 'POLYVA', types: ['branding'], cover: polyva },
+  polyva: { slug: 'polyva-brand-identity', title: 'POLYVA', types: ['branding'], sphere: 'art', cover: polyva },
   // замість Cœur de café, поки його кейс не зроблений (рішення власниці 30.12.2026); стара обкладинка лишилася в covers/coeur-de-cafe.jpg
-  marishami: { slug: 'marishami', title: 'Marishami', types: ['branding'], cover: marishami, coverPosition: '50% 0' },
+  marishami: { slug: 'marishami', title: 'Marishami', types: ['branding'], sphere: 'beauty', cover: marishami, coverPosition: '50% 0' },
   datatixx: { slug: 'datatixx', title: 'DataTixx', types: ['sites', 'branding'], sphere: 'finance', cover: datatixx },
   luigiContessi: { slug: 'luigi-contessi', title: 'Luigi Contessi', types: ['sites'], sphere: 'lifestyle', cover: luigiContessi },
   // замість Haul Offroad (рішення Яни 29.12.2026): кейс з Keystatic, обкладинка — копія
