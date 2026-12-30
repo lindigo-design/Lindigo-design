@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import type { Locale } from '../i18n/ui';
 import fleursDeMatisa from '../assets/works/covers/fleurs-de-matisa.jpg';
-import coeurDeCafe from '../assets/works/covers/coeur-de-cafe.jpg';
+import marishami from '../assets/works/covers/marishami.webp';
 import datatixx from '../assets/works/covers/datatixx.jpg';
 import luigiContessi from '../assets/works/covers/luigi-contessi.jpg';
 import atlasona from '../assets/works/covers/atlasona.jpg';
@@ -41,7 +41,8 @@ export const workTitle = (w: Work, locale: Locale) => (typeof w.title === 'strin
 const works = {
   fleursDeMatisa: { slug: 'fleurs-de-matisa', title: 'Fleurs de Matisa', types: ['branding'], sphere: 'flowers', cover: fleursDeMatisa, coverPosition: '50% 0' },
   polyva: { slug: 'polyva-brand-identity', title: 'POLYVA', types: ['branding'], cover: polyva },
-  coeurDeCafe: { slug: 'coeur-de-cafe', title: 'Cœur de café', types: ['branding'], sphere: 'restaurants', cover: coeurDeCafe },
+  // замість Cœur de café, поки його кейс не зроблений (рішення власниці 30.12.2026); стара обкладинка лишилася в covers/coeur-de-cafe.jpg
+  marishami: { slug: 'marishami', title: 'Marishami', types: ['branding'], cover: marishami, coverPosition: '50% 0' },
   datatixx: { slug: 'datatixx', title: 'DataTixx', types: ['sites', 'branding'], sphere: 'finance', cover: datatixx },
   luigiContessi: { slug: 'luigi-contessi', title: 'Luigi Contessi', types: ['sites'], sphere: 'lifestyle', cover: luigiContessi },
   // замість Haul Offroad (рішення Яни 29.12.2026): кейс з Keystatic, обкладинка — копія
@@ -91,7 +92,7 @@ export const workModules: WorkModule[] = [
     rows: [
       [
         { work: works.fleursDeMatisa, size: 'brand-main' },
-        { work: works.coeurDeCafe, size: 'brand-side' },
+        { work: works.marishami, size: 'brand-side' },
       ],
       [{ work: works.polyva, size: 'brand-main', end: true }],
     ],
