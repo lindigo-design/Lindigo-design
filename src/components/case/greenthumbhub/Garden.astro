@@ -7,10 +7,10 @@
 import { Image } from 'astro:assets';
 import type { Locale } from '../../../i18n/ui';
 import { gthStory } from '../../../i18n/greenthumbhub/story';
-import badge from '../../../assets/work/greenthumbhub/svg/badge.svg?raw';
+import badge from '../../../assets/work/greenthumbhub/svg/mark-primary.svg?raw';
 import drop from '../../../assets/work/greenthumbhub/svg/story-drop.svg?raw';
 import lavender from '../../../assets/work/greenthumbhub/garden-lavender.jpg';
-import phone from '../../../assets/work/greenthumbhub/garden-phone-icons-clean.jpg';
+import phone from '../../../assets/work/greenthumbhub/garden-phone-mark.jpg';
 
 interface Props {
   locale: Locale;
@@ -30,7 +30,7 @@ const t = gthStory[locale].garden;
     </p>
   </div>
   <div class="gth-garden__card">
-    <Image src={phone} alt={t.altPhone} widths={[600, 1000, 1264]} sizes="(max-width: 640px) 100vw, 50vw" class="gth-garden__img" />
+    <Image src={phone} alt={t.altPhone} widths={[600, 1000, 1400, 2000]} sizes="(max-width: 640px) 100vw, 50vw" class="gth-garden__img" />
   </div>
 </section>
 

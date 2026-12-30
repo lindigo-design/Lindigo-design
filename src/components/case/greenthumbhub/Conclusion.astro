@@ -10,7 +10,7 @@ import { Image } from 'astro:assets';
 import type { Locale } from '../../../i18n/ui';
 import { featuresText } from '../../../i18n/greenthumbhub/features';
 import { rich, plain } from './rich';
-import badge from '../../../assets/work/greenthumbhub/svg/badge.svg?raw';
+import badge from '../../../assets/work/greenthumbhub/svg/mark-dark.svg?raw';
 import wordmark from '../../../assets/work/greenthumbhub/svg/wordmark.svg?raw';
 import phones from '../../../assets/work/greenthumbhub/conclusion-phones.jpg';
 import tablet from '../../../assets/work/greenthumbhub/conclusion-tablet.jpg';
@@ -34,7 +34,7 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
     </p>
   </div>
 
-  <h2 class="gth-concl__title" data-split>{c.title}</h2>
+  <h2 class="visually-hidden">{c.title}</h2>
   <p class="gth-concl__lead" data-reveal-block set:html={rich(c.lead, locale)} />
 
   <div class="gth-concl__phones" data-reveal-block>
@@ -57,15 +57,13 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
     grid-template-columns: minmax(0, 1fr) 35%;
     grid-template-areas:
       'sig phones'
-      'title phones'
       'lead phones'
       'bottom bottom';
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto 1fr auto;
     column-gap: var(--space-48);
   }
 
   .gth-concl__sig { grid-area: sig; }
-  .gth-concl__title { grid-area: title; }
   .gth-concl__lead { grid-area: lead; }
   .gth-concl__bottom { grid-area: bottom; }
 
@@ -78,10 +76,11 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
     gap: var(--space-16);
   }
 
+  /* знак — іконка застосунку (новий логотип), у макеті 176 при написі 52 */
   .gth-concl__badge {
     flex: none;
-    width: var(--space-64);
-    height: var(--space-64);
+    width: var(--space-96);
+    height: var(--space-96);
   }
 
   .gth-concl__badge :global(svg) {
@@ -116,23 +115,12 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
     color: var(--gth-text-secondary);
   }
 
-  .gth-concl__title {
-    position: relative;
-    z-index: 1;
-    margin: var(--space-24) 0 0;
-    font-family: var(--font-display);
-    font-size: var(--text-display-l);
-    font-weight: 600;
-    line-height: var(--text-display-l--line-height);
-    letter-spacing: var(--text-display-l--letter-spacing);
-    color: var(--gth-leaf);
-  }
 
   .gth-concl__lead {
     position: relative;
     z-index: 1;
     max-width: 80%;
-    margin: var(--space-32) 0 0;
+    margin: var(--space-48) 0 0;
     font-size: var(--text-body-xl);
     font-weight: 500;
     line-height: var(--text-body-xl--line-height);
@@ -197,8 +185,8 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
 
   @media (max-width: 640px) {
     .gth-concl__badge {
-      width: var(--space-48);
-      height: var(--space-48);
+      width: var(--space-64);
+      height: var(--space-64);
     }
 
     .gth-concl__wordmark {
@@ -216,7 +204,7 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
 
     .gth-concl {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'sig' 'title' 'lead' 'phones' 'bottom';
+      grid-template-areas: 'sig' 'lead' 'phones' 'bottom';
       grid-template-rows: none;
     }
 
