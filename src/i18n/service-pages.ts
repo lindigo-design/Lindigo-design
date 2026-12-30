@@ -682,7 +682,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         },
         cards: [
           { meta: 'Квіти й подарунки · Логобук', text: 'Візуальна ідентичність квіткового магазину, натхненна характером його асортименту.' },
-          { meta: 'Ресторани й кафе · Логотип', text: 'Візуальна концепція кавового бренду.' },
+          { meta: 'Салон краси · Логотип', text: 'Логотип і фірмовий стиль для салону краси в Каннах.' },
         ],
       },
       stages: {
@@ -773,7 +773,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         },
         cards: [
           { meta: 'Fleurs et cadeaux · Logobook', text: 'Identité visuelle d’un fleuriste, inspirée de son univers floral.' },
-          { meta: 'Restaurants et cafés · Logo', text: 'Concept visuel pour une marque de café.' },
+          { meta: 'Salon de beauté · Logo', text: 'Logo et identité visuelle pour un salon de beauté à Cannes.' },
         ],
       },
       stages: {
@@ -864,7 +864,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         },
         cards: [
           { meta: 'Flowers & gifts · Logobook', text: 'Visual identity for a flower shop, inspired by its floral range.' },
-          { meta: 'Restaurants & cafés · Logo', text: 'Visual concept for a coffee brand.' },
+          { meta: 'Beauty salon · Logo', text: 'A logo and visual identity for a beauty salon in Cannes.' },
         ],
       },
       stages: {

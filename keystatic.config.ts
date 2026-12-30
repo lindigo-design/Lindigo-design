@@ -206,6 +206,63 @@ const caseBlocks = {
       ),
     },
   }),
+  textslide: block({
+    label: 'Text slide',
+    description:
+      'A slide (1352 × 760) with an empty area on the picture and your text on top of it. Write the text in each language. On tablets and phones the text moves above the picture.',
+    ContentView: ({ value }) => `Text slide: ${value.title || value.text || value.alt}`,
+    schema: {
+      image: imageField('Image', 'The slide without the text, 2704 × 1520 pixels. Leave empty space where the text goes.'),
+      alt: fields.text({ label: 'Description (alt text)', description: 'What the image shows. Read aloud by screen readers.' }),
+      place: fields.select({
+        label: 'Text position',
+        options: [
+          { label: 'Left, narrow column', value: 'side' },
+          { label: 'Left, wide column', value: 'wide' },
+          { label: 'Top left', value: 'top' },
+          { label: 'Small top left corner', value: 'corner' },
+          { label: 'Text bottom left, note top right', value: 'corners' },
+          { label: 'Heading top left, note bottom right', value: 'gallery' },
+          { label: 'Right half, lower part', value: 'end' },
+        ],
+        defaultValue: 'side',
+      }),
+      tone: fields.select({
+        label: 'Text colour',
+        options: [
+          { label: 'Dark text (light image)', value: 'dark' },
+          { label: 'Light text (dark image)', value: 'light' },
+        ],
+        defaultValue: 'dark',
+      }),
+      label: fields.text({ label: 'Small label', description: 'In capitals above the heading. Optional.' }),
+      title: fields.text({ label: 'Heading', multiline: true }),
+      text: fields.text({ label: 'Text', description: 'One or two sentences.', multiline: true }),
+      items: fields.array(
+        fields.object({
+          title: fields.text({ label: 'Name', description: 'E.g. Client.' }),
+          text: fields.text({ label: 'Text', multiline: true }),
+        }),
+        { label: 'Rows', description: 'A small table under the heading. Optional, best with the wide column.', itemLabel: (props) => props.fields.title.value || 'Row' },
+      ),
+      note: fields.text({ label: 'Note', description: 'A second text in the opposite corner. Used by the positions with a note.', multiline: true }),
+    },
+  }),
+  formula: block({
+    label: 'Formula',
+    description: 'What a logo is made of: picture cards with “+” between them and “=” before the last one, with a short text under each.',
+    ContentView: ({ value }) => value.items.map((item) => item.alt).join(' + '),
+    schema: {
+      items: fields.array(
+        fields.object({
+          image: imageField('Card', 'A card with an icon and its name, about 948 × 984 pixels.'),
+          alt: fields.text({ label: 'Description (alt text)', description: 'What the card shows, e.g. Sun.' }),
+          text: fields.text({ label: 'Text', description: 'One or two short sentences.', multiline: true }),
+        }),
+        { label: 'Cards', description: 'Best with 3 to 5 cards. The last one is the result.', itemLabel: (props) => props.fields.alt.value || 'Card' },
+      ),
+    },
+  }),
 };
 
 const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
@@ -350,7 +407,7 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
       content: fields.markdoc({
         label: 'Case study',
         description:
-          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Points, Problem / Solution, Split. You can also write plain text, headings and lists between blocks.',
+          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Points, Problem / Solution, Split, Text slide, Formula. You can also write plain text, headings and lists between blocks.',
         options: {
           image: false,
           table: false,

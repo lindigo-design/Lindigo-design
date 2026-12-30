@@ -19,7 +19,6 @@ export const stubPaths: string[] = [
     ...featuredWorks.map((w) => `/realisations/${w.slug}/`),
     ...uiuxProjects.map((p) => `/realisations/${p.slug}/`),
     ...workPaths, // картки каталогу «Роботи»
-    '/realisations/marishami/', // «Наступний проєкт» у кейсі Fleurs de Matisa
   ]),
 ].filter((p) => !readyPaths.has(p));
 
