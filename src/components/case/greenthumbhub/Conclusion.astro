@@ -2,8 +2,8 @@
 /**
  * Фінальний слайд кейса GreenThumbHub «Conclusion» (Figma «GTH — Design System», Behance 61071:867).
  * Бежевий слайд: підпис (монограма G, напис GreenThumbHub, «Gardening for anyone, anywhere»), великий заголовок кольору Leaf Green,
- * головна думка, абзац з написом GreenThumbHub на початку і виділеннями Leaf Green; телефони й планшет — картинки
- * (експорт з Figma разом з тінями на бежевому тлі слайда — тло однакове в обох темах).
+ * головна думка, абзац з написом GreenThumbHub на початку і виділеннями Leaf Green — усе в колонці ліворуч;
+ * праворуч телефони — картинка (експорт з Figma разом з тінями на бежевому тлі слайда — тло однакове в обох темах).
  * Слайд «Thank you for watching» не беремо: далі на сторінці — «Інші роботи» й форма.
  */
 import { Image } from 'astro:assets';
@@ -12,8 +12,7 @@ import { featuresText } from '../../../i18n/greenthumbhub/features';
 import { rich, plain } from './rich';
 import badge from '../../../assets/work/greenthumbhub/svg/mark-dark.svg?raw';
 import wordmark from '../../../assets/work/greenthumbhub/svg/wordmark.svg?raw';
-import phones from '../../../assets/work/greenthumbhub/conclusion-phones.jpg';
-import tablet from '../../../assets/work/greenthumbhub/conclusion-tablet.jpg';
+import phones from '../../../assets/work/greenthumbhub/conclusion-phones-crop.jpg';
 
 interface Props {
   locale: Locale;
@@ -37,37 +36,31 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
   <h2 class="gth-concl__title" data-split>{c.title}</h2>
   <p class="gth-concl__lead" data-reveal-block set:html={rich(c.lead, locale)} />
 
-  <div class="gth-concl__phones" data-reveal-block>
-    <Image src={phones} alt={c.altPhones} widths={[500, 900, 1400, 1948]} sizes="(max-width: 640px) 80vw, 35vw" />
-  </div>
+  <p class="gth-concl__text" data-reveal-block set:html={rich(c.text, locale, { logo })} />
 
-  <div class="gth-concl__bottom">
-    <div class="gth-concl__tablet" data-reveal-block>
-      <Image src={tablet} alt={c.altTablet} widths={[400, 800, 1200, 1494]} sizes="(max-width: 640px) 90vw, 30vw" />
-    </div>
-    <p class="gth-concl__text" data-reveal-block set:html={rich(c.text, locale, { logo })} />
+  <div class="gth-concl__phones" data-reveal-block>
+    <Image src={phones} alt={c.altPhones} widths={[500, 900, 1300]} sizes="(max-width: 640px) 100vw, 45vw" />
   </div>
 </section>
 
 <style>
-  /* Ліворуч підпис, заголовок і думка, праворуч телефони (35 % ширини, як у макеті); абзац з планшетом — під ними,
-     тож телефони ніколи не заходять на текст */
+  /* Дві колонки (рішення власниці 30.12.2026): ліворуч підпис, заголовок, думка й абзац, праворуч телефони по центру висоти */
   .gth-concl {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 35%;
+    grid-template-columns: minmax(0, 1fr) 42%;
     grid-template-areas:
       'sig phones'
       'title phones'
       'lead phones'
-      'bottom bottom';
-    grid-template-rows: auto auto 1fr auto;
+      'text phones';
+    grid-template-rows: auto auto auto 1fr;
     column-gap: var(--space-48);
   }
 
   .gth-concl__sig { grid-area: sig; }
   .gth-concl__title { grid-area: title; }
   .gth-concl__lead { grid-area: lead; }
-  .gth-concl__bottom { grid-area: bottom; }
+  .gth-concl__text { grid-area: text; }
 
   /* Підпис: монограма й напис GreenThumbHub з рядком під ним */
   .gth-concl__sig {
@@ -120,7 +113,7 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
   .gth-concl__title {
     position: relative;
     z-index: 1;
-    margin: var(--space-24) 0 0;
+    margin: var(--space-40) 0 0;
     font-family: var(--font-display);
     font-size: var(--text-display-l);
     font-weight: 600;
@@ -132,8 +125,7 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
   .gth-concl__lead {
     position: relative;
     z-index: 1;
-    max-width: 80%;
-    margin: var(--space-32) 0 0;
+    margin: var(--space-12) 0 0;
     font-size: var(--text-body-xl);
     font-weight: 500;
     line-height: var(--text-body-xl--line-height);
@@ -141,34 +133,22 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
     text-wrap: balance;
   }
 
-  /* Телефони — праворуч угорі, як на слайді (місце й ширина — з макета: 1626 / 2760, верх 53 / 1781) */
   .gth-concl__phones {
     grid-area: phones;
+    /* по верху колонки (прохання власниці); картинка обрізана по телефонах і тіні, без порожнього поля */
     align-self: start;
-    /* вище, на рівні підпису (прохання власниці) */
-    margin-top: calc(-1 * var(--space-56));
-    margin-right: 6%;
   }
 
-  .gth-concl__phones :global(img),
-  .gth-concl__tablet :global(img) {
+  .gth-concl__phones :global(img) {
     display: block;
     width: 100%;
     height: auto;
   }
 
-  .gth-concl__bottom {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    align-items: start;
-    gap: var(--space-32);
-    /* на 60 вище за проміжок 40: абзац підходить під тінь телефонів (прохання власниці) */
-    margin-top: calc(var(--space-40) - var(--space-56) - var(--space-4));
-  }
-
   .gth-concl__text {
-    margin: var(--space-48) 0 0;
+    position: relative;
+    z-index: 1;
+    margin: var(--space-56) 0 0;
     font-size: var(--text-body-xl);
     line-height: var(--text-body-xl--line-height);
     color: var(--gth-text-secondary);
@@ -185,12 +165,8 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
   }
 
   @media (max-width: 1100px) {
-    .gth-concl__lead {
-      max-width: none;
-    }
-
     .gth-concl__text {
-      margin-top: var(--space-24);
+      margin-top: var(--space-32);
     }
 
     .gth-concl__text :global(.gth-concl__inline-logo) {
@@ -213,35 +189,18 @@ const logo = `<span class="gth-concl__inline-logo">${wordmark}</span><span class
       line-height: var(--text-body-m--line-height);
     }
 
-    .gth-concl__lead {
-      max-width: none;
-    }
-
     .gth-concl {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'sig' 'title' 'lead' 'phones' 'bottom';
+      grid-template-areas: 'sig' 'title' 'lead' 'text' 'phones';
       grid-template-rows: none;
     }
 
-    /* у картинках багато порожнього поля й тінь збоку: ширші за колонку, самі пристрої — по центру */
-    .gth-concl__phones {
-      width: 120%;
-      margin: var(--space-8) -4% 0 -16%;
-    }
-
-    .gth-concl__bottom {
-      grid-template-columns: minmax(0, 1fr);
+    .gth-concl__text {
       margin-top: var(--space-24);
     }
 
-    .gth-concl__tablet {
-      width: 110%;
-      margin-inline: -16% -6%;
-    }
-
-    .gth-concl__text {
-      order: -1;
-      margin-top: 0;
+    .gth-concl__phones {
+      margin-top: var(--space-24);
     }
 
     .gth-concl__text :global(.gth-concl__inline-logo) {
