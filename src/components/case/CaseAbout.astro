@@ -4,7 +4,7 @@
  * Ліворуч мітка (Label, колонки 1–4), праворуч з 5-ї колонки сітки: заголовок H2, абзац Body L (20; рішення власниці 18.12.2026) і, якщо є, примітка
  * з лінією згори (Label + Body M).
  * Текст можна розбити на кілька абзаців порожнім рядком (між абзацами 16).
- * Поява: мітка й заголовок стоять, абзац з'являється по словах, примітка піднімається цілою (reveal-in.ts).
+ * Поява: мітка й заголовок стоять, абзаци з'являються по словах один за одним, згори вниз, за ними примітка й посилання цілими (reveal-in.ts, data-reveal-queue).
  */
 import ArrowLink from '../ArrowLink.astro';
 import { keepLastWords } from '../../i18n/ui';
@@ -23,7 +23,7 @@ const paragraphs = t.text
 
 <section class="ka" aria-labelledby={`${id}-title`}>
   <p class="ka__label">{t.label}</p>
-  <div class="ka__body">
+  <div class="ka__body" data-reveal-queue>
     <h2 class="ka__title" id={`${id}-title`}>{t.title}</h2>
     <div class="ka__texts">
       {paragraphs.map((p) => <p class="ka__text" data-split>{keepLastWords(p)}</p>)}

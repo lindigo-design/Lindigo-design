@@ -4,7 +4,7 @@
  * «Графічний елемент», «Застосування»; 14.12.2026).
  * Заголовок блоку: мітка (Label, третій рівень) над словом Display L великими літерами акцентом, лінія знизу.
  * Далі, з 5-ї колонки сітки до кінця 12-ї: вступ H3 і абзац Body L (20; рішення власниці 18.12.2026) (обидва необов'язкові). Під ним — вміст зі слота (блоки Markdoc: слайди, пункти, текст).
- * Поява: заголовок блоку стоїть, вступ з'являється по словах, абзац піднімається цілим (reveal-in.ts).
+ * Поява: заголовок блоку стоїть, вступ з'являється по словах, за ним по черзі абзаци цілими (reveal-in.ts, data-reveal-queue).
  */
 import { keepLastWords } from '../../i18n/ui';
 import { titleFit } from '../../data/title-fit';
@@ -35,7 +35,7 @@ const fit = Math.max(1, ...t.title.split(/[\s-]+/).filter(Boolean).map((word) =>
   <div class="ks__main">
     {
       (t.lead || t.text) && (
-        <div class="ks__intro">
+        <div class="ks__intro" data-reveal-queue>
           {t.lead && <p class="ks__lead" data-split>{keepLastWords(t.lead)}</p>}
           {paragraphs.map((p) => <p class="ks__text" data-reveal-block>{keepLastWords(p)}</p>)}
         </div>

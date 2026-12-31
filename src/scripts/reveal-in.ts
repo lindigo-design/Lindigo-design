@@ -11,6 +11,9 @@
  * [data-reveal-block] — блок цілим піднімається й проявляється (абзаци, списки, посилання).
  * [data-reveal-in] — тільки ставимо клас is-in; що саме з'являється, описано в стилях компонента (напр. низ першого екрана).
  *
+ * [data-reveal-queue] — на контейнері: його [data-split] і [data-reveal-block] з'являються по черзі, згори вниз.
+ *   Наступний починається, коли в попередньому пішло останнє слово (блок цілим — через 0,3 с), а не разом із ним.
+ *
  * Текст першого екрана ([data-intro], див. global.css) запускаємо одразу після завантаження, затримку задають стилі.
  *
  * Запуск один раз, коли верх елемента дійшов до 90 % висоти екрана (або елемент уже вище екрана —
@@ -62,6 +65,26 @@ function markLines(el: HTMLElement) {
   el.style.setProperty('--split-lines', String(line + 1));
 }
 
+// Черга в [data-reveal-queue]: коли (мс від відкриття сторінки) звільниться місце для наступного тексту
+const queues = new WeakMap<Element, number>();
+const WORD_STEP = 20; // як --split-stagger у global.css
+const BLOCK_STEP = 300;
+
+function enqueue(el: HTMLElement) {
+  const queue = el.closest('[data-reveal-queue]');
+  if (!queue) return;
+  const now = performance.now();
+  const start = Math.max(now, queues.get(queue) ?? 0);
+  const delay = `${Math.round(start - now)}ms`;
+  if (el.hasAttribute('data-split')) {
+    el.style.setProperty('--split-delay', delay);
+    queues.set(queue, start + el.querySelectorAll('.split-word').length * WORD_STEP);
+  } else {
+    el.style.setProperty('--reveal-delay', delay);
+    queues.set(queue, start + BLOCK_STEP);
+  }
+}
+
 if (targets.length) {
   targets.forEach((el) => {
     if (el.hasAttribute('data-split')) split(el);
@@ -81,6 +104,8 @@ if (targets.length) {
         if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           const el = entry.target as HTMLElement;
           if (el.dataset.split === 'lines') markLines(el);
+          // те, що вже вище екрана, показуємо без черги
+          if (entry.boundingClientRect.bottom > 0) enqueue(el);
           el.classList.add('is-in');
           io.unobserve(entry.target);
         }
