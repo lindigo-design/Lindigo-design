@@ -134,7 +134,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="projects__filters" role="group" aria-label={c.filter.label}>
           {c.filter.items.map((f) => (
             <button class="tab" type="button" aria-pressed={f.key === 'all' ? 'true' : 'false'} data-filter={f.key}>
-              <span class="tab__label">{f.label}</span>
+              <span class="tab__label">{f.label.replace(/ (і|й|and|et) /g, ' $1\u00a0')}</span>
               <span class="tab__count">({f.n})</span>
             </button>
           ))}
@@ -299,9 +299,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .tab {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: flex-start;
-    gap: var(--space-4);
+    gap: var(--space-8);
     padding: var(--space-12) 0 0;
     border: 0;
     border-top: 1px solid var(--border-strong);
@@ -319,6 +319,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .tab__label {
     font-weight: var(--text-button-m--font-weight);
+  }
+
+  /* кількість — праворуч, у рядку з назвою (рішення власниці 31.12.2026) */
+  .tab__count {
+    flex: none;
   }
 
   .tab:hover,
