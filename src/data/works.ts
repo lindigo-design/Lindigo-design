@@ -75,6 +75,15 @@ export interface WorkCard {
   end?: boolean;
 }
 
+/**
+ * Місце для майбутнього кейса: займає його перший за «Order» опублікований кейс з Keystatic з таким «Work type»,
+ * якого немає серед зверстаних карток. Поки такого кейса немає, місце в ряду порожнє.
+ */
+export interface WorkSlot {
+  slot: WorkType;
+  size: CardSize;
+}
+
 export interface WorkModule {
   id: 'branding' | 'sites' | 'apps';
   /** Які типи вмикає посилання «Усі …» в шапці модуля */
@@ -82,7 +91,7 @@ export interface WorkModule {
   /** Великий проєкт ліворуч на всю висоту ряду (модуль «Сайти»: DataTixx) */
   featured?: Work;
   /** Ряди карток */
-  rows: WorkCard[][];
+  rows: (WorkCard | WorkSlot)[][];
 }
 
 export const workModules: WorkModule[] = [
@@ -94,7 +103,11 @@ export const workModules: WorkModule[] = [
         { work: works.fleursDeMatisa, size: 'brand-main' },
         { work: works.marishami, size: 'brand-side' },
       ],
-      [{ work: works.polyva, size: 'brand-main', end: true }],
+      [
+        // ліворуч від POLYVA — місце для наступного кейса з брендингу (рішення власниці 31.12.2026)
+        { slot: 'branding', size: 'brand-side' },
+        { work: works.polyva, size: 'brand-main', end: true },
+      ],
     ],
   },
   {
