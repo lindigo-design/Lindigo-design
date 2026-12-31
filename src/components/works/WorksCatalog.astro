@@ -194,10 +194,11 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
             <!-- Картки з'являються по одній, коли до кожної доходить прокрутка (data-reveal-each, src/scripts/reveal-row.ts);
                  сусідні картки — з кроком 0,35 с, на 50 мс довше за звичайний (рішення власниці 17.12.2026) -->
             <ul class="wc__grid" role="list" data-reveal-each data-reveal-at="0.85" style="--reveal-stagger: 0.35s">
+              {/* фото обрізане по боках і ширше за картку, тому sizes більші за її ширину */}
               {mod.featured && (
                 <li class="wc__featured" {...cardData(mod.featured)}>
                   <a class="wc__featured-link" href={href(mod.featured)}>
-                    <Image class="wc__featured-img" src={mod.featured.cover} alt="" widths={[640, 1000, 1400]} quality={90} sizes="(max-width: 1100px) 100vw, 664px" loading="lazy" style={mod.featured.coverPosition ? `object-position: ${mod.featured.coverPosition}` : undefined} />
+                    <Image class="wc__featured-img" src={mod.featured.cover} alt="" widths={[640, 1000, 1400, 2000, 2800]} quality={90} sizes="(max-width: 640px) 115vw, (max-width: 1100px) 100vw, 85vw" loading="lazy" style={mod.featured.coverPosition ? `object-position: ${mod.featured.coverPosition}` : undefined} />
                     <div class="wc__featured-body">
                       <span class="wc__featured-tags">{t.featured.tags}</span>
                       <h3 class="wc__featured-title">
@@ -907,6 +908,14 @@ const texts = { show: f.show, result: f.result, count: f.count, showSheet: f.sho
     border-radius: var(--radius-12);
     color: var(--milk-100);
     text-decoration: none;
+  }
+
+  /* поруч дві картки — висоту задають вони: низ фото на лінії підпису нижньої картки (рішення власниці 31.12.2026);
+     пропорція лишається, коли фільтр сховав сусідні картки */
+  @media (min-width: 1100.02px) {
+    .wc__grid:has(.wc__card:not([hidden]) ~ .wc__card:not([hidden])) .wc__featured-link {
+      aspect-ratio: auto;
+    }
   }
 
   .wc__featured-link::after {
