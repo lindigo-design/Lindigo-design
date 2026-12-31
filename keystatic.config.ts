@@ -61,6 +61,8 @@ const caseBlocks = {
       text: fields.text({ label: 'Paragraph', multiline: true, validation: { isRequired: true } }),
       noteLabel: fields.text({ label: 'Note label', description: 'Optional small note under the paragraph, e.g. Format.' }),
       noteText: fields.text({ label: 'Note text', description: 'Leave empty if you do not need a note.', multiline: true }),
+      linkLabel: fields.text({ label: 'Link text', description: 'Optional link under the paragraph, e.g. Open datatixx.com.' }),
+      linkUrl: fields.url({ label: 'Link address', description: 'Starts with https://. Opens in a new tab.' }),
     },
   }),
   slides: block({
@@ -186,6 +188,11 @@ const caseBlocks = {
         ],
         defaultValue: 'grid',
       }),
+      keepRatio: fields.checkbox({
+        label: 'Keep proportions',
+        description: 'Only for “Page grid”: show the image whole, at its own height, without cropping it to 1352 × 760.',
+        defaultValue: false,
+      }),
     },
   }),
   points: block({
@@ -197,12 +204,87 @@ const caseBlocks = {
       items: fields.array(
         fields.object({
           title: fields.text({ label: 'Title', description: 'One to three words.' }),
+          label: fields.text({ label: 'Small label', description: 'Optional, between the title and the text, e.g. who it is for.' }),
           text: fields.text({ label: 'Text', description: 'One or two sentences.', multiline: true }),
         }),
         {
           label: 'Points',
           itemLabel: (props) => props.fields.title.value || 'Point',
         },
+      ),
+      numbered: fields.checkbox({
+        label: 'Numbers',
+        description: 'Show large numbers (01, 02, 03) above bigger titles. Best with 3 or 4 points.',
+        defaultValue: false,
+      }),
+    },
+  }),
+  rows: block({
+    label: 'Rows',
+    description:
+      'Parts of the project, one row each: an image and a text side by side, swapping sides from row to row. Rows are numbered automatically.',
+    ContentView: ({ value }) => `Rows: ${value.items.map((item) => item.title).join(' · ')}`,
+    schema: {
+      taskLabel: fields.text({ label: 'Task label', description: 'The small word above every task, e.g. Task.' }),
+      solutionLabel: fields.text({ label: 'Solution label', description: 'The small word above every solution, e.g. Solution.' }),
+      items: fields.array(
+        fields.object({
+          image: imageField('Image', 'Best size: 1552 × 1040 pixels.'),
+          alt: fields.text({ label: 'Description (alt text)', description: 'What the image shows. Read aloud by screen readers.' }),
+          title: fields.text({ label: 'Title', description: 'E.g. Branding.' }),
+          task: fields.text({ label: 'Task', description: 'One sentence.', multiline: true }),
+          solution: fields.text({ label: 'Solution', description: 'Two to four sentences. An empty line starts a new paragraph.', multiline: true }),
+          tags: fields.text({ label: 'What was done', description: 'E.g. Logo · Brand book · Print.' }),
+          linkLabel: fields.text({ label: 'Link text', description: 'Optional, e.g. Open datatixx.com.' }),
+          linkUrl: fields.url({ label: 'Link address', description: 'Starts with https://. Opens in a new tab.' }),
+          note: fields.text({ label: 'Note', description: 'Optional small text at the end.', multiline: true }),
+        }),
+        { label: 'Rows', itemLabel: (props) => props.fields.title.value || 'Row' },
+      ),
+    },
+  }),
+  notes: block({
+    label: 'Image + notes',
+    description: 'An image on the left and a few short notes with headings on the right.',
+    ContentView: ({ value }) => `Image + notes: ${value.label || value.alt}`,
+    schema: {
+      image: imageField('Image', 'Best size: 1232 × 1024 pixels.'),
+      alt: fields.text({ label: 'Description (alt text)', description: 'What the image shows. Read aloud by screen readers.' }),
+      label: fields.text({ label: 'Small label', description: 'Above the notes. Optional.' }),
+      items: fields.array(
+        fields.object({
+          title: fields.text({ label: 'Title', description: 'A few words.' }),
+          text: fields.text({ label: 'Text', description: 'One sentence.', multiline: true }),
+        }),
+        { label: 'Notes', itemLabel: (props) => props.fields.title.value || 'Note' },
+      ),
+    },
+  }),
+  gallery: block({
+    label: 'Gallery',
+    description: 'Images and short silent videos with captions, two (wide) or three (tall) in a row. Keep each row the same size.',
+    ContentView: ({ value }) => `Gallery: ${value.items.map((item) => item.caption || item.alt).join(' · ')}`,
+    schema: {
+      items: fields.array(
+        fields.object({
+          size: fields.select({
+            label: 'Size',
+            options: [
+              { label: 'Wide, two in a row (660 × 371)', value: 'wide' },
+              { label: 'Tall, three in a row (429 × 606)', value: 'tall' },
+            ],
+            defaultValue: 'wide',
+          }),
+          image: imageField('Image', 'Best size: wide 1320 × 742, tall 1290 × 1821 pixels. For a video, this is its still frame.'),
+          video: fields.file({
+            label: 'Video file',
+            description: `Optional. MP4 without sound, 16:9, best under 3 MB. ${SHARED_IMAGES}`,
+            ...workImages,
+          }),
+          alt: fields.text({ label: 'Description (alt text)', description: 'What it shows. Read aloud by screen readers.' }),
+          caption: fields.text({ label: 'Caption', description: 'The small text under it. Optional.' }),
+        }),
+        { label: 'Images and videos', itemLabel: (props) => props.fields.caption.value || props.fields.alt.value || 'Item' },
       ),
     },
   }),
@@ -304,7 +386,8 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
       subtitle: fields.text({
         label: 'Subtitle',
         description:
-          'A smaller line under the big title, in the accent colour, e.g. Ceramic Studio. Use it instead of a second title line when the name is long. Optional.',
+          'A smaller line under the big title, in the accent colour, e.g. Ceramic Studio. Use it instead of a second title line when the name is long. A new line here is a new line on the page. Optional.',
+        multiline: true,
       }),
       script: fields.text({
         label: 'Handwritten caption',
@@ -338,6 +421,11 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
       format: fields.text({
         label: 'Format',
         description: 'The kind of project, e.g. Self-initiated project or Client project.',
+      }),
+      site: fields.text({
+        label: 'Website',
+        description: 'The address of the finished website, e.g. https://datatixx.com. Shown as a link next to the other facts. Optional.',
+        validation: { pattern: { regex: /^(https?:\/\/\S+)?$/, message: 'Start with https://' } },
       }),
       workTypes: fields.multiselect({
         label: 'Work type',
@@ -385,6 +473,15 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
         description: 'The text under the title in search results. Leave empty to use the short description.',
         multiline: true,
       }),
+      formTitle: fields.text({
+        label: 'Form heading',
+        description: 'The question next to the form at the bottom. Leave empty to use the usual one.',
+        multiline: true,
+      }),
+      formMessage: fields.text({
+        label: 'Form message hint',
+        description: 'The hint inside the message field of the form. Leave empty to use the usual one.',
+      }),
       next: fields.object(
         {
           title: fields.text({ label: 'Project name', description: 'E.g. Marishami.' }),
@@ -407,7 +504,7 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
       content: fields.markdoc({
         label: 'Case study',
         description:
-          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Points, Problem / Solution, Split, Text slide, Formula. You can also write plain text, headings and lists between blocks.',
+          'The main part of the page. Add blocks with “+”: Statement, Chapter, Slides, Image, Video, Points, Problem / Solution, Split, Rows, Image + notes, Gallery, Text slide, Formula. You can also write plain text, headings and lists between blocks.',
         options: {
           image: false,
           table: false,

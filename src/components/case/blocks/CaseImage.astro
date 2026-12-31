@@ -2,6 +2,7 @@
 /**
  * Блок Markdoc «Image» і обкладинка кейса під першим екраном.
  * width="grid" — на ширину сітки, 1352 × 760, радіус 8 (обкладинка, мудборд);
+ * keepRatio — картинка на ширину сітки ціла, своєї висоти, без обрізання;
  * width="full" — на всю ширину екрана, 1512 × 843, без радіуса.
  * У тексті кейса фото відкривається знизу вгору (reveal-in.ts); обкладинка — одразу (cover).
  */
@@ -16,9 +17,10 @@ interface Props {
   width?: 'grid' | 'full';
   /** Обкладинка: вантажиться одразу, без анімації появи */
   cover?: boolean;
+  keepRatio?: boolean;
 }
 
-const { image, alt = '', width = 'grid', cover = false } = Astro.props;
+const { image, alt = '', width = 'grid', cover = false, keepRatio = false } = Astro.props;
 // Блок без картинки (вставлений порожнім) не показуємо
 const src = !image ? undefined : typeof image === 'string' ? workImage(image) : image;
 const reveal = cover ? {} : { 'data-reveal-clip': true };
@@ -30,7 +32,7 @@ const reveal = cover ? {} : { 'data-reveal-clip': true };
       <AssetImage class="kp-wide__img" src={src} alt={alt} {...reveal} widths={[768, 1512, 2000]} quality={90} sizes="100vw" />
     </div>
   ) : (
-    <div class="kp-media">
+    <div class:list={['kp-media', { 'kp-media--natural': keepRatio }]}>
       <AssetImage
         class="kp-media__img"
         src={src}
@@ -64,6 +66,10 @@ const reveal = cover ? {} : { 'data-reveal-clip': true };
     object-fit: cover;
     object-position: top;
     border-radius: var(--radius-8);
+  }
+
+  .kp-media--natural :global(.kp-media__img) {
+    aspect-ratio: auto;
   }
 
   /* Фото на всю ширину екрана */

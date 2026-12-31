@@ -6,11 +6,12 @@
  * Текст можна розбити на кілька абзаців порожнім рядком (між абзацами 16).
  * Поява: мітка й заголовок стоять, абзац з'являється по словах, примітка піднімається цілою (reveal-in.ts).
  */
+import ArrowLink from '../ArrowLink.astro';
 import { keepLastWords } from '../../i18n/ui';
 
 interface Props {
   id: string;
-  content: { label: string; title: string; text: string; note?: { label: string; text: string } };
+  content: { label: string; title: string; text: string; note?: { label: string; text: string }; link?: { label: string; href: string } };
 }
 
 const { id, content: t } = Astro.props;
@@ -33,6 +34,13 @@ const paragraphs = t.text
           <p class="ka__label">{t.note.label}</p>
           <p class="ka__note-text">{keepLastWords(t.note.text)}</p>
         </div>
+      )
+    }
+    {
+      t.link && (
+        <ArrowLink class="ka__link" href={t.link.href} target="_blank" rel="noopener" data-reveal-block>
+          {t.link.label}
+        </ArrowLink>
       )
     }
   </div>
@@ -98,6 +106,10 @@ const paragraphs = t.text
     gap: var(--space-8);
     padding-top: var(--space-16);
     border-top: 1px solid var(--border-strong);
+  }
+
+  .ka__body :global(.ka__link) {
+    align-self: flex-start;
   }
 
   .ka__note-text {

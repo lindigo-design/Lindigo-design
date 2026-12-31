@@ -24,6 +24,9 @@ import Points from '../components/case/blocks/Points.astro';
 import ProblemSolution from '../components/case/blocks/ProblemSolution.astro';
 import Split from '../components/case/blocks/Split.astro';
 import TextSlide from '../components/case/blocks/TextSlide.astro';
+import Rows from '../components/case/blocks/Rows.astro';
+import Notes from '../components/case/blocks/Notes.astro';
+import Gallery from '../components/case/blocks/Gallery.astro';
 import Formula from '../components/case/blocks/Formula.astro';
 import Step from '../components/blog/article/Step.astro';
 import Narrow from '../components/blog/article/Narrow.astro';
@@ -60,7 +63,7 @@ export const keystaticCollection = (kind: PreviewKind, lang: Locale) =>
 
 /** Блоки Markdoc — як у markdoc.config.mjs (ті самі компоненти, що бере збірка) */
 const tags = {
-  work: { chapter: Chapter, statement: Statement, slides: Slides, picture: CaseImage, video: CaseVideo, points: Points, problem: ProblemSolution, split: Split, textslide: TextSlide, formula: Formula },
+  work: { chapter: Chapter, statement: Statement, slides: Slides, picture: CaseImage, video: CaseVideo, points: Points, problem: ProblemSolution, split: Split, textslide: TextSlide, formula: Formula, rows: Rows, notes: Notes, gallery: Gallery },
   blog: { step: Step, narrow: Narrow, columns: Columns, column: Column, lead: Lead, example: Example, note: Note, checklist: Checklist, photo: Photo, compare: Compare, quote: Quote, cta: Cta },
 };
 

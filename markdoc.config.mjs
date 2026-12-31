@@ -24,6 +24,8 @@ export default defineMarkdocConfig({
         text: { type: String },
         noteLabel: { type: String },
         noteText: { type: String },
+        linkLabel: { type: String },
+        linkUrl: { type: String },
       },
     },
     slides: {
@@ -41,6 +43,7 @@ export default defineMarkdocConfig({
         image: { type: String },
         alt: { type: String },
         width: { type: String, matches: ['grid', 'full'] },
+        keepRatio: { type: Boolean },
       },
     },
     video: {
@@ -89,6 +92,33 @@ export default defineMarkdocConfig({
     },
     points: {
       render: component('./src/components/case/blocks/Points.astro'),
+      selfClosing: true,
+      attributes: {
+        items: { type: Array },
+        numbered: { type: Boolean },
+      },
+    },
+    rows: {
+      render: component('./src/components/case/blocks/Rows.astro'),
+      selfClosing: true,
+      attributes: {
+        taskLabel: { type: String },
+        solutionLabel: { type: String },
+        items: { type: Array },
+      },
+    },
+    notes: {
+      render: component('./src/components/case/blocks/Notes.astro'),
+      selfClosing: true,
+      attributes: {
+        image: { type: String },
+        alt: { type: String },
+        label: { type: String },
+        items: { type: Array },
+      },
+    },
+    gallery: {
+      render: component('./src/components/case/blocks/Gallery.astro'),
       selfClosing: true,
       attributes: {
         items: { type: Array },
