@@ -1,6 +1,6 @@
 ---
 /**
- * Блок Markdoc «Statement» («Про проєкт», «Підсумок»): мітка ліворуч, заголовок H2, абзац і необов'язкова примітка.
+ * Блок Markdoc «Statement» («Про проєкт», «Підсумок»): мітка ліворуч, заголовок H2, абзац і необов'язкові примітка й посилання (напр. на сайт клієнта).
  * Вигляд — CaseAbout.
  */
 import CaseAbout from '../CaseAbout.astro';
@@ -12,11 +12,14 @@ interface Props {
   text: string;
   noteLabel?: string;
   noteText?: string;
+  linkLabel?: string;
+  linkUrl?: string;
 }
 
 // Порожній блок (вставлений без полів) не показуємо, щоб сторінка не падала
-const { label = '', title = '', text = '', noteLabel, noteText } = Astro.props;
+const { label = '', title = '', text = '', noteLabel, noteText, linkLabel, linkUrl } = Astro.props;
 const note = noteText ? { label: noteLabel ?? '', text: noteText } : undefined;
+const link = linkLabel && linkUrl ? { label: linkLabel, href: linkUrl } : undefined;
 ---
 
-{(title || text) && <CaseAbout id={blockId('ka', label + title)} content={{ label, title, text, note }} />}
+{(title || text) && <CaseAbout id={blockId('ka', label + title)} content={{ label, title, text, note, link }} />}

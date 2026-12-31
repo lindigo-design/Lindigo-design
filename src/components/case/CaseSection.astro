@@ -7,6 +7,7 @@
  * Поява: заголовок блоку стоїть, вступ з'являється по словах, абзац піднімається цілим (reveal-in.ts).
  */
 import { keepLastWords } from '../../i18n/ui';
+import { titleFit } from '../../data/title-fit';
 import type { CaseSectionText } from '../../i18n/cases/types';
 
 interface Props {
@@ -15,12 +16,20 @@ interface Props {
 }
 
 const { id, content: t } = Astro.props;
+/** Порожній рядок у полі ділить текст на абзаци */
+const paragraphs = (t.text ?? '')
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+/** Найдовше слово заголовка в em: на телефоні заголовок меншає, щоб слово не розривалося («Communication»); RESERVE — запас на смугу прокрутки */
+const RESERVE = 0.4;
+const fit = Math.max(1, ...t.title.split(/[\s-]+/).filter(Boolean).map((word) => titleFit([word]).fit + RESERVE)).toFixed(1);
 ---
 
 <section class="ks" aria-labelledby={`${id}-title`}>
   <header class="ks__head">
     <p class="ks__label" id={`${id}-label`}>{t.label}</p>
-    <h2 class="ks__title" id={`${id}-title`} aria-describedby={`${id}-label`}>{t.title}</h2>
+    <h2 class="ks__title" style={`--fit: ${fit}`} id={`${id}-title`} aria-describedby={`${id}-label`}>{t.title}</h2>
   </header>
 
   <div class="ks__main">
@@ -28,7 +37,7 @@ const { id, content: t } = Astro.props;
       (t.lead || t.text) && (
         <div class="ks__intro">
           {t.lead && <p class="ks__lead" data-split>{keepLastWords(t.lead)}</p>}
-          {t.text && <p class="ks__text" data-reveal-block>{keepLastWords(t.text)}</p>}
+          {paragraphs.map((p) => <p class="ks__text" data-reveal-block>{keepLastWords(p)}</p>)}
         </div>
       )
     }
@@ -125,6 +134,9 @@ const { id, content: t } = Astro.props;
     }
     .ks__head {
       padding-bottom: var(--space-24);
+    }
+    .ks__title {
+      font-size: min(var(--text-display-l), calc((100vw - 2 * var(--gutter)) / var(--fit)));
     }
     .ks__main {
       gap: var(--space-32);

@@ -50,11 +50,16 @@ const words = d.title.trim().split(/\s+/);
 const lines = manual.length ? manual.slice(0, 2) : words.length > 1 ? [words[0], words.slice(1).join(' ')] : [d.title];
 const { fit, fitPhone } = titleFit(lines);
 
+/** Адреса сайту клієнта: лише справжнє посилання */
+const clientSite = (d.site ?? '').trim();
+const siteUrl = /^https?:\/\//.test(clientSite) ? clientSite : '';
+
 const facts = [
   { label: d.clientLabel || t.facts.client, value: d.client.trim() },
   { label: t.facts.services, value: d.tags.join(' · ') },
   { label: t.facts.year, value: d.year },
   { label: t.facts.format, value: d.format },
+  { label: t.facts.site, value: siteUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), href: siteUrl },
 ].filter((f) => f.value);
 
 /** Кейси з окремим шаблоном тіла (текст з Keystatic не показується; поля — шапка, картка, SEO — беруться звідти) */
@@ -140,7 +145,7 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
 
     <CaseMore locale={locale} exclude={[slug, next?.slug ?? '']} content={{ ...t.more, all: t.next.all }} />
 
-    <CaseForm locale={locale} content={t.form} source={d.title} />
+    <CaseForm locale={locale} content={{ ...t.form, title: d.formTitle?.trim() || t.form.title, message: d.formMessage?.trim() || t.form.message }} source={d.title} />
   </main>
   <Footer locale={locale} path={path} />
 </Base>
@@ -263,6 +268,11 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
     margin-top: var(--space-96);
   }
 
+  /* картинка — останній блок кейса (DataTixx): відступ до «Наступного проєкту» */
+  .kbody > article > .kp-media:last-child {
+    margin-bottom: var(--space-120);
+  }
+
   .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]):last-child {
     margin-bottom: var(--space-120);
   }
@@ -295,6 +305,9 @@ const next = d.next?.title && d.next.slug && d.next.cover ? d.next : undefined;
     }
     .kbody > article > :is(.kp-media, .kp-wide) + :is(.kp-media, .kp-wide) {
       margin-top: var(--space-40);
+    }
+    .kbody > article > .kp-media:last-child {
+      margin-bottom: var(--space-56);
     }
     .kbody > article > :is(p, h2, h3, h4, ul, ol):not([class]):last-child {
       margin-bottom: var(--space-56);

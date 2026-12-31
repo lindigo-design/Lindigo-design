@@ -3,26 +3,31 @@
  * Блок Markdoc «Points» (у Fleurs de Matisa — п'ять ідей знака, у POLYVA — шість літер логотипа): колонки з лінією згори,
  * назва H4, текст Unbounded Body M. Номерів немає (рішення власниці 21.12.2026: вони перебивали основне).
  * Якщо всі назви — одна-дві літери, вони великі: H1 акцентом.
+ * «Numbers» (numbered, кейс DataTixx) — виняток за макетом: великі номери 01, 02… H1 акцентом, назва H3, необов'язкова мітка й текст Mulish;
+ * колонок стільки, скільки пунктів (до 4).
  * 5 або 6 колонок на комп'ютері (4 пункти — 4 колонки на всю ширину), 2 на планшеті, 1 на телефоні.
  */
 import { keepLastWords } from '../../../i18n/ui';
 
 interface Props {
-  items?: { title: string; text: string }[];
+  items?: { title: string; label?: string; text: string }[];
+  numbered?: boolean;
 }
 
-const { items = [] } = Astro.props;
+const { items = [], numbered = false } = Astro.props;
 // 4 пункти — на всю ширину, по чотири колонки (POLYVA · e-commerce); інакше 5 або 6 колонок, як було
-const columns = items.length === 4 ? 4 : Math.min(Math.max(items.length, 5), 6);
+const columns = numbered ? Math.min(items.length, 4) : items.length === 4 ? 4 : Math.min(Math.max(items.length, 5), 6);
 const letters = items.length > 0 && items.every((item) => [...item.title.trim()].length <= 2);
 ---
 
 {
   items.length > 0 && (
-    <ul class="kp-ideas" style={`--points: ${columns}`}>
-      {items.map((item) => (
+    <ul class:list={['kp-ideas', { 'kp-ideas--num': numbered }]} style={`--points: ${columns}`}>
+      {items.map((item, i) => (
         <li class="kp-idea">
+          {numbered && <span class="kp-idea__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
           <h3 class:list={['kp-idea__title', { 'kp-idea__title--big': letters }]}>{item.title}</h3>
+          {item.label && <p class="kp-idea__label">{item.label}</p>}
           <p class="kp-idea__text">{keepLastWords(item.text)}</p>
         </li>
       ))}
@@ -75,6 +80,40 @@ const letters = items.length > 0 && items.every((item) => [...item.title.trim()]
     font-size: var(--text-body-m);
     line-height: var(--text-body-m--line-height);
     letter-spacing: var(--text-body-m--letter-spacing);
+  }
+
+  .kp-idea__label {
+    color: var(--text-tertiary);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* з номерами (кейс DataTixx) */
+  .kp-ideas--num {
+    gap: var(--space-32);
+  }
+
+  .kp-idea__num {
+    color: var(--text-accent);
+    font-family: var(--font-display);
+    font-weight: var(--text-h1--font-weight);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+  }
+
+  .kp-ideas--num .kp-idea__title {
+    font-weight: var(--text-h3--font-weight);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+  }
+
+  .kp-ideas--num .kp-idea__text {
+    font-family: var(--font-body);
   }
 
   /* від пунктів до слайдів під ними — як між розділами, 96 */

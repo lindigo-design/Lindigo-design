@@ -1,0 +1,225 @@
+---
+/**
+ * Блок Markdoc «Rows» (кейс DataTixx, «Що ми зробили»): напрями роботи рядками з лінією згори.
+ * Картинка 776 × 520 і текст стоять поруч і міняються місцями через рядок: номер (H1 акцентом) з «01 / 03», назва H2,
+ * «Задача» і «Рішення» (Label + Body M; мітки необов'язкові, порожній рядок ділить текст на абзаци), теги, необов'язкове посилання й примітка.
+ * На планшеті й телефоні — одна колонка: картинка, під нею текст.
+ * Поява: картинка відкривається знизу вгору, текст піднімається цілим (reveal-in.ts).
+ */
+import AssetImage from '../../AssetImage.astro';
+import ArrowLink from '../../ArrowLink.astro';
+import { workImage } from '../../../data/work-images';
+import { keepLastWords } from '../../../i18n/ui';
+
+interface Props {
+  /** Мітки над двома абзацами: «Задача», «Рішення» */
+  taskLabel?: string;
+  solutionLabel?: string;
+  items?: {
+    image?: string;
+    alt?: string;
+    title: string;
+    task?: string;
+    solution?: string;
+    tags?: string;
+    linkLabel?: string;
+    linkUrl?: string;
+    note?: string;
+  }[];
+}
+
+const { taskLabel = '', solutionLabel = '', items = [] } = Astro.props;
+/** Порожній рядок у полі ділить текст на абзаци */
+const paragraphs = (text: string) =>
+  text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+const two = (n: number) => String(n).padStart(2, '0');
+---
+
+{
+  items.length > 0 && (
+    <ol class="krw" role="list">
+      {items.map((item, i) => (
+        <li class="krw__row">
+          {item.image && (
+            <div class="krw__media">
+              <AssetImage
+                class="krw__img"
+                src={workImage(item.image)}
+                alt={item.alt ?? ''}
+                data-reveal-clip
+                widths={[600, 776, 1552]}
+                quality={90}
+                sizes="(max-width: 1100px) 94vw, 776px"
+              />
+            </div>
+          )}
+          <div class="krw__text" data-reveal-block>
+            <p class="krw__num" aria-hidden="true">
+              <span class="krw__big">{two(i + 1)}</span>
+              <span class="krw__label">
+                {two(i + 1)} / {two(items.length)}
+              </span>
+            </p>
+            <h3 class="krw__title">{item.title}</h3>
+            {item.task && (
+              <div class="krw__part">
+                {taskLabel && <p class="krw__label">{taskLabel}</p>}
+                {paragraphs(item.task).map((p) => <p class="krw__body">{keepLastWords(p)}</p>)}
+              </div>
+            )}
+            {item.solution && (
+              <div class="krw__part">
+                {solutionLabel && <p class="krw__label">{solutionLabel}</p>}
+                {paragraphs(item.solution).map((p) => <p class="krw__body">{keepLastWords(p)}</p>)}
+              </div>
+            )}
+            {item.tags && <p class="krw__label krw__label--tags">{item.tags}</p>}
+            {item.linkLabel && item.linkUrl && (
+              <ArrowLink class="krw__link" href={item.linkUrl} target="_blank" rel="noopener">
+                {item.linkLabel}
+              </ArrowLink>
+            )}
+            {item.note && <p class="krw__note">{keepLastWords(item.note)}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<script>
+  import '../../../scripts/reveal-in';
+</script>
+
+<style>
+  .krw {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-96);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .krw__row {
+    display: grid;
+    grid-template-columns: minmax(0, 776fr) minmax(0, 512fr);
+    gap: var(--space-64);
+    align-items: start;
+    padding-top: var(--space-32);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .krw__media :global(.krw__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-case-row);
+    object-fit: cover;
+    border-radius: var(--radius-8);
+  }
+
+  /* через рядок картинка праворуч */
+  @media (min-width: 1101px) {
+    .krw__row:nth-child(even) {
+      grid-template-columns: minmax(0, 512fr) minmax(0, 776fr);
+    }
+    .krw__row:nth-child(even) .krw__media {
+      order: 1;
+    }
+  }
+
+  .krw__text {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-24);
+  }
+
+  .krw__num {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-24);
+  }
+
+  .krw__big {
+    color: var(--text-accent);
+    font-family: var(--font-display);
+    font-weight: var(--text-h1--font-weight);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+  }
+
+  .krw__title {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .krw__part {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .krw__body + .krw__body {
+    margin-top: var(--space-8);
+  }
+
+  .krw__label {
+    color: var(--text-tertiary);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .krw__label--tags {
+    color: var(--text-primary);
+  }
+
+  .krw__body,
+  .krw__note {
+    color: var(--text-secondary);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-body-m--letter-spacing);
+  }
+
+  .krw__note {
+    color: var(--text-tertiary);
+  }
+
+  .krw__text :global(.krw__link) {
+    align-self: flex-start;
+  }
+
+  @media (max-width: 1100px) {
+    .krw__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-32);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .krw {
+      gap: var(--space-56);
+    }
+    .krw__row {
+      gap: var(--space-24);
+      padding-top: var(--space-24);
+    }
+  }
+</style>

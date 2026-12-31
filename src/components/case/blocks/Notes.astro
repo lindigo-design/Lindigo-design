@@ -1,0 +1,123 @@
+---
+/**
+ * Блок Markdoc «Image + notes» (кейс DataTixx, «Рух»): ліворуч картинка 616 × 512, праворуч мітка
+ * і короткі пояснення з лінією згори: назва H4 і текст Body M.
+ * Назви — цитати з сайту клієнта, тому Title Case їх не змінює (data-keep-case). На планшеті й телефоні — одна під одною.
+ * Поява: картинка відкривається знизу вгору, пояснення піднімаються цілим блоком (reveal-in.ts).
+ */
+import AssetImage from '../../AssetImage.astro';
+import { workImage } from '../../../data/work-images';
+import { keepLastWords } from '../../../i18n/ui';
+
+interface Props {
+  image?: string;
+  alt?: string;
+  label?: string;
+  items?: { title: string; text: string }[];
+}
+
+const { image, alt = '', label = '', items = [] } = Astro.props;
+---
+
+{
+  image && (
+    <div class="knt">
+      <div class="knt__media">
+        <AssetImage
+          class="knt__img"
+          src={workImage(image)}
+          alt={alt}
+          data-reveal-clip
+          widths={[616, 1144]}
+          quality={90}
+          sizes="(max-width: 1100px) 94vw, 616px"
+        />
+      </div>
+      <div class="knt__side" data-reveal-block>
+        {label && <p class="knt__label">{label}</p>}
+        {items.map((item) => (
+          <div class="knt__item">
+            <h3 class="knt__title"><span data-keep-case>{item.title}</span></h3>
+            <p class="knt__text">{keepLastWords(item.text)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import '../../../scripts/reveal-in';
+</script>
+
+<style>
+  .knt {
+    display: grid;
+    grid-template-columns: minmax(0, 616fr) minmax(0, 672fr);
+    gap: var(--space-64);
+    align-items: start;
+  }
+
+  /* під відео розділу — 64, як у макеті (проміжок розділу 48) */
+  :global(.kvideo) + .knt {
+    margin-top: calc(var(--space-64) - var(--space-48));
+  }
+
+  .knt__media :global(.knt__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-case-notes);
+    object-fit: cover;
+    border-radius: var(--radius-8);
+  }
+
+  .knt__label {
+    padding-bottom: var(--space-12);
+    color: var(--text-tertiary);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .knt__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-block: var(--space-24);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .knt__title {
+    margin: 0;
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+
+  .knt__text {
+    color: var(--text-secondary);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-body-m--letter-spacing);
+  }
+
+  @media (max-width: 1100px) {
+    .knt {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-32);
+    }
+  }
+
+  @media (max-width: 640px) {
+    :global(.kvideo) + .knt {
+      margin-top: 0;
+    }
+  }
+</style>

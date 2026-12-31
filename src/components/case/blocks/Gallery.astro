@@ -1,0 +1,137 @@
+---
+/**
+ * Блок Markdoc «Gallery» (кейс DataTixx, «Один стиль»): картинки й короткі відео по дві («wide», 660 × 371)
+ * або по три («tall», 429 × 606) в ряд, під кожною — підпис (Label). Ряди складаються самі за розмірами.
+ * Відео грає по колу без звуку; з вимкненою анімацією в системі стоїть, з кнопками плеєра (як у блоці Video).
+ * На телефоні — все в одну колонку.
+ */
+import { getImage } from 'astro:assets';
+import AssetImage from '../../AssetImage.astro';
+import { workImage } from '../../../data/work-images';
+import { workVideo } from '../../../data/work-videos';
+
+interface Props {
+  items?: { size?: 'wide' | 'tall'; image?: string; video?: string; alt?: string; caption?: string }[];
+}
+
+const { items = [] } = Astro.props;
+const cells = await Promise.all(
+  items
+    .filter((item) => item.image || item.video)
+    .map(async (item) => {
+      const src = item.image ? workImage(item.image) : undefined;
+      const poster = src === undefined || typeof src === 'string' ? src : (await getImage({ src, width: 1320, format: 'webp' })).src;
+      return { ...item, size: item.size ?? 'wide', src, poster, videoSrc: item.video ? workVideo(item.video) : undefined };
+    }),
+);
+---
+
+{
+  cells.length > 0 && (
+    <div class="kgl">
+      {cells.map((c) => (
+        <figure class:list={['kgl__item', `kgl__item--${c.size}`]}>
+          {c.videoSrc ? (
+            <video
+              class="kgl__media"
+              src={c.videoSrc}
+              poster={c.poster}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label={c.alt || undefined}
+              data-case-video
+            />
+          ) : (
+            <AssetImage
+              class="kgl__media"
+              src={c.src!}
+              alt={c.alt ?? ''}
+              data-reveal-clip
+              widths={c.size === 'tall' ? [429, 858, 1290] : [660, 1320, 1920]}
+              quality={90}
+              sizes={c.size === 'tall' ? '(max-width: 640px) 94vw, (max-width: 1512px) 31vw, 429px' : '(max-width: 640px) 94vw, (max-width: 1512px) 46vw, 660px'}
+            />
+          )}
+          {c.caption && <figcaption class="kgl__caption">{c.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+<script>
+  import '../../../scripts/reveal-in';
+  // Вимкнена анімація в системі: відео не грає саме, лишаємо кнопки плеєра (як у блоці Video)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('.kgl [data-case-video]').forEach((v) => {
+      v.autoplay = false;
+      v.pause();
+      v.controls = true;
+    });
+  }
+</script>
+
+<style>
+  .kgl {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-32);
+  }
+
+  .kgl__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    margin: 0;
+  }
+
+  .kgl__item--wide {
+    grid-column: span 3;
+  }
+
+  .kgl__item--tall {
+    grid-column: span 2;
+  }
+
+  .kgl__item :global(.kgl__media) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-case-gallery-wide);
+    object-fit: cover;
+    border-radius: var(--radius-8);
+    background: var(--bg-surface);
+  }
+
+  .kgl__item--tall :global(.kgl__media) {
+    aspect-ratio: var(--aspect-case-gallery-tall);
+  }
+
+  .kgl__caption {
+    color: var(--text-tertiary);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1100px) {
+    .kgl {
+      gap: var(--space-24);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kgl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-32);
+    }
+    .kgl__item {
+      grid-column: auto;
+    }
+  }
+</style>

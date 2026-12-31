@@ -13,7 +13,7 @@ export interface CasePageText {
   crumbsRoot: string;
   crumbsLabel: string;
   /** Підписи фактів унизу першого екрана; client — якщо в кейсі не вказано свій («Крамниця», «Салон») */
-  facts: { client: string; services: string; year: string; format: string };
+  facts: { client: string; services: string; year: string; format: string; site: string };
   /** Блок «Інші роботи»: інші опубліковані кейси з Keystatic за полем «Order» (CaseMore.astro) */
   more: { label: string; title: string };
   next: { label: string; all: string; link: string };
@@ -24,7 +24,7 @@ export const casePageText: Record<Locale, CasePageText> = {
   uk: {
     crumbsRoot: 'Роботи',
     crumbsLabel: 'Ви тут',
-    facts: { client: 'Клієнт', services: 'Послуги', year: 'Рік', format: 'Формат' },
+    facts: { client: 'Клієнт', services: 'Послуги', year: 'Рік', format: 'Формат', site: 'Сайт' },
     more: { label: 'Портфоліо', title: 'Інші роботи' },
     next: { label: 'Наступний проєкт', all: 'Усі роботи', link: 'Дивитися кейс' },
     form: {
@@ -40,7 +40,7 @@ export const casePageText: Record<Locale, CasePageText> = {
   fr: {
     crumbsRoot: 'Réalisations',
     crumbsLabel: 'Vous êtes ici',
-    facts: { client: 'Client', services: 'Prestations', year: 'Année', format: 'Format' },
+    facts: { client: 'Client', services: 'Prestations', year: 'Année', format: 'Format', site: 'Site' },
     more: { label: 'Portfolio', title: 'Autres réalisations' },
     next: { label: 'Projet suivant', all: 'Toutes les réalisations', link: 'Découvrir le projet' },
     form: {
@@ -56,7 +56,7 @@ export const casePageText: Record<Locale, CasePageText> = {
   en: {
     crumbsRoot: 'Work',
     crumbsLabel: 'You are here',
-    facts: { client: 'Client', services: 'Services', year: 'Year', format: 'Format' },
+    facts: { client: 'Client', services: 'Services', year: 'Year', format: 'Format', site: 'Website' },
     more: { label: 'Portfolio', title: 'Other work' },
     next: { label: 'Next project', all: 'All work', link: 'View case study' },
     form: {
