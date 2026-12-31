@@ -55,6 +55,7 @@ description: Правила руху й анімацій сайту Lindigo Desi
 | Атрибут | Що | Скрипт |
 |---|---|---|
 | `data-split` / `data-split="lines"` | Заголовки, абзаци: слова чи рядки по черзі | `reveal-in.ts` |
+| `data-reveal-queue` | На контейнері: тексти всередині — по черзі, згори вниз | `reveal-in.ts` |
 | `data-reveal-clip` | Фото відкривається знизу вгору | `reveal-in.ts` |
 | `data-reveal-block` | Блок цілим (абзац, список, посилання) | `reveal-in.ts` |
 | `data-reveal-in` | Лише клас `is-in`, рух описує компонент | `reveal-in.ts` |

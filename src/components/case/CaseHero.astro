@@ -35,6 +35,8 @@ interface Props {
 const { locale, name, crumbsRoot, crumbsLabel, lines, subtitle, script, lead, facts, fit, fitPhone } = Astro.props;
 /** Один довгий рядок на всю ширину (GreenThumbHub): праворуч від нього підпису немає місця — він під кінцем рядка */
 const full = !lines[1] && fit > 10;
+/** Довгий підзаголовок (DataTixx) ширший за заголовок: починається від лівого краю, підпис — під його кінцем */
+const longSub = (subtitle?.length ?? 0) > 24;
 ---
 
 <section class="kh" aria-labelledby="kh-title" style={`--fit: ${fit}; --fit-phone: ${fitPhone}`}>
@@ -51,7 +53,7 @@ const full = !lines[1] && fit > 10;
       <ShareLinks locale={locale} />
     </div>
 
-    <div class:list={['kh__lines', { 'kh__lines--sub': subtitle, 'kh__lines--full': full }]}>
+    <div class:list={['kh__lines', { 'kh__lines--sub': subtitle, 'kh__lines--full': full, 'kh__lines--long-sub': longSub }]}>
       <h1 class="kh__title" id="kh-title">
         <span class="kh__line" data-intro="title">{lines[0]}</span>
         {lines[1] && <span class="kh__line kh__line--indent" data-intro="title-2">{lines[1]}</span>}
@@ -178,9 +180,10 @@ const full = !lines[1] && fit > 10;
     line-height: var(--text-h2--line-height);
     letter-spacing: var(--text-h2--letter-spacing);
     text-transform: none;
-    /* перенос рядка з поля Keystatic (DataTixx: два речення одне під одним) */
-    text-align: right;
-    white-space: pre-line;
+    text-wrap: balance;
+  }
+  .kh__lines--long-sub .kh__subtitle {
+    align-self: flex-start;
   }
 
   /* у макеті підпис починається трохи раніше кінця другого рядка й опускається нижче за нього */
@@ -201,6 +204,12 @@ const full = !lines[1] && fit > 10;
   /* під підзаголовком підпис не заходить на нього: без підйому вгору */
   .kh__lines--sub .kh__script {
     translate: -10% 10%;
+  }
+
+  .kh__lines--long-sub .kh__script {
+    left: auto;
+    right: 0;
+    translate: 0 28%;
   }
 
   .kh__lines--full .kh__script {
@@ -314,7 +323,6 @@ const full = !lines[1] && fit > 10;
     }
     .kh__subtitle {
       align-self: flex-start;
-      text-align: left;
     }
     .kh__script {
       position: static;

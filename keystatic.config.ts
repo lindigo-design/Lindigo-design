@@ -386,8 +386,7 @@ const workCollection = (lang: 'fr' | 'en' | 'uk', label: string) =>
       subtitle: fields.text({
         label: 'Subtitle',
         description:
-          'A smaller line under the big title, in the accent colour, e.g. Ceramic Studio. Use it instead of a second title line when the name is long. A new line here is a new line on the page. Optional.',
-        multiline: true,
+          'A smaller line under the big title, in the accent colour, e.g. Ceramic Studio. Use it instead of a second title line when the name is long. Optional.',
       }),
       script: fields.text({
         label: 'Handwritten caption',
