@@ -1,0 +1,642 @@
+---
+/**
+ * Блок Markdoc «Scene» (уперше — кейс Hear AI, Figma «Hear AI», сторінка Behance): темний слайд своєї висоти, на картинці якого
+ * лишено місце, а текст, картки й пункти стоять поверх неї живим текстом сайту, з перекладом у кожній мові.
+ * Від «Text slide» відрізняється тим, що картинка не обрізається під 1352 × 760, а поверх неї можуть стояти картки з іконками.
+ * Розкладка — поле «Layout»:
+ *   left — текст і пункти ліворуч; cards — текст ліворуч, картки в ряд унизу; tiles — заголовок, плитки 2 × 2, текст під ними;
+ *   steps — заголовок і пронумеровані картки стовпчиком; flank — заголовок по центру, дві картки обабіч предмета, під ними малі;
+ *   split — заголовок ліворуч, текст праворуч; center — заголовок і текст по центру; corner — картка з фразою вгорі праворуч.
+ * Кольори не міняються з темою (токени --scene-*), акцент — поле «Accent colour».
+ * Місця — частки ширини слайда (cqw), як у макеті 1920. Якщо текст довший, слайд стає вищим, а текст не обрізається.
+ * Планшет і телефон: текст на темній картці, під ним картинка «Image for phones» (той самий предмет без порожнього місця).
+ */
+import type { ImageMetadata } from 'astro';
+import AssetImage from '../../AssetImage.astro';
+import { workImage } from '../../../data/work-images';
+import { keepLastWords } from '../../../i18n/ui';
+import dot from '../../../assets/icons/scene/dot.svg?url';
+import diagram from '../../../assets/icons/scene/diagram.svg?url';
+import fingerprint from '../../../assets/icons/scene/fingerprint.svg?url';
+import grid from '../../../assets/icons/scene/grid.svg?url';
+import info from '../../../assets/icons/scene/info.svg?url';
+import layers from '../../../assets/icons/scene/layers.svg?url';
+import spark from '../../../assets/icons/scene/spark.svg?url';
+
+interface Card {
+  icon?: string;
+  label?: string;
+  title?: string;
+  text?: string;
+  list?: string;
+}
+
+interface Props {
+  image?: string;
+  phoneImage?: string;
+  alt?: string;
+  layout?: 'left' | 'cards' | 'tiles' | 'steps' | 'flank' | 'split' | 'center' | 'corner';
+  accent?: string;
+  title?: string;
+  subtitle?: string;
+  text?: string;
+  list?: string;
+  cards?: Card[];
+  chips?: { title: string; text?: string }[];
+  note?: string;
+}
+
+const { image, phoneImage, alt = '', layout = 'left', accent = '', title = '', subtitle = '', text = '', list = '', cards = [], chips = [], note = '' } = Astro.props;
+const src = image ? workImage(image) : undefined;
+const phone = phoneImage ? workImage(phoneImage) : src;
+/** Пропорція слайда — з самої картинки; у превʼю, де картинка ще не в збірці, — як звичайний слайд */
+const ratio = src && typeof src !== 'string' ? `${(src as ImageMetadata).width} / ${(src as ImageMetadata).height}` : undefined;
+const color = /^#[0-9a-f]{6}$/i.test(accent.trim()) ? accent.trim() : undefined;
+const style = [ratio && `--scene-ratio: ${ratio}`, color && `--scene-accent: ${color}`].filter(Boolean).join('; ');
+const lines = (value = '') =>
+  value
+    .split(/\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+/** scan — рамка з кутиків: у макеті це пунктирна рамка, а не малюнок, тож вона зроблена стилями */
+const icons: Record<string, string> = { dot, diagram, fingerprint, grid, info, layers, spark };
+---
+
+{
+  src && phone && (
+    <div class:list={['ksc', `ksc--${layout}`]} style={style || undefined}>
+      <div class="ksc__slide">
+        <AssetImage class="ksc__img ksc__img--wide" src={src} alt={alt} widths={[1100, 1352, 2000, 2704]} quality={90} sizes="(max-width: 1512px) 94vw, 1352px" />
+        <div class="ksc__body">
+          {(title || subtitle || text || list) && (
+            <div class="ksc__intro" data-reveal-block>
+              {title && <h3 class="ksc__title">{lines(title).map((l, i) => (i ? [<br />, l] : l))}</h3>}
+              {subtitle && <p class="ksc__subtitle">{subtitle}</p>}
+              {text && <p class="ksc__text">{keepLastWords(text)}</p>}
+              {list && (
+                <ul class="ksc__list" role="list">
+                  {lines(list).map((l) => <li>{l}</li>)}
+                </ul>
+              )}
+            </div>
+          )}
+          {cards.length > 0 && (
+            <ul class="ksc__cards" role="list" data-reveal-block>
+              {cards.map((c, i) => (
+                <li class="ksc__card">
+                  {(c.icon || c.label || layout === 'steps') && (
+                    <div class="ksc__card-head">
+                      {c.icon === 'scan' && <span class="ksc__scan" aria-hidden="true" />}
+                      {c.icon && icons[c.icon] && <img class:list={['ksc__icon', `ksc__icon--${c.icon}`]} src={icons[c.icon]} alt="" />}
+                      {layout === 'steps' && <span class="ksc__num" aria-hidden="true">{i + 1}</span>}
+                      {c.label && <p class="ksc__label">{c.label}</p>}
+                    </div>
+                  )}
+                  {c.title && <p class="ksc__card-title">{c.title}</p>}
+                  {c.text && <p class="ksc__card-text">{lines(c.text).map((l, j) => (j ? [<br />, l] : l))}</p>}
+                  {c.list && (
+                    <ul class="ksc__list" role="list">
+                      {lines(c.list).map((l) => <li>{l}</li>)}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          {chips.length > 0 && (
+            <ul class="ksc__chips" role="list" data-reveal-block>
+              {chips.map((c) => (
+                <li class="ksc__chip">
+                  <span class="ksc__label">{c.title}</span>
+                  {c.text && <span class="ksc__chip-text">{c.text}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+          {note && <p class="ksc__note" data-reveal-block>{keepLastWords(note)}</p>}
+        </div>
+        <AssetImage class="ksc__img ksc__img--phone" src={phone} alt={alt} widths={[480, 768, 1100, 1400]} quality={85} sizes="(max-width: 640px) 90vw, 640px" />
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import '../../../scripts/reveal-in';
+</script>
+
+<style>
+  .ksc {
+    container-type: inline-size;
+  }
+
+  /* поза розділом — бічні поля, як у інших блоків кейса */
+  :global(.kbody > article) > .ksc {
+    margin: 0 var(--gutter);
+  }
+
+  :global(.kbody > article) > .ksc:last-child {
+    margin-bottom: var(--space-120);
+  }
+
+  .ksc__slide {
+    --pad: 5.73cqw; /* бічне поле слайда: 110 з 1920 */
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    aspect-ratio: var(--scene-ratio, var(--aspect-case-slide));
+    overflow: clip; /* не hidden: якщо текст довший, слайд росте, а не обрізає його */
+    border-radius: var(--radius-8);
+    background: var(--scene-bg);
+    color: var(--scene-text);
+  }
+
+  .ksc :global(.ksc__img) {
+    display: block;
+    width: 100%;
+  }
+
+  .ksc :global(.ksc__img--wide) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+  }
+
+  .ksc :global(.ksc__img--phone) {
+    display: none;
+  }
+
+  /* поля згори, як бічні: 110 з 1920 */
+  .ksc__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    min-width: 0;
+    padding: var(--pad) var(--pad) 5cqw;
+  }
+
+  .ksc__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .ksc__title {
+    margin: 0;
+    /* світліший початок і сірий кінець рядка, як у макеті; кінець не темніший за --scene-text, щоб текст читався */
+    background: linear-gradient(112deg, var(--scene-title) 20%, var(--scene-text) 98%);
+    background-clip: text;
+    color: transparent;
+    font-family: var(--font-display);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  /* balance замість нерозривних пробілів: у вузькій картці склеєні довгі слова вилазили б за край */
+  .ksc__title,
+  .ksc__subtitle,
+  .ksc__card-title,
+  .ksc__card-text,
+  .ksc__chip-text {
+    text-wrap: balance;
+  }
+
+  .ksc__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ksc__subtitle,
+  .ksc__card-title {
+    color: var(--scene-title);
+    font-family: var(--font-display);
+    font-weight: var(--text-h4--font-weight);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+
+  .ksc__text,
+  .ksc__list {
+    font-weight: var(--text-body-l--font-weight);
+    font-size: var(--text-body-l);
+    line-height: var(--text-body-l--line-height);
+    letter-spacing: var(--text-body-l--letter-spacing);
+  }
+
+  .ksc__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    color: var(--scene-title);
+    list-style: none;
+  }
+
+  .ksc__list li {
+    display: flex;
+    gap: var(--space-16);
+    color: var(--scene-title);
+  }
+
+  .ksc__list li::before {
+    content: '';
+    flex: none;
+    width: var(--space-8);
+    height: var(--space-8);
+    margin-top: calc((1lh - var(--space-8)) / 2);
+    border-radius: 50%;
+    background: var(--scene-accent);
+  }
+
+  .ksc__cards,
+  .ksc__chips {
+    display: grid;
+    gap: var(--space-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ksc__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    min-width: 0;
+    padding: var(--space-24);
+    border: 1px solid var(--scene-line);
+    border-radius: var(--radius-16);
+    background: var(--scene-card);
+  }
+
+  .ksc__card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding-bottom: var(--space-16);
+    border-bottom: 1px solid color-mix(in srgb, var(--scene-accent) 32%, transparent);
+  }
+
+  .ksc__icon,
+  .ksc__scan {
+    flex: none;
+    width: var(--space-32);
+    height: var(--space-32);
+    object-fit: contain;
+  }
+
+  /* навколо цього малюнка в макеті є запас під світіння — без збільшення іконка менша за сусідні */
+  .ksc__icon--diagram {
+    scale: 1.6;
+  }
+
+  .ksc__icon--dot {
+    padding: var(--space-12);
+  }
+
+  .ksc__scan {
+    border: 2px dashed var(--scene-accent);
+  }
+
+  .ksc__label,
+  .ksc__num {
+    color: var(--scene-title);
+    font-weight: var(--text-label--font-weight);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .ksc__card-text,
+  .ksc__chip-text,
+  .ksc__note {
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+    letter-spacing: var(--text-body-m--letter-spacing);
+  }
+
+  .ksc__chip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-16) var(--space-20);
+    border: 1px solid var(--scene-line);
+    border-radius: var(--radius-12);
+    background: var(--scene-card);
+  }
+
+  .ksc__note {
+    text-align: center;
+  }
+
+  /* ---------- Розкладки (комп'ютер) ---------- */
+  @media (min-width: 1101px) {
+    .ksc--left .ksc__body,
+    .ksc--steps .ksc__body,
+    .ksc--tiles .ksc__body {
+      justify-content: center;
+    }
+
+    .ksc--left .ksc__intro {
+      width: 50cqw;
+    }
+
+    .ksc--cards .ksc__body {
+      justify-content: space-between;
+    }
+
+    .ksc--cards .ksc__intro {
+      width: 38cqw;
+    }
+
+    .ksc--cards .ksc__cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* середня картка — акцентна */
+    .ksc--cards .ksc__card:nth-child(2),
+    .ksc--steps .ksc__card:first-child,
+    .ksc--tiles .ksc__card:first-child {
+      border-color: color-mix(in srgb, var(--scene-accent) 56%, transparent);
+      background: color-mix(in srgb, var(--scene-accent) 18%, var(--scene-card));
+    }
+
+    .ksc--tiles .ksc__intro {
+      display: contents;
+    }
+
+    .ksc--tiles .ksc__body > *,
+    .ksc--tiles .ksc__intro > * {
+      width: 60cqw;
+    }
+
+    .ksc--tiles .ksc__text {
+      order: 1;
+    }
+
+    .ksc--tiles .ksc__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-16);
+    }
+
+    .ksc--steps .ksc__title {
+      width: 44cqw; /* далі — планшет на картинці */
+    }
+
+    .ksc--steps .ksc__cards {
+      gap: var(--space-16);
+      width: 36cqw;
+    }
+
+    .ksc--steps .ksc__card {
+      gap: var(--space-12);
+      padding: var(--space-16) var(--space-24);
+    }
+
+    .ksc--steps .ksc__card-head {
+      padding-bottom: var(--space-12);
+    }
+
+    .ksc--steps .ksc__card-text {
+      font-size: var(--text-body-l);
+      line-height: var(--text-body-l--line-height);
+    }
+
+    .ksc--flank .ksc__body {
+      gap: var(--space-24);
+      padding-bottom: 4.2cqw;
+    }
+
+    .ksc--flank .ksc__intro {
+      align-items: center;
+      align-self: center;
+      width: 66cqw;
+      min-height: 12cqw;
+      text-align: center;
+    }
+
+    /* обабіч предмета посередині картинки: по 29 % ширини з країв */
+    .ksc--flank .ksc__cards {
+      grid-template-columns: repeat(2, 29cqw);
+      justify-content: space-between;
+      min-height: 30cqw;
+    }
+
+    /* унизу слайда, під предметом, щоб не перекривати його */
+    .ksc--flank .ksc__chips {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: auto;
+    }
+
+    .ksc--split .ksc__intro {
+      display: grid;
+      grid-template-columns: 36cqw minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .ksc--split .ksc__text {
+      color: var(--scene-title);
+    }
+
+    .ksc--center .ksc__intro {
+      align-items: center;
+      align-self: center;
+      width: 62cqw;
+      text-align: center;
+    }
+
+    .ksc--corner .ksc__body {
+      padding-top: 5.2cqw; /* верх сусіднього фото на картинці */
+    }
+
+    /* вільна клітинка сітки фото вгорі праворуч */
+    .ksc--corner .ksc__intro {
+      align-items: center;
+      justify-content: center;
+      width: 43.6cqw;
+      min-height: 15.8cqw;
+      margin-left: auto;
+      padding: var(--space-24);
+      border: 1px solid color-mix(in srgb, var(--scene-accent) 56%, transparent);
+      border-radius: var(--radius-16);
+      background: color-mix(in srgb, var(--scene-accent) 18%, transparent);
+      text-align: center;
+    }
+
+    .ksc--corner .ksc__title {
+      font-size: var(--text-h3);
+      line-height: var(--text-h3--line-height);
+    }
+  }
+
+  .ksc--tiles .ksc__card {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-16) var(--space-20);
+  }
+
+  .ksc--tiles .ksc__card-head {
+    padding: 0;
+    border: 0;
+  }
+
+  .ksc--tiles .ksc__card-title {
+    font-family: var(--font-body);
+    font-weight: var(--text-body-m--font-weight);
+    font-size: var(--text-body-m);
+    line-height: var(--text-body-m--line-height);
+  }
+
+  /* Невеликий ноутбук: слайд менший, а текст того самого розміру — ущільнюємо */
+  @media (min-width: 1101px) and (max-width: 1360px) {
+    .ksc__title {
+      font-size: var(--text-h3);
+      line-height: var(--text-h3--line-height);
+    }
+
+    .ksc__body,
+    .ksc__intro {
+      gap: var(--space-16);
+    }
+
+    .ksc__subtitle,
+    .ksc__card-title {
+      font-size: var(--text-h5);
+      line-height: var(--text-h4--line-height);
+    }
+
+    .ksc__text,
+    .ksc__list {
+      font-size: var(--text-body-m);
+      line-height: var(--text-body-m--line-height);
+    }
+
+    .ksc--steps .ksc__card-text {
+      font-size: var(--text-body-m);
+      line-height: var(--text-body-m--line-height);
+    }
+
+    .ksc__card {
+      gap: var(--space-12);
+      padding: var(--space-16);
+    }
+
+    .ksc__card-head {
+      padding-bottom: var(--space-12);
+    }
+
+    .ksc--steps .ksc__cards {
+      gap: var(--space-12);
+    }
+
+    .ksc--steps .ksc__card {
+      gap: var(--space-8);
+      padding: var(--space-12) var(--space-16);
+    }
+
+    .ksc--steps .ksc__card-head {
+      padding-bottom: var(--space-8);
+    }
+
+    .ksc--flank .ksc__card-text,
+    .ksc--flank .ksc__list,
+    .ksc--flank .ksc__chip-text,
+    .ksc--flank .ksc__note {
+      font-size: var(--text-body-s);
+      line-height: var(--text-body-s--line-height);
+    }
+
+    .ksc--flank .ksc__body {
+      gap: var(--space-12);
+      padding-bottom: var(--space-24);
+    }
+
+    .ksc--flank .ksc__card {
+      gap: var(--space-8);
+    }
+
+    .ksc--flank .ksc__card-head {
+      padding-bottom: var(--space-8);
+    }
+
+    .ksc--flank .ksc__list {
+      gap: var(--space-4);
+    }
+
+    .ksc--flank .ksc__chip {
+      padding: var(--space-8) var(--space-12);
+    }
+
+    .ksc--flank .ksc__chips {
+      gap: var(--space-12);
+    }
+  }
+
+  /* Планшет і телефон: текст, під ним картинка без порожнього місця */
+  @media (max-width: 1100px) {
+    .ksc__slide {
+      aspect-ratio: auto;
+      justify-items: center;
+    }
+
+    .ksc__body {
+      width: 100%;
+      padding: var(--space-40);
+    }
+
+    .ksc :global(.ksc__img--wide) {
+      display: none;
+    }
+
+    .ksc :global(.ksc__img--phone) {
+      display: block;
+      width: min(100%, 640px);
+      height: auto;
+    }
+
+    .ksc__note {
+      text-align: left;
+    }
+  }
+
+  @media (min-width: 641px) and (max-width: 1100px) {
+    .ksc__cards,
+    .ksc__chips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* третя картка без пари — на всю ширину */
+    .ksc__card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    :global(.kbody > article) > .ksc:last-child {
+      margin-bottom: var(--space-56);
+    }
+
+    .ksc__body {
+      gap: var(--space-24);
+      padding: var(--space-32) var(--space-20);
+    }
+
+    .ksc__intro,
+    .ksc__cards,
+    .ksc__chips {
+      gap: var(--space-16);
+    }
+
+    .ksc__card {
+      padding: var(--space-20);
+    }
+  }
+</style>

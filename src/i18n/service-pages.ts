@@ -129,8 +129,8 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
           industry: 'Фінанси й аналітика',
         },
         cards: [
-          { meta: 'Lifestyle · Сайт', text: 'Персональний сайт з e-commerce, що об’єднує особистий бренд, партнерства, промокоди та магазин.' },
-          { meta: 'Авто й off-road · Інтернет-магазин', text: 'Вебпроєкт для бізнесу у сфері позашляхової техніки.' },
+          { meta: 'Технології й AI · Лендинг', text: 'Продуктовий лендинг для концепту голосового рекордера зі штучним інтелектом.' },
+          { meta: 'E-commerce · Інтернет-магазин', text: 'Дизайн інтернет-магазину авторської кераміки з інтерактивним каталогом.' },
         ],
       },
       stages: {
@@ -220,8 +220,8 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
           industry: 'Finance et analyse',
         },
         cards: [
-          { meta: 'Lifestyle · Site web', text: 'Site personnel avec e-commerce réunissant marque personnelle, partenariats, codes promotionnels et boutique.' },
-          { meta: 'Auto et tout-terrain · Boutique en ligne', text: 'Projet web pour une entreprise spécialisée dans les équipements tout-terrain.' },
+          { meta: 'Technologies et IA · Landing page', text: 'Landing page produit pour un concept d’enregistreur vocal intégrant l’intelligence artificielle.' },
+          { meta: 'E-commerce · Boutique en ligne', text: 'Design d’une boutique en ligne de céramiques artisanales avec un catalogue interactif.' },
         ],
       },
       stages: {
@@ -311,8 +311,8 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
           industry: 'Finance & Analytics',
         },
         cards: [
-          { meta: 'Lifestyle · Website', text: 'Personal website with e-commerce, bringing together a personal brand, partnerships, promotional codes and a shop.' },
-          { meta: 'Auto & off-road · Online shop', text: 'Website project for an off-road equipment business.' },
+          { meta: 'Technology and AI · Landing page', text: 'Product landing page for an AI-powered voice recorder concept.' },
+          { meta: 'E-commerce · Online shop', text: 'An online store design for handcrafted ceramics with an interactive catalogue.' },
         ],
       },
       stages: {
@@ -400,9 +400,9 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         ownGroup: 'Інші проєкти',
         more: 'Показати більше проєктів',
         feature: {
-          what: 'Інтерфейс магазину товарів для позашляхової техніки.',
-          did: 'Дизайн інтернет-магазину: каталог, підбір за авто, кошик',
-          industry: 'Авто й off-road',
+          what: 'Інтернет-магазин авторської кераміки.',
+          did: 'Дизайн інтернет-магазину: інтерактивний каталог, адаптивна версія, дизайн-система',
+          industry: 'E-commerce',
         },
         cards: [
           { meta: 'E-commerce · Застосунок', text: 'Маркетплейс вражень з AI-компаньйоном Atlas.' },
@@ -491,9 +491,9 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         ownGroup: 'Autres projets',
         more: 'Toutes les réalisations',
         feature: {
-          what: 'Interface de boutique pour équipements tout-terrain.',
-          did: 'Design de la boutique en ligne\u00A0: catalogue, recherche par véhicule, panier',
-          industry: 'Auto et tout-terrain',
+          what: 'Boutique en ligne de céramiques artisanales.',
+          did: 'Design de la boutique en ligne\u00A0: catalogue interactif, version responsive, design system',
+          industry: 'E-commerce',
         },
         cards: [
           { meta: 'E-commerce · Application mobile', text: 'Une marketplace d’expériences avec Atlas, un compagnon IA.' },
@@ -582,9 +582,9 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
         ownGroup: 'Other projects',
         more: 'All projects',
         feature: {
-          what: 'Online store interface for off-road equipment.',
-          did: 'Online shop design: catalogue, search by vehicle, cart',
-          industry: 'Auto & off-road',
+          what: 'Online store for handcrafted ceramics.',
+          did: 'Online shop design: interactive catalogue, responsive version, design system',
+          industry: 'E-commerce',
         },
         cards: [
           { meta: 'E-commerce · Mobile app', text: 'An experience marketplace with Atlas, an AI companion.' },

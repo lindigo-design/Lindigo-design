@@ -12,7 +12,7 @@ const N = ' '; // нерозривний пробіл
 export type DirectionKey = 'uiux' | 'sites' | 'shop' | 'branding' | 'photo';
 
 /** Обкладинки «Вибраних проєктів»: картинки — у ServicesProjects.astro */
-export type ProjectSlug = 'datatixx' | 'frelia' | 'luigi-contessi' | 'marishami';
+export type ProjectSlug = 'datatixx' | 'frelia' | 'hear-ai' | 'marishami';
 
 export interface ServicesText {
   meta: { title: string; description: string };
@@ -141,8 +141,8 @@ const uk: ServicesText = {
     items: [
       { slug: 'datatixx', caption: 'DataTixx – сайт', tags: 'Брендинг · Сайт · Вебсервіс', name: 'DataTixx', text: 'Сайт, який простими словами пояснює складний сервіс аналітики публічних тендерів.' },
       { slug: 'frelia', caption: 'Frelia – застосунок і брендинг', tags: 'Брендинг · Застосунок', name: 'Frelia', text: 'Теплий бренд і дизайн цифрового сервісу для тварин та людей, які їх люблять.' },
-      // Описи Luigi Contessi й Marishami — з плану (docs/plan.md) і старого кейсу Fleurs de Matisa
-      { slug: 'luigi-contessi', caption: 'Luigi Contessi – персональний сайт з e-commerce', tags: 'Сайт · E-commerce · Фото', name: 'Luigi Contessi', text: 'Персональний сайт з інтернет-магазином і фотозйомкою для нього.' },
+      // Опис Marishami — зі старого кейсу Fleurs de Matisa
+      { slug: 'hear-ai', caption: 'Hear AI – лендинг голосового рекордера', tags: 'Лендинг · UX/UI · Артдирекція', name: 'Hear AI', text: 'Продуктовий лендинг для концепту голосового рекордера зі штучним інтелектом.' },
       { slug: 'marishami', caption: 'Marishami – салон краси в Каннах', tags: 'Брендинг · Логотип', name: 'Marishami', text: 'Логотип для салону краси в Каннах.' },
     ],
   },
@@ -181,7 +181,7 @@ const uk: ServicesText = {
         title: 'Інтернет-магазини',
         more: 'Детальніше про інтернет-магазини',
         text: 'Розробляємо інтернет-магазини для бізнесів, які починають продавати онлайн або хочуть покращити наявний магазин. Враховуємо особливості асортименту, потреби покупців і процеси обробки замовлень.',
-        caption: 'Luigi Contessi – персональний сайт з e-commerce',
+        caption: 'POLYVA – інтернет-магазин кераміки',
         points: [
           { title: 'Каталог і пошук', text: 'Категорії й фільтри, щоб товар знаходився за кілька кліків.' },
           { title: 'Картки товарів', text: 'Фото, ціна, характеристики й доставка в одному місці, щоб покупцю не довелося перепитувати.' },
@@ -351,8 +351,8 @@ const en: ServicesText = {
     items: [
       { slug: 'datatixx', caption: 'DataTixx – website', tags: 'Branding · Website · Web service', name: 'DataTixx', text: 'A website that explains a complex public tender analytics service in plain words.' },
       { slug: 'frelia', caption: 'Frelia – app and branding', tags: 'Branding · App', name: 'Frelia', text: 'A warm brand identity and digital service design for pets and the people who love them.' },
-      // Описи Luigi Contessi й Marishami — з плану (docs/plan.md) і старого кейсу Fleurs de Matisa
-      { slug: 'luigi-contessi', caption: 'Luigi Contessi – personal website with e-commerce', tags: 'Website · E-commerce · Photo', name: 'Luigi Contessi', text: 'A personal website with an online shop and a dedicated photo shoot.' },
+      // Опис Marishami — зі старого кейсу Fleurs de Matisa
+      { slug: 'hear-ai', caption: 'Hear AI – voice recorder landing page', tags: 'Landing page · UX/UI · Art direction', name: 'Hear AI', text: 'A product landing page for an AI-powered voice recorder concept.' },
       { slug: 'marishami', caption: 'Marishami – beauty salon in Cannes', tags: 'Branding · Logo', name: 'Marishami', text: 'A logo for a beauty salon in Cannes.' },
     ],
   },
@@ -391,7 +391,7 @@ const en: ServicesText = {
         title: 'Online stores',
         more: 'Explore online stores',
         text: 'We develop online stores for businesses starting to sell online or looking to improve an existing store. We take into account your product range, customer needs and order processing workflows.',
-        caption: 'Luigi Contessi – personal website with e-commerce',
+        caption: 'POLYVA – online ceramics store',
         points: [
           { title: 'Catalogue and search', text: 'Categories and filters that help customers find products in a few clicks.' },
           { title: 'Product pages', text: 'Photos, prices, specifications and delivery information in one place, so customers don’t need to ask for additional details.' },
@@ -561,8 +561,8 @@ const fr: ServicesText = {
     items: [
       { slug: 'datatixx', caption: 'DataTixx – site web', tags: 'Branding · Site web · Service web', name: 'DataTixx', text: 'Un site qui explique simplement un service complexe d’analyse des appels d’offres publics.' },
       { slug: 'frelia', caption: 'Frelia – application et branding', tags: 'Branding · Application', name: 'Frelia', text: 'Une marque chaleureuse et le design d’un service numérique destiné aux animaux de compagnie et à ceux qui les aiment.' },
-      // Описи Luigi Contessi й Marishami — з плану (docs/plan.md) і старого кейсу Fleurs de Matisa
-      { slug: 'luigi-contessi', caption: 'Luigi Contessi – site personnel avec espace e-commerce', tags: 'Site web · E-commerce · Photo', name: 'Luigi Contessi', text: 'Un site personnel avec boutique en ligne et un shooting photo dédié.' },
+      // Опис Marishami — зі старого кейсу Fleurs de Matisa
+      { slug: 'hear-ai', caption: 'Hear AI – landing page d’un enregistreur vocal', tags: 'Landing page · UX/UI · Direction artistique', name: 'Hear AI', text: 'Une landing page produit pour un concept d’enregistreur vocal intégrant l’intelligence artificielle.' },
       { slug: 'marishami', caption: 'Marishami – institut de beauté à Cannes', tags: 'Branding · Logo', name: 'Marishami', text: 'Un logo pour un institut de beauté à Cannes.' },
     ],
   },
@@ -601,7 +601,7 @@ const fr: ServicesText = {
         title: 'Boutiques en ligne',
         more: 'Découvrir les boutiques en ligne',
         text: 'Nous développons des boutiques en ligne pour les entreprises qui souhaitent se lancer dans la vente en ligne ou améliorer leur boutique existante. Nous tenons compte de votre gamme de produits, des besoins de vos clients et de vos processus de gestion des commandes.',
-        caption: 'Luigi Contessi – site personnel avec espace e-commerce',
+        caption: 'POLYVA – boutique en ligne de céramique',
         points: [
           { title: 'Catalogue et recherche', text: 'Des catégories et des filtres pour trouver un produit en quelques clics.' },
           { title: 'Fiches produits', text: 'Photos, prix, caractéristiques et informations de livraison réunis au même endroit pour éviter aux clients d’avoir à demander des précisions.' },
