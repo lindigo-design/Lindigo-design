@@ -2,8 +2,8 @@
 /**
  * Блок Markdoc «Image» і обкладинка кейса під першим екраном.
  * width="grid" — на ширину сітки, 1352 × 760, радіус 8 (обкладинка, мудборд);
- * keepRatio — картинка на ширину сітки ціла, своєї висоти, без обрізання;
- * width="full" — на всю ширину екрана, 1512 × 843, без радіуса.
+ * width="full" — на всю ширину екрана, 1512 × 843, без радіуса;
+ * keepRatio — картинка ціла, своєї висоти, без обрізання (в обох ширинах).
  * У тексті кейса фото відкривається знизу вгору (reveal-in.ts); обкладинка — одразу (cover).
  */
 import type { ImageMetadata } from 'astro';
@@ -28,7 +28,7 @@ const reveal = cover ? {} : { 'data-reveal-clip': true };
 
 {
   !src ? null : width === 'full' ? (
-    <div class="kp-wide">
+    <div class:list={['kp-wide', { 'kp-wide--natural': keepRatio }]}>
       <AssetImage class="kp-wide__img" src={src} alt={alt} {...reveal} widths={[768, 1512, 2000]} quality={90} sizes="100vw" />
     </div>
   ) : (
@@ -79,5 +79,9 @@ const reveal = cover ? {} : { 'data-reveal-clip': true };
     height: auto;
     aspect-ratio: var(--aspect-case-wide);
     object-fit: cover;
+  }
+
+  .kp-wide--natural :global(.kp-wide__img) {
+    aspect-ratio: auto;
   }
 </style>

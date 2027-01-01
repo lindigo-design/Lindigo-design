@@ -190,7 +190,7 @@ const caseBlocks = {
       }),
       keepRatio: fields.checkbox({
         label: 'Keep proportions',
-        description: 'Only for “Page grid”: show the image whole, at its own height, without cropping it to 1352 × 760.',
+        description: 'Show the image whole, at its own height, without cropping it. Works for both widths.',
         defaultValue: false,
       }),
     },
