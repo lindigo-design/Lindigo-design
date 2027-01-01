@@ -58,6 +58,14 @@
   --graphite-a-16: #25232129;
   --graphite-a-80: #252321cc;
 
+  /* Блок «Scene» кейса (Hear AI): темний слайд, однаковий в обох темах */
+  --scene-bg: #000000; /* Deep Void */
+  --scene-title: #e6e6e6; /* Soft White */
+  --scene-text: #9f9f9f; /* Steel Gray */
+  --scene-accent: #e8392a; /* Signal Red; у блоці можна задати інший */
+  --scene-card: #0d0d0dd9; /* тло карток поверх фото */
+  --scene-line: #ccb8b852; /* рамки карток */
+
   /* Кейс Atlasona (src/components/case/atlasona/): кольори бренду застосунку з Figma «Atlasona» (змінні Atlasona/…).
      Не міняються з темою: слайди кейса — завжди темні картки «нічна слива» на звичайному фоні сайту (рішення власниці 29.12.2026). */
   --atl-night: #140618; /* Base/Night — тло кейса */

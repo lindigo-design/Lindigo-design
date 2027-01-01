@@ -3,7 +3,7 @@ import type { Locale } from '../i18n/ui';
 import fleursDeMatisa from '../assets/works/covers/fleurs-de-matisa.jpg';
 import marishami from '../assets/works/covers/marishami.webp';
 import datatixx from '../assets/works/covers/datatixx.jpg';
-import luigiContessi from '../assets/works/covers/luigi-contessi.jpg';
+import hearAi from '../assets/works/covers/hear-ai.webp';
 import atlasona from '../assets/works/covers/atlasona.jpg';
 import frelia from '../assets/works/covers/frelia.jpg';
 import staryLev from '../assets/works/covers/stary-lev.jpg';
@@ -44,7 +44,8 @@ const works = {
   // замість Cœur de café, поки його кейс не зроблений (рішення власниці 30.12.2026); стара обкладинка лишилася в covers/coeur-de-cafe.jpg
   marishami: { slug: 'marishami', title: 'Marishami', types: ['branding'], sphere: 'beauty', cover: marishami, coverPosition: '50% 0' },
   datatixx: { slug: 'datatixx', title: 'DataTixx', types: ['sites', 'branding'], sphere: 'finance', cover: datatixx },
-  luigiContessi: { slug: 'luigi-contessi', title: 'Luigi Contessi', types: ['sites'], sphere: 'lifestyle', cover: luigiContessi },
+  // замість Luigi Contessi, поки той сайт у роботі (рішення власниці 01.01.2027); стара обкладинка лишилася в covers/luigi-contessi.jpg
+  hearAi: { slug: 'hear-ai', title: 'Hear AI', types: ['sites'], sphere: 'tech', cover: hearAi },
   // замість Haul Offroad (рішення Яни 29.12.2026): кейс з Keystatic, обкладинка — копія
   polyvaEcommerce: { slug: 'polyva-ecommerce-ux-ui', title: 'POLYVA', types: ['shops', 'apps'], sphere: 'ecommerce', cover: polyvaEcommerce },
   atlasona: { slug: 'atlasona', title: 'Atlasona', types: ['apps'], sphere: 'ecommerce', cover: atlasona },
@@ -116,7 +117,7 @@ export const workModules: WorkModule[] = [
     featured: works.datatixx,
     rows: [
       [
-        { work: works.luigiContessi, size: 'site' },
+        { work: works.hearAi, size: 'site' },
         { work: works.polyvaEcommerce, size: 'site' },
       ],
     ],

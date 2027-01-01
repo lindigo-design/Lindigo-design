@@ -8,14 +8,14 @@
  * (браузер сам прокручує до обкладинки у фокусі).
  * Під стрічкою — лічильник «01 / 04» і тонка лінія з відрізком (Figma, 29.12.2026): показують, яка обкладинка
  * зліва, щоб було видно, що проєктів більше, ніж влазить на екран. Для скрінрідера лічильник прихований.
- * Обкладинка — посилання на кейс (Luigi Contessi поки веде на «Усі проєкти»);
+ * Обкладинка — посилання на кейс;
  * назва для скрінрідера — у підписі (visually-hidden).
  * Наведення й фокус: поверх розмитої обкладинки — напрями, назва, короткий опис і «Дивитися кейс»
  * (Figma «Картка кейсу · стрічка», 260:24749). Для скрінрідера опис прихований: назву дає підпис.
  */
 import { Image } from 'astro:assets';
 import ArrowHand from '../HandArrow.astro';
-import luigi from '../../assets/services/overview/direction-shop.jpg';
+import hearAi from '../../assets/works/covers/hear-ai.webp';
 import marishami from '../../assets/works/covers/marishami-storefront.webp';
 import { uiuxProjects } from '../../data/uiux-projects';
 import { keepLastWords, localePath, type Locale } from '../../i18n/ui';
@@ -32,7 +32,7 @@ const uiux = (slug: string) => uiuxProjects.find((p) => p.slug === slug)!.cover;
 const covers: Record<ProjectSlug, { cover: ImageMetadata; href: string }> = {
   datatixx: { cover: uiux('datatixx'), href: localePath(locale, '/realisations/datatixx/') },
   frelia: { cover: uiux('frelia-ux-ui-design'), href: localePath(locale, '/realisations/frelia-ux-ui-design/') },
-  'luigi-contessi': { cover: luigi, href: allHref },
+  'hear-ai': { cover: hearAi, href: localePath(locale, '/realisations/hear-ai/') },
   marishami: { cover: marishami, href: localePath(locale, '/realisations/marishami/') },
 };
 const items = t.items.map((item) => ({ ...item, ...covers[item.slug] }));

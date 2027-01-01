@@ -92,6 +92,7 @@ export const worksText: Record<Locale, WorksText> = {
       health: 'Здоров’я й добробут',
       education: 'Освіта й культура',
       garden: 'Садівництво',
+      tech: 'Технології й AI',
     },
     modules: {
       branding: {
@@ -177,6 +178,7 @@ export const worksText: Record<Locale, WorksText> = {
       health: 'Santé et bien-être',
       education: 'Éducation et culture',
       garden: 'Jardinage',
+      tech: 'Technologies et IA',
     },
     modules: {
       branding: {
@@ -262,6 +264,7 @@ export const worksText: Record<Locale, WorksText> = {
       health: 'Health and wellbeing',
       education: 'Education and culture',
       garden: 'Gardening',
+      tech: 'Technology and AI',
     },
     modules: {
       branding: {

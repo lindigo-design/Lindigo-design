@@ -129,7 +129,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
           industry: 'Фінанси й аналітика',
         },
         cards: [
-          { meta: 'Lifestyle · Сайт', text: 'Персональний сайт з e-commerce, що об’єднує особистий бренд, партнерства, промокоди та магазин.' },
+          { meta: 'Технології й AI · Лендинг', text: 'Продуктовий лендинг для концепту голосового рекордера зі штучним інтелектом.' },
           { meta: 'Авто й off-road · Інтернет-магазин', text: 'Вебпроєкт для бізнесу у сфері позашляхової техніки.' },
         ],
       },
@@ -220,7 +220,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
           industry: 'Finance et analyse',
         },
         cards: [
-          { meta: 'Lifestyle · Site web', text: 'Site personnel avec e-commerce réunissant marque personnelle, partenariats, codes promotionnels et boutique.' },
+          { meta: 'Technologies et IA · Landing page', text: 'Landing page produit pour un concept d’enregistreur vocal intégrant l’intelligence artificielle.' },
           { meta: 'Auto et tout-terrain · Boutique en ligne', text: 'Projet web pour une entreprise spécialisée dans les équipements tout-terrain.' },
         ],
       },
@@ -311,7 +311,7 @@ export const servicePagesText: Record<ServicePageKey, Record<Locale, ServicePage
           industry: 'Finance & Analytics',
         },
         cards: [
-          { meta: 'Lifestyle · Website', text: 'Personal website with e-commerce, bringing together a personal brand, partnerships, promotional codes and a shop.' },
+          { meta: 'Technology and AI · Landing page', text: 'Product landing page for an AI-powered voice recorder concept.' },
           { meta: 'Auto & off-road · Online shop', text: 'Website project for an off-road equipment business.' },
         ],
       },

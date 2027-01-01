@@ -21,7 +21,8 @@ import ServiceProjects, { type ProjectsContent } from './ServiceProjects.astro';
 import ServicePricing from './ServicePricing.astro';
 import ctaTulip from '../../assets/process/tulips-bg.jpg';
 import datatixx from '../../assets/services/ui-ux/datatixx.jpg';
-import luigiSite from '../../assets/works/covers/luigi-contessi.jpg';
+import hearAi from '../../assets/works/covers/hear-ai.webp';
+import hearAiDetail from '../../assets/work/hear-ai/solution-phone.webp';
 import polyvaEcommerce from '../../assets/works/covers/polyva-ecommerce.webp';
 import atlasona from '../../assets/works/covers/atlasona.jpg';
 import staryLev from '../../assets/works/covers/stary-lev.jpg';
@@ -49,9 +50,11 @@ const base = ui[locale].uiux;
 const common = serviceCommon[locale];
 
 /** Проєкт у картці: назва з каталогу «Роботи» (там і перекладені назви) і шлях кейсу */
+/** Проєкти, яких немає в каталозі «Роботи», але є на сторінці послуги (зйомка для Luigi Contessi; його сайт ще в роботі) */
+const otherTitles: Record<string, string> = { 'luigi-contessi': 'Luigi Contessi' };
 const work = (slug: string) => {
   const w = allWorks.find((x) => x.slug === slug);
-  return { title: w ? workTitle(w, locale) : slug, href: localePath(locale, `/realisations/${slug}/`) };
+  return { title: w ? workTitle(w, locale) : (otherTitles[slug] ?? slug), href: localePath(locale, `/realisations/${slug}/`) };
 };
 
 interface Setup {
@@ -77,15 +80,15 @@ const setups: Record<ServicePageKey, Setup> = {
   sites: {
     path: '/services/sites/',
     script: 'ready',
-    hero: { slug: 'luigi-contessi', cover: luigiSite },
+    hero: { slug: 'datatixx', cover: datatixx },
     heroType: 'sites',
     feature: { slug: 'datatixx', cover: datatixx },
     cards: [
-      { slug: 'luigi-contessi', cover: luigiSite },
+      { slug: 'hear-ai', cover: hearAi },
       { slug: 'polyva-ecommerce-ux-ui', cover: polyvaEcommerce },
     ],
     layout: 'wide',
-    stagesPhoto: luigiSite,
+    stagesPhoto: hearAiDetail,
     moreType: 'sites',
     bannerPath: '/contact/#contact-form',
   },

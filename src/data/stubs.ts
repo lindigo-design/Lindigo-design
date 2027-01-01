@@ -19,6 +19,7 @@ export const stubPaths: string[] = [
     ...featuredWorks.map((w) => `/realisations/${w.slug}/`),
     ...uiuxProjects.map((p) => `/realisations/${p.slug}/`),
     ...workPaths, // картки каталогу «Роботи»
+    '/realisations/luigi-contessi/', // фотозйомка на сторінці «Фото й контент»; сайт Luigi Contessi поки не показуємо
   ]),
 ].filter((p) => !readyPaths.has(p));
 

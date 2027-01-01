@@ -3,7 +3,7 @@ import { directionPaths } from '../i18n/ui';
 import type { DirectionKey } from '../i18n/services';
 import uiux from '../assets/services/overview/direction-uiux.png';
 import sites from '../assets/services/overview/direction-sites.jpg';
-import shop from '../assets/services/overview/direction-shop.jpg';
+import shop from '../assets/works/covers/polyva-ecommerce.webp';
 import branding from '../assets/services/overview/direction-brand.jpg';
 import photo from '../assets/services/overview/direction-photo.jpg';
 
