@@ -145,7 +145,7 @@ const icons: Record<string, string> = { dot, diagram, fingerprint, grid, info, l
     isolation: isolate;
     display: grid;
     aspect-ratio: var(--scene-ratio, var(--aspect-case-slide));
-    overflow: hidden;
+    overflow: clip; /* не hidden: якщо текст довший, слайд росте, а не обрізає його */
     border-radius: var(--radius-8);
     background: var(--scene-bg);
     color: var(--scene-text);
@@ -169,13 +169,13 @@ const icons: Record<string, string> = { dot, diagram, fingerprint, grid, info, l
     display: none;
   }
 
-  /* згори 13 % ширини — під написом і лінією, які вже є на картинці */
+  /* поля згори, як бічні: 110 з 1920 */
   .ksc__body {
     display: flex;
     flex-direction: column;
     gap: var(--space-32);
     min-width: 0;
-    padding: 13cqw var(--pad) 5cqw;
+    padding: var(--pad) var(--pad) 5cqw;
   }
 
   .ksc__intro {
@@ -339,8 +339,14 @@ const icons: Record<string, string> = { dot, diagram, fingerprint, grid, info, l
 
   /* ---------- Розкладки (комп'ютер) ---------- */
   @media (min-width: 1101px) {
+    .ksc--left .ksc__body,
+    .ksc--steps .ksc__body,
+    .ksc--tiles .ksc__body {
+      justify-content: center;
+    }
+
     .ksc--left .ksc__intro {
-      width: 42cqw;
+      width: 50cqw;
     }
 
     .ksc--cards .ksc__body {
@@ -382,19 +388,31 @@ const icons: Record<string, string> = { dot, diagram, fingerprint, grid, info, l
     }
 
     .ksc--steps .ksc__title {
-      width: 74cqw;
+      width: 44cqw; /* далі — планшет на картинці */
     }
 
     .ksc--steps .ksc__cards {
-      flex: 1;
-      grid-auto-rows: 1fr;
       gap: var(--space-16);
       width: 36cqw;
+    }
+
+    .ksc--steps .ksc__card {
+      gap: var(--space-12);
+      padding: var(--space-16) var(--space-24);
+    }
+
+    .ksc--steps .ksc__card-head {
+      padding-bottom: var(--space-12);
     }
 
     .ksc--steps .ksc__card-text {
       font-size: var(--text-body-l);
       line-height: var(--text-body-l--line-height);
+    }
+
+    .ksc--flank .ksc__body {
+      gap: var(--space-24);
+      padding-bottom: var(--space-32);
     }
 
     .ksc--flank .ksc__intro {
@@ -409,11 +427,13 @@ const icons: Record<string, string> = { dot, diagram, fingerprint, grid, info, l
     .ksc--flank .ksc__cards {
       grid-template-columns: repeat(2, 29cqw);
       justify-content: space-between;
-      min-height: 35cqw;
+      min-height: 30cqw;
     }
 
+    /* унизу слайда, під предметом, щоб не перекривати його */
     .ksc--flank .ksc__chips {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: auto;
     }
 
     .ksc--split .ksc__intro {
@@ -431,6 +451,10 @@ const icons: Record<string, string> = { dot, diagram, fingerprint, grid, info, l
       align-self: center;
       width: 62cqw;
       text-align: center;
+    }
+
+    .ksc--corner .ksc__body {
+      padding-top: 5.2cqw; /* верх сусіднього фото на картинці */
     }
 
     /* вільна клітинка сітки фото вгорі праворуч */
@@ -507,6 +531,52 @@ const icons: Record<string, string> = { dot, diagram, fingerprint, grid, info, l
 
     .ksc__card-head {
       padding-bottom: var(--space-12);
+    }
+
+    .ksc--steps .ksc__cards {
+      gap: var(--space-12);
+    }
+
+    .ksc--steps .ksc__card {
+      gap: var(--space-8);
+      padding: var(--space-12) var(--space-16);
+    }
+
+    .ksc--steps .ksc__card-head {
+      padding-bottom: var(--space-8);
+    }
+
+    .ksc--flank .ksc__card-text,
+    .ksc--flank .ksc__list,
+    .ksc--flank .ksc__chip-text,
+    .ksc--flank .ksc__note {
+      font-size: var(--text-body-s);
+      line-height: var(--text-body-s--line-height);
+    }
+
+    .ksc--flank .ksc__body {
+      gap: var(--space-12);
+      padding-bottom: var(--space-24);
+    }
+
+    .ksc--flank .ksc__card {
+      gap: var(--space-8);
+    }
+
+    .ksc--flank .ksc__card-head {
+      padding-bottom: var(--space-8);
+    }
+
+    .ksc--flank .ksc__list {
+      gap: var(--space-4);
+    }
+
+    .ksc--flank .ksc__chip {
+      padding: var(--space-8) var(--space-12);
+    }
+
+    .ksc--flank .ksc__chips {
+      gap: var(--space-12);
     }
   }
 
